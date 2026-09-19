@@ -1,0 +1,2047 @@
+[
+  {
+    "id": "law_kk_0001",
+    "subject": "law",
+    "topic": "constitutional_law",
+    "subtopic": "constitution",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Қазақстан Республикасының жоғары заңдық күші бар негізгі заңын атаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Шарт"
+      },
+      {
+        "id": "B",
+        "text": "Үкімет қаулысы"
+      },
+      {
+        "id": "C",
+        "text": "Конституция"
+      },
+      {
+        "id": "D",
+        "text": "Министр бұйрығы"
+      },
+      {
+        "id": "E",
+        "text": "Кодекс"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Конституция мемлекеттің құрылысы мен адамның негізгі құқықтарын бекітетін жоғары заңдық күші бар акт.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Конституцияның құқық жүйесіндегі орнын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 1,
+      "verifiedAnswerTexts": [
+        "Конституция"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0002",
+    "subject": "law",
+    "topic": "state_law",
+    "subtopic": "legislature",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Қазақстанда заң шығару билігін жүзеге асыратын жоғары өкілді органды көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Парламент"
+      },
+      {
+        "id": "B",
+        "text": "Прокуратура"
+      },
+      {
+        "id": "C",
+        "text": "Үкімет"
+      },
+      {
+        "id": "D",
+        "text": "Әкімдік"
+      },
+      {
+        "id": "E",
+        "text": "Сот"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Парламент — заң шығару билігін жүзеге асыратын республиканың ең жоғары өкілді органы.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Мемлекеттік билік тармақтарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 2,
+      "verifiedAnswerTexts": [
+        "Парламент"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0003",
+    "subject": "law",
+    "topic": "state_law",
+    "subtopic": "executive",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Қазақстан Республикасының атқарушы билігін жүзеге асыратын органды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Парламент"
+      },
+      {
+        "id": "B",
+        "text": "Конституциялық Сот"
+      },
+      {
+        "id": "C",
+        "text": "Үкімет"
+      },
+      {
+        "id": "D",
+        "text": "Орталық сайлау комиссиясы"
+      },
+      {
+        "id": "E",
+        "text": "Мәслихат"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Үкімет атқарушы билікті жүзеге асырып, атқарушы органдар жүйесіне басшылық жасайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Атқарушы биліктің қызметін түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 3,
+      "verifiedAnswerTexts": [
+        "Үкімет"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0004",
+    "subject": "law",
+    "topic": "civil_law",
+    "subtopic": "legal_capacity",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Азаматтың құқық қабілеттілігі қашан пайда болады?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Неке қиғанда"
+      },
+      {
+        "id": "B",
+        "text": "18 жасқа толғанда ғана"
+      },
+      {
+        "id": "C",
+        "text": "Жеке куәлік алғанда"
+      },
+      {
+        "id": "D",
+        "text": "Жұмысқа орналасқанда"
+      },
+      {
+        "id": "E",
+        "text": "Туған кезден бастап"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Құқық қабілеттілігі азамат туған кезден басталып, қайтыс болғанда тоқтайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Азаматтық құқық субъектілігін түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 4,
+      "verifiedAnswerTexts": [
+        "Туған кезден бастап"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0005",
+    "subject": "law",
+    "topic": "criminal_law",
+    "subtopic": "presumption",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Кінәсіздік презумпциясының мәнін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Айыпты тек куә анықтайды"
+      },
+      {
+        "id": "B",
+        "text": "Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады"
+      },
+      {
+        "id": "C",
+        "text": "Күдік туған сәтте адам кінәлі саналады"
+      },
+      {
+        "id": "D",
+        "text": "Кінәні адамның өзі дәлелдеуге тиіс"
+      },
+      {
+        "id": "E",
+        "text": "Сот үкімі қажет емес"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Кінәсіздік презумпциясы айыптау үкімі заңды күшіне енгенге дейін адамды кінәсіз деп тануды талап етеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Қылмыстық процестің қағидатын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 5,
+      "verifiedAnswerTexts": [
+        "Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0006",
+    "subject": "law",
+    "topic": "constitutional_law",
+    "subtopic": "referendum",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Республикалық референдум ұғымын дұрыс анықтаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Министрліктің есебі"
+      },
+      {
+        "id": "B",
+        "text": "Сот талқылауы"
+      },
+      {
+        "id": "C",
+        "text": "Маңызды мемлекеттік мәселе бойынша азаматтардың тікелей дауыс беруі"
+      },
+      {
+        "id": "D",
+        "text": "Парламент комитетінің отырысы"
+      },
+      {
+        "id": "E",
+        "text": "Әкімнің өкімі"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Референдум — азаматтардың аса маңызды мемлекеттік мәселелер жөнінде тікелей ерік білдіру нысаны.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Тікелей демократия нысандарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 6,
+      "verifiedAnswerTexts": [
+        "Маңызды мемлекеттік мәселе бойынша азаматтардың тікелей дауыс беруі"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0007",
+    "subject": "law",
+    "topic": "constitutional_law",
+    "subtopic": "constitution",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Конституция мемлекеттің құрылысы мен адамның негізгі құқықтарын бекітетін жоғары заңдық күші бар акт.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Министр бұйрығы"
+      },
+      {
+        "id": "B",
+        "text": "Үкімет қаулысы"
+      },
+      {
+        "id": "C",
+        "text": "Кодекс"
+      },
+      {
+        "id": "D",
+        "text": "Шарт"
+      },
+      {
+        "id": "E",
+        "text": "Конституция"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Конституция мемлекеттің құрылысы мен адамның негізгі құқықтарын бекітетін жоғары заңдық күші бар акт.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Конституцияның құқық жүйесіндегі орнын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 7,
+      "verifiedAnswerTexts": [
+        "Конституция"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0008",
+    "subject": "law",
+    "topic": "state_law",
+    "subtopic": "legislature",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Парламент — заң шығару билігін жүзеге асыратын республиканың ең жоғары өкілді органы.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сот"
+      },
+      {
+        "id": "B",
+        "text": "Прокуратура"
+      },
+      {
+        "id": "C",
+        "text": "Әкімдік"
+      },
+      {
+        "id": "D",
+        "text": "Парламент"
+      },
+      {
+        "id": "E",
+        "text": "Үкімет"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Парламент — заң шығару билігін жүзеге асыратын республиканың ең жоғары өкілді органы.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Мемлекеттік билік тармақтарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 8,
+      "verifiedAnswerTexts": [
+        "Парламент"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0009",
+    "subject": "law",
+    "topic": "state_law",
+    "subtopic": "executive",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Үкімет атқарушы билікті жүзеге асырып, атқарушы органдар жүйесіне басшылық жасайды.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Парламент"
+      },
+      {
+        "id": "B",
+        "text": "Мәслихат"
+      },
+      {
+        "id": "C",
+        "text": "Орталық сайлау комиссиясы"
+      },
+      {
+        "id": "D",
+        "text": "Үкімет"
+      },
+      {
+        "id": "E",
+        "text": "Конституциялық Сот"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Үкімет атқарушы билікті жүзеге асырып, атқарушы органдар жүйесіне басшылық жасайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Атқарушы биліктің қызметін түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 9,
+      "verifiedAnswerTexts": [
+        "Үкімет"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0010",
+    "subject": "law",
+    "topic": "civil_law",
+    "subtopic": "legal_capacity",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Құқық қабілеттілігі азамат туған кезден басталып, қайтыс болғанда тоқтайды.",
+    "options": [
+      {
+        "id": "A",
+        "text": "18 жасқа толғанда ғана"
+      },
+      {
+        "id": "B",
+        "text": "Неке қиғанда"
+      },
+      {
+        "id": "C",
+        "text": "Туған кезден бастап"
+      },
+      {
+        "id": "D",
+        "text": "Жұмысқа орналасқанда"
+      },
+      {
+        "id": "E",
+        "text": "Жеке куәлік алғанда"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Құқық қабілеттілігі азамат туған кезден басталып, қайтыс болғанда тоқтайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Азаматтық құқық субъектілігін түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 10,
+      "verifiedAnswerTexts": [
+        "Туған кезден бастап"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0011",
+    "subject": "law",
+    "topic": "criminal_law",
+    "subtopic": "presumption",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Кінәсіздік презумпциясы айыптау үкімі заңды күшіне енгенге дейін адамды кінәсіз деп тануды талап етеді.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Айыпты тек куә анықтайды"
+      },
+      {
+        "id": "B",
+        "text": "Кінәні адамның өзі дәлелдеуге тиіс"
+      },
+      {
+        "id": "C",
+        "text": "Сот үкімі қажет емес"
+      },
+      {
+        "id": "D",
+        "text": "Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады"
+      },
+      {
+        "id": "E",
+        "text": "Күдік туған сәтте адам кінәлі саналады"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Кінәсіздік презумпциясы айыптау үкімі заңды күшіне енгенге дейін адамды кінәсіз деп тануды талап етеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Қылмыстық процестің қағидатын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 11,
+      "verifiedAnswerTexts": [
+        "Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0012",
+    "subject": "law",
+    "topic": "constitutional_law",
+    "subtopic": "referendum",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Референдум — азаматтардың аса маңызды мемлекеттік мәселелер жөнінде тікелей ерік білдіру нысаны.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сот талқылауы"
+      },
+      {
+        "id": "B",
+        "text": "Парламент комитетінің отырысы"
+      },
+      {
+        "id": "C",
+        "text": "Министрліктің есебі"
+      },
+      {
+        "id": "D",
+        "text": "Әкімнің өкімі"
+      },
+      {
+        "id": "E",
+        "text": "Маңызды мемлекеттік мәселе бойынша азаматтардың тікелей дауыс беруі"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Референдум — азаматтардың аса маңызды мемлекеттік мәселелер жөнінде тікелей ерік білдіру нысаны.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Тікелей демократия нысандарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 12,
+      "verifiedAnswerTexts": [
+        "Маңызды мемлекеттік мәселе бойынша азаматтардың тікелей дауыс беруі"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0013",
+    "subject": "law",
+    "topic": "constitutional_law",
+    "subtopic": "constitution",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "constitutional_law бөлімі бойынша дұрыс жауапты табыңыз. Қазақстан Республикасының жоғары заңдық күші бар негізгі заңын атаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Конституция"
+      },
+      {
+        "id": "B",
+        "text": "Министр бұйрығы"
+      },
+      {
+        "id": "C",
+        "text": "Кодекс"
+      },
+      {
+        "id": "D",
+        "text": "Шарт"
+      },
+      {
+        "id": "E",
+        "text": "Үкімет қаулысы"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Конституция мемлекеттің құрылысы мен адамның негізгі құқықтарын бекітетін жоғары заңдық күші бар акт.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Конституцияның құқық жүйесіндегі орнын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 13,
+      "verifiedAnswerTexts": [
+        "Конституция"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0014",
+    "subject": "law",
+    "topic": "state_law",
+    "subtopic": "legislature",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "state_law бөлімі бойынша дұрыс жауапты табыңыз. Қазақстанда заң шығару билігін жүзеге асыратын жоғары өкілді органды көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Парламент"
+      },
+      {
+        "id": "B",
+        "text": "Үкімет"
+      },
+      {
+        "id": "C",
+        "text": "Сот"
+      },
+      {
+        "id": "D",
+        "text": "Прокуратура"
+      },
+      {
+        "id": "E",
+        "text": "Әкімдік"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Парламент — заң шығару билігін жүзеге асыратын республиканың ең жоғары өкілді органы.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Мемлекеттік билік тармақтарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 14,
+      "verifiedAnswerTexts": [
+        "Парламент"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0015",
+    "subject": "law",
+    "topic": "state_law",
+    "subtopic": "executive",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "state_law бөлімі бойынша дұрыс жауапты табыңыз. Қазақстан Республикасының атқарушы билігін жүзеге асыратын органды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Парламент"
+      },
+      {
+        "id": "B",
+        "text": "Үкімет"
+      },
+      {
+        "id": "C",
+        "text": "Орталық сайлау комиссиясы"
+      },
+      {
+        "id": "D",
+        "text": "Конституциялық Сот"
+      },
+      {
+        "id": "E",
+        "text": "Мәслихат"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Үкімет атқарушы билікті жүзеге асырып, атқарушы органдар жүйесіне басшылық жасайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Атқарушы биліктің қызметін түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 15,
+      "verifiedAnswerTexts": [
+        "Үкімет"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0016",
+    "subject": "law",
+    "topic": "civil_law",
+    "subtopic": "legal_capacity",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "civil_law бөлімі бойынша дұрыс жауапты табыңыз. Азаматтың құқық қабілеттілігі қашан пайда болады?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Туған кезден бастап"
+      },
+      {
+        "id": "B",
+        "text": "Жұмысқа орналасқанда"
+      },
+      {
+        "id": "C",
+        "text": "Неке қиғанда"
+      },
+      {
+        "id": "D",
+        "text": "Жеке куәлік алғанда"
+      },
+      {
+        "id": "E",
+        "text": "18 жасқа толғанда ғана"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Құқық қабілеттілігі азамат туған кезден басталып, қайтыс болғанда тоқтайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Азаматтық құқық субъектілігін түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 16,
+      "verifiedAnswerTexts": [
+        "Туған кезден бастап"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0017",
+    "subject": "law",
+    "topic": "criminal_law",
+    "subtopic": "presumption",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "criminal_law бөлімі бойынша дұрыс жауапты табыңыз. Кінәсіздік презумпциясының мәнін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Айыпты тек куә анықтайды"
+      },
+      {
+        "id": "B",
+        "text": "Сот үкімі қажет емес"
+      },
+      {
+        "id": "C",
+        "text": "Күдік туған сәтте адам кінәлі саналады"
+      },
+      {
+        "id": "D",
+        "text": "Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады"
+      },
+      {
+        "id": "E",
+        "text": "Кінәні адамның өзі дәлелдеуге тиіс"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Кінәсіздік презумпциясы айыптау үкімі заңды күшіне енгенге дейін адамды кінәсіз деп тануды талап етеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Қылмыстық процестің қағидатын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 17,
+      "verifiedAnswerTexts": [
+        "Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0018",
+    "subject": "law",
+    "topic": "constitutional_law",
+    "subtopic": "referendum",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "constitutional_law бөлімі бойынша дұрыс жауапты табыңыз. Республикалық референдум ұғымын дұрыс анықтаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Маңызды мемлекеттік мәселе бойынша азаматтардың тікелей дауыс беруі"
+      },
+      {
+        "id": "B",
+        "text": "Министрліктің есебі"
+      },
+      {
+        "id": "C",
+        "text": "Әкімнің өкімі"
+      },
+      {
+        "id": "D",
+        "text": "Сот талқылауы"
+      },
+      {
+        "id": "E",
+        "text": "Парламент комитетінің отырысы"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Референдум — азаматтардың аса маңызды мемлекеттік мәселелер жөнінде тікелей ерік білдіру нысаны.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Тікелей демократия нысандарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 18,
+      "verifiedAnswerTexts": [
+        "Маңызды мемлекеттік мәселе бойынша азаматтардың тікелей дауыс беруі"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0019",
+    "subject": "law",
+    "topic": "constitutional_law",
+    "subtopic": "constitution",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Қазақстан Республикасының жоғары заңдық күші бар негізгі заңын атаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Министр бұйрығы"
+      },
+      {
+        "id": "B",
+        "text": "Үкімет қаулысы"
+      },
+      {
+        "id": "C",
+        "text": "Шарт"
+      },
+      {
+        "id": "D",
+        "text": "Кодекс"
+      },
+      {
+        "id": "E",
+        "text": "Конституция"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Конституция мемлекеттің құрылысы мен адамның негізгі құқықтарын бекітетін жоғары заңдық күші бар акт.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Конституцияның құқық жүйесіндегі орнын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 19,
+      "verifiedAnswerTexts": [
+        "Конституция"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0020",
+    "subject": "law",
+    "topic": "state_law",
+    "subtopic": "legislature",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Қазақстанда заң шығару билігін жүзеге асыратын жоғары өкілді органды көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Прокуратура"
+      },
+      {
+        "id": "B",
+        "text": "Әкімдік"
+      },
+      {
+        "id": "C",
+        "text": "Парламент"
+      },
+      {
+        "id": "D",
+        "text": "Сот"
+      },
+      {
+        "id": "E",
+        "text": "Үкімет"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Парламент — заң шығару билігін жүзеге асыратын республиканың ең жоғары өкілді органы.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Мемлекеттік билік тармақтарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 20,
+      "verifiedAnswerTexts": [
+        "Парламент"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0021",
+    "subject": "law",
+    "topic": "state_law",
+    "subtopic": "executive",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Қазақстан Республикасының атқарушы билігін жүзеге асыратын органды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Парламент"
+      },
+      {
+        "id": "B",
+        "text": "Конституциялық Сот"
+      },
+      {
+        "id": "C",
+        "text": "Мәслихат"
+      },
+      {
+        "id": "D",
+        "text": "Орталық сайлау комиссиясы"
+      },
+      {
+        "id": "E",
+        "text": "Үкімет"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Үкімет атқарушы билікті жүзеге асырып, атқарушы органдар жүйесіне басшылық жасайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Атқарушы биліктің қызметін түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 21,
+      "verifiedAnswerTexts": [
+        "Үкімет"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0022",
+    "subject": "law",
+    "topic": "civil_law",
+    "subtopic": "legal_capacity",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Азаматтың құқық қабілеттілігі қашан пайда болады?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Жұмысқа орналасқанда"
+      },
+      {
+        "id": "B",
+        "text": "Туған кезден бастап"
+      },
+      {
+        "id": "C",
+        "text": "18 жасқа толғанда ғана"
+      },
+      {
+        "id": "D",
+        "text": "Жеке куәлік алғанда"
+      },
+      {
+        "id": "E",
+        "text": "Неке қиғанда"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Құқық қабілеттілігі азамат туған кезден басталып, қайтыс болғанда тоқтайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Азаматтық құқық субъектілігін түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 22,
+      "verifiedAnswerTexts": [
+        "Туған кезден бастап"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0023",
+    "subject": "law",
+    "topic": "criminal_law",
+    "subtopic": "presumption",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Кінәсіздік презумпциясының мәнін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады"
+      },
+      {
+        "id": "B",
+        "text": "Күдік туған сәтте адам кінәлі саналады"
+      },
+      {
+        "id": "C",
+        "text": "Айыпты тек куә анықтайды"
+      },
+      {
+        "id": "D",
+        "text": "Сот үкімі қажет емес"
+      },
+      {
+        "id": "E",
+        "text": "Кінәні адамның өзі дәлелдеуге тиіс"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Кінәсіздік презумпциясы айыптау үкімі заңды күшіне енгенге дейін адамды кінәсіз деп тануды талап етеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Қылмыстық процестің қағидатын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 23,
+      "verifiedAnswerTexts": [
+        "Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0024",
+    "subject": "law",
+    "topic": "constitutional_law",
+    "subtopic": "referendum",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Республикалық референдум ұғымын дұрыс анықтаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сот талқылауы"
+      },
+      {
+        "id": "B",
+        "text": "Әкімнің өкімі"
+      },
+      {
+        "id": "C",
+        "text": "Маңызды мемлекеттік мәселе бойынша азаматтардың тікелей дауыс беруі"
+      },
+      {
+        "id": "D",
+        "text": "Парламент комитетінің отырысы"
+      },
+      {
+        "id": "E",
+        "text": "Министрліктің есебі"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Референдум — азаматтардың аса маңызды мемлекеттік мәселелер жөнінде тікелей ерік білдіру нысаны.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Тікелей демократия нысандарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 24,
+      "verifiedAnswerTexts": [
+        "Маңызды мемлекеттік мәселе бойынша азаматтардың тікелей дауыс беруі"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0025",
+    "subject": "law",
+    "topic": "constitutional_law",
+    "subtopic": "constitution",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Қазақстан Республикасының жоғары заңдық күші бар негізгі заңын атаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Конституция"
+      },
+      {
+        "id": "B",
+        "text": "Министр бұйрығы"
+      },
+      {
+        "id": "C",
+        "text": "Шарт"
+      },
+      {
+        "id": "D",
+        "text": "Үкімет қаулысы"
+      },
+      {
+        "id": "E",
+        "text": "Кодекс"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Конституция мемлекеттің құрылысы мен адамның негізгі құқықтарын бекітетін жоғары заңдық күші бар акт.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Конституцияның құқық жүйесіндегі орнын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 25,
+      "verifiedAnswerTexts": [
+        "Конституция"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0026",
+    "subject": "law",
+    "topic": "state_law",
+    "subtopic": "legislature",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Қазақстанда заң шығару билігін жүзеге асыратын жоғары өкілді органды көрсетіңіз.",
+    "context": "Парламент — заң шығару билігін жүзеге асыратын республиканың ең жоғары өкілді органы. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Прокуратура"
+      },
+      {
+        "id": "B",
+        "text": "Үкімет"
+      },
+      {
+        "id": "C",
+        "text": "Парламент"
+      },
+      {
+        "id": "D",
+        "text": "Сот"
+      },
+      {
+        "id": "E",
+        "text": "Әкімдік"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Парламент — заң шығару билігін жүзеге асыратын республиканың ең жоғары өкілді органы.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Мемлекеттік билік тармақтарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 26,
+      "verifiedAnswerTexts": [
+        "Парламент"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0027",
+    "subject": "law",
+    "topic": "state_law",
+    "subtopic": "executive",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Қазақстан Республикасының атқарушы билігін жүзеге асыратын органды таңдаңыз.",
+    "context": "Үкімет атқарушы билікті жүзеге асырып, атқарушы органдар жүйесіне басшылық жасайды. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Үкімет"
+      },
+      {
+        "id": "B",
+        "text": "Орталық сайлау комиссиясы"
+      },
+      {
+        "id": "C",
+        "text": "Мәслихат"
+      },
+      {
+        "id": "D",
+        "text": "Парламент"
+      },
+      {
+        "id": "E",
+        "text": "Конституциялық Сот"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Үкімет атқарушы билікті жүзеге асырып, атқарушы органдар жүйесіне басшылық жасайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Атқарушы биліктің қызметін түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 27,
+      "verifiedAnswerTexts": [
+        "Үкімет"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0028",
+    "subject": "law",
+    "topic": "civil_law",
+    "subtopic": "legal_capacity",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Азаматтың құқық қабілеттілігі қашан пайда болады?",
+    "context": "Құқық қабілеттілігі азамат туған кезден басталып, қайтыс болғанда тоқтайды. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Жұмысқа орналасқанда"
+      },
+      {
+        "id": "B",
+        "text": "Жеке куәлік алғанда"
+      },
+      {
+        "id": "C",
+        "text": "Туған кезден бастап"
+      },
+      {
+        "id": "D",
+        "text": "Неке қиғанда"
+      },
+      {
+        "id": "E",
+        "text": "18 жасқа толғанда ғана"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Құқық қабілеттілігі азамат туған кезден басталып, қайтыс болғанда тоқтайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Азаматтық құқық субъектілігін түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 28,
+      "verifiedAnswerTexts": [
+        "Туған кезден бастап"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0029",
+    "subject": "law",
+    "topic": "criminal_law",
+    "subtopic": "presumption",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Кінәсіздік презумпциясының мәнін көрсетіңіз.",
+    "context": "Кінәсіздік презумпциясы айыптау үкімі заңды күшіне енгенге дейін адамды кінәсіз деп тануды талап етеді. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сот үкімі қажет емес"
+      },
+      {
+        "id": "B",
+        "text": "Айыпты тек куә анықтайды"
+      },
+      {
+        "id": "C",
+        "text": "Кінәні адамның өзі дәлелдеуге тиіс"
+      },
+      {
+        "id": "D",
+        "text": "Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады"
+      },
+      {
+        "id": "E",
+        "text": "Күдік туған сәтте адам кінәлі саналады"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Кінәсіздік презумпциясы айыптау үкімі заңды күшіне енгенге дейін адамды кінәсіз деп тануды талап етеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Қылмыстық процестің қағидатын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 29,
+      "verifiedAnswerTexts": [
+        "Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0030",
+    "subject": "law",
+    "topic": "constitutional_law",
+    "subtopic": "referendum",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Республикалық референдум ұғымын дұрыс анықтаңыз.",
+    "context": "Референдум — азаматтардың аса маңызды мемлекеттік мәселелер жөнінде тікелей ерік білдіру нысаны. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Маңызды мемлекеттік мәселе бойынша азаматтардың тікелей дауыс беруі"
+      },
+      {
+        "id": "B",
+        "text": "Әкімнің өкімі"
+      },
+      {
+        "id": "C",
+        "text": "Сот талқылауы"
+      },
+      {
+        "id": "D",
+        "text": "Парламент комитетінің отырысы"
+      },
+      {
+        "id": "E",
+        "text": "Министрліктің есебі"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Референдум — азаматтардың аса маңызды мемлекеттік мәселелер жөнінде тікелей ерік білдіру нысаны.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Тікелей демократия нысандарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 30,
+      "verifiedAnswerTexts": [
+        "Маңызды мемлекеттік мәселе бойынша азаматтардың тікелей дауыс беруі"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0031",
+    "subject": "law",
+    "topic": "constitutional_law",
+    "subtopic": "constitution",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Қазақстан Республикасының жоғары заңдық күші бар негізгі заңын атаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Министр бұйрығы"
+      },
+      {
+        "id": "B",
+        "text": "Конституция"
+      },
+      {
+        "id": "C",
+        "text": "Үкімет қаулысы"
+      },
+      {
+        "id": "D",
+        "text": "Кодекс"
+      },
+      {
+        "id": "E",
+        "text": "Барлық өзге нормативтік актілер Конституцияға қайшы келмеуге тиіс"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "E"
+    ],
+    "explanation": "Конституция мемлекеттің құрылысы мен адамның негізгі құқықтарын бекітетін жоғары заңдық күші бар акт. Сондықтан «Конституция» жауабы мен «Барлық өзге нормативтік актілер Конституцияға қайшы келмеуге тиіс» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Конституцияның құқық жүйесіндегі орнын түсіну",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 31,
+      "verifiedAnswerTexts": [
+        "Конституция",
+        "Барлық өзге нормативтік актілер Конституцияға қайшы келмеуге тиіс"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0032",
+    "subject": "law",
+    "topic": "state_law",
+    "subtopic": "legislature",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Қазақстанда заң шығару билігін жүзеге асыратын жоғары өкілді органды көрсетіңіз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Парламент"
+      },
+      {
+        "id": "B",
+        "text": "Парламент Сенат пен Мәжілістен тұрады"
+      },
+      {
+        "id": "C",
+        "text": "Сот"
+      },
+      {
+        "id": "D",
+        "text": "Прокуратура"
+      },
+      {
+        "id": "E",
+        "text": "Үкімет"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Парламент — заң шығару билігін жүзеге асыратын республиканың ең жоғары өкілді органы. Сондықтан «Парламент» жауабы мен «Парламент Сенат пен Мәжілістен тұрады» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Мемлекеттік билік тармақтарын ажырату",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 32,
+      "verifiedAnswerTexts": [
+        "Парламент",
+        "Парламент Сенат пен Мәжілістен тұрады"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0033",
+    "subject": "law",
+    "topic": "state_law",
+    "subtopic": "executive",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Қазақстан Республикасының атқарушы билігін жүзеге асыратын органды таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Орталық сайлау комиссиясы"
+      },
+      {
+        "id": "B",
+        "text": "Конституциялық Сот"
+      },
+      {
+        "id": "C",
+        "text": "Үкімет"
+      },
+      {
+        "id": "D",
+        "text": "Парламент"
+      },
+      {
+        "id": "E",
+        "text": "Үкімет өз қызметінде заңдардың орындалуын қамтамасыз етеді"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "explanation": "Үкімет атқарушы билікті жүзеге асырып, атқарушы органдар жүйесіне басшылық жасайды. Сондықтан «Үкімет» жауабы мен «Үкімет өз қызметінде заңдардың орындалуын қамтамасыз етеді» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Атқарушы биліктің қызметін түсіну",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 33,
+      "verifiedAnswerTexts": [
+        "Үкімет",
+        "Үкімет өз қызметінде заңдардың орындалуын қамтамасыз етеді"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0034",
+    "subject": "law",
+    "topic": "civil_law",
+    "subtopic": "legal_capacity",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Азаматтың құқық қабілеттілігі қашан пайда болады? Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Туған кезден бастап"
+      },
+      {
+        "id": "B",
+        "text": "Құқық қабілеттілігі барлық азаматқа тең танылады"
+      },
+      {
+        "id": "C",
+        "text": "Жұмысқа орналасқанда"
+      },
+      {
+        "id": "D",
+        "text": "Жеке куәлік алғанда"
+      },
+      {
+        "id": "E",
+        "text": "18 жасқа толғанда ғана"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Құқық қабілеттілігі азамат туған кезден басталып, қайтыс болғанда тоқтайды. Сондықтан «Туған кезден бастап» жауабы мен «Құқық қабілеттілігі барлық азаматқа тең танылады» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Азаматтық құқық субъектілігін түсіну",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 34,
+      "verifiedAnswerTexts": [
+        "Туған кезден бастап",
+        "Құқық қабілеттілігі барлық азаматқа тең танылады"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0035",
+    "subject": "law",
+    "topic": "criminal_law",
+    "subtopic": "presumption",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Кінәсіздік презумпциясының мәнін көрсетіңіз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Кінәні адамның өзі дәлелдеуге тиіс"
+      },
+      {
+        "id": "B",
+        "text": "Жойылмаған күмән айыпталушының пайдасына қаралады"
+      },
+      {
+        "id": "C",
+        "text": "Айыпты тек куә анықтайды"
+      },
+      {
+        "id": "D",
+        "text": "Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады"
+      },
+      {
+        "id": "E",
+        "text": "Күдік туған сәтте адам кінәлі саналады"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "Кінәсіздік презумпциясы айыптау үкімі заңды күшіне енгенге дейін адамды кінәсіз деп тануды талап етеді. Сондықтан «Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады» жауабы мен «Жойылмаған күмән айыпталушының пайдасына қаралады» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Қылмыстық процестің қағидатын түсіну",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 35,
+      "verifiedAnswerTexts": [
+        "Жойылмаған күмән айыпталушының пайдасына қаралады",
+        "Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0036",
+    "subject": "law",
+    "topic": "constitutional_law",
+    "subtopic": "matching_referendum",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Республикалық референдум ұғымын дұрыс анықтаңыз. 2) Қазақстан Республикасының жоғары заңдық күші бар негізгі заңын атаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Маңызды мемлекеттік мәселе бойынша азаматтардың тікелей дауыс беруі"
+      },
+      {
+        "id": "B",
+        "text": "2 — Кодекс"
+      },
+      {
+        "id": "C",
+        "text": "2 — Конституция"
+      },
+      {
+        "id": "D",
+        "text": "1 — Парламент комитетінің отырысы"
+      },
+      {
+        "id": "E",
+        "text": "1 — Сот талқылауы"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "matches": {
+      "1": "Республикалық референдум ұғымын дұрыс анықтаңыз.",
+      "2": "Қазақстан Республикасының жоғары заңдық күші бар негізгі заңын атаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Маңызды мемлекеттік мәселе бойынша азаматтардың тікелей дауыс беруі. Екінші тапсырманың дұрыс жауабы — Конституция.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Тікелей демократия нысандарын ажырату; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 36,
+      "verifiedAnswerTexts": [
+        "1 — Маңызды мемлекеттік мәселе бойынша азаматтардың тікелей дауыс беруі",
+        "2 — Конституция"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0037",
+    "subject": "law",
+    "topic": "constitutional_law",
+    "subtopic": "matching_constitution",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Қазақстан Республикасының жоғары заңдық күші бар негізгі заңын атаңыз. 2) Қазақстанда заң шығару билігін жүзеге асыратын жоғары өкілді органды көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Конституция"
+      },
+      {
+        "id": "B",
+        "text": "2 — Үкімет"
+      },
+      {
+        "id": "C",
+        "text": "1 — Үкімет қаулысы"
+      },
+      {
+        "id": "D",
+        "text": "1 — Кодекс"
+      },
+      {
+        "id": "E",
+        "text": "2 — Парламент"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "matches": {
+      "1": "Қазақстан Республикасының жоғары заңдық күші бар негізгі заңын атаңыз.",
+      "2": "Қазақстанда заң шығару билігін жүзеге асыратын жоғары өкілді органды көрсетіңіз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Конституция. Екінші тапсырманың дұрыс жауабы — Парламент.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Конституцияның құқық жүйесіндегі орнын түсіну; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 37,
+      "verifiedAnswerTexts": [
+        "1 — Конституция",
+        "2 — Парламент"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0038",
+    "subject": "law",
+    "topic": "state_law",
+    "subtopic": "matching_legislature",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Қазақстанда заң шығару билігін жүзеге асыратын жоғары өкілді органды көрсетіңіз. 2) Қазақстан Республикасының атқарушы билігін жүзеге асыратын органды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Парламент"
+      },
+      {
+        "id": "B",
+        "text": "1 — Үкімет"
+      },
+      {
+        "id": "C",
+        "text": "1 — Сот"
+      },
+      {
+        "id": "D",
+        "text": "2 — Үкімет"
+      },
+      {
+        "id": "E",
+        "text": "1 — Парламент"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "matches": {
+      "1": "Қазақстанда заң шығару билігін жүзеге асыратын жоғары өкілді органды көрсетіңіз.",
+      "2": "Қазақстан Республикасының атқарушы билігін жүзеге асыратын органды таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Парламент. Екінші тапсырманың дұрыс жауабы — Үкімет.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Мемлекеттік билік тармақтарын ажырату; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 38,
+      "verifiedAnswerTexts": [
+        "2 — Үкімет",
+        "1 — Парламент"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0039",
+    "subject": "law",
+    "topic": "state_law",
+    "subtopic": "matching_executive",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Қазақстан Республикасының атқарушы билігін жүзеге асыратын органды таңдаңыз. 2) Азаматтың құқық қабілеттілігі қашан пайда болады?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — 18 жасқа толғанда ғана"
+      },
+      {
+        "id": "B",
+        "text": "2 — Туған кезден бастап"
+      },
+      {
+        "id": "C",
+        "text": "1 — Үкімет"
+      },
+      {
+        "id": "D",
+        "text": "1 — Конституциялық Сот"
+      },
+      {
+        "id": "E",
+        "text": "1 — Парламент"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "matches": {
+      "1": "Қазақстан Республикасының атқарушы билігін жүзеге асыратын органды таңдаңыз.",
+      "2": "Азаматтың құқық қабілеттілігі қашан пайда болады?"
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Үкімет. Екінші тапсырманың дұрыс жауабы — Туған кезден бастап.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Атқарушы биліктің қызметін түсіну; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 39,
+      "verifiedAnswerTexts": [
+        "2 — Туған кезден бастап",
+        "1 — Үкімет"
+      ]
+    }
+  },
+  {
+    "id": "law_kk_0040",
+    "subject": "law",
+    "topic": "civil_law",
+    "subtopic": "matching_legal_capacity",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Азаматтың құқық қабілеттілігі қашан пайда болады? 2) Кінәсіздік презумпциясының мәнін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Күдік туған сәтте адам кінәлі саналады"
+      },
+      {
+        "id": "B",
+        "text": "2 — Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады"
+      },
+      {
+        "id": "C",
+        "text": "1 — 18 жасқа толғанда ғана"
+      },
+      {
+        "id": "D",
+        "text": "1 — Жеке куәлік алғанда"
+      },
+      {
+        "id": "E",
+        "text": "1 — Туған кезден бастап"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "E"
+    ],
+    "matches": {
+      "1": "Азаматтың құқық қабілеттілігі қашан пайда болады?",
+      "2": "Кінәсіздік презумпциясының мәнін көрсетіңіз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Туған кезден бастап. Екінші тапсырманың дұрыс жауабы — Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+    "curriculumObjective": "Азаматтық құқық субъектілігін түсіну; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 40,
+      "verifiedAnswerTexts": [
+        "2 — Кінә заңды күшіне енген сот үкімімен дәлелденгенге дейін адам кінәсіз саналады",
+        "1 — Туған кезден бастап"
+      ]
+    }
+  }
+]

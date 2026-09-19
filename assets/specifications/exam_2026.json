@@ -1,0 +1,18 @@
+{
+  "version": "2026.1",
+  "verifiedAt": "2026-09-19",
+  "source": "https://testcenter.kz/?page_id=23360",
+  "durationMinutes": 240,
+  "totalQuestions": 120,
+  "maximumScore": 140,
+  "difficultyDistribution": {"easy": 0.50, "medium": 0.30, "hard": 0.20},
+  "subjects": [
+    {"id": "history", "questions": 20, "maximumScore": 20},
+    {"id": "reading", "questions": 10, "maximumScore": 10},
+    {"id": "mathLiteracy", "questions": 10, "maximumScore": 10},
+    {"id": "mathematics", "questions": 40, "maximumScore": 50, "types": {"singleChoice": 25, "contextSingle": 5, "multipleChoice": 5, "matching": 5}},
+    {"id": "informatics", "questions": 40, "maximumScore": 50, "types": {"singleChoice": 25, "contextSingle": 5, "multipleChoice": 5, "matching": 5}}
+  ],
+  "disclaimer": "All practice questions are original and are not official, leaked, past, or future UNT questions."
+}
+

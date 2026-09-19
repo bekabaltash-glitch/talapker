@@ -1,0 +1,2047 @@
+[
+  {
+    "id": "worldHistory_kk_0001",
+    "subject": "worldHistory",
+    "topic": "modern_history",
+    "subtopic": "industrial_revolution",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Өнеркәсіптік төңкеріс алғаш басталған елді көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Германия"
+      },
+      {
+        "id": "B",
+        "text": "Франция"
+      },
+      {
+        "id": "C",
+        "text": "Италия"
+      },
+      {
+        "id": "D",
+        "text": "Жапония"
+      },
+      {
+        "id": "E",
+        "text": "Ұлыбритания"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Өнеркәсіптік төңкеріс XVIII ғасырдың екінші жартысында алғаш Ұлыбританияда басталды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Жаңа заман тарихындағы өзгерісті түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 1,
+      "verifiedAnswerTexts": [
+        "Ұлыбритания"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0002",
+    "subject": "worldHistory",
+    "topic": "revolutions",
+    "subtopic": "french_revolution",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Ұлы француз революциясы басталған жылды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1848 жыл"
+      },
+      {
+        "id": "B",
+        "text": "1789 жыл"
+      },
+      {
+        "id": "C",
+        "text": "1815 жыл"
+      },
+      {
+        "id": "D",
+        "text": "1914 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1776 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "1789 жылы Бас штаттардың шақырылуы мен Бастилияның алынуы революцияның басталуын белгіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Тарихи оқиғаны датамен сәйкестендіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 2,
+      "verifiedAnswerTexts": [
+        "1789 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0003",
+    "subject": "worldHistory",
+    "topic": "culture",
+    "subtopic": "renaissance",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Қайта өрлеу дәуірі алғаш қалыптасқан аймақты көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Италия қалалары"
+      },
+      {
+        "id": "B",
+        "text": "Скандинавия"
+      },
+      {
+        "id": "C",
+        "text": "Австралия"
+      },
+      {
+        "id": "D",
+        "text": "Орталық Азия"
+      },
+      {
+        "id": "E",
+        "text": "Солтүстік Америка"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Қайта өрлеу XIV ғасырдан бастап Италия қалаларында антикалық мұраға қызығушылықпен өрістеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Мәдени дәуірдің ерекшелігін білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 3,
+      "verifiedAnswerTexts": [
+        "Италия қалалары"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0004",
+    "subject": "worldHistory",
+    "topic": "international_relations",
+    "subtopic": "un",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Біріккен Ұлттар Ұйымы құрылған жылды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1939 жыл"
+      },
+      {
+        "id": "B",
+        "text": "1991 жыл"
+      },
+      {
+        "id": "C",
+        "text": "1945 жыл"
+      },
+      {
+        "id": "D",
+        "text": "1919 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1955 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "БҰҰ Жарғысы 1945 жылы күшіне еніп, ұйым халықаралық бейбітшілікті қолдауға бағытталды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Халықаралық ұйымдардың тарихын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 4,
+      "verifiedAnswerTexts": [
+        "1945 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0005",
+    "subject": "worldHistory",
+    "topic": "medieval_history",
+    "subtopic": "printing",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Еуропада жылжымалы әріппен кітап басуды жетілдірген тұлғаны таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Мартин Лютер"
+      },
+      {
+        "id": "B",
+        "text": "Иоганн Гутенберг"
+      },
+      {
+        "id": "C",
+        "text": "Николай Коперник"
+      },
+      {
+        "id": "D",
+        "text": "Джеймс Уатт"
+      },
+      {
+        "id": "E",
+        "text": "Христофор Колумб"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Иоганн Гутенберг XV ғасырда жылжымалы металл әріптермен баспа ісін жетілдірді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Технологиялық жаңалықтың ықпалын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 5,
+      "verifiedAnswerTexts": [
+        "Иоганн Гутенберг"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0006",
+    "subject": "worldHistory",
+    "topic": "ancient_history",
+    "subtopic": "rome",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Батыс Рим империясының құлаған жылын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "622 жыл"
+      },
+      {
+        "id": "B",
+        "text": "476 жыл"
+      },
+      {
+        "id": "C",
+        "text": "1453 жыл"
+      },
+      {
+        "id": "D",
+        "text": "800 жыл"
+      },
+      {
+        "id": "E",
+        "text": "395 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "476 жылы соңғы Батыс Рим императоры тақтан түсіріліп, бұл дәуірдің аяқталу белгісі саналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Ежелгі дүние оқиғаларын хронологиямен байланыстыру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 6,
+      "verifiedAnswerTexts": [
+        "476 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0007",
+    "subject": "worldHistory",
+    "topic": "modern_history",
+    "subtopic": "industrial_revolution",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Өнеркәсіптік төңкеріс XVIII ғасырдың екінші жартысында алғаш Ұлыбританияда басталды.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Германия"
+      },
+      {
+        "id": "B",
+        "text": "Жапония"
+      },
+      {
+        "id": "C",
+        "text": "Ұлыбритания"
+      },
+      {
+        "id": "D",
+        "text": "Франция"
+      },
+      {
+        "id": "E",
+        "text": "Италия"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Өнеркәсіптік төңкеріс XVIII ғасырдың екінші жартысында алғаш Ұлыбританияда басталды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Жаңа заман тарихындағы өзгерісті түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 7,
+      "verifiedAnswerTexts": [
+        "Ұлыбритания"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0008",
+    "subject": "worldHistory",
+    "topic": "revolutions",
+    "subtopic": "french_revolution",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: 1789 жылы Бас штаттардың шақырылуы мен Бастилияның алынуы революцияның басталуын белгіледі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1914 жыл"
+      },
+      {
+        "id": "B",
+        "text": "1776 жыл"
+      },
+      {
+        "id": "C",
+        "text": "1848 жыл"
+      },
+      {
+        "id": "D",
+        "text": "1815 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1789 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "1789 жылы Бас штаттардың шақырылуы мен Бастилияның алынуы революцияның басталуын белгіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Тарихи оқиғаны датамен сәйкестендіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 8,
+      "verifiedAnswerTexts": [
+        "1789 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0009",
+    "subject": "worldHistory",
+    "topic": "culture",
+    "subtopic": "renaissance",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Қайта өрлеу XIV ғасырдан бастап Италия қалаларында антикалық мұраға қызығушылықпен өрістеді.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Скандинавия"
+      },
+      {
+        "id": "B",
+        "text": "Орталық Азия"
+      },
+      {
+        "id": "C",
+        "text": "Италия қалалары"
+      },
+      {
+        "id": "D",
+        "text": "Австралия"
+      },
+      {
+        "id": "E",
+        "text": "Солтүстік Америка"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Қайта өрлеу XIV ғасырдан бастап Италия қалаларында антикалық мұраға қызығушылықпен өрістеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Мәдени дәуірдің ерекшелігін білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 9,
+      "verifiedAnswerTexts": [
+        "Италия қалалары"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0010",
+    "subject": "worldHistory",
+    "topic": "international_relations",
+    "subtopic": "un",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: БҰҰ Жарғысы 1945 жылы күшіне еніп, ұйым халықаралық бейбітшілікті қолдауға бағытталды.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1945 жыл"
+      },
+      {
+        "id": "B",
+        "text": "1919 жыл"
+      },
+      {
+        "id": "C",
+        "text": "1939 жыл"
+      },
+      {
+        "id": "D",
+        "text": "1955 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1991 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "БҰҰ Жарғысы 1945 жылы күшіне еніп, ұйым халықаралық бейбітшілікті қолдауға бағытталды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Халықаралық ұйымдардың тарихын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 10,
+      "verifiedAnswerTexts": [
+        "1945 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0011",
+    "subject": "worldHistory",
+    "topic": "medieval_history",
+    "subtopic": "printing",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Иоганн Гутенберг XV ғасырда жылжымалы металл әріптермен баспа ісін жетілдірді.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Иоганн Гутенберг"
+      },
+      {
+        "id": "B",
+        "text": "Джеймс Уатт"
+      },
+      {
+        "id": "C",
+        "text": "Мартин Лютер"
+      },
+      {
+        "id": "D",
+        "text": "Христофор Колумб"
+      },
+      {
+        "id": "E",
+        "text": "Николай Коперник"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Иоганн Гутенберг XV ғасырда жылжымалы металл әріптермен баспа ісін жетілдірді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Технологиялық жаңалықтың ықпалын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 11,
+      "verifiedAnswerTexts": [
+        "Иоганн Гутенберг"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0012",
+    "subject": "worldHistory",
+    "topic": "ancient_history",
+    "subtopic": "rome",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: 476 жылы соңғы Батыс Рим императоры тақтан түсіріліп, бұл дәуірдің аяқталу белгісі саналады.",
+    "options": [
+      {
+        "id": "A",
+        "text": "395 жыл"
+      },
+      {
+        "id": "B",
+        "text": "476 жыл"
+      },
+      {
+        "id": "C",
+        "text": "800 жыл"
+      },
+      {
+        "id": "D",
+        "text": "622 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1453 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "476 жылы соңғы Батыс Рим императоры тақтан түсіріліп, бұл дәуірдің аяқталу белгісі саналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Ежелгі дүние оқиғаларын хронологиямен байланыстыру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 12,
+      "verifiedAnswerTexts": [
+        "476 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0013",
+    "subject": "worldHistory",
+    "topic": "modern_history",
+    "subtopic": "industrial_revolution",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "modern_history бөлімі бойынша дұрыс жауапты табыңыз. Өнеркәсіптік төңкеріс алғаш басталған елді көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ұлыбритания"
+      },
+      {
+        "id": "B",
+        "text": "Италия"
+      },
+      {
+        "id": "C",
+        "text": "Германия"
+      },
+      {
+        "id": "D",
+        "text": "Жапония"
+      },
+      {
+        "id": "E",
+        "text": "Франция"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Өнеркәсіптік төңкеріс XVIII ғасырдың екінші жартысында алғаш Ұлыбританияда басталды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Жаңа заман тарихындағы өзгерісті түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 13,
+      "verifiedAnswerTexts": [
+        "Ұлыбритания"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0014",
+    "subject": "worldHistory",
+    "topic": "revolutions",
+    "subtopic": "french_revolution",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "revolutions бөлімі бойынша дұрыс жауапты табыңыз. Ұлы француз революциясы басталған жылды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1848 жыл"
+      },
+      {
+        "id": "B",
+        "text": "1789 жыл"
+      },
+      {
+        "id": "C",
+        "text": "1914 жыл"
+      },
+      {
+        "id": "D",
+        "text": "1815 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1776 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "1789 жылы Бас штаттардың шақырылуы мен Бастилияның алынуы революцияның басталуын белгіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Тарихи оқиғаны датамен сәйкестендіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 14,
+      "verifiedAnswerTexts": [
+        "1789 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0015",
+    "subject": "worldHistory",
+    "topic": "culture",
+    "subtopic": "renaissance",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "culture бөлімі бойынша дұрыс жауапты табыңыз. Қайта өрлеу дәуірі алғаш қалыптасқан аймақты көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Орталық Азия"
+      },
+      {
+        "id": "B",
+        "text": "Австралия"
+      },
+      {
+        "id": "C",
+        "text": "Италия қалалары"
+      },
+      {
+        "id": "D",
+        "text": "Скандинавия"
+      },
+      {
+        "id": "E",
+        "text": "Солтүстік Америка"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Қайта өрлеу XIV ғасырдан бастап Италия қалаларында антикалық мұраға қызығушылықпен өрістеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Мәдени дәуірдің ерекшелігін білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 15,
+      "verifiedAnswerTexts": [
+        "Италия қалалары"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0016",
+    "subject": "worldHistory",
+    "topic": "international_relations",
+    "subtopic": "un",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "international_relations бөлімі бойынша дұрыс жауапты табыңыз. Біріккен Ұлттар Ұйымы құрылған жылды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1955 жыл"
+      },
+      {
+        "id": "B",
+        "text": "1939 жыл"
+      },
+      {
+        "id": "C",
+        "text": "1991 жыл"
+      },
+      {
+        "id": "D",
+        "text": "1919 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1945 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "БҰҰ Жарғысы 1945 жылы күшіне еніп, ұйым халықаралық бейбітшілікті қолдауға бағытталды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Халықаралық ұйымдардың тарихын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 16,
+      "verifiedAnswerTexts": [
+        "1945 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0017",
+    "subject": "worldHistory",
+    "topic": "medieval_history",
+    "subtopic": "printing",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "medieval_history бөлімі бойынша дұрыс жауапты табыңыз. Еуропада жылжымалы әріппен кітап басуды жетілдірген тұлғаны таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Николай Коперник"
+      },
+      {
+        "id": "B",
+        "text": "Христофор Колумб"
+      },
+      {
+        "id": "C",
+        "text": "Джеймс Уатт"
+      },
+      {
+        "id": "D",
+        "text": "Иоганн Гутенберг"
+      },
+      {
+        "id": "E",
+        "text": "Мартин Лютер"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Иоганн Гутенберг XV ғасырда жылжымалы металл әріптермен баспа ісін жетілдірді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Технологиялық жаңалықтың ықпалын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 17,
+      "verifiedAnswerTexts": [
+        "Иоганн Гутенберг"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0018",
+    "subject": "worldHistory",
+    "topic": "ancient_history",
+    "subtopic": "rome",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "ancient_history бөлімі бойынша дұрыс жауапты табыңыз. Батыс Рим империясының құлаған жылын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "395 жыл"
+      },
+      {
+        "id": "B",
+        "text": "622 жыл"
+      },
+      {
+        "id": "C",
+        "text": "476 жыл"
+      },
+      {
+        "id": "D",
+        "text": "800 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1453 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "476 жылы соңғы Батыс Рим императоры тақтан түсіріліп, бұл дәуірдің аяқталу белгісі саналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Ежелгі дүние оқиғаларын хронологиямен байланыстыру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 18,
+      "verifiedAnswerTexts": [
+        "476 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0019",
+    "subject": "worldHistory",
+    "topic": "modern_history",
+    "subtopic": "industrial_revolution",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Өнеркәсіптік төңкеріс алғаш басталған елді көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Италия"
+      },
+      {
+        "id": "B",
+        "text": "Германия"
+      },
+      {
+        "id": "C",
+        "text": "Жапония"
+      },
+      {
+        "id": "D",
+        "text": "Ұлыбритания"
+      },
+      {
+        "id": "E",
+        "text": "Франция"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Өнеркәсіптік төңкеріс XVIII ғасырдың екінші жартысында алғаш Ұлыбританияда басталды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Жаңа заман тарихындағы өзгерісті түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 19,
+      "verifiedAnswerTexts": [
+        "Ұлыбритания"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0020",
+    "subject": "worldHistory",
+    "topic": "revolutions",
+    "subtopic": "french_revolution",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Ұлы француз революциясы басталған жылды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1848 жыл"
+      },
+      {
+        "id": "B",
+        "text": "1776 жыл"
+      },
+      {
+        "id": "C",
+        "text": "1914 жыл"
+      },
+      {
+        "id": "D",
+        "text": "1789 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1815 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "1789 жылы Бас штаттардың шақырылуы мен Бастилияның алынуы революцияның басталуын белгіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Тарихи оқиғаны датамен сәйкестендіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 20,
+      "verifiedAnswerTexts": [
+        "1789 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0021",
+    "subject": "worldHistory",
+    "topic": "culture",
+    "subtopic": "renaissance",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Қайта өрлеу дәуірі алғаш қалыптасқан аймақты көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Австралия"
+      },
+      {
+        "id": "B",
+        "text": "Скандинавия"
+      },
+      {
+        "id": "C",
+        "text": "Солтүстік Америка"
+      },
+      {
+        "id": "D",
+        "text": "Италия қалалары"
+      },
+      {
+        "id": "E",
+        "text": "Орталық Азия"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Қайта өрлеу XIV ғасырдан бастап Италия қалаларында антикалық мұраға қызығушылықпен өрістеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Мәдени дәуірдің ерекшелігін білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 21,
+      "verifiedAnswerTexts": [
+        "Италия қалалары"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0022",
+    "subject": "worldHistory",
+    "topic": "international_relations",
+    "subtopic": "un",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Біріккен Ұлттар Ұйымы құрылған жылды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1939 жыл"
+      },
+      {
+        "id": "B",
+        "text": "1919 жыл"
+      },
+      {
+        "id": "C",
+        "text": "1945 жыл"
+      },
+      {
+        "id": "D",
+        "text": "1955 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1991 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "БҰҰ Жарғысы 1945 жылы күшіне еніп, ұйым халықаралық бейбітшілікті қолдауға бағытталды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Халықаралық ұйымдардың тарихын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 22,
+      "verifiedAnswerTexts": [
+        "1945 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0023",
+    "subject": "worldHistory",
+    "topic": "medieval_history",
+    "subtopic": "printing",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Еуропада жылжымалы әріппен кітап басуды жетілдірген тұлғаны таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Мартин Лютер"
+      },
+      {
+        "id": "B",
+        "text": "Николай Коперник"
+      },
+      {
+        "id": "C",
+        "text": "Христофор Колумб"
+      },
+      {
+        "id": "D",
+        "text": "Джеймс Уатт"
+      },
+      {
+        "id": "E",
+        "text": "Иоганн Гутенберг"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Иоганн Гутенберг XV ғасырда жылжымалы металл әріптермен баспа ісін жетілдірді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Технологиялық жаңалықтың ықпалын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 23,
+      "verifiedAnswerTexts": [
+        "Иоганн Гутенберг"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0024",
+    "subject": "worldHistory",
+    "topic": "ancient_history",
+    "subtopic": "rome",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Батыс Рим империясының құлаған жылын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "622 жыл"
+      },
+      {
+        "id": "B",
+        "text": "800 жыл"
+      },
+      {
+        "id": "C",
+        "text": "476 жыл"
+      },
+      {
+        "id": "D",
+        "text": "1453 жыл"
+      },
+      {
+        "id": "E",
+        "text": "395 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "476 жылы соңғы Батыс Рим императоры тақтан түсіріліп, бұл дәуірдің аяқталу белгісі саналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Ежелгі дүние оқиғаларын хронологиямен байланыстыру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 24,
+      "verifiedAnswerTexts": [
+        "476 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0025",
+    "subject": "worldHistory",
+    "topic": "modern_history",
+    "subtopic": "industrial_revolution",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Өнеркәсіптік төңкеріс алғаш басталған елді көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Жапония"
+      },
+      {
+        "id": "B",
+        "text": "Германия"
+      },
+      {
+        "id": "C",
+        "text": "Франция"
+      },
+      {
+        "id": "D",
+        "text": "Ұлыбритания"
+      },
+      {
+        "id": "E",
+        "text": "Италия"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Өнеркәсіптік төңкеріс XVIII ғасырдың екінші жартысында алғаш Ұлыбританияда басталды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Жаңа заман тарихындағы өзгерісті түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 25,
+      "verifiedAnswerTexts": [
+        "Ұлыбритания"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0026",
+    "subject": "worldHistory",
+    "topic": "revolutions",
+    "subtopic": "french_revolution",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Ұлы француз революциясы басталған жылды таңдаңыз.",
+    "context": "1789 жылы Бас штаттардың шақырылуы мен Бастилияның алынуы революцияның басталуын белгіледі. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1776 жыл"
+      },
+      {
+        "id": "B",
+        "text": "1914 жыл"
+      },
+      {
+        "id": "C",
+        "text": "1848 жыл"
+      },
+      {
+        "id": "D",
+        "text": "1789 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1815 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "1789 жылы Бас штаттардың шақырылуы мен Бастилияның алынуы революцияның басталуын белгіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Тарихи оқиғаны датамен сәйкестендіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 26,
+      "verifiedAnswerTexts": [
+        "1789 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0027",
+    "subject": "worldHistory",
+    "topic": "culture",
+    "subtopic": "renaissance",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Қайта өрлеу дәуірі алғаш қалыптасқан аймақты көрсетіңіз.",
+    "context": "Қайта өрлеу XIV ғасырдан бастап Италия қалаларында антикалық мұраға қызығушылықпен өрістеді. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Австралия"
+      },
+      {
+        "id": "B",
+        "text": "Скандинавия"
+      },
+      {
+        "id": "C",
+        "text": "Солтүстік Америка"
+      },
+      {
+        "id": "D",
+        "text": "Италия қалалары"
+      },
+      {
+        "id": "E",
+        "text": "Орталық Азия"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Қайта өрлеу XIV ғасырдан бастап Италия қалаларында антикалық мұраға қызығушылықпен өрістеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Мәдени дәуірдің ерекшелігін білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 27,
+      "verifiedAnswerTexts": [
+        "Италия қалалары"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0028",
+    "subject": "worldHistory",
+    "topic": "international_relations",
+    "subtopic": "un",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Біріккен Ұлттар Ұйымы құрылған жылды таңдаңыз.",
+    "context": "БҰҰ Жарғысы 1945 жылы күшіне еніп, ұйым халықаралық бейбітшілікті қолдауға бағытталды. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1955 жыл"
+      },
+      {
+        "id": "B",
+        "text": "1939 жыл"
+      },
+      {
+        "id": "C",
+        "text": "1991 жыл"
+      },
+      {
+        "id": "D",
+        "text": "1945 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1919 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "БҰҰ Жарғысы 1945 жылы күшіне еніп, ұйым халықаралық бейбітшілікті қолдауға бағытталды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Халықаралық ұйымдардың тарихын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 28,
+      "verifiedAnswerTexts": [
+        "1945 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0029",
+    "subject": "worldHistory",
+    "topic": "medieval_history",
+    "subtopic": "printing",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Еуропада жылжымалы әріппен кітап басуды жетілдірген тұлғаны таңдаңыз.",
+    "context": "Иоганн Гутенберг XV ғасырда жылжымалы металл әріптермен баспа ісін жетілдірді. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Мартин Лютер"
+      },
+      {
+        "id": "B",
+        "text": "Джеймс Уатт"
+      },
+      {
+        "id": "C",
+        "text": "Иоганн Гутенберг"
+      },
+      {
+        "id": "D",
+        "text": "Николай Коперник"
+      },
+      {
+        "id": "E",
+        "text": "Христофор Колумб"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Иоганн Гутенберг XV ғасырда жылжымалы металл әріптермен баспа ісін жетілдірді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Технологиялық жаңалықтың ықпалын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 29,
+      "verifiedAnswerTexts": [
+        "Иоганн Гутенберг"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0030",
+    "subject": "worldHistory",
+    "topic": "ancient_history",
+    "subtopic": "rome",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Батыс Рим империясының құлаған жылын көрсетіңіз.",
+    "context": "476 жылы соңғы Батыс Рим императоры тақтан түсіріліп, бұл дәуірдің аяқталу белгісі саналады. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "622 жыл"
+      },
+      {
+        "id": "B",
+        "text": "395 жыл"
+      },
+      {
+        "id": "C",
+        "text": "1453 жыл"
+      },
+      {
+        "id": "D",
+        "text": "800 жыл"
+      },
+      {
+        "id": "E",
+        "text": "476 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "476 жылы соңғы Батыс Рим императоры тақтан түсіріліп, бұл дәуірдің аяқталу белгісі саналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Ежелгі дүние оқиғаларын хронологиямен байланыстыру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 30,
+      "verifiedAnswerTexts": [
+        "476 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0031",
+    "subject": "worldHistory",
+    "topic": "modern_history",
+    "subtopic": "industrial_revolution",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Өнеркәсіптік төңкеріс алғаш басталған елді көрсетіңіз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Германия"
+      },
+      {
+        "id": "B",
+        "text": "Франция"
+      },
+      {
+        "id": "C",
+        "text": "Италия"
+      },
+      {
+        "id": "D",
+        "text": "Ұлыбритания"
+      },
+      {
+        "id": "E",
+        "text": "Бу машинасы өндірісті механикаландыруды жеделдетті"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "explanation": "Өнеркәсіптік төңкеріс XVIII ғасырдың екінші жартысында алғаш Ұлыбританияда басталды. Сондықтан «Ұлыбритания» жауабы мен «Бу машинасы өндірісті механикаландыруды жеделдетті» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Жаңа заман тарихындағы өзгерісті түсіну",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 31,
+      "verifiedAnswerTexts": [
+        "Ұлыбритания",
+        "Бу машинасы өндірісті механикаландыруды жеделдетті"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0032",
+    "subject": "worldHistory",
+    "topic": "revolutions",
+    "subtopic": "french_revolution",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Ұлы француз революциясы басталған жылды таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1776 жыл"
+      },
+      {
+        "id": "B",
+        "text": "Бастилия 14 шілдеде алынды"
+      },
+      {
+        "id": "C",
+        "text": "1789 жыл"
+      },
+      {
+        "id": "D",
+        "text": "1848 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1815 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "1789 жылы Бас штаттардың шақырылуы мен Бастилияның алынуы революцияның басталуын белгіледі. Сондықтан «1789 жыл» жауабы мен «Бастилия 14 шілдеде алынды» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Тарихи оқиғаны датамен сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 32,
+      "verifiedAnswerTexts": [
+        "Бастилия 14 шілдеде алынды",
+        "1789 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0033",
+    "subject": "worldHistory",
+    "topic": "culture",
+    "subtopic": "renaissance",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Қайта өрлеу дәуірі алғаш қалыптасқан аймақты көрсетіңіз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Орталық Азия"
+      },
+      {
+        "id": "B",
+        "text": "Гуманизм Қайта өрлеудің маңызды идеясы болды"
+      },
+      {
+        "id": "C",
+        "text": "Солтүстік Америка"
+      },
+      {
+        "id": "D",
+        "text": "Италия қалалары"
+      },
+      {
+        "id": "E",
+        "text": "Скандинавия"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "Қайта өрлеу XIV ғасырдан бастап Италия қалаларында антикалық мұраға қызығушылықпен өрістеді. Сондықтан «Италия қалалары» жауабы мен «Гуманизм Қайта өрлеудің маңызды идеясы болды» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Мәдени дәуірдің ерекшелігін білу",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 33,
+      "verifiedAnswerTexts": [
+        "Гуманизм Қайта өрлеудің маңызды идеясы болды",
+        "Италия қалалары"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0034",
+    "subject": "worldHistory",
+    "topic": "international_relations",
+    "subtopic": "un",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Біріккен Ұлттар Ұйымы құрылған жылды таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "БҰҰ Жарғысы — ұйымның құрылтай құжаты"
+      },
+      {
+        "id": "B",
+        "text": "1939 жыл"
+      },
+      {
+        "id": "C",
+        "text": "1945 жыл"
+      },
+      {
+        "id": "D",
+        "text": "1919 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1955 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "БҰҰ Жарғысы 1945 жылы күшіне еніп, ұйым халықаралық бейбітшілікті қолдауға бағытталды. Сондықтан «1945 жыл» жауабы мен «БҰҰ Жарғысы — ұйымның құрылтай құжаты» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Халықаралық ұйымдардың тарихын білу",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 34,
+      "verifiedAnswerTexts": [
+        "БҰҰ Жарғысы — ұйымның құрылтай құжаты",
+        "1945 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0035",
+    "subject": "worldHistory",
+    "topic": "medieval_history",
+    "subtopic": "printing",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Еуропада жылжымалы әріппен кітап басуды жетілдірген тұлғаны таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Иоганн Гутенберг"
+      },
+      {
+        "id": "B",
+        "text": "Николай Коперник"
+      },
+      {
+        "id": "C",
+        "text": "Христофор Колумб"
+      },
+      {
+        "id": "D",
+        "text": "Баспа кітаптың кең таралуын жылдамдатты"
+      },
+      {
+        "id": "E",
+        "text": "Мартин Лютер"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "explanation": "Иоганн Гутенберг XV ғасырда жылжымалы металл әріптермен баспа ісін жетілдірді. Сондықтан «Иоганн Гутенберг» жауабы мен «Баспа кітаптың кең таралуын жылдамдатты» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Технологиялық жаңалықтың ықпалын түсіну",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 35,
+      "verifiedAnswerTexts": [
+        "Иоганн Гутенберг",
+        "Баспа кітаптың кең таралуын жылдамдатты"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0036",
+    "subject": "worldHistory",
+    "topic": "ancient_history",
+    "subtopic": "matching_rome",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Батыс Рим империясының құлаған жылын көрсетіңіз. 2) Өнеркәсіптік төңкеріс алғаш басталған елді көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Ұлыбритания"
+      },
+      {
+        "id": "B",
+        "text": "1 — 622 жыл"
+      },
+      {
+        "id": "C",
+        "text": "2 — Франция"
+      },
+      {
+        "id": "D",
+        "text": "1 — 395 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1 — 476 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "matches": {
+      "1": "Батыс Рим империясының құлаған жылын көрсетіңіз.",
+      "2": "Өнеркәсіптік төңкеріс алғаш басталған елді көрсетіңіз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — 476 жыл. Екінші тапсырманың дұрыс жауабы — Ұлыбритания.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Ежелгі дүние оқиғаларын хронологиямен байланыстыру; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 36,
+      "verifiedAnswerTexts": [
+        "2 — Ұлыбритания",
+        "1 — 476 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0037",
+    "subject": "worldHistory",
+    "topic": "modern_history",
+    "subtopic": "matching_industrial_revolution",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Өнеркәсіптік төңкеріс алғаш басталған елді көрсетіңіз. 2) Ұлы француз революциясы басталған жылды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — 1776 жыл"
+      },
+      {
+        "id": "B",
+        "text": "1 — Франция"
+      },
+      {
+        "id": "C",
+        "text": "1 — Германия"
+      },
+      {
+        "id": "D",
+        "text": "2 — 1789 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1 — Ұлыбритания"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "matches": {
+      "1": "Өнеркәсіптік төңкеріс алғаш басталған елді көрсетіңіз.",
+      "2": "Ұлы француз революциясы басталған жылды таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Ұлыбритания. Екінші тапсырманың дұрыс жауабы — 1789 жыл.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Жаңа заман тарихындағы өзгерісті түсіну; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 37,
+      "verifiedAnswerTexts": [
+        "2 — 1789 жыл",
+        "1 — Ұлыбритания"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0038",
+    "subject": "worldHistory",
+    "topic": "revolutions",
+    "subtopic": "matching_french_revolution",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Ұлы француз революциясы басталған жылды таңдаңыз. 2) Қайта өрлеу дәуірі алғаш қалыптасқан аймақты көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Скандинавия"
+      },
+      {
+        "id": "B",
+        "text": "1 — 1776 жыл"
+      },
+      {
+        "id": "C",
+        "text": "1 — 1815 жыл"
+      },
+      {
+        "id": "D",
+        "text": "1 — 1789 жыл"
+      },
+      {
+        "id": "E",
+        "text": "2 — Италия қалалары"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "matches": {
+      "1": "Ұлы француз революциясы басталған жылды таңдаңыз.",
+      "2": "Қайта өрлеу дәуірі алғаш қалыптасқан аймақты көрсетіңіз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — 1789 жыл. Екінші тапсырманың дұрыс жауабы — Италия қалалары.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Тарихи оқиғаны датамен сәйкестендіру; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 38,
+      "verifiedAnswerTexts": [
+        "1 — 1789 жыл",
+        "2 — Италия қалалары"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0039",
+    "subject": "worldHistory",
+    "topic": "culture",
+    "subtopic": "matching_renaissance",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Қайта өрлеу дәуірі алғаш қалыптасқан аймақты көрсетіңіз. 2) Біріккен Ұлттар Ұйымы құрылған жылды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Орталық Азия"
+      },
+      {
+        "id": "B",
+        "text": "1 — Италия қалалары"
+      },
+      {
+        "id": "C",
+        "text": "1 — Скандинавия"
+      },
+      {
+        "id": "D",
+        "text": "2 — 1945 жыл"
+      },
+      {
+        "id": "E",
+        "text": "2 — 1919 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "matches": {
+      "1": "Қайта өрлеу дәуірі алғаш қалыптасқан аймақты көрсетіңіз.",
+      "2": "Біріккен Ұлттар Ұйымы құрылған жылды таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Италия қалалары. Екінші тапсырманың дұрыс жауабы — 1945 жыл.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Мәдени дәуірдің ерекшелігін білу; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 39,
+      "verifiedAnswerTexts": [
+        "1 — Италия қалалары",
+        "2 — 1945 жыл"
+      ]
+    }
+  },
+  {
+    "id": "worldHistory_kk_0040",
+    "subject": "worldHistory",
+    "topic": "international_relations",
+    "subtopic": "matching_un",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Біріккен Ұлттар Ұйымы құрылған жылды таңдаңыз. 2) Еуропада жылжымалы әріппен кітап басуды жетілдірген тұлғаны таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Иоганн Гутенберг"
+      },
+      {
+        "id": "B",
+        "text": "1 — 1919 жыл"
+      },
+      {
+        "id": "C",
+        "text": "2 — Христофор Колумб"
+      },
+      {
+        "id": "D",
+        "text": "1 — 1945 жыл"
+      },
+      {
+        "id": "E",
+        "text": "1 — 1939 жыл"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "matches": {
+      "1": "Біріккен Ұлттар Ұйымы құрылған жылды таңдаңыз.",
+      "2": "Еуропада жылжымалы әріппен кітап басуды жетілдірген тұлғаны таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — 1945 жыл. Екінші тапсырманың дұрыс жауабы — Иоганн Гутенберг.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "curriculumObjective": "Халықаралық ұйымдардың тарихын білу; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 40,
+      "verifiedAnswerTexts": [
+        "2 — Иоганн Гутенберг",
+        "1 — 1945 жыл"
+      ]
+    }
+  }
+]

@@ -1,0 +1,2047 @@
+[
+  {
+    "id": "biology_kk_0001",
+    "subject": "biology",
+    "topic": "cell_biology",
+    "subtopic": "mitochondria",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Жасушада АТФ-тың негізгі бөлігі түзілетін органоидты таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Рибосома"
+      },
+      {
+        "id": "B",
+        "text": "Вакуоль"
+      },
+      {
+        "id": "C",
+        "text": "Гольджи жиынтығы"
+      },
+      {
+        "id": "D",
+        "text": "Лизосома"
+      },
+      {
+        "id": "E",
+        "text": "Митохондрия"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Митохондрияда жасушалық тыныс алудың негізгі кезеңдері жүріп, АТФ синтезделеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Органоид қызметін анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 1,
+      "verifiedAnswerTexts": [
+        "Митохондрия"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0002",
+    "subject": "biology",
+    "topic": "cell_biology",
+    "subtopic": "ribosome",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Нәруыз синтезі жүретін жасушалық құрылымды көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Лизосома"
+      },
+      {
+        "id": "B",
+        "text": "Вакуоль"
+      },
+      {
+        "id": "C",
+        "text": "Центриоль"
+      },
+      {
+        "id": "D",
+        "text": "Ядрошық"
+      },
+      {
+        "id": "E",
+        "text": "Рибосома"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Рибосома мРНҚ ақпараты бойынша аминқышқылдарын полипептид тізбегіне біріктіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Нәруыз биосинтезінің орнын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 2,
+      "verifiedAnswerTexts": [
+        "Рибосома"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0003",
+    "subject": "biology",
+    "topic": "plant_biology",
+    "subtopic": "photosynthesis",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Фотосинтез жүретін органоидты таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Хлоропласт"
+      },
+      {
+        "id": "B",
+        "text": "Рибосома"
+      },
+      {
+        "id": "C",
+        "text": "Лизосома"
+      },
+      {
+        "id": "D",
+        "text": "Митохондрия"
+      },
+      {
+        "id": "E",
+        "text": "Ядро"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Өсімдік жасушасының хлоропластында жарық энергиясы химиялық энергияға айналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Фотосинтез үдерісін түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 3,
+      "verifiedAnswerTexts": [
+        "Хлоропласт"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0004",
+    "subject": "biology",
+    "topic": "genetics",
+    "subtopic": "dna",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "ДНҚ молекуласының мономерін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Аминқышқылы"
+      },
+      {
+        "id": "B",
+        "text": "Май қышқылы"
+      },
+      {
+        "id": "C",
+        "text": "Глицерин"
+      },
+      {
+        "id": "D",
+        "text": "Моносахарид"
+      },
+      {
+        "id": "E",
+        "text": "Нуклеотид"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "ДНҚ тізбегі фосфат, дезоксирибоза және азотты негізден тұратын нуклеотидтерден құралады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Нуклеин қышқылының құрылысын сипаттау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 4,
+      "verifiedAnswerTexts": [
+        "Нуклеотид"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0005",
+    "subject": "biology",
+    "topic": "evolution",
+    "subtopic": "natural_selection",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Табиғи сұрыпталу теориясымен байланысты ғалымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Чарльз Дарвин"
+      },
+      {
+        "id": "B",
+        "text": "Грегор Мендель"
+      },
+      {
+        "id": "C",
+        "text": "Луи Пастер"
+      },
+      {
+        "id": "D",
+        "text": "Иван Павлов"
+      },
+      {
+        "id": "E",
+        "text": "Роберт Гук"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Чарльз Дарвин табиғи сұрыпталуды эволюцияның негізгі механизмдерінің бірі ретінде негіздеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Эволюциялық теорияның негізін білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 5,
+      "verifiedAnswerTexts": [
+        "Чарльз Дарвин"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0006",
+    "subject": "biology",
+    "topic": "human_biology",
+    "subtopic": "kidney",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Бүйректің құрылымдық және қызметтік бірлігін атаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Нейрон"
+      },
+      {
+        "id": "B",
+        "text": "Остеон"
+      },
+      {
+        "id": "C",
+        "text": "Альвеола"
+      },
+      {
+        "id": "D",
+        "text": "Нефрон"
+      },
+      {
+        "id": "E",
+        "text": "Аксон"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Нефронда қан плазмасы сүзіліп, қайта сіңіру мен секреция нәтижесінде зәр түзіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Зәр шығару жүйесінің құрылысын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 6,
+      "verifiedAnswerTexts": [
+        "Нефрон"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0007",
+    "subject": "biology",
+    "topic": "cell_biology",
+    "subtopic": "mitochondria",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Митохондрияда жасушалық тыныс алудың негізгі кезеңдері жүріп, АТФ синтезделеді.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Рибосома"
+      },
+      {
+        "id": "B",
+        "text": "Гольджи жиынтығы"
+      },
+      {
+        "id": "C",
+        "text": "Лизосома"
+      },
+      {
+        "id": "D",
+        "text": "Митохондрия"
+      },
+      {
+        "id": "E",
+        "text": "Вакуоль"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Митохондрияда жасушалық тыныс алудың негізгі кезеңдері жүріп, АТФ синтезделеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Органоид қызметін анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 7,
+      "verifiedAnswerTexts": [
+        "Митохондрия"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0008",
+    "subject": "biology",
+    "topic": "cell_biology",
+    "subtopic": "ribosome",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Рибосома мРНҚ ақпараты бойынша аминқышқылдарын полипептид тізбегіне біріктіреді.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Вакуоль"
+      },
+      {
+        "id": "B",
+        "text": "Рибосома"
+      },
+      {
+        "id": "C",
+        "text": "Центриоль"
+      },
+      {
+        "id": "D",
+        "text": "Ядрошық"
+      },
+      {
+        "id": "E",
+        "text": "Лизосома"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Рибосома мРНҚ ақпараты бойынша аминқышқылдарын полипептид тізбегіне біріктіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Нәруыз биосинтезінің орнын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 8,
+      "verifiedAnswerTexts": [
+        "Рибосома"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0009",
+    "subject": "biology",
+    "topic": "plant_biology",
+    "subtopic": "photosynthesis",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Өсімдік жасушасының хлоропластында жарық энергиясы химиялық энергияға айналады.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Хлоропласт"
+      },
+      {
+        "id": "B",
+        "text": "Ядро"
+      },
+      {
+        "id": "C",
+        "text": "Рибосома"
+      },
+      {
+        "id": "D",
+        "text": "Митохондрия"
+      },
+      {
+        "id": "E",
+        "text": "Лизосома"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Өсімдік жасушасының хлоропластында жарық энергиясы химиялық энергияға айналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Фотосинтез үдерісін түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 9,
+      "verifiedAnswerTexts": [
+        "Хлоропласт"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0010",
+    "subject": "biology",
+    "topic": "genetics",
+    "subtopic": "dna",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: ДНҚ тізбегі фосфат, дезоксирибоза және азотты негізден тұратын нуклеотидтерден құралады.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Май қышқылы"
+      },
+      {
+        "id": "B",
+        "text": "Моносахарид"
+      },
+      {
+        "id": "C",
+        "text": "Аминқышқылы"
+      },
+      {
+        "id": "D",
+        "text": "Нуклеотид"
+      },
+      {
+        "id": "E",
+        "text": "Глицерин"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "ДНҚ тізбегі фосфат, дезоксирибоза және азотты негізден тұратын нуклеотидтерден құралады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Нуклеин қышқылының құрылысын сипаттау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 10,
+      "verifiedAnswerTexts": [
+        "Нуклеотид"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0011",
+    "subject": "biology",
+    "topic": "evolution",
+    "subtopic": "natural_selection",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Чарльз Дарвин табиғи сұрыпталуды эволюцияның негізгі механизмдерінің бірі ретінде негіздеді.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Роберт Гук"
+      },
+      {
+        "id": "B",
+        "text": "Грегор Мендель"
+      },
+      {
+        "id": "C",
+        "text": "Чарльз Дарвин"
+      },
+      {
+        "id": "D",
+        "text": "Иван Павлов"
+      },
+      {
+        "id": "E",
+        "text": "Луи Пастер"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Чарльз Дарвин табиғи сұрыпталуды эволюцияның негізгі механизмдерінің бірі ретінде негіздеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Эволюциялық теорияның негізін білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 11,
+      "verifiedAnswerTexts": [
+        "Чарльз Дарвин"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0012",
+    "subject": "biology",
+    "topic": "human_biology",
+    "subtopic": "kidney",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Нефронда қан плазмасы сүзіліп, қайта сіңіру мен секреция нәтижесінде зәр түзіледі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Остеон"
+      },
+      {
+        "id": "B",
+        "text": "Аксон"
+      },
+      {
+        "id": "C",
+        "text": "Альвеола"
+      },
+      {
+        "id": "D",
+        "text": "Нейрон"
+      },
+      {
+        "id": "E",
+        "text": "Нефрон"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Нефронда қан плазмасы сүзіліп, қайта сіңіру мен секреция нәтижесінде зәр түзіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Зәр шығару жүйесінің құрылысын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 12,
+      "verifiedAnswerTexts": [
+        "Нефрон"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0013",
+    "subject": "biology",
+    "topic": "cell_biology",
+    "subtopic": "mitochondria",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "cell_biology бөлімі бойынша дұрыс жауапты табыңыз. Жасушада АТФ-тың негізгі бөлігі түзілетін органоидты таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Лизосома"
+      },
+      {
+        "id": "B",
+        "text": "Рибосома"
+      },
+      {
+        "id": "C",
+        "text": "Митохондрия"
+      },
+      {
+        "id": "D",
+        "text": "Вакуоль"
+      },
+      {
+        "id": "E",
+        "text": "Гольджи жиынтығы"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Митохондрияда жасушалық тыныс алудың негізгі кезеңдері жүріп, АТФ синтезделеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Органоид қызметін анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 13,
+      "verifiedAnswerTexts": [
+        "Митохондрия"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0014",
+    "subject": "biology",
+    "topic": "cell_biology",
+    "subtopic": "ribosome",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "cell_biology бөлімі бойынша дұрыс жауапты табыңыз. Нәруыз синтезі жүретін жасушалық құрылымды көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ядрошық"
+      },
+      {
+        "id": "B",
+        "text": "Рибосома"
+      },
+      {
+        "id": "C",
+        "text": "Центриоль"
+      },
+      {
+        "id": "D",
+        "text": "Лизосома"
+      },
+      {
+        "id": "E",
+        "text": "Вакуоль"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Рибосома мРНҚ ақпараты бойынша аминқышқылдарын полипептид тізбегіне біріктіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Нәруыз биосинтезінің орнын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 14,
+      "verifiedAnswerTexts": [
+        "Рибосома"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0015",
+    "subject": "biology",
+    "topic": "plant_biology",
+    "subtopic": "photosynthesis",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "plant_biology бөлімі бойынша дұрыс жауапты табыңыз. Фотосинтез жүретін органоидты таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ядро"
+      },
+      {
+        "id": "B",
+        "text": "Хлоропласт"
+      },
+      {
+        "id": "C",
+        "text": "Митохондрия"
+      },
+      {
+        "id": "D",
+        "text": "Лизосома"
+      },
+      {
+        "id": "E",
+        "text": "Рибосома"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Өсімдік жасушасының хлоропластында жарық энергиясы химиялық энергияға айналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Фотосинтез үдерісін түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 15,
+      "verifiedAnswerTexts": [
+        "Хлоропласт"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0016",
+    "subject": "biology",
+    "topic": "genetics",
+    "subtopic": "dna",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "genetics бөлімі бойынша дұрыс жауапты табыңыз. ДНҚ молекуласының мономерін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Моносахарид"
+      },
+      {
+        "id": "B",
+        "text": "Аминқышқылы"
+      },
+      {
+        "id": "C",
+        "text": "Май қышқылы"
+      },
+      {
+        "id": "D",
+        "text": "Нуклеотид"
+      },
+      {
+        "id": "E",
+        "text": "Глицерин"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "ДНҚ тізбегі фосфат, дезоксирибоза және азотты негізден тұратын нуклеотидтерден құралады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Нуклеин қышқылының құрылысын сипаттау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 16,
+      "verifiedAnswerTexts": [
+        "Нуклеотид"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0017",
+    "subject": "biology",
+    "topic": "evolution",
+    "subtopic": "natural_selection",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "evolution бөлімі бойынша дұрыс жауапты табыңыз. Табиғи сұрыпталу теориясымен байланысты ғалымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Иван Павлов"
+      },
+      {
+        "id": "B",
+        "text": "Луи Пастер"
+      },
+      {
+        "id": "C",
+        "text": "Грегор Мендель"
+      },
+      {
+        "id": "D",
+        "text": "Роберт Гук"
+      },
+      {
+        "id": "E",
+        "text": "Чарльз Дарвин"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Чарльз Дарвин табиғи сұрыпталуды эволюцияның негізгі механизмдерінің бірі ретінде негіздеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Эволюциялық теорияның негізін білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 17,
+      "verifiedAnswerTexts": [
+        "Чарльз Дарвин"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0018",
+    "subject": "biology",
+    "topic": "human_biology",
+    "subtopic": "kidney",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "human_biology бөлімі бойынша дұрыс жауапты табыңыз. Бүйректің құрылымдық және қызметтік бірлігін атаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Альвеола"
+      },
+      {
+        "id": "B",
+        "text": "Остеон"
+      },
+      {
+        "id": "C",
+        "text": "Нейрон"
+      },
+      {
+        "id": "D",
+        "text": "Нефрон"
+      },
+      {
+        "id": "E",
+        "text": "Аксон"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Нефронда қан плазмасы сүзіліп, қайта сіңіру мен секреция нәтижесінде зәр түзіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Зәр шығару жүйесінің құрылысын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 18,
+      "verifiedAnswerTexts": [
+        "Нефрон"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0019",
+    "subject": "biology",
+    "topic": "cell_biology",
+    "subtopic": "mitochondria",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Жасушада АТФ-тың негізгі бөлігі түзілетін органоидты таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Митохондрия"
+      },
+      {
+        "id": "B",
+        "text": "Гольджи жиынтығы"
+      },
+      {
+        "id": "C",
+        "text": "Лизосома"
+      },
+      {
+        "id": "D",
+        "text": "Рибосома"
+      },
+      {
+        "id": "E",
+        "text": "Вакуоль"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Митохондрияда жасушалық тыныс алудың негізгі кезеңдері жүріп, АТФ синтезделеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Органоид қызметін анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 19,
+      "verifiedAnswerTexts": [
+        "Митохондрия"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0020",
+    "subject": "biology",
+    "topic": "cell_biology",
+    "subtopic": "ribosome",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Нәруыз синтезі жүретін жасушалық құрылымды көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Лизосома"
+      },
+      {
+        "id": "B",
+        "text": "Вакуоль"
+      },
+      {
+        "id": "C",
+        "text": "Ядрошық"
+      },
+      {
+        "id": "D",
+        "text": "Центриоль"
+      },
+      {
+        "id": "E",
+        "text": "Рибосома"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Рибосома мРНҚ ақпараты бойынша аминқышқылдарын полипептид тізбегіне біріктіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Нәруыз биосинтезінің орнын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 20,
+      "verifiedAnswerTexts": [
+        "Рибосома"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0021",
+    "subject": "biology",
+    "topic": "plant_biology",
+    "subtopic": "photosynthesis",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Фотосинтез жүретін органоидты таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Хлоропласт"
+      },
+      {
+        "id": "B",
+        "text": "Митохондрия"
+      },
+      {
+        "id": "C",
+        "text": "Рибосома"
+      },
+      {
+        "id": "D",
+        "text": "Ядро"
+      },
+      {
+        "id": "E",
+        "text": "Лизосома"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Өсімдік жасушасының хлоропластында жарық энергиясы химиялық энергияға айналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Фотосинтез үдерісін түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 21,
+      "verifiedAnswerTexts": [
+        "Хлоропласт"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0022",
+    "subject": "biology",
+    "topic": "genetics",
+    "subtopic": "dna",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: ДНҚ молекуласының мономерін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Аминқышқылы"
+      },
+      {
+        "id": "B",
+        "text": "Нуклеотид"
+      },
+      {
+        "id": "C",
+        "text": "Май қышқылы"
+      },
+      {
+        "id": "D",
+        "text": "Глицерин"
+      },
+      {
+        "id": "E",
+        "text": "Моносахарид"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "ДНҚ тізбегі фосфат, дезоксирибоза және азотты негізден тұратын нуклеотидтерден құралады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Нуклеин қышқылының құрылысын сипаттау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 22,
+      "verifiedAnswerTexts": [
+        "Нуклеотид"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0023",
+    "subject": "biology",
+    "topic": "evolution",
+    "subtopic": "natural_selection",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Табиғи сұрыпталу теориясымен байланысты ғалымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Чарльз Дарвин"
+      },
+      {
+        "id": "B",
+        "text": "Иван Павлов"
+      },
+      {
+        "id": "C",
+        "text": "Луи Пастер"
+      },
+      {
+        "id": "D",
+        "text": "Роберт Гук"
+      },
+      {
+        "id": "E",
+        "text": "Грегор Мендель"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Чарльз Дарвин табиғи сұрыпталуды эволюцияның негізгі механизмдерінің бірі ретінде негіздеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Эволюциялық теорияның негізін білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 23,
+      "verifiedAnswerTexts": [
+        "Чарльз Дарвин"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0024",
+    "subject": "biology",
+    "topic": "human_biology",
+    "subtopic": "kidney",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Бүйректің құрылымдық және қызметтік бірлігін атаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Остеон"
+      },
+      {
+        "id": "B",
+        "text": "Нефрон"
+      },
+      {
+        "id": "C",
+        "text": "Нейрон"
+      },
+      {
+        "id": "D",
+        "text": "Аксон"
+      },
+      {
+        "id": "E",
+        "text": "Альвеола"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Нефронда қан плазмасы сүзіліп, қайта сіңіру мен секреция нәтижесінде зәр түзіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Зәр шығару жүйесінің құрылысын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 24,
+      "verifiedAnswerTexts": [
+        "Нефрон"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0025",
+    "subject": "biology",
+    "topic": "cell_biology",
+    "subtopic": "mitochondria",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Жасушада АТФ-тың негізгі бөлігі түзілетін органоидты таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Гольджи жиынтығы"
+      },
+      {
+        "id": "B",
+        "text": "Лизосома"
+      },
+      {
+        "id": "C",
+        "text": "Митохондрия"
+      },
+      {
+        "id": "D",
+        "text": "Рибосома"
+      },
+      {
+        "id": "E",
+        "text": "Вакуоль"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Митохондрияда жасушалық тыныс алудың негізгі кезеңдері жүріп, АТФ синтезделеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Органоид қызметін анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 25,
+      "verifiedAnswerTexts": [
+        "Митохондрия"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0026",
+    "subject": "biology",
+    "topic": "cell_biology",
+    "subtopic": "ribosome",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Нәруыз синтезі жүретін жасушалық құрылымды көрсетіңіз.",
+    "context": "Рибосома мРНҚ ақпараты бойынша аминқышқылдарын полипептид тізбегіне біріктіреді. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Лизосома"
+      },
+      {
+        "id": "B",
+        "text": "Ядрошық"
+      },
+      {
+        "id": "C",
+        "text": "Вакуоль"
+      },
+      {
+        "id": "D",
+        "text": "Центриоль"
+      },
+      {
+        "id": "E",
+        "text": "Рибосома"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Рибосома мРНҚ ақпараты бойынша аминқышқылдарын полипептид тізбегіне біріктіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Нәруыз биосинтезінің орнын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 26,
+      "verifiedAnswerTexts": [
+        "Рибосома"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0027",
+    "subject": "biology",
+    "topic": "plant_biology",
+    "subtopic": "photosynthesis",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Фотосинтез жүретін органоидты таңдаңыз.",
+    "context": "Өсімдік жасушасының хлоропластында жарық энергиясы химиялық энергияға айналады. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Хлоропласт"
+      },
+      {
+        "id": "B",
+        "text": "Рибосома"
+      },
+      {
+        "id": "C",
+        "text": "Ядро"
+      },
+      {
+        "id": "D",
+        "text": "Митохондрия"
+      },
+      {
+        "id": "E",
+        "text": "Лизосома"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Өсімдік жасушасының хлоропластында жарық энергиясы химиялық энергияға айналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Фотосинтез үдерісін түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 27,
+      "verifiedAnswerTexts": [
+        "Хлоропласт"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0028",
+    "subject": "biology",
+    "topic": "genetics",
+    "subtopic": "dna",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "ДНҚ молекуласының мономерін көрсетіңіз.",
+    "context": "ДНҚ тізбегі фосфат, дезоксирибоза және азотты негізден тұратын нуклеотидтерден құралады. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Глицерин"
+      },
+      {
+        "id": "B",
+        "text": "Аминқышқылы"
+      },
+      {
+        "id": "C",
+        "text": "Май қышқылы"
+      },
+      {
+        "id": "D",
+        "text": "Нуклеотид"
+      },
+      {
+        "id": "E",
+        "text": "Моносахарид"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "ДНҚ тізбегі фосфат, дезоксирибоза және азотты негізден тұратын нуклеотидтерден құралады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Нуклеин қышқылының құрылысын сипаттау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 28,
+      "verifiedAnswerTexts": [
+        "Нуклеотид"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0029",
+    "subject": "biology",
+    "topic": "evolution",
+    "subtopic": "natural_selection",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Табиғи сұрыпталу теориясымен байланысты ғалымды таңдаңыз.",
+    "context": "Чарльз Дарвин табиғи сұрыпталуды эволюцияның негізгі механизмдерінің бірі ретінде негіздеді. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Луи Пастер"
+      },
+      {
+        "id": "B",
+        "text": "Иван Павлов"
+      },
+      {
+        "id": "C",
+        "text": "Грегор Мендель"
+      },
+      {
+        "id": "D",
+        "text": "Чарльз Дарвин"
+      },
+      {
+        "id": "E",
+        "text": "Роберт Гук"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Чарльз Дарвин табиғи сұрыпталуды эволюцияның негізгі механизмдерінің бірі ретінде негіздеді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Эволюциялық теорияның негізін білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 29,
+      "verifiedAnswerTexts": [
+        "Чарльз Дарвин"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0030",
+    "subject": "biology",
+    "topic": "human_biology",
+    "subtopic": "kidney",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Бүйректің құрылымдық және қызметтік бірлігін атаңыз.",
+    "context": "Нефронда қан плазмасы сүзіліп, қайта сіңіру мен секреция нәтижесінде зәр түзіледі. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Альвеола"
+      },
+      {
+        "id": "B",
+        "text": "Остеон"
+      },
+      {
+        "id": "C",
+        "text": "Нейрон"
+      },
+      {
+        "id": "D",
+        "text": "Нефрон"
+      },
+      {
+        "id": "E",
+        "text": "Аксон"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Нефронда қан плазмасы сүзіліп, қайта сіңіру мен секреция нәтижесінде зәр түзіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Зәр шығару жүйесінің құрылысын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 30,
+      "verifiedAnswerTexts": [
+        "Нефрон"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0031",
+    "subject": "biology",
+    "topic": "cell_biology",
+    "subtopic": "mitochondria",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Жасушада АТФ-тың негізгі бөлігі түзілетін органоидты таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Лизосома"
+      },
+      {
+        "id": "B",
+        "text": "Гольджи жиынтығы"
+      },
+      {
+        "id": "C",
+        "text": "Митохондрия қос мембраналы органоид"
+      },
+      {
+        "id": "D",
+        "text": "Рибосома"
+      },
+      {
+        "id": "E",
+        "text": "Митохондрия"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "explanation": "Митохондрияда жасушалық тыныс алудың негізгі кезеңдері жүріп, АТФ синтезделеді. Сондықтан «Митохондрия» жауабы мен «Митохондрия қос мембраналы органоид» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Органоид қызметін анықтау",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 31,
+      "verifiedAnswerTexts": [
+        "Митохондрия қос мембраналы органоид",
+        "Митохондрия"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0032",
+    "subject": "biology",
+    "topic": "cell_biology",
+    "subtopic": "ribosome",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Нәруыз синтезі жүретін жасушалық құрылымды көрсетіңіз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Лизосома"
+      },
+      {
+        "id": "B",
+        "text": "Рибосома"
+      },
+      {
+        "id": "C",
+        "text": "Центриоль"
+      },
+      {
+        "id": "D",
+        "text": "Ядрошық"
+      },
+      {
+        "id": "E",
+        "text": "Рибосома рРНҚ мен нәруыздан тұрады"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "E"
+    ],
+    "explanation": "Рибосома мРНҚ ақпараты бойынша аминқышқылдарын полипептид тізбегіне біріктіреді. Сондықтан «Рибосома» жауабы мен «Рибосома рРНҚ мен нәруыздан тұрады» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Нәруыз биосинтезінің орнын білу",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 32,
+      "verifiedAnswerTexts": [
+        "Рибосома",
+        "Рибосома рРНҚ мен нәруыздан тұрады"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0033",
+    "subject": "biology",
+    "topic": "plant_biology",
+    "subtopic": "photosynthesis",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Фотосинтез жүретін органоидты таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Митохондрия"
+      },
+      {
+        "id": "B",
+        "text": "Хлорофилл тилакоид мембраналарында орналасады"
+      },
+      {
+        "id": "C",
+        "text": "Хлоропласт"
+      },
+      {
+        "id": "D",
+        "text": "Ядро"
+      },
+      {
+        "id": "E",
+        "text": "Рибосома"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "Өсімдік жасушасының хлоропластында жарық энергиясы химиялық энергияға айналады. Сондықтан «Хлоропласт» жауабы мен «Хлорофилл тилакоид мембраналарында орналасады» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Фотосинтез үдерісін түсіну",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 33,
+      "verifiedAnswerTexts": [
+        "Хлорофилл тилакоид мембраналарында орналасады",
+        "Хлоропласт"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0034",
+    "subject": "biology",
+    "topic": "genetics",
+    "subtopic": "dna",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "ДНҚ молекуласының мономерін көрсетіңіз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "ДНҚ тұқымқуалаушылық ақпаратты сақтайды"
+      },
+      {
+        "id": "B",
+        "text": "Май қышқылы"
+      },
+      {
+        "id": "C",
+        "text": "Аминқышқылы"
+      },
+      {
+        "id": "D",
+        "text": "Нуклеотид"
+      },
+      {
+        "id": "E",
+        "text": "Моносахарид"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "explanation": "ДНҚ тізбегі фосфат, дезоксирибоза және азотты негізден тұратын нуклеотидтерден құралады. Сондықтан «Нуклеотид» жауабы мен «ДНҚ тұқымқуалаушылық ақпаратты сақтайды» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Нуклеин қышқылының құрылысын сипаттау",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 34,
+      "verifiedAnswerTexts": [
+        "ДНҚ тұқымқуалаушылық ақпаратты сақтайды",
+        "Нуклеотид"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0035",
+    "subject": "biology",
+    "topic": "evolution",
+    "subtopic": "natural_selection",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Табиғи сұрыпталу теориясымен байланысты ғалымды таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Луи Пастер"
+      },
+      {
+        "id": "B",
+        "text": "Роберт Гук"
+      },
+      {
+        "id": "C",
+        "text": "Чарльз Дарвин"
+      },
+      {
+        "id": "D",
+        "text": "Табиғи сұрыпталу тұқым қуалайтын өзгергіштікке әсер етеді"
+      },
+      {
+        "id": "E",
+        "text": "Грегор Мендель"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "explanation": "Чарльз Дарвин табиғи сұрыпталуды эволюцияның негізгі механизмдерінің бірі ретінде негіздеді. Сондықтан «Чарльз Дарвин» жауабы мен «Табиғи сұрыпталу тұқым қуалайтын өзгергіштікке әсер етеді» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Эволюциялық теорияның негізін білу",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 35,
+      "verifiedAnswerTexts": [
+        "Чарльз Дарвин",
+        "Табиғи сұрыпталу тұқым қуалайтын өзгергіштікке әсер етеді"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0036",
+    "subject": "biology",
+    "topic": "human_biology",
+    "subtopic": "matching_kidney",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Бүйректің құрылымдық және қызметтік бірлігін атаңыз. 2) Жасушада АТФ-тың негізгі бөлігі түзілетін органоидты таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Нейрон"
+      },
+      {
+        "id": "B",
+        "text": "1 — Альвеола"
+      },
+      {
+        "id": "C",
+        "text": "1 — Нефрон"
+      },
+      {
+        "id": "D",
+        "text": "2 — Митохондрия"
+      },
+      {
+        "id": "E",
+        "text": "2 — Рибосома"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "matches": {
+      "1": "Бүйректің құрылымдық және қызметтік бірлігін атаңыз.",
+      "2": "Жасушада АТФ-тың негізгі бөлігі түзілетін органоидты таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Нефрон. Екінші тапсырманың дұрыс жауабы — Митохондрия.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Зәр шығару жүйесінің құрылысын білу; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 36,
+      "verifiedAnswerTexts": [
+        "1 — Нефрон",
+        "2 — Митохондрия"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0037",
+    "subject": "biology",
+    "topic": "cell_biology",
+    "subtopic": "matching_mitochondria",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Жасушада АТФ-тың негізгі бөлігі түзілетін органоидты таңдаңыз. 2) Нәруыз синтезі жүретін жасушалық құрылымды көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Лизосома"
+      },
+      {
+        "id": "B",
+        "text": "1 — Митохондрия"
+      },
+      {
+        "id": "C",
+        "text": "1 — Рибосома"
+      },
+      {
+        "id": "D",
+        "text": "2 — Рибосома"
+      },
+      {
+        "id": "E",
+        "text": "2 — Ядрошық"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "matches": {
+      "1": "Жасушада АТФ-тың негізгі бөлігі түзілетін органоидты таңдаңыз.",
+      "2": "Нәруыз синтезі жүретін жасушалық құрылымды көрсетіңіз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Митохондрия. Екінші тапсырманың дұрыс жауабы — Рибосома.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Органоид қызметін анықтау; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 37,
+      "verifiedAnswerTexts": [
+        "1 — Митохондрия",
+        "2 — Рибосома"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0038",
+    "subject": "biology",
+    "topic": "cell_biology",
+    "subtopic": "matching_ribosome",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Нәруыз синтезі жүретін жасушалық құрылымды көрсетіңіз. 2) Фотосинтез жүретін органоидты таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Рибосома"
+      },
+      {
+        "id": "B",
+        "text": "1 — Лизосома"
+      },
+      {
+        "id": "C",
+        "text": "2 — Митохондрия"
+      },
+      {
+        "id": "D",
+        "text": "1 — Ядрошық"
+      },
+      {
+        "id": "E",
+        "text": "2 — Хлоропласт"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "matches": {
+      "1": "Нәруыз синтезі жүретін жасушалық құрылымды көрсетіңіз.",
+      "2": "Фотосинтез жүретін органоидты таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Рибосома. Екінші тапсырманың дұрыс жауабы — Хлоропласт.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Нәруыз биосинтезінің орнын білу; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 38,
+      "verifiedAnswerTexts": [
+        "1 — Рибосома",
+        "2 — Хлоропласт"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0039",
+    "subject": "biology",
+    "topic": "plant_biology",
+    "subtopic": "matching_photosynthesis",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Фотосинтез жүретін органоидты таңдаңыз. 2) ДНҚ молекуласының мономерін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Нуклеотид"
+      },
+      {
+        "id": "B",
+        "text": "1 — Хлоропласт"
+      },
+      {
+        "id": "C",
+        "text": "1 — Рибосома"
+      },
+      {
+        "id": "D",
+        "text": "1 — Митохондрия"
+      },
+      {
+        "id": "E",
+        "text": "2 — Аминқышқылы"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "matches": {
+      "1": "Фотосинтез жүретін органоидты таңдаңыз.",
+      "2": "ДНҚ молекуласының мономерін көрсетіңіз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Хлоропласт. Екінші тапсырманың дұрыс жауабы — Нуклеотид.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Фотосинтез үдерісін түсіну; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 39,
+      "verifiedAnswerTexts": [
+        "2 — Нуклеотид",
+        "1 — Хлоропласт"
+      ]
+    }
+  },
+  {
+    "id": "biology_kk_0040",
+    "subject": "biology",
+    "topic": "genetics",
+    "subtopic": "matching_dna",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) ДНҚ молекуласының мономерін көрсетіңіз. 2) Табиғи сұрыпталу теориясымен байланысты ғалымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Нуклеотид"
+      },
+      {
+        "id": "B",
+        "text": "2 — Грегор Мендель"
+      },
+      {
+        "id": "C",
+        "text": "1 — Аминқышқылы"
+      },
+      {
+        "id": "D",
+        "text": "1 — Моносахарид"
+      },
+      {
+        "id": "E",
+        "text": "2 — Чарльз Дарвин"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "matches": {
+      "1": "ДНҚ молекуласының мономерін көрсетіңіз.",
+      "2": "Табиғи сұрыпталу теориясымен байланысты ғалымды таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Нуклеотид. Екінші тапсырманың дұрыс жауабы — Чарльз Дарвин.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Нуклеин қышқылының құрылысын сипаттау; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 40,
+      "verifiedAnswerTexts": [
+        "1 — Нуклеотид",
+        "2 — Чарльз Дарвин"
+      ]
+    }
+  }
+]

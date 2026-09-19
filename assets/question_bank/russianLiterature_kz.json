@@ -1,0 +1,2047 @@
+[
+  {
+    "id": "russianLiterature_kk_0001",
+    "subject": "russianLiterature",
+    "topic": "epic_prose",
+    "subtopic": "tolstoy",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Кто написал роман «Война и мир»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Лев Толстой"
+      },
+      {
+        "id": "B",
+        "text": "Фёдор Достоевский"
+      },
+      {
+        "id": "C",
+        "text": "Николай Гоголь"
+      },
+      {
+        "id": "D",
+        "text": "Иван Тургенев"
+      },
+      {
+        "id": "E",
+        "text": "Антон Чехов"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Роман-эпопею «Война и мир» написал Лев Николаевич Толстой.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Соотносить автора и произведение",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 1,
+      "verifiedAnswerTexts": [
+        "Лев Толстой"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0002",
+    "subject": "russianLiterature",
+    "topic": "poetry_and_novel",
+    "subtopic": "pushkin",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Кто является автором романа в стихах «Евгений Онегин»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Николай Некрасов"
+      },
+      {
+        "id": "B",
+        "text": "Александр Пушкин"
+      },
+      {
+        "id": "C",
+        "text": "Сергей Есенин"
+      },
+      {
+        "id": "D",
+        "text": "Михаил Лермонтов"
+      },
+      {
+        "id": "E",
+        "text": "Александр Блок"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "«Евгений Онегин» — роман в стихах Александра Сергеевича Пушкина.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять автора и жанр произведения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 2,
+      "verifiedAnswerTexts": [
+        "Александр Пушкин"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0003",
+    "subject": "russianLiterature",
+    "topic": "psychological_novel",
+    "subtopic": "lermontov",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Кто написал роман «Герой нашего времени»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Михаил Лермонтов"
+      },
+      {
+        "id": "B",
+        "text": "Лев Толстой"
+      },
+      {
+        "id": "C",
+        "text": "Александр Пушкин"
+      },
+      {
+        "id": "D",
+        "text": "Иван Гончаров"
+      },
+      {
+        "id": "E",
+        "text": "Максим Горький"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Роман «Герой нашего времени» написал Михаил Юрьевич Лермонтов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Знать ключевые произведения русской литературы",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 3,
+      "verifiedAnswerTexts": [
+        "Михаил Лермонтов"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0004",
+    "subject": "russianLiterature",
+    "topic": "psychological_novel",
+    "subtopic": "dostoevsky",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Назовите автора романа «Преступление и наказание».",
+    "options": [
+      {
+        "id": "A",
+        "text": "Лев Толстой"
+      },
+      {
+        "id": "B",
+        "text": "Иван Бунин"
+      },
+      {
+        "id": "C",
+        "text": "Фёдор Достоевский"
+      },
+      {
+        "id": "D",
+        "text": "Николай Гоголь"
+      },
+      {
+        "id": "E",
+        "text": "Антон Чехов"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "«Преступление и наказание» — социально-психологический роман Фёдора Михайловича Достоевского.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Соотносить произведение с автором и героем",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 4,
+      "verifiedAnswerTexts": [
+        "Фёдор Достоевский"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0005",
+    "subject": "russianLiterature",
+    "topic": "drama",
+    "subtopic": "chekhov",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Кто написал пьесу «Вишнёвый сад»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Антон Чехов"
+      },
+      {
+        "id": "B",
+        "text": "Максим Горький"
+      },
+      {
+        "id": "C",
+        "text": "Иван Тургенев"
+      },
+      {
+        "id": "D",
+        "text": "Александр Островский"
+      },
+      {
+        "id": "E",
+        "text": "Михаил Булгаков"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Пьесу «Вишнёвый сад» написал Антон Павлович Чехов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Распознавать драматические произведения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 5,
+      "verifiedAnswerTexts": [
+        "Антон Чехов"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0006",
+    "subject": "russianLiterature",
+    "topic": "twentieth_century",
+    "subtopic": "bulgakov",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Кто является автором романа «Мастер и Маргарита»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Борис Пастернак"
+      },
+      {
+        "id": "B",
+        "text": "Александр Куприн"
+      },
+      {
+        "id": "C",
+        "text": "Михаил Булгаков"
+      },
+      {
+        "id": "D",
+        "text": "Владимир Маяковский"
+      },
+      {
+        "id": "E",
+        "text": "Михаил Шолохов"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Роман «Мастер и Маргарита» написал Михаил Афанасьевич Булгаков.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Знать литературу XX века",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 6,
+      "verifiedAnswerTexts": [
+        "Михаил Булгаков"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0007",
+    "subject": "russianLiterature",
+    "topic": "epic_prose",
+    "subtopic": "tolstoy",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Роман-эпопею «Война и мир» написал Лев Николаевич Толстой.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Антон Чехов"
+      },
+      {
+        "id": "B",
+        "text": "Фёдор Достоевский"
+      },
+      {
+        "id": "C",
+        "text": "Лев Толстой"
+      },
+      {
+        "id": "D",
+        "text": "Николай Гоголь"
+      },
+      {
+        "id": "E",
+        "text": "Иван Тургенев"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Роман-эпопею «Война и мир» написал Лев Николаевич Толстой.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Соотносить автора и произведение",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 7,
+      "verifiedAnswerTexts": [
+        "Лев Толстой"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0008",
+    "subject": "russianLiterature",
+    "topic": "poetry_and_novel",
+    "subtopic": "pushkin",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: «Евгений Онегин» — роман в стихах Александра Сергеевича Пушкина.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Николай Некрасов"
+      },
+      {
+        "id": "B",
+        "text": "Александр Пушкин"
+      },
+      {
+        "id": "C",
+        "text": "Александр Блок"
+      },
+      {
+        "id": "D",
+        "text": "Сергей Есенин"
+      },
+      {
+        "id": "E",
+        "text": "Михаил Лермонтов"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "«Евгений Онегин» — роман в стихах Александра Сергеевича Пушкина.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять автора и жанр произведения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 8,
+      "verifiedAnswerTexts": [
+        "Александр Пушкин"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0009",
+    "subject": "russianLiterature",
+    "topic": "psychological_novel",
+    "subtopic": "lermontov",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Роман «Герой нашего времени» написал Михаил Юрьевич Лермонтов.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Лев Толстой"
+      },
+      {
+        "id": "B",
+        "text": "Иван Гончаров"
+      },
+      {
+        "id": "C",
+        "text": "Максим Горький"
+      },
+      {
+        "id": "D",
+        "text": "Михаил Лермонтов"
+      },
+      {
+        "id": "E",
+        "text": "Александр Пушкин"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Роман «Герой нашего времени» написал Михаил Юрьевич Лермонтов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Знать ключевые произведения русской литературы",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 9,
+      "verifiedAnswerTexts": [
+        "Михаил Лермонтов"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0010",
+    "subject": "russianLiterature",
+    "topic": "psychological_novel",
+    "subtopic": "dostoevsky",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: «Преступление и наказание» — социально-психологический роман Фёдора Михайловича Достоевского.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Антон Чехов"
+      },
+      {
+        "id": "B",
+        "text": "Николай Гоголь"
+      },
+      {
+        "id": "C",
+        "text": "Фёдор Достоевский"
+      },
+      {
+        "id": "D",
+        "text": "Лев Толстой"
+      },
+      {
+        "id": "E",
+        "text": "Иван Бунин"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "«Преступление и наказание» — социально-психологический роман Фёдора Михайловича Достоевского.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Соотносить произведение с автором и героем",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 10,
+      "verifiedAnswerTexts": [
+        "Фёдор Достоевский"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0011",
+    "subject": "russianLiterature",
+    "topic": "drama",
+    "subtopic": "chekhov",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Пьесу «Вишнёвый сад» написал Антон Павлович Чехов.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Максим Горький"
+      },
+      {
+        "id": "B",
+        "text": "Михаил Булгаков"
+      },
+      {
+        "id": "C",
+        "text": "Иван Тургенев"
+      },
+      {
+        "id": "D",
+        "text": "Антон Чехов"
+      },
+      {
+        "id": "E",
+        "text": "Александр Островский"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Пьесу «Вишнёвый сад» написал Антон Павлович Чехов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Распознавать драматические произведения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 11,
+      "verifiedAnswerTexts": [
+        "Антон Чехов"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0012",
+    "subject": "russianLiterature",
+    "topic": "twentieth_century",
+    "subtopic": "bulgakov",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Роман «Мастер и Маргарита» написал Михаил Афанасьевич Булгаков.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Владимир Маяковский"
+      },
+      {
+        "id": "B",
+        "text": "Александр Куприн"
+      },
+      {
+        "id": "C",
+        "text": "Михаил Булгаков"
+      },
+      {
+        "id": "D",
+        "text": "Михаил Шолохов"
+      },
+      {
+        "id": "E",
+        "text": "Борис Пастернак"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Роман «Мастер и Маргарита» написал Михаил Афанасьевич Булгаков.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Знать литературу XX века",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 12,
+      "verifiedAnswerTexts": [
+        "Михаил Булгаков"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0013",
+    "subject": "russianLiterature",
+    "topic": "epic_prose",
+    "subtopic": "tolstoy",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "epic_prose бөлімі бойынша дұрыс жауапты табыңыз. Кто написал роман «Война и мир»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Фёдор Достоевский"
+      },
+      {
+        "id": "B",
+        "text": "Антон Чехов"
+      },
+      {
+        "id": "C",
+        "text": "Николай Гоголь"
+      },
+      {
+        "id": "D",
+        "text": "Лев Толстой"
+      },
+      {
+        "id": "E",
+        "text": "Иван Тургенев"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Роман-эпопею «Война и мир» написал Лев Николаевич Толстой.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Соотносить автора и произведение",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 13,
+      "verifiedAnswerTexts": [
+        "Лев Толстой"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0014",
+    "subject": "russianLiterature",
+    "topic": "poetry_and_novel",
+    "subtopic": "pushkin",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "poetry_and_novel бөлімі бойынша дұрыс жауапты табыңыз. Кто является автором романа в стихах «Евгений Онегин»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сергей Есенин"
+      },
+      {
+        "id": "B",
+        "text": "Александр Блок"
+      },
+      {
+        "id": "C",
+        "text": "Александр Пушкин"
+      },
+      {
+        "id": "D",
+        "text": "Михаил Лермонтов"
+      },
+      {
+        "id": "E",
+        "text": "Николай Некрасов"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "«Евгений Онегин» — роман в стихах Александра Сергеевича Пушкина.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять автора и жанр произведения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 14,
+      "verifiedAnswerTexts": [
+        "Александр Пушкин"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0015",
+    "subject": "russianLiterature",
+    "topic": "psychological_novel",
+    "subtopic": "lermontov",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "psychological_novel бөлімі бойынша дұрыс жауапты табыңыз. Кто написал роман «Герой нашего времени»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Максим Горький"
+      },
+      {
+        "id": "B",
+        "text": "Михаил Лермонтов"
+      },
+      {
+        "id": "C",
+        "text": "Иван Гончаров"
+      },
+      {
+        "id": "D",
+        "text": "Александр Пушкин"
+      },
+      {
+        "id": "E",
+        "text": "Лев Толстой"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Роман «Герой нашего времени» написал Михаил Юрьевич Лермонтов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Знать ключевые произведения русской литературы",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 15,
+      "verifiedAnswerTexts": [
+        "Михаил Лермонтов"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0016",
+    "subject": "russianLiterature",
+    "topic": "psychological_novel",
+    "subtopic": "dostoevsky",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "psychological_novel бөлімі бойынша дұрыс жауапты табыңыз. Назовите автора романа «Преступление и наказание».",
+    "options": [
+      {
+        "id": "A",
+        "text": "Иван Бунин"
+      },
+      {
+        "id": "B",
+        "text": "Лев Толстой"
+      },
+      {
+        "id": "C",
+        "text": "Антон Чехов"
+      },
+      {
+        "id": "D",
+        "text": "Фёдор Достоевский"
+      },
+      {
+        "id": "E",
+        "text": "Николай Гоголь"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "«Преступление и наказание» — социально-психологический роман Фёдора Михайловича Достоевского.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Соотносить произведение с автором и героем",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 16,
+      "verifiedAnswerTexts": [
+        "Фёдор Достоевский"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0017",
+    "subject": "russianLiterature",
+    "topic": "drama",
+    "subtopic": "chekhov",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "drama бөлімі бойынша дұрыс жауапты табыңыз. Кто написал пьесу «Вишнёвый сад»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Иван Тургенев"
+      },
+      {
+        "id": "B",
+        "text": "Максим Горький"
+      },
+      {
+        "id": "C",
+        "text": "Михаил Булгаков"
+      },
+      {
+        "id": "D",
+        "text": "Александр Островский"
+      },
+      {
+        "id": "E",
+        "text": "Антон Чехов"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Пьесу «Вишнёвый сад» написал Антон Павлович Чехов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Распознавать драматические произведения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 17,
+      "verifiedAnswerTexts": [
+        "Антон Чехов"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0018",
+    "subject": "russianLiterature",
+    "topic": "twentieth_century",
+    "subtopic": "bulgakov",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "twentieth_century бөлімі бойынша дұрыс жауапты табыңыз. Кто является автором романа «Мастер и Маргарита»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Александр Куприн"
+      },
+      {
+        "id": "B",
+        "text": "Владимир Маяковский"
+      },
+      {
+        "id": "C",
+        "text": "Михаил Шолохов"
+      },
+      {
+        "id": "D",
+        "text": "Борис Пастернак"
+      },
+      {
+        "id": "E",
+        "text": "Михаил Булгаков"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Роман «Мастер и Маргарита» написал Михаил Афанасьевич Булгаков.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Знать литературу XX века",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 18,
+      "verifiedAnswerTexts": [
+        "Михаил Булгаков"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0019",
+    "subject": "russianLiterature",
+    "topic": "epic_prose",
+    "subtopic": "tolstoy",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Кто написал роман «Война и мир»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Фёдор Достоевский"
+      },
+      {
+        "id": "B",
+        "text": "Лев Толстой"
+      },
+      {
+        "id": "C",
+        "text": "Антон Чехов"
+      },
+      {
+        "id": "D",
+        "text": "Николай Гоголь"
+      },
+      {
+        "id": "E",
+        "text": "Иван Тургенев"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Роман-эпопею «Война и мир» написал Лев Николаевич Толстой.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Соотносить автора и произведение",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 19,
+      "verifiedAnswerTexts": [
+        "Лев Толстой"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0020",
+    "subject": "russianLiterature",
+    "topic": "poetry_and_novel",
+    "subtopic": "pushkin",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Кто является автором романа в стихах «Евгений Онегин»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Александр Блок"
+      },
+      {
+        "id": "B",
+        "text": "Александр Пушкин"
+      },
+      {
+        "id": "C",
+        "text": "Сергей Есенин"
+      },
+      {
+        "id": "D",
+        "text": "Николай Некрасов"
+      },
+      {
+        "id": "E",
+        "text": "Михаил Лермонтов"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "«Евгений Онегин» — роман в стихах Александра Сергеевича Пушкина.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять автора и жанр произведения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 20,
+      "verifiedAnswerTexts": [
+        "Александр Пушкин"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0021",
+    "subject": "russianLiterature",
+    "topic": "psychological_novel",
+    "subtopic": "lermontov",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Кто написал роман «Герой нашего времени»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Максим Горький"
+      },
+      {
+        "id": "B",
+        "text": "Иван Гончаров"
+      },
+      {
+        "id": "C",
+        "text": "Лев Толстой"
+      },
+      {
+        "id": "D",
+        "text": "Михаил Лермонтов"
+      },
+      {
+        "id": "E",
+        "text": "Александр Пушкин"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Роман «Герой нашего времени» написал Михаил Юрьевич Лермонтов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Знать ключевые произведения русской литературы",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 21,
+      "verifiedAnswerTexts": [
+        "Михаил Лермонтов"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0022",
+    "subject": "russianLiterature",
+    "topic": "psychological_novel",
+    "subtopic": "dostoevsky",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Назовите автора романа «Преступление и наказание».",
+    "options": [
+      {
+        "id": "A",
+        "text": "Николай Гоголь"
+      },
+      {
+        "id": "B",
+        "text": "Лев Толстой"
+      },
+      {
+        "id": "C",
+        "text": "Иван Бунин"
+      },
+      {
+        "id": "D",
+        "text": "Антон Чехов"
+      },
+      {
+        "id": "E",
+        "text": "Фёдор Достоевский"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "«Преступление и наказание» — социально-психологический роман Фёдора Михайловича Достоевского.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Соотносить произведение с автором и героем",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 22,
+      "verifiedAnswerTexts": [
+        "Фёдор Достоевский"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0023",
+    "subject": "russianLiterature",
+    "topic": "drama",
+    "subtopic": "chekhov",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Кто написал пьесу «Вишнёвый сад»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Иван Тургенев"
+      },
+      {
+        "id": "B",
+        "text": "Максим Горький"
+      },
+      {
+        "id": "C",
+        "text": "Антон Чехов"
+      },
+      {
+        "id": "D",
+        "text": "Михаил Булгаков"
+      },
+      {
+        "id": "E",
+        "text": "Александр Островский"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Пьесу «Вишнёвый сад» написал Антон Павлович Чехов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Распознавать драматические произведения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 23,
+      "verifiedAnswerTexts": [
+        "Антон Чехов"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0024",
+    "subject": "russianLiterature",
+    "topic": "twentieth_century",
+    "subtopic": "bulgakov",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Кто является автором романа «Мастер и Маргарита»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Михаил Булгаков"
+      },
+      {
+        "id": "B",
+        "text": "Михаил Шолохов"
+      },
+      {
+        "id": "C",
+        "text": "Александр Куприн"
+      },
+      {
+        "id": "D",
+        "text": "Борис Пастернак"
+      },
+      {
+        "id": "E",
+        "text": "Владимир Маяковский"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Роман «Мастер и Маргарита» написал Михаил Афанасьевич Булгаков.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Знать литературу XX века",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 24,
+      "verifiedAnswerTexts": [
+        "Михаил Булгаков"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0025",
+    "subject": "russianLiterature",
+    "topic": "epic_prose",
+    "subtopic": "tolstoy",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Кто написал роман «Война и мир»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Антон Чехов"
+      },
+      {
+        "id": "B",
+        "text": "Фёдор Достоевский"
+      },
+      {
+        "id": "C",
+        "text": "Николай Гоголь"
+      },
+      {
+        "id": "D",
+        "text": "Лев Толстой"
+      },
+      {
+        "id": "E",
+        "text": "Иван Тургенев"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Роман-эпопею «Война и мир» написал Лев Николаевич Толстой.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Соотносить автора и произведение",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 25,
+      "verifiedAnswerTexts": [
+        "Лев Толстой"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0026",
+    "subject": "russianLiterature",
+    "topic": "poetry_and_novel",
+    "subtopic": "pushkin",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Кто является автором романа в стихах «Евгений Онегин»?",
+    "context": "«Евгений Онегин» — роман в стихах Александра Сергеевича Пушкина. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Михаил Лермонтов"
+      },
+      {
+        "id": "B",
+        "text": "Сергей Есенин"
+      },
+      {
+        "id": "C",
+        "text": "Александр Блок"
+      },
+      {
+        "id": "D",
+        "text": "Николай Некрасов"
+      },
+      {
+        "id": "E",
+        "text": "Александр Пушкин"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "«Евгений Онегин» — роман в стихах Александра Сергеевича Пушкина.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять автора и жанр произведения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 26,
+      "verifiedAnswerTexts": [
+        "Александр Пушкин"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0027",
+    "subject": "russianLiterature",
+    "topic": "psychological_novel",
+    "subtopic": "lermontov",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Кто написал роман «Герой нашего времени»?",
+    "context": "Роман «Герой нашего времени» написал Михаил Юрьевич Лермонтов. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Михаил Лермонтов"
+      },
+      {
+        "id": "B",
+        "text": "Максим Горький"
+      },
+      {
+        "id": "C",
+        "text": "Лев Толстой"
+      },
+      {
+        "id": "D",
+        "text": "Иван Гончаров"
+      },
+      {
+        "id": "E",
+        "text": "Александр Пушкин"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Роман «Герой нашего времени» написал Михаил Юрьевич Лермонтов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Знать ключевые произведения русской литературы",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 27,
+      "verifiedAnswerTexts": [
+        "Михаил Лермонтов"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0028",
+    "subject": "russianLiterature",
+    "topic": "psychological_novel",
+    "subtopic": "dostoevsky",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Назовите автора романа «Преступление и наказание».",
+    "context": "«Преступление и наказание» — социально-психологический роман Фёдора Михайловича Достоевского. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Николай Гоголь"
+      },
+      {
+        "id": "B",
+        "text": "Фёдор Достоевский"
+      },
+      {
+        "id": "C",
+        "text": "Антон Чехов"
+      },
+      {
+        "id": "D",
+        "text": "Иван Бунин"
+      },
+      {
+        "id": "E",
+        "text": "Лев Толстой"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "«Преступление и наказание» — социально-психологический роман Фёдора Михайловича Достоевского.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Соотносить произведение с автором и героем",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 28,
+      "verifiedAnswerTexts": [
+        "Фёдор Достоевский"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0029",
+    "subject": "russianLiterature",
+    "topic": "drama",
+    "subtopic": "chekhov",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Кто написал пьесу «Вишнёвый сад»?",
+    "context": "Пьесу «Вишнёвый сад» написал Антон Павлович Чехов. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Михаил Булгаков"
+      },
+      {
+        "id": "B",
+        "text": "Иван Тургенев"
+      },
+      {
+        "id": "C",
+        "text": "Максим Горький"
+      },
+      {
+        "id": "D",
+        "text": "Александр Островский"
+      },
+      {
+        "id": "E",
+        "text": "Антон Чехов"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Пьесу «Вишнёвый сад» написал Антон Павлович Чехов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Распознавать драматические произведения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 29,
+      "verifiedAnswerTexts": [
+        "Антон Чехов"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0030",
+    "subject": "russianLiterature",
+    "topic": "twentieth_century",
+    "subtopic": "bulgakov",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Кто является автором романа «Мастер и Маргарита»?",
+    "context": "Роман «Мастер и Маргарита» написал Михаил Афанасьевич Булгаков. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Борис Пастернак"
+      },
+      {
+        "id": "B",
+        "text": "Владимир Маяковский"
+      },
+      {
+        "id": "C",
+        "text": "Михаил Шолохов"
+      },
+      {
+        "id": "D",
+        "text": "Александр Куприн"
+      },
+      {
+        "id": "E",
+        "text": "Михаил Булгаков"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Роман «Мастер и Маргарита» написал Михаил Афанасьевич Булгаков.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Знать литературу XX века",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 30,
+      "verifiedAnswerTexts": [
+        "Михаил Булгаков"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0031",
+    "subject": "russianLiterature",
+    "topic": "epic_prose",
+    "subtopic": "tolstoy",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Кто написал роман «Война и мир»? Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Лев Толстой"
+      },
+      {
+        "id": "B",
+        "text": "Фёдор Достоевский"
+      },
+      {
+        "id": "C",
+        "text": "В произведении показано русское общество эпохи наполеоновских войн."
+      },
+      {
+        "id": "D",
+        "text": "Антон Чехов"
+      },
+      {
+        "id": "E",
+        "text": "Иван Тургенев"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Роман-эпопею «Война и мир» написал Лев Николаевич Толстой. Сондықтан «Лев Толстой» жауабы мен «В произведении показано русское общество эпохи наполеоновских войн.» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Соотносить автора и произведение",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 31,
+      "verifiedAnswerTexts": [
+        "Лев Толстой",
+        "В произведении показано русское общество эпохи наполеоновских войн."
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0032",
+    "subject": "russianLiterature",
+    "topic": "poetry_and_novel",
+    "subtopic": "pushkin",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Кто является автором романа в стихах «Евгений Онегин»? Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Главный герой произведения — Евгений Онегин."
+      },
+      {
+        "id": "B",
+        "text": "Николай Некрасов"
+      },
+      {
+        "id": "C",
+        "text": "Александр Пушкин"
+      },
+      {
+        "id": "D",
+        "text": "Александр Блок"
+      },
+      {
+        "id": "E",
+        "text": "Михаил Лермонтов"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "«Евгений Онегин» — роман в стихах Александра Сергеевича Пушкина. Сондықтан «Александр Пушкин» жауабы мен «Главный герой произведения — Евгений Онегин.» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять автора и жанр произведения",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 32,
+      "verifiedAnswerTexts": [
+        "Главный герой произведения — Евгений Онегин.",
+        "Александр Пушкин"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0033",
+    "subject": "russianLiterature",
+    "topic": "psychological_novel",
+    "subtopic": "lermontov",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Кто написал роман «Герой нашего времени»? Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Михаил Лермонтов"
+      },
+      {
+        "id": "B",
+        "text": "Печорин — центральный персонаж романа."
+      },
+      {
+        "id": "C",
+        "text": "Александр Пушкин"
+      },
+      {
+        "id": "D",
+        "text": "Иван Гончаров"
+      },
+      {
+        "id": "E",
+        "text": "Лев Толстой"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Роман «Герой нашего времени» написал Михаил Юрьевич Лермонтов. Сондықтан «Михаил Лермонтов» жауабы мен «Печорин — центральный персонаж романа.» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Знать ключевые произведения русской литературы",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 33,
+      "verifiedAnswerTexts": [
+        "Михаил Лермонтов",
+        "Печорин — центральный персонаж романа."
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0034",
+    "subject": "russianLiterature",
+    "topic": "psychological_novel",
+    "subtopic": "dostoevsky",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Назовите автора романа «Преступление и наказание». Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Лев Толстой"
+      },
+      {
+        "id": "B",
+        "text": "Фёдор Достоевский"
+      },
+      {
+        "id": "C",
+        "text": "Родион Раскольников — главный герой романа."
+      },
+      {
+        "id": "D",
+        "text": "Антон Чехов"
+      },
+      {
+        "id": "E",
+        "text": "Николай Гоголь"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "«Преступление и наказание» — социально-психологический роман Фёдора Михайловича Достоевского. Сондықтан «Фёдор Достоевский» жауабы мен «Родион Раскольников — главный герой романа.» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Соотносить произведение с автором и героем",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 34,
+      "verifiedAnswerTexts": [
+        "Фёдор Достоевский",
+        "Родион Раскольников — главный герой романа."
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0035",
+    "subject": "russianLiterature",
+    "topic": "drama",
+    "subtopic": "chekhov",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Кто написал пьесу «Вишнёвый сад»? Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Михаил Булгаков"
+      },
+      {
+        "id": "B",
+        "text": "Антон Чехов"
+      },
+      {
+        "id": "C",
+        "text": "Александр Островский"
+      },
+      {
+        "id": "D",
+        "text": "Произведение относится к драматургии."
+      },
+      {
+        "id": "E",
+        "text": "Максим Горький"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "Пьесу «Вишнёвый сад» написал Антон Павлович Чехов. Сондықтан «Антон Чехов» жауабы мен «Произведение относится к драматургии.» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Распознавать драматические произведения",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 35,
+      "verifiedAnswerTexts": [
+        "Антон Чехов",
+        "Произведение относится к драматургии."
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0036",
+    "subject": "russianLiterature",
+    "topic": "twentieth_century",
+    "subtopic": "matching_bulgakov",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Кто является автором романа «Мастер и Маргарита»? 2) Кто написал роман «Война и мир»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Михаил Булгаков"
+      },
+      {
+        "id": "B",
+        "text": "2 — Лев Толстой"
+      },
+      {
+        "id": "C",
+        "text": "1 — Михаил Шолохов"
+      },
+      {
+        "id": "D",
+        "text": "2 — Фёдор Достоевский"
+      },
+      {
+        "id": "E",
+        "text": "1 — Борис Пастернак"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "matches": {
+      "1": "Кто является автором романа «Мастер и Маргарита»?",
+      "2": "Кто написал роман «Война и мир»?"
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Михаил Булгаков. Екінші тапсырманың дұрыс жауабы — Лев Толстой.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Знать литературу XX века; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 36,
+      "verifiedAnswerTexts": [
+        "1 — Михаил Булгаков",
+        "2 — Лев Толстой"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0037",
+    "subject": "russianLiterature",
+    "topic": "epic_prose",
+    "subtopic": "matching_tolstoy",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Кто написал роман «Война и мир»? 2) Кто является автором романа в стихах «Евгений Онегин»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Антон Чехов"
+      },
+      {
+        "id": "B",
+        "text": "1 — Фёдор Достоевский"
+      },
+      {
+        "id": "C",
+        "text": "1 — Лев Толстой"
+      },
+      {
+        "id": "D",
+        "text": "2 — Михаил Лермонтов"
+      },
+      {
+        "id": "E",
+        "text": "2 — Александр Пушкин"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "matches": {
+      "1": "Кто написал роман «Война и мир»?",
+      "2": "Кто является автором романа в стихах «Евгений Онегин»?"
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Лев Толстой. Екінші тапсырманың дұрыс жауабы — Александр Пушкин.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Соотносить автора и произведение; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 37,
+      "verifiedAnswerTexts": [
+        "1 — Лев Толстой",
+        "2 — Александр Пушкин"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0038",
+    "subject": "russianLiterature",
+    "topic": "poetry_and_novel",
+    "subtopic": "matching_pushkin",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Кто является автором романа в стихах «Евгений Онегин»? 2) Кто написал роман «Герой нашего времени»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Михаил Лермонтов"
+      },
+      {
+        "id": "B",
+        "text": "1 — Александр Пушкин"
+      },
+      {
+        "id": "C",
+        "text": "2 — Лев Толстой"
+      },
+      {
+        "id": "D",
+        "text": "1 — Михаил Лермонтов"
+      },
+      {
+        "id": "E",
+        "text": "1 — Николай Некрасов"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "matches": {
+      "1": "Кто является автором романа в стихах «Евгений Онегин»?",
+      "2": "Кто написал роман «Герой нашего времени»?"
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Александр Пушкин. Екінші тапсырманың дұрыс жауабы — Михаил Лермонтов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять автора и жанр произведения; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 38,
+      "verifiedAnswerTexts": [
+        "2 — Михаил Лермонтов",
+        "1 — Александр Пушкин"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0039",
+    "subject": "russianLiterature",
+    "topic": "psychological_novel",
+    "subtopic": "matching_lermontov",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Кто написал роман «Герой нашего времени»? 2) Назовите автора романа «Преступление и наказание».",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Лев Толстой"
+      },
+      {
+        "id": "B",
+        "text": "2 — Фёдор Достоевский"
+      },
+      {
+        "id": "C",
+        "text": "1 — Александр Пушкин"
+      },
+      {
+        "id": "D",
+        "text": "1 — Михаил Лермонтов"
+      },
+      {
+        "id": "E",
+        "text": "2 — Антон Чехов"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "matches": {
+      "1": "Кто написал роман «Герой нашего времени»?",
+      "2": "Назовите автора романа «Преступление и наказание»."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Михаил Лермонтов. Екінші тапсырманың дұрыс жауабы — Фёдор Достоевский.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Знать ключевые произведения русской литературы; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 39,
+      "verifiedAnswerTexts": [
+        "2 — Фёдор Достоевский",
+        "1 — Михаил Лермонтов"
+      ]
+    }
+  },
+  {
+    "id": "russianLiterature_kk_0040",
+    "subject": "russianLiterature",
+    "topic": "psychological_novel",
+    "subtopic": "matching_dostoevsky",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Назовите автора романа «Преступление и наказание». 2) Кто написал пьесу «Вишнёвый сад»?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Фёдор Достоевский"
+      },
+      {
+        "id": "B",
+        "text": "2 — Александр Островский"
+      },
+      {
+        "id": "C",
+        "text": "2 — Антон Чехов"
+      },
+      {
+        "id": "D",
+        "text": "1 — Антон Чехов"
+      },
+      {
+        "id": "E",
+        "text": "1 — Лев Толстой"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "matches": {
+      "1": "Назовите автора романа «Преступление и наказание».",
+      "2": "Кто написал пьесу «Вишнёвый сад»?"
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Фёдор Достоевский. Екінші тапсырманың дұрыс жауабы — Антон Чехов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/03_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7.-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Соотносить произведение с автором и героем; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 40,
+      "verifiedAnswerTexts": [
+        "1 — Фёдор Достоевский",
+        "2 — Антон Чехов"
+      ]
+    }
+  }
+]

@@ -1,0 +1,2047 @@
+[
+  {
+    "id": "physics_kk_0001",
+    "subject": "physics",
+    "topic": "mechanics",
+    "subtopic": "units",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Күштің SI жүйесіндегі өлшем бірлігін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Паскаль"
+      },
+      {
+        "id": "B",
+        "text": "Ватт"
+      },
+      {
+        "id": "C",
+        "text": "Кулон"
+      },
+      {
+        "id": "D",
+        "text": "Ньютон"
+      },
+      {
+        "id": "E",
+        "text": "Джоуль"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Күштің SI жүйесіндегі туынды өлшем бірлігі — ньютон (Н).",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Физикалық шаманың өлшем бірлігін анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 1,
+      "verifiedAnswerTexts": [
+        "Ньютон"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0002",
+    "subject": "physics",
+    "topic": "mechanics",
+    "subtopic": "kinematics",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Бірқалыпты қозғалыста жүрілген жолды есептеу формуласын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "s = vt"
+      },
+      {
+        "id": "B",
+        "text": "F = ma"
+      },
+      {
+        "id": "C",
+        "text": "p = mv"
+      },
+      {
+        "id": "D",
+        "text": "ρ = m/V"
+      },
+      {
+        "id": "E",
+        "text": "A = Fs"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Бірқалыпты қозғалыста жол жылдамдық пен уақыттың көбейтіндісіне тең: s = vt.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Қозғалыс теңдеуін қолдану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 2,
+      "verifiedAnswerTexts": [
+        "s = vt"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0003",
+    "subject": "physics",
+    "topic": "electricity",
+    "subtopic": "ohms_law",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Тізбек бөлігі үшін Ом заңын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "I = UR"
+      },
+      {
+        "id": "B",
+        "text": "U = IR²"
+      },
+      {
+        "id": "C",
+        "text": "P = U/R"
+      },
+      {
+        "id": "D",
+        "text": "R = UI"
+      },
+      {
+        "id": "E",
+        "text": "I = U/R"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Ом заңы бойынша ток күші кернеуге тура, кедергіге кері пропорционал: I = U/R.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Ом заңын қолдану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 3,
+      "verifiedAnswerTexts": [
+        "I = U/R"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0004",
+    "subject": "physics",
+    "topic": "molecular_physics",
+    "subtopic": "density",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Заттың тығыздығын есептеу формуласын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "ρ = m/V"
+      },
+      {
+        "id": "B",
+        "text": "V = ρm"
+      },
+      {
+        "id": "C",
+        "text": "ρ = V/m"
+      },
+      {
+        "id": "D",
+        "text": "ρ = mV"
+      },
+      {
+        "id": "E",
+        "text": "m = ρ/V"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Тығыздық дене массасының оның көлеміне қатынасына тең: ρ = m/V.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Тығыздықты масса және көлем арқылы есептеу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 4,
+      "verifiedAnswerTexts": [
+        "ρ = m/V"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0005",
+    "subject": "physics",
+    "topic": "optics",
+    "subtopic": "light_speed",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Вакуумдағы жарық жылдамдығының жуық мәнін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "340 м/с"
+      },
+      {
+        "id": "B",
+        "text": "3·10⁸ м/с"
+      },
+      {
+        "id": "C",
+        "text": "1,5·10⁸ м/с"
+      },
+      {
+        "id": "D",
+        "text": "3·10⁶ м/с"
+      },
+      {
+        "id": "E",
+        "text": "9,8 м/с"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Электромагниттік толқындар вакуумда шамамен 3·10⁸ м/с жылдамдықпен таралады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Жарықтың таралу жылдамдығын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 5,
+      "verifiedAnswerTexts": [
+        "3·10⁸ м/с"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0006",
+    "subject": "physics",
+    "topic": "energy",
+    "subtopic": "kinetic_energy",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Дененің кинетикалық энергиясының формуласын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "E = mv"
+      },
+      {
+        "id": "B",
+        "text": "E = mc"
+      },
+      {
+        "id": "C",
+        "text": "E = mgh"
+      },
+      {
+        "id": "D",
+        "text": "Eₖ = mv²/2"
+      },
+      {
+        "id": "E",
+        "text": "E = kx²"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Ілгерілемелі қозғалыстағы дененің кинетикалық энергиясы Eₖ = mv²/2 формуласымен анықталады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Кинетикалық энергия формуласын қолдану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 6,
+      "verifiedAnswerTexts": [
+        "Eₖ = mv²/2"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0007",
+    "subject": "physics",
+    "topic": "mechanics",
+    "subtopic": "units",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Күштің SI жүйесіндегі туынды өлшем бірлігі — ньютон (Н).",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ньютон"
+      },
+      {
+        "id": "B",
+        "text": "Джоуль"
+      },
+      {
+        "id": "C",
+        "text": "Кулон"
+      },
+      {
+        "id": "D",
+        "text": "Паскаль"
+      },
+      {
+        "id": "E",
+        "text": "Ватт"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Күштің SI жүйесіндегі туынды өлшем бірлігі — ньютон (Н).",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Физикалық шаманың өлшем бірлігін анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 7,
+      "verifiedAnswerTexts": [
+        "Ньютон"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0008",
+    "subject": "physics",
+    "topic": "mechanics",
+    "subtopic": "kinematics",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Бірқалыпты қозғалыста жол жылдамдық пен уақыттың көбейтіндісіне тең: s = vt.",
+    "options": [
+      {
+        "id": "A",
+        "text": "F = ma"
+      },
+      {
+        "id": "B",
+        "text": "ρ = m/V"
+      },
+      {
+        "id": "C",
+        "text": "p = mv"
+      },
+      {
+        "id": "D",
+        "text": "s = vt"
+      },
+      {
+        "id": "E",
+        "text": "A = Fs"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Бірқалыпты қозғалыста жол жылдамдық пен уақыттың көбейтіндісіне тең: s = vt.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Қозғалыс теңдеуін қолдану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 8,
+      "verifiedAnswerTexts": [
+        "s = vt"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0009",
+    "subject": "physics",
+    "topic": "electricity",
+    "subtopic": "ohms_law",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Ом заңы бойынша ток күші кернеуге тура, кедергіге кері пропорционал: I = U/R.",
+    "options": [
+      {
+        "id": "A",
+        "text": "U = IR²"
+      },
+      {
+        "id": "B",
+        "text": "I = UR"
+      },
+      {
+        "id": "C",
+        "text": "I = U/R"
+      },
+      {
+        "id": "D",
+        "text": "R = UI"
+      },
+      {
+        "id": "E",
+        "text": "P = U/R"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Ом заңы бойынша ток күші кернеуге тура, кедергіге кері пропорционал: I = U/R.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Ом заңын қолдану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 9,
+      "verifiedAnswerTexts": [
+        "I = U/R"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0010",
+    "subject": "physics",
+    "topic": "molecular_physics",
+    "subtopic": "density",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Тығыздық дене массасының оның көлеміне қатынасына тең: ρ = m/V.",
+    "options": [
+      {
+        "id": "A",
+        "text": "ρ = mV"
+      },
+      {
+        "id": "B",
+        "text": "V = ρm"
+      },
+      {
+        "id": "C",
+        "text": "ρ = m/V"
+      },
+      {
+        "id": "D",
+        "text": "m = ρ/V"
+      },
+      {
+        "id": "E",
+        "text": "ρ = V/m"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Тығыздық дене массасының оның көлеміне қатынасына тең: ρ = m/V.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Тығыздықты масса және көлем арқылы есептеу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 10,
+      "verifiedAnswerTexts": [
+        "ρ = m/V"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0011",
+    "subject": "physics",
+    "topic": "optics",
+    "subtopic": "light_speed",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Электромагниттік толқындар вакуумда шамамен 3·10⁸ м/с жылдамдықпен таралады.",
+    "options": [
+      {
+        "id": "A",
+        "text": "9,8 м/с"
+      },
+      {
+        "id": "B",
+        "text": "3·10⁶ м/с"
+      },
+      {
+        "id": "C",
+        "text": "340 м/с"
+      },
+      {
+        "id": "D",
+        "text": "1,5·10⁸ м/с"
+      },
+      {
+        "id": "E",
+        "text": "3·10⁸ м/с"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Электромагниттік толқындар вакуумда шамамен 3·10⁸ м/с жылдамдықпен таралады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Жарықтың таралу жылдамдығын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 11,
+      "verifiedAnswerTexts": [
+        "3·10⁸ м/с"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0012",
+    "subject": "physics",
+    "topic": "energy",
+    "subtopic": "kinetic_energy",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Ілгерілемелі қозғалыстағы дененің кинетикалық энергиясы Eₖ = mv²/2 формуласымен анықталады.",
+    "options": [
+      {
+        "id": "A",
+        "text": "E = mgh"
+      },
+      {
+        "id": "B",
+        "text": "E = mc"
+      },
+      {
+        "id": "C",
+        "text": "E = mv"
+      },
+      {
+        "id": "D",
+        "text": "E = kx²"
+      },
+      {
+        "id": "E",
+        "text": "Eₖ = mv²/2"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Ілгерілемелі қозғалыстағы дененің кинетикалық энергиясы Eₖ = mv²/2 формуласымен анықталады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Кинетикалық энергия формуласын қолдану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 12,
+      "verifiedAnswerTexts": [
+        "Eₖ = mv²/2"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0013",
+    "subject": "physics",
+    "topic": "mechanics",
+    "subtopic": "units",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "mechanics бөлімі бойынша дұрыс жауапты табыңыз. Күштің SI жүйесіндегі өлшем бірлігін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Кулон"
+      },
+      {
+        "id": "B",
+        "text": "Джоуль"
+      },
+      {
+        "id": "C",
+        "text": "Паскаль"
+      },
+      {
+        "id": "D",
+        "text": "Ватт"
+      },
+      {
+        "id": "E",
+        "text": "Ньютон"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Күштің SI жүйесіндегі туынды өлшем бірлігі — ньютон (Н).",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Физикалық шаманың өлшем бірлігін анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 13,
+      "verifiedAnswerTexts": [
+        "Ньютон"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0014",
+    "subject": "physics",
+    "topic": "mechanics",
+    "subtopic": "kinematics",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "mechanics бөлімі бойынша дұрыс жауапты табыңыз. Бірқалыпты қозғалыста жүрілген жолды есептеу формуласын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "p = mv"
+      },
+      {
+        "id": "B",
+        "text": "ρ = m/V"
+      },
+      {
+        "id": "C",
+        "text": "A = Fs"
+      },
+      {
+        "id": "D",
+        "text": "s = vt"
+      },
+      {
+        "id": "E",
+        "text": "F = ma"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Бірқалыпты қозғалыста жол жылдамдық пен уақыттың көбейтіндісіне тең: s = vt.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Қозғалыс теңдеуін қолдану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 14,
+      "verifiedAnswerTexts": [
+        "s = vt"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0015",
+    "subject": "physics",
+    "topic": "electricity",
+    "subtopic": "ohms_law",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "electricity бөлімі бойынша дұрыс жауапты табыңыз. Тізбек бөлігі үшін Ом заңын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "P = U/R"
+      },
+      {
+        "id": "B",
+        "text": "R = UI"
+      },
+      {
+        "id": "C",
+        "text": "I = U/R"
+      },
+      {
+        "id": "D",
+        "text": "U = IR²"
+      },
+      {
+        "id": "E",
+        "text": "I = UR"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Ом заңы бойынша ток күші кернеуге тура, кедергіге кері пропорционал: I = U/R.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Ом заңын қолдану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 15,
+      "verifiedAnswerTexts": [
+        "I = U/R"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0016",
+    "subject": "physics",
+    "topic": "molecular_physics",
+    "subtopic": "density",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "molecular_physics бөлімі бойынша дұрыс жауапты табыңыз. Заттың тығыздығын есептеу формуласын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "V = ρm"
+      },
+      {
+        "id": "B",
+        "text": "ρ = V/m"
+      },
+      {
+        "id": "C",
+        "text": "ρ = mV"
+      },
+      {
+        "id": "D",
+        "text": "ρ = m/V"
+      },
+      {
+        "id": "E",
+        "text": "m = ρ/V"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Тығыздық дене массасының оның көлеміне қатынасына тең: ρ = m/V.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Тығыздықты масса және көлем арқылы есептеу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 16,
+      "verifiedAnswerTexts": [
+        "ρ = m/V"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0017",
+    "subject": "physics",
+    "topic": "optics",
+    "subtopic": "light_speed",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "optics бөлімі бойынша дұрыс жауапты табыңыз. Вакуумдағы жарық жылдамдығының жуық мәнін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "3·10⁸ м/с"
+      },
+      {
+        "id": "B",
+        "text": "340 м/с"
+      },
+      {
+        "id": "C",
+        "text": "3·10⁶ м/с"
+      },
+      {
+        "id": "D",
+        "text": "9,8 м/с"
+      },
+      {
+        "id": "E",
+        "text": "1,5·10⁸ м/с"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Электромагниттік толқындар вакуумда шамамен 3·10⁸ м/с жылдамдықпен таралады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Жарықтың таралу жылдамдығын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 17,
+      "verifiedAnswerTexts": [
+        "3·10⁸ м/с"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0018",
+    "subject": "physics",
+    "topic": "energy",
+    "subtopic": "kinetic_energy",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "energy бөлімі бойынша дұрыс жауапты табыңыз. Дененің кинетикалық энергиясының формуласын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "E = mv"
+      },
+      {
+        "id": "B",
+        "text": "E = mc"
+      },
+      {
+        "id": "C",
+        "text": "Eₖ = mv²/2"
+      },
+      {
+        "id": "D",
+        "text": "E = kx²"
+      },
+      {
+        "id": "E",
+        "text": "E = mgh"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Ілгерілемелі қозғалыстағы дененің кинетикалық энергиясы Eₖ = mv²/2 формуласымен анықталады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Кинетикалық энергия формуласын қолдану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 18,
+      "verifiedAnswerTexts": [
+        "Eₖ = mv²/2"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0019",
+    "subject": "physics",
+    "topic": "mechanics",
+    "subtopic": "units",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Күштің SI жүйесіндегі өлшем бірлігін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Кулон"
+      },
+      {
+        "id": "B",
+        "text": "Ватт"
+      },
+      {
+        "id": "C",
+        "text": "Ньютон"
+      },
+      {
+        "id": "D",
+        "text": "Джоуль"
+      },
+      {
+        "id": "E",
+        "text": "Паскаль"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Күштің SI жүйесіндегі туынды өлшем бірлігі — ньютон (Н).",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Физикалық шаманың өлшем бірлігін анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 19,
+      "verifiedAnswerTexts": [
+        "Ньютон"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0020",
+    "subject": "physics",
+    "topic": "mechanics",
+    "subtopic": "kinematics",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Бірқалыпты қозғалыста жүрілген жолды есептеу формуласын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "s = vt"
+      },
+      {
+        "id": "B",
+        "text": "ρ = m/V"
+      },
+      {
+        "id": "C",
+        "text": "p = mv"
+      },
+      {
+        "id": "D",
+        "text": "A = Fs"
+      },
+      {
+        "id": "E",
+        "text": "F = ma"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Бірқалыпты қозғалыста жол жылдамдық пен уақыттың көбейтіндісіне тең: s = vt.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Қозғалыс теңдеуін қолдану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 20,
+      "verifiedAnswerTexts": [
+        "s = vt"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0021",
+    "subject": "physics",
+    "topic": "electricity",
+    "subtopic": "ohms_law",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Тізбек бөлігі үшін Ом заңын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "R = UI"
+      },
+      {
+        "id": "B",
+        "text": "U = IR²"
+      },
+      {
+        "id": "C",
+        "text": "P = U/R"
+      },
+      {
+        "id": "D",
+        "text": "I = U/R"
+      },
+      {
+        "id": "E",
+        "text": "I = UR"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Ом заңы бойынша ток күші кернеуге тура, кедергіге кері пропорционал: I = U/R.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Ом заңын қолдану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 21,
+      "verifiedAnswerTexts": [
+        "I = U/R"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0022",
+    "subject": "physics",
+    "topic": "molecular_physics",
+    "subtopic": "density",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Заттың тығыздығын есептеу формуласын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "ρ = V/m"
+      },
+      {
+        "id": "B",
+        "text": "ρ = mV"
+      },
+      {
+        "id": "C",
+        "text": "m = ρ/V"
+      },
+      {
+        "id": "D",
+        "text": "ρ = m/V"
+      },
+      {
+        "id": "E",
+        "text": "V = ρm"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Тығыздық дене массасының оның көлеміне қатынасына тең: ρ = m/V.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Тығыздықты масса және көлем арқылы есептеу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 22,
+      "verifiedAnswerTexts": [
+        "ρ = m/V"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0023",
+    "subject": "physics",
+    "topic": "optics",
+    "subtopic": "light_speed",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Вакуумдағы жарық жылдамдығының жуық мәнін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "3·10⁶ м/с"
+      },
+      {
+        "id": "B",
+        "text": "340 м/с"
+      },
+      {
+        "id": "C",
+        "text": "9,8 м/с"
+      },
+      {
+        "id": "D",
+        "text": "1,5·10⁸ м/с"
+      },
+      {
+        "id": "E",
+        "text": "3·10⁸ м/с"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Электромагниттік толқындар вакуумда шамамен 3·10⁸ м/с жылдамдықпен таралады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Жарықтың таралу жылдамдығын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 23,
+      "verifiedAnswerTexts": [
+        "3·10⁸ м/с"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0024",
+    "subject": "physics",
+    "topic": "energy",
+    "subtopic": "kinetic_energy",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Дененің кинетикалық энергиясының формуласын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Eₖ = mv²/2"
+      },
+      {
+        "id": "B",
+        "text": "E = mv"
+      },
+      {
+        "id": "C",
+        "text": "E = mc"
+      },
+      {
+        "id": "D",
+        "text": "E = kx²"
+      },
+      {
+        "id": "E",
+        "text": "E = mgh"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Ілгерілемелі қозғалыстағы дененің кинетикалық энергиясы Eₖ = mv²/2 формуласымен анықталады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Кинетикалық энергия формуласын қолдану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 24,
+      "verifiedAnswerTexts": [
+        "Eₖ = mv²/2"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0025",
+    "subject": "physics",
+    "topic": "mechanics",
+    "subtopic": "units",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Күштің SI жүйесіндегі өлшем бірлігін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Кулон"
+      },
+      {
+        "id": "B",
+        "text": "Ватт"
+      },
+      {
+        "id": "C",
+        "text": "Паскаль"
+      },
+      {
+        "id": "D",
+        "text": "Ньютон"
+      },
+      {
+        "id": "E",
+        "text": "Джоуль"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Күштің SI жүйесіндегі туынды өлшем бірлігі — ньютон (Н).",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Физикалық шаманың өлшем бірлігін анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 25,
+      "verifiedAnswerTexts": [
+        "Ньютон"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0026",
+    "subject": "physics",
+    "topic": "mechanics",
+    "subtopic": "kinematics",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Бірқалыпты қозғалыста жүрілген жолды есептеу формуласын таңдаңыз.",
+    "context": "Бірқалыпты қозғалыста жол жылдамдық пен уақыттың көбейтіндісіне тең: s = vt. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "F = ma"
+      },
+      {
+        "id": "B",
+        "text": "A = Fs"
+      },
+      {
+        "id": "C",
+        "text": "p = mv"
+      },
+      {
+        "id": "D",
+        "text": "s = vt"
+      },
+      {
+        "id": "E",
+        "text": "ρ = m/V"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Бірқалыпты қозғалыста жол жылдамдық пен уақыттың көбейтіндісіне тең: s = vt.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Қозғалыс теңдеуін қолдану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 26,
+      "verifiedAnswerTexts": [
+        "s = vt"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0027",
+    "subject": "physics",
+    "topic": "electricity",
+    "subtopic": "ohms_law",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Тізбек бөлігі үшін Ом заңын көрсетіңіз.",
+    "context": "Ом заңы бойынша ток күші кернеуге тура, кедергіге кері пропорционал: I = U/R. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "U = IR²"
+      },
+      {
+        "id": "B",
+        "text": "P = U/R"
+      },
+      {
+        "id": "C",
+        "text": "R = UI"
+      },
+      {
+        "id": "D",
+        "text": "I = UR"
+      },
+      {
+        "id": "E",
+        "text": "I = U/R"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Ом заңы бойынша ток күші кернеуге тура, кедергіге кері пропорционал: I = U/R.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Ом заңын қолдану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 27,
+      "verifiedAnswerTexts": [
+        "I = U/R"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0028",
+    "subject": "physics",
+    "topic": "molecular_physics",
+    "subtopic": "density",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Заттың тығыздығын есептеу формуласын таңдаңыз.",
+    "context": "Тығыздық дене массасының оның көлеміне қатынасына тең: ρ = m/V. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "m = ρ/V"
+      },
+      {
+        "id": "B",
+        "text": "ρ = m/V"
+      },
+      {
+        "id": "C",
+        "text": "ρ = V/m"
+      },
+      {
+        "id": "D",
+        "text": "ρ = mV"
+      },
+      {
+        "id": "E",
+        "text": "V = ρm"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Тығыздық дене массасының оның көлеміне қатынасына тең: ρ = m/V.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Тығыздықты масса және көлем арқылы есептеу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 28,
+      "verifiedAnswerTexts": [
+        "ρ = m/V"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0029",
+    "subject": "physics",
+    "topic": "optics",
+    "subtopic": "light_speed",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Вакуумдағы жарық жылдамдығының жуық мәнін көрсетіңіз.",
+    "context": "Электромагниттік толқындар вакуумда шамамен 3·10⁸ м/с жылдамдықпен таралады. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1,5·10⁸ м/с"
+      },
+      {
+        "id": "B",
+        "text": "3·10⁶ м/с"
+      },
+      {
+        "id": "C",
+        "text": "340 м/с"
+      },
+      {
+        "id": "D",
+        "text": "9,8 м/с"
+      },
+      {
+        "id": "E",
+        "text": "3·10⁸ м/с"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Электромагниттік толқындар вакуумда шамамен 3·10⁸ м/с жылдамдықпен таралады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Жарықтың таралу жылдамдығын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 29,
+      "verifiedAnswerTexts": [
+        "3·10⁸ м/с"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0030",
+    "subject": "physics",
+    "topic": "energy",
+    "subtopic": "kinetic_energy",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Дененің кинетикалық энергиясының формуласын таңдаңыз.",
+    "context": "Ілгерілемелі қозғалыстағы дененің кинетикалық энергиясы Eₖ = mv²/2 формуласымен анықталады. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "E = mc"
+      },
+      {
+        "id": "B",
+        "text": "E = mgh"
+      },
+      {
+        "id": "C",
+        "text": "Eₖ = mv²/2"
+      },
+      {
+        "id": "D",
+        "text": "E = kx²"
+      },
+      {
+        "id": "E",
+        "text": "E = mv"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Ілгерілемелі қозғалыстағы дененің кинетикалық энергиясы Eₖ = mv²/2 формуласымен анықталады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Кинетикалық энергия формуласын қолдану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 30,
+      "verifiedAnswerTexts": [
+        "Eₖ = mv²/2"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0031",
+    "subject": "physics",
+    "topic": "mechanics",
+    "subtopic": "units",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Күштің SI жүйесіндегі өлшем бірлігін көрсетіңіз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ватт"
+      },
+      {
+        "id": "B",
+        "text": "Паскаль"
+      },
+      {
+        "id": "C",
+        "text": "Джоуль"
+      },
+      {
+        "id": "D",
+        "text": "Ньютон"
+      },
+      {
+        "id": "E",
+        "text": "1 Н = 1 кг·м/с²"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "explanation": "Күштің SI жүйесіндегі туынды өлшем бірлігі — ньютон (Н). Сондықтан «Ньютон» жауабы мен «1 Н = 1 кг·м/с²» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Физикалық шаманың өлшем бірлігін анықтау",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 31,
+      "verifiedAnswerTexts": [
+        "Ньютон",
+        "1 Н = 1 кг·м/с²"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0032",
+    "subject": "physics",
+    "topic": "mechanics",
+    "subtopic": "kinematics",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Бірқалыпты қозғалыста жүрілген жолды есептеу формуласын таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "p = mv"
+      },
+      {
+        "id": "B",
+        "text": "A = Fs"
+      },
+      {
+        "id": "C",
+        "text": "s = vt"
+      },
+      {
+        "id": "D",
+        "text": "F = ma"
+      },
+      {
+        "id": "E",
+        "text": "v тұрақты болғанда s уақытқа тура пропорционал"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "explanation": "Бірқалыпты қозғалыста жол жылдамдық пен уақыттың көбейтіндісіне тең: s = vt. Сондықтан «s = vt» жауабы мен «v тұрақты болғанда s уақытқа тура пропорционал» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Қозғалыс теңдеуін қолдану",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 32,
+      "verifiedAnswerTexts": [
+        "s = vt",
+        "v тұрақты болғанда s уақытқа тура пропорционал"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0033",
+    "subject": "physics",
+    "topic": "electricity",
+    "subtopic": "ohms_law",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Тізбек бөлігі үшін Ом заңын көрсетіңіз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "I = U/R"
+      },
+      {
+        "id": "B",
+        "text": "I = UR"
+      },
+      {
+        "id": "C",
+        "text": "Кедергі артса, тұрақты кернеуде ток кемиді"
+      },
+      {
+        "id": "D",
+        "text": "R = UI"
+      },
+      {
+        "id": "E",
+        "text": "U = IR²"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Ом заңы бойынша ток күші кернеуге тура, кедергіге кері пропорционал: I = U/R. Сондықтан «I = U/R» жауабы мен «Кедергі артса, тұрақты кернеуде ток кемиді» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Ом заңын қолдану",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 33,
+      "verifiedAnswerTexts": [
+        "I = U/R",
+        "Кедергі артса, тұрақты кернеуде ток кемиді"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0034",
+    "subject": "physics",
+    "topic": "molecular_physics",
+    "subtopic": "density",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Заттың тығыздығын есептеу формуласын таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Тығыздықтың SI бірлігі — кг/м³"
+      },
+      {
+        "id": "B",
+        "text": "ρ = mV"
+      },
+      {
+        "id": "C",
+        "text": "m = ρ/V"
+      },
+      {
+        "id": "D",
+        "text": "ρ = V/m"
+      },
+      {
+        "id": "E",
+        "text": "ρ = m/V"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "explanation": "Тығыздық дене массасының оның көлеміне қатынасына тең: ρ = m/V. Сондықтан «ρ = m/V» жауабы мен «Тығыздықтың SI бірлігі — кг/м³» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Тығыздықты масса және көлем арқылы есептеу",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 34,
+      "verifiedAnswerTexts": [
+        "Тығыздықтың SI бірлігі — кг/м³",
+        "ρ = m/V"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0035",
+    "subject": "physics",
+    "topic": "optics",
+    "subtopic": "light_speed",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Вакуумдағы жарық жылдамдығының жуық мәнін көрсетіңіз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "340 м/с"
+      },
+      {
+        "id": "B",
+        "text": "Бұл шама c әрпімен белгіленеді"
+      },
+      {
+        "id": "C",
+        "text": "3·10⁸ м/с"
+      },
+      {
+        "id": "D",
+        "text": "3·10⁶ м/с"
+      },
+      {
+        "id": "E",
+        "text": "9,8 м/с"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "Электромагниттік толқындар вакуумда шамамен 3·10⁸ м/с жылдамдықпен таралады. Сондықтан «3·10⁸ м/с» жауабы мен «Бұл шама c әрпімен белгіленеді» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Жарықтың таралу жылдамдығын білу",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 35,
+      "verifiedAnswerTexts": [
+        "Бұл шама c әрпімен белгіленеді",
+        "3·10⁸ м/с"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0036",
+    "subject": "physics",
+    "topic": "energy",
+    "subtopic": "matching_kinetic_energy",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Дененің кинетикалық энергиясының формуласын таңдаңыз. 2) Күштің SI жүйесіндегі өлшем бірлігін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Ньютон"
+      },
+      {
+        "id": "B",
+        "text": "1 — E = mgh"
+      },
+      {
+        "id": "C",
+        "text": "1 — E = kx²"
+      },
+      {
+        "id": "D",
+        "text": "1 — Eₖ = mv²/2"
+      },
+      {
+        "id": "E",
+        "text": "2 — Джоуль"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "matches": {
+      "1": "Дененің кинетикалық энергиясының формуласын таңдаңыз.",
+      "2": "Күштің SI жүйесіндегі өлшем бірлігін көрсетіңіз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Eₖ = mv²/2. Екінші тапсырманың дұрыс жауабы — Ньютон.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Кинетикалық энергия формуласын қолдану; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 36,
+      "verifiedAnswerTexts": [
+        "2 — Ньютон",
+        "1 — Eₖ = mv²/2"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0037",
+    "subject": "physics",
+    "topic": "mechanics",
+    "subtopic": "matching_units",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Күштің SI жүйесіндегі өлшем бірлігін көрсетіңіз. 2) Бірқалыпты қозғалыста жүрілген жолды есептеу формуласын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — F = ma"
+      },
+      {
+        "id": "B",
+        "text": "1 — Ньютон"
+      },
+      {
+        "id": "C",
+        "text": "1 — Джоуль"
+      },
+      {
+        "id": "D",
+        "text": "1 — Паскаль"
+      },
+      {
+        "id": "E",
+        "text": "2 — s = vt"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "E"
+    ],
+    "matches": {
+      "1": "Күштің SI жүйесіндегі өлшем бірлігін көрсетіңіз.",
+      "2": "Бірқалыпты қозғалыста жүрілген жолды есептеу формуласын таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Ньютон. Екінші тапсырманың дұрыс жауабы — s = vt.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Физикалық шаманың өлшем бірлігін анықтау; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 37,
+      "verifiedAnswerTexts": [
+        "1 — Ньютон",
+        "2 — s = vt"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0038",
+    "subject": "physics",
+    "topic": "mechanics",
+    "subtopic": "matching_kinematics",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Бірқалыпты қозғалыста жүрілген жолды есептеу формуласын таңдаңыз. 2) Тізбек бөлігі үшін Ом заңын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — U = IR²"
+      },
+      {
+        "id": "B",
+        "text": "2 — I = U/R"
+      },
+      {
+        "id": "C",
+        "text": "1 — F = ma"
+      },
+      {
+        "id": "D",
+        "text": "1 — s = vt"
+      },
+      {
+        "id": "E",
+        "text": "1 — p = mv"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "matches": {
+      "1": "Бірқалыпты қозғалыста жүрілген жолды есептеу формуласын таңдаңыз.",
+      "2": "Тізбек бөлігі үшін Ом заңын көрсетіңіз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — s = vt. Екінші тапсырманың дұрыс жауабы — I = U/R.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Қозғалыс теңдеуін қолдану; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 38,
+      "verifiedAnswerTexts": [
+        "2 — I = U/R",
+        "1 — s = vt"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0039",
+    "subject": "physics",
+    "topic": "electricity",
+    "subtopic": "matching_ohms_law",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Тізбек бөлігі үшін Ом заңын көрсетіңіз. 2) Заттың тығыздығын есептеу формуласын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — ρ = mV"
+      },
+      {
+        "id": "B",
+        "text": "1 — R = UI"
+      },
+      {
+        "id": "C",
+        "text": "1 — U = IR²"
+      },
+      {
+        "id": "D",
+        "text": "2 — ρ = m/V"
+      },
+      {
+        "id": "E",
+        "text": "1 — I = U/R"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "matches": {
+      "1": "Тізбек бөлігі үшін Ом заңын көрсетіңіз.",
+      "2": "Заттың тығыздығын есептеу формуласын таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — I = U/R. Екінші тапсырманың дұрыс жауабы — ρ = m/V.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Ом заңын қолдану; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 39,
+      "verifiedAnswerTexts": [
+        "2 — ρ = m/V",
+        "1 — I = U/R"
+      ]
+    }
+  },
+  {
+    "id": "physics_kk_0040",
+    "subject": "physics",
+    "topic": "molecular_physics",
+    "subtopic": "matching_density",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Заттың тығыздығын есептеу формуласын таңдаңыз. 2) Вакуумдағы жарық жылдамдығының жуық мәнін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — ρ = mV"
+      },
+      {
+        "id": "B",
+        "text": "2 — 3·10⁸ м/с"
+      },
+      {
+        "id": "C",
+        "text": "1 — ρ = V/m"
+      },
+      {
+        "id": "D",
+        "text": "1 — ρ = m/V"
+      },
+      {
+        "id": "E",
+        "text": "2 — 3·10⁶ м/с"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "matches": {
+      "1": "Заттың тығыздығын есептеу формуласын таңдаңыз.",
+      "2": "Вакуумдағы жарық жылдамдығының жуық мәнін көрсетіңіз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — ρ = m/V. Екінші тапсырманың дұрыс жауабы — 3·10⁸ м/с.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Тығыздықты масса және көлем арқылы есептеу; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 40,
+      "verifiedAnswerTexts": [
+        "2 — 3·10⁸ м/с",
+        "1 — ρ = m/V"
+      ]
+    }
+  }
+]

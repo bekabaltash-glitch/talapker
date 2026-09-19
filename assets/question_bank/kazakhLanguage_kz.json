@@ -1,0 +1,2047 @@
+[
+  {
+    "id": "kazakhLanguage_kk_0001",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "noun",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Заттың, құбылыстың немесе ұғымның атын білдіретін сөз табын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Шылау"
+      },
+      {
+        "id": "B",
+        "text": "Үстеу"
+      },
+      {
+        "id": "C",
+        "text": "Етістік"
+      },
+      {
+        "id": "D",
+        "text": "Зат есім"
+      },
+      {
+        "id": "E",
+        "text": "Сын есім"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Зат есім кім? не? сұрақтарына жауап беріп, заттық ұғымды білдіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сөз таптарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 1,
+      "verifiedAnswerTexts": [
+        "Зат есім"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0002",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "verb",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Қимыл мен іс-әрекетті білдіретін сөз табын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Зат есім"
+      },
+      {
+        "id": "B",
+        "text": "Одағай"
+      },
+      {
+        "id": "C",
+        "text": "Есімдік"
+      },
+      {
+        "id": "D",
+        "text": "Етістік"
+      },
+      {
+        "id": "E",
+        "text": "Сан есім"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Етістік не істеді? не қылды? қайтті? сұрақтарына жауап беріп, қимылды білдіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Етістіктің грамматикалық қызметін тану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 2,
+      "verifiedAnswerTexts": [
+        "Етістік"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0003",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "adjective",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Заттың сынын, сапасын білдіретін сөз табын анықтаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Етістік"
+      },
+      {
+        "id": "B",
+        "text": "Сын есім"
+      },
+      {
+        "id": "C",
+        "text": "Шылау"
+      },
+      {
+        "id": "D",
+        "text": "Үстеу"
+      },
+      {
+        "id": "E",
+        "text": "Зат есім"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Сын есім қандай? қай? сұрақтарына жауап беріп, заттың белгісін білдіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сын есімді сөйлемнен тану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 3,
+      "verifiedAnswerTexts": [
+        "Сын есім"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0004",
+    "subject": "kazakhLanguage",
+    "topic": "lexis",
+    "subtopic": "synonym",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Мағыналары жақын сөздердің атауын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Омонимдер"
+      },
+      {
+        "id": "B",
+        "text": "Синонимдер"
+      },
+      {
+        "id": "C",
+        "text": "Терминдер"
+      },
+      {
+        "id": "D",
+        "text": "Диалектизмдер"
+      },
+      {
+        "id": "E",
+        "text": "Антонимдер"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Синонимдер айтылуы әртүрлі болғанымен, мағыналары бір-біріне жақын сөздер.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Лексикалық қатынастарды ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 4,
+      "verifiedAnswerTexts": [
+        "Синонимдер"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0005",
+    "subject": "kazakhLanguage",
+    "topic": "syntax",
+    "subtopic": "complex_sentence",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Екі немесе одан да көп предикативтік бөліктен тұратын сөйлемді атаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Жай сөйлем"
+      },
+      {
+        "id": "B",
+        "text": "Құрмалас сөйлем"
+      },
+      {
+        "id": "C",
+        "text": "Толымсыз сөйлем"
+      },
+      {
+        "id": "D",
+        "text": "Атаулы сөйлем"
+      },
+      {
+        "id": "E",
+        "text": "Жалаң сөйлем"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Құрмалас сөйлем кемінде екі предикативтік бөліктің мағыналық және грамматикалық байланысынан құралады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сөйлем құрылысын талдау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 5,
+      "verifiedAnswerTexts": [
+        "Құрмалас сөйлем"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0006",
+    "subject": "kazakhLanguage",
+    "topic": "phonetics",
+    "subtopic": "vowels",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Қазақ тіліндегі дауысты дыбыстың негізгі белгісін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Буын құрай алмайды"
+      },
+      {
+        "id": "B",
+        "text": "Тек салдырдан жасалады"
+      },
+      {
+        "id": "C",
+        "text": "Тек сөз соңында келеді"
+      },
+      {
+        "id": "D",
+        "text": "Ауа толық бөгеледі"
+      },
+      {
+        "id": "E",
+        "text": "Ауа кедергісіз шығып, үннен жасалады"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Дауысты дыбыстарды айтқанда ауа еркін шығады және олар буын құрайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Фонетикалық белгілерді түсіндіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 6,
+      "verifiedAnswerTexts": [
+        "Ауа кедергісіз шығып, үннен жасалады"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0007",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "noun",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Зат есім кім? не? сұрақтарына жауап беріп, заттық ұғымды білдіреді.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Үстеу"
+      },
+      {
+        "id": "B",
+        "text": "Етістік"
+      },
+      {
+        "id": "C",
+        "text": "Зат есім"
+      },
+      {
+        "id": "D",
+        "text": "Шылау"
+      },
+      {
+        "id": "E",
+        "text": "Сын есім"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Зат есім кім? не? сұрақтарына жауап беріп, заттық ұғымды білдіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сөз таптарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 7,
+      "verifiedAnswerTexts": [
+        "Зат есім"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0008",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "verb",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Етістік не істеді? не қылды? қайтті? сұрақтарына жауап беріп, қимылды білдіреді.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сан есім"
+      },
+      {
+        "id": "B",
+        "text": "Есімдік"
+      },
+      {
+        "id": "C",
+        "text": "Одағай"
+      },
+      {
+        "id": "D",
+        "text": "Етістік"
+      },
+      {
+        "id": "E",
+        "text": "Зат есім"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Етістік не істеді? не қылды? қайтті? сұрақтарына жауап беріп, қимылды білдіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Етістіктің грамматикалық қызметін тану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 8,
+      "verifiedAnswerTexts": [
+        "Етістік"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0009",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "adjective",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Сын есім қандай? қай? сұрақтарына жауап беріп, заттың белгісін білдіреді.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Үстеу"
+      },
+      {
+        "id": "B",
+        "text": "Шылау"
+      },
+      {
+        "id": "C",
+        "text": "Етістік"
+      },
+      {
+        "id": "D",
+        "text": "Зат есім"
+      },
+      {
+        "id": "E",
+        "text": "Сын есім"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Сын есім қандай? қай? сұрақтарына жауап беріп, заттың белгісін білдіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сын есімді сөйлемнен тану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 9,
+      "verifiedAnswerTexts": [
+        "Сын есім"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0010",
+    "subject": "kazakhLanguage",
+    "topic": "lexis",
+    "subtopic": "synonym",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Синонимдер айтылуы әртүрлі болғанымен, мағыналары бір-біріне жақын сөздер.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Омонимдер"
+      },
+      {
+        "id": "B",
+        "text": "Терминдер"
+      },
+      {
+        "id": "C",
+        "text": "Диалектизмдер"
+      },
+      {
+        "id": "D",
+        "text": "Синонимдер"
+      },
+      {
+        "id": "E",
+        "text": "Антонимдер"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Синонимдер айтылуы әртүрлі болғанымен, мағыналары бір-біріне жақын сөздер.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Лексикалық қатынастарды ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 10,
+      "verifiedAnswerTexts": [
+        "Синонимдер"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0011",
+    "subject": "kazakhLanguage",
+    "topic": "syntax",
+    "subtopic": "complex_sentence",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Құрмалас сөйлем кемінде екі предикативтік бөліктің мағыналық және грамматикалық байланысынан құралады.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Жай сөйлем"
+      },
+      {
+        "id": "B",
+        "text": "Атаулы сөйлем"
+      },
+      {
+        "id": "C",
+        "text": "Толымсыз сөйлем"
+      },
+      {
+        "id": "D",
+        "text": "Жалаң сөйлем"
+      },
+      {
+        "id": "E",
+        "text": "Құрмалас сөйлем"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Құрмалас сөйлем кемінде екі предикативтік бөліктің мағыналық және грамматикалық байланысынан құралады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сөйлем құрылысын талдау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 11,
+      "verifiedAnswerTexts": [
+        "Құрмалас сөйлем"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0012",
+    "subject": "kazakhLanguage",
+    "topic": "phonetics",
+    "subtopic": "vowels",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Дауысты дыбыстарды айтқанда ауа еркін шығады және олар буын құрайды.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ауа толық бөгеледі"
+      },
+      {
+        "id": "B",
+        "text": "Тек салдырдан жасалады"
+      },
+      {
+        "id": "C",
+        "text": "Тек сөз соңында келеді"
+      },
+      {
+        "id": "D",
+        "text": "Ауа кедергісіз шығып, үннен жасалады"
+      },
+      {
+        "id": "E",
+        "text": "Буын құрай алмайды"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Дауысты дыбыстарды айтқанда ауа еркін шығады және олар буын құрайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Фонетикалық белгілерді түсіндіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 12,
+      "verifiedAnswerTexts": [
+        "Ауа кедергісіз шығып, үннен жасалады"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0013",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "noun",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "morphology бөлімі бойынша дұрыс жауапты табыңыз. Заттың, құбылыстың немесе ұғымның атын білдіретін сөз табын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Үстеу"
+      },
+      {
+        "id": "B",
+        "text": "Шылау"
+      },
+      {
+        "id": "C",
+        "text": "Зат есім"
+      },
+      {
+        "id": "D",
+        "text": "Етістік"
+      },
+      {
+        "id": "E",
+        "text": "Сын есім"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Зат есім кім? не? сұрақтарына жауап беріп, заттық ұғымды білдіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сөз таптарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 13,
+      "verifiedAnswerTexts": [
+        "Зат есім"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0014",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "verb",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "morphology бөлімі бойынша дұрыс жауапты табыңыз. Қимыл мен іс-әрекетті білдіретін сөз табын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Одағай"
+      },
+      {
+        "id": "B",
+        "text": "Етістік"
+      },
+      {
+        "id": "C",
+        "text": "Зат есім"
+      },
+      {
+        "id": "D",
+        "text": "Есімдік"
+      },
+      {
+        "id": "E",
+        "text": "Сан есім"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Етістік не істеді? не қылды? қайтті? сұрақтарына жауап беріп, қимылды білдіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Етістіктің грамматикалық қызметін тану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 14,
+      "verifiedAnswerTexts": [
+        "Етістік"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0015",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "adjective",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "morphology бөлімі бойынша дұрыс жауапты табыңыз. Заттың сынын, сапасын білдіретін сөз табын анықтаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Етістік"
+      },
+      {
+        "id": "B",
+        "text": "Шылау"
+      },
+      {
+        "id": "C",
+        "text": "Үстеу"
+      },
+      {
+        "id": "D",
+        "text": "Сын есім"
+      },
+      {
+        "id": "E",
+        "text": "Зат есім"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Сын есім қандай? қай? сұрақтарына жауап беріп, заттың белгісін білдіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сын есімді сөйлемнен тану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 15,
+      "verifiedAnswerTexts": [
+        "Сын есім"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0016",
+    "subject": "kazakhLanguage",
+    "topic": "lexis",
+    "subtopic": "synonym",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "lexis бөлімі бойынша дұрыс жауапты табыңыз. Мағыналары жақын сөздердің атауын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Синонимдер"
+      },
+      {
+        "id": "B",
+        "text": "Омонимдер"
+      },
+      {
+        "id": "C",
+        "text": "Антонимдер"
+      },
+      {
+        "id": "D",
+        "text": "Диалектизмдер"
+      },
+      {
+        "id": "E",
+        "text": "Терминдер"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Синонимдер айтылуы әртүрлі болғанымен, мағыналары бір-біріне жақын сөздер.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Лексикалық қатынастарды ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 16,
+      "verifiedAnswerTexts": [
+        "Синонимдер"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0017",
+    "subject": "kazakhLanguage",
+    "topic": "syntax",
+    "subtopic": "complex_sentence",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "syntax бөлімі бойынша дұрыс жауапты табыңыз. Екі немесе одан да көп предикативтік бөліктен тұратын сөйлемді атаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Жалаң сөйлем"
+      },
+      {
+        "id": "B",
+        "text": "Жай сөйлем"
+      },
+      {
+        "id": "C",
+        "text": "Толымсыз сөйлем"
+      },
+      {
+        "id": "D",
+        "text": "Атаулы сөйлем"
+      },
+      {
+        "id": "E",
+        "text": "Құрмалас сөйлем"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Құрмалас сөйлем кемінде екі предикативтік бөліктің мағыналық және грамматикалық байланысынан құралады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сөйлем құрылысын талдау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 17,
+      "verifiedAnswerTexts": [
+        "Құрмалас сөйлем"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0018",
+    "subject": "kazakhLanguage",
+    "topic": "phonetics",
+    "subtopic": "vowels",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "phonetics бөлімі бойынша дұрыс жауапты табыңыз. Қазақ тіліндегі дауысты дыбыстың негізгі белгісін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ауа толық бөгеледі"
+      },
+      {
+        "id": "B",
+        "text": "Тек салдырдан жасалады"
+      },
+      {
+        "id": "C",
+        "text": "Буын құрай алмайды"
+      },
+      {
+        "id": "D",
+        "text": "Ауа кедергісіз шығып, үннен жасалады"
+      },
+      {
+        "id": "E",
+        "text": "Тек сөз соңында келеді"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Дауысты дыбыстарды айтқанда ауа еркін шығады және олар буын құрайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Фонетикалық белгілерді түсіндіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 18,
+      "verifiedAnswerTexts": [
+        "Ауа кедергісіз шығып, үннен жасалады"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0019",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "noun",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Заттың, құбылыстың немесе ұғымның атын білдіретін сөз табын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Зат есім"
+      },
+      {
+        "id": "B",
+        "text": "Шылау"
+      },
+      {
+        "id": "C",
+        "text": "Етістік"
+      },
+      {
+        "id": "D",
+        "text": "Үстеу"
+      },
+      {
+        "id": "E",
+        "text": "Сын есім"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Зат есім кім? не? сұрақтарына жауап беріп, заттық ұғымды білдіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сөз таптарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 19,
+      "verifiedAnswerTexts": [
+        "Зат есім"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0020",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "verb",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Қимыл мен іс-әрекетті білдіретін сөз табын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Етістік"
+      },
+      {
+        "id": "B",
+        "text": "Одағай"
+      },
+      {
+        "id": "C",
+        "text": "Сан есім"
+      },
+      {
+        "id": "D",
+        "text": "Зат есім"
+      },
+      {
+        "id": "E",
+        "text": "Есімдік"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Етістік не істеді? не қылды? қайтті? сұрақтарына жауап беріп, қимылды білдіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Етістіктің грамматикалық қызметін тану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 20,
+      "verifiedAnswerTexts": [
+        "Етістік"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0021",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "adjective",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Заттың сынын, сапасын білдіретін сөз табын анықтаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Шылау"
+      },
+      {
+        "id": "B",
+        "text": "Зат есім"
+      },
+      {
+        "id": "C",
+        "text": "Үстеу"
+      },
+      {
+        "id": "D",
+        "text": "Етістік"
+      },
+      {
+        "id": "E",
+        "text": "Сын есім"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Сын есім қандай? қай? сұрақтарына жауап беріп, заттың белгісін білдіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сын есімді сөйлемнен тану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 21,
+      "verifiedAnswerTexts": [
+        "Сын есім"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0022",
+    "subject": "kazakhLanguage",
+    "topic": "lexis",
+    "subtopic": "synonym",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Мағыналары жақын сөздердің атауын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Синонимдер"
+      },
+      {
+        "id": "B",
+        "text": "Антонимдер"
+      },
+      {
+        "id": "C",
+        "text": "Омонимдер"
+      },
+      {
+        "id": "D",
+        "text": "Терминдер"
+      },
+      {
+        "id": "E",
+        "text": "Диалектизмдер"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Синонимдер айтылуы әртүрлі болғанымен, мағыналары бір-біріне жақын сөздер.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Лексикалық қатынастарды ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 22,
+      "verifiedAnswerTexts": [
+        "Синонимдер"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0023",
+    "subject": "kazakhLanguage",
+    "topic": "syntax",
+    "subtopic": "complex_sentence",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Екі немесе одан да көп предикативтік бөліктен тұратын сөйлемді атаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Атаулы сөйлем"
+      },
+      {
+        "id": "B",
+        "text": "Толымсыз сөйлем"
+      },
+      {
+        "id": "C",
+        "text": "Жай сөйлем"
+      },
+      {
+        "id": "D",
+        "text": "Жалаң сөйлем"
+      },
+      {
+        "id": "E",
+        "text": "Құрмалас сөйлем"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Құрмалас сөйлем кемінде екі предикативтік бөліктің мағыналық және грамматикалық байланысынан құралады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сөйлем құрылысын талдау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 23,
+      "verifiedAnswerTexts": [
+        "Құрмалас сөйлем"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0024",
+    "subject": "kazakhLanguage",
+    "topic": "phonetics",
+    "subtopic": "vowels",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Қазақ тіліндегі дауысты дыбыстың негізгі белгісін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ауа толық бөгеледі"
+      },
+      {
+        "id": "B",
+        "text": "Буын құрай алмайды"
+      },
+      {
+        "id": "C",
+        "text": "Ауа кедергісіз шығып, үннен жасалады"
+      },
+      {
+        "id": "D",
+        "text": "Тек салдырдан жасалады"
+      },
+      {
+        "id": "E",
+        "text": "Тек сөз соңында келеді"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Дауысты дыбыстарды айтқанда ауа еркін шығады және олар буын құрайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Фонетикалық белгілерді түсіндіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 24,
+      "verifiedAnswerTexts": [
+        "Ауа кедергісіз шығып, үннен жасалады"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0025",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "noun",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Заттың, құбылыстың немесе ұғымның атын білдіретін сөз табын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Зат есім"
+      },
+      {
+        "id": "B",
+        "text": "Сын есім"
+      },
+      {
+        "id": "C",
+        "text": "Үстеу"
+      },
+      {
+        "id": "D",
+        "text": "Етістік"
+      },
+      {
+        "id": "E",
+        "text": "Шылау"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Зат есім кім? не? сұрақтарына жауап беріп, заттық ұғымды білдіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сөз таптарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 25,
+      "verifiedAnswerTexts": [
+        "Зат есім"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0026",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "verb",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Қимыл мен іс-әрекетті білдіретін сөз табын таңдаңыз.",
+    "context": "Етістік не істеді? не қылды? қайтті? сұрақтарына жауап беріп, қимылды білдіреді. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Есімдік"
+      },
+      {
+        "id": "B",
+        "text": "Зат есім"
+      },
+      {
+        "id": "C",
+        "text": "Етістік"
+      },
+      {
+        "id": "D",
+        "text": "Сан есім"
+      },
+      {
+        "id": "E",
+        "text": "Одағай"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Етістік не істеді? не қылды? қайтті? сұрақтарына жауап беріп, қимылды білдіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Етістіктің грамматикалық қызметін тану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 26,
+      "verifiedAnswerTexts": [
+        "Етістік"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0027",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "adjective",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Заттың сынын, сапасын білдіретін сөз табын анықтаңыз.",
+    "context": "Сын есім қандай? қай? сұрақтарына жауап беріп, заттың белгісін білдіреді. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сын есім"
+      },
+      {
+        "id": "B",
+        "text": "Үстеу"
+      },
+      {
+        "id": "C",
+        "text": "Шылау"
+      },
+      {
+        "id": "D",
+        "text": "Зат есім"
+      },
+      {
+        "id": "E",
+        "text": "Етістік"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Сын есім қандай? қай? сұрақтарына жауап беріп, заттың белгісін білдіреді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сын есімді сөйлемнен тану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 27,
+      "verifiedAnswerTexts": [
+        "Сын есім"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0028",
+    "subject": "kazakhLanguage",
+    "topic": "lexis",
+    "subtopic": "synonym",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Мағыналары жақын сөздердің атауын таңдаңыз.",
+    "context": "Синонимдер айтылуы әртүрлі болғанымен, мағыналары бір-біріне жақын сөздер. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Диалектизмдер"
+      },
+      {
+        "id": "B",
+        "text": "Омонимдер"
+      },
+      {
+        "id": "C",
+        "text": "Синонимдер"
+      },
+      {
+        "id": "D",
+        "text": "Антонимдер"
+      },
+      {
+        "id": "E",
+        "text": "Терминдер"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Синонимдер айтылуы әртүрлі болғанымен, мағыналары бір-біріне жақын сөздер.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Лексикалық қатынастарды ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 28,
+      "verifiedAnswerTexts": [
+        "Синонимдер"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0029",
+    "subject": "kazakhLanguage",
+    "topic": "syntax",
+    "subtopic": "complex_sentence",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Екі немесе одан да көп предикативтік бөліктен тұратын сөйлемді атаңыз.",
+    "context": "Құрмалас сөйлем кемінде екі предикативтік бөліктің мағыналық және грамматикалық байланысынан құралады. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Жай сөйлем"
+      },
+      {
+        "id": "B",
+        "text": "Жалаң сөйлем"
+      },
+      {
+        "id": "C",
+        "text": "Құрмалас сөйлем"
+      },
+      {
+        "id": "D",
+        "text": "Атаулы сөйлем"
+      },
+      {
+        "id": "E",
+        "text": "Толымсыз сөйлем"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Құрмалас сөйлем кемінде екі предикативтік бөліктің мағыналық және грамматикалық байланысынан құралады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сөйлем құрылысын талдау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 29,
+      "verifiedAnswerTexts": [
+        "Құрмалас сөйлем"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0030",
+    "subject": "kazakhLanguage",
+    "topic": "phonetics",
+    "subtopic": "vowels",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Қазақ тіліндегі дауысты дыбыстың негізгі белгісін көрсетіңіз.",
+    "context": "Дауысты дыбыстарды айтқанда ауа еркін шығады және олар буын құрайды. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Буын құрай алмайды"
+      },
+      {
+        "id": "B",
+        "text": "Тек сөз соңында келеді"
+      },
+      {
+        "id": "C",
+        "text": "Ауа толық бөгеледі"
+      },
+      {
+        "id": "D",
+        "text": "Тек салдырдан жасалады"
+      },
+      {
+        "id": "E",
+        "text": "Ауа кедергісіз шығып, үннен жасалады"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Дауысты дыбыстарды айтқанда ауа еркін шығады және олар буын құрайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Фонетикалық белгілерді түсіндіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 30,
+      "verifiedAnswerTexts": [
+        "Ауа кедергісіз шығып, үннен жасалады"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0031",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "noun",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Заттың, құбылыстың немесе ұғымның атын білдіретін сөз табын көрсетіңіз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сын есім"
+      },
+      {
+        "id": "B",
+        "text": "Зат есім"
+      },
+      {
+        "id": "C",
+        "text": "Етістік"
+      },
+      {
+        "id": "D",
+        "text": "Үстеу"
+      },
+      {
+        "id": "E",
+        "text": "Зат есім септік жалғауларын қабылдайды"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "E"
+    ],
+    "explanation": "Зат есім кім? не? сұрақтарына жауап беріп, заттық ұғымды білдіреді. Сондықтан «Зат есім» жауабы мен «Зат есім септік жалғауларын қабылдайды» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сөз таптарын ажырату",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 31,
+      "verifiedAnswerTexts": [
+        "Зат есім",
+        "Зат есім септік жалғауларын қабылдайды"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0032",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "verb",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Қимыл мен іс-әрекетті білдіретін сөз табын таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Етістік шақ категориясымен түрленеді"
+      },
+      {
+        "id": "B",
+        "text": "Сан есім"
+      },
+      {
+        "id": "C",
+        "text": "Есімдік"
+      },
+      {
+        "id": "D",
+        "text": "Зат есім"
+      },
+      {
+        "id": "E",
+        "text": "Етістік"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "explanation": "Етістік не істеді? не қылды? қайтті? сұрақтарына жауап беріп, қимылды білдіреді. Сондықтан «Етістік» жауабы мен «Етістік шақ категориясымен түрленеді» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Етістіктің грамматикалық қызметін тану",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 32,
+      "verifiedAnswerTexts": [
+        "Етістік шақ категориясымен түрленеді",
+        "Етістік"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0033",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "adjective",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Заттың сынын, сапасын білдіретін сөз табын анықтаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Зат есім"
+      },
+      {
+        "id": "B",
+        "text": "Сын есім"
+      },
+      {
+        "id": "C",
+        "text": "Етістік"
+      },
+      {
+        "id": "D",
+        "text": "Сын есім шырай түрлерін жасай алады"
+      },
+      {
+        "id": "E",
+        "text": "Үстеу"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "Сын есім қандай? қай? сұрақтарына жауап беріп, заттың белгісін білдіреді. Сондықтан «Сын есім» жауабы мен «Сын есім шырай түрлерін жасай алады» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сын есімді сөйлемнен тану",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 33,
+      "verifiedAnswerTexts": [
+        "Сын есім",
+        "Сын есім шырай түрлерін жасай алады"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0034",
+    "subject": "kazakhLanguage",
+    "topic": "lexis",
+    "subtopic": "synonym",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Мағыналары жақын сөздердің атауын таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Синонимдер ойды дәл әрі әсерлі жеткізуге көмектеседі"
+      },
+      {
+        "id": "B",
+        "text": "Антонимдер"
+      },
+      {
+        "id": "C",
+        "text": "Синонимдер"
+      },
+      {
+        "id": "D",
+        "text": "Омонимдер"
+      },
+      {
+        "id": "E",
+        "text": "Терминдер"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Синонимдер айтылуы әртүрлі болғанымен, мағыналары бір-біріне жақын сөздер. Сондықтан «Синонимдер» жауабы мен «Синонимдер ойды дәл әрі әсерлі жеткізуге көмектеседі» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Лексикалық қатынастарды ажырату",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 34,
+      "verifiedAnswerTexts": [
+        "Синонимдер ойды дәл әрі әсерлі жеткізуге көмектеседі",
+        "Синонимдер"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0035",
+    "subject": "kazakhLanguage",
+    "topic": "syntax",
+    "subtopic": "complex_sentence",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Екі немесе одан да көп предикативтік бөліктен тұратын сөйлемді атаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Құрмалас сөйлем салалас және сабақтас түрде байланыса алады"
+      },
+      {
+        "id": "B",
+        "text": "Атаулы сөйлем"
+      },
+      {
+        "id": "C",
+        "text": "Толымсыз сөйлем"
+      },
+      {
+        "id": "D",
+        "text": "Жай сөйлем"
+      },
+      {
+        "id": "E",
+        "text": "Құрмалас сөйлем"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "explanation": "Құрмалас сөйлем кемінде екі предикативтік бөліктің мағыналық және грамматикалық байланысынан құралады. Сондықтан «Құрмалас сөйлем» жауабы мен «Құрмалас сөйлем салалас және сабақтас түрде байланыса алады» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сөйлем құрылысын талдау",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 35,
+      "verifiedAnswerTexts": [
+        "Құрмалас сөйлем салалас және сабақтас түрде байланыса алады",
+        "Құрмалас сөйлем"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0036",
+    "subject": "kazakhLanguage",
+    "topic": "phonetics",
+    "subtopic": "matching_vowels",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Қазақ тіліндегі дауысты дыбыстың негізгі белгісін көрсетіңіз. 2) Заттың, құбылыстың немесе ұғымның атын білдіретін сөз табын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Ауа кедергісіз шығып, үннен жасалады"
+      },
+      {
+        "id": "B",
+        "text": "1 — Ауа толық бөгеледі"
+      },
+      {
+        "id": "C",
+        "text": "2 — Зат есім"
+      },
+      {
+        "id": "D",
+        "text": "2 — Сын есім"
+      },
+      {
+        "id": "E",
+        "text": "1 — Тек салдырдан жасалады"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "matches": {
+      "1": "Қазақ тіліндегі дауысты дыбыстың негізгі белгісін көрсетіңіз.",
+      "2": "Заттың, құбылыстың немесе ұғымның атын білдіретін сөз табын көрсетіңіз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Ауа кедергісіз шығып, үннен жасалады. Екінші тапсырманың дұрыс жауабы — Зат есім.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Фонетикалық белгілерді түсіндіру; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 36,
+      "verifiedAnswerTexts": [
+        "1 — Ауа кедергісіз шығып, үннен жасалады",
+        "2 — Зат есім"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0037",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "matching_noun",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Заттың, құбылыстың немесе ұғымның атын білдіретін сөз табын көрсетіңіз. 2) Қимыл мен іс-әрекетті білдіретін сөз табын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Зат есім"
+      },
+      {
+        "id": "B",
+        "text": "2 — Зат есім"
+      },
+      {
+        "id": "C",
+        "text": "1 — Сын есім"
+      },
+      {
+        "id": "D",
+        "text": "2 — Етістік"
+      },
+      {
+        "id": "E",
+        "text": "1 — Етістік"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "matches": {
+      "1": "Заттың, құбылыстың немесе ұғымның атын білдіретін сөз табын көрсетіңіз.",
+      "2": "Қимыл мен іс-әрекетті білдіретін сөз табын таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Зат есім. Екінші тапсырманың дұрыс жауабы — Етістік.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сөз таптарын ажырату; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 37,
+      "verifiedAnswerTexts": [
+        "1 — Зат есім",
+        "2 — Етістік"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0038",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "matching_verb",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Қимыл мен іс-әрекетті білдіретін сөз табын таңдаңыз. 2) Заттың сынын, сапасын білдіретін сөз табын анықтаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Етістік"
+      },
+      {
+        "id": "B",
+        "text": "1 — Сан есім"
+      },
+      {
+        "id": "C",
+        "text": "1 — Етістік"
+      },
+      {
+        "id": "D",
+        "text": "1 — Зат есім"
+      },
+      {
+        "id": "E",
+        "text": "2 — Сын есім"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "matches": {
+      "1": "Қимыл мен іс-әрекетті білдіретін сөз табын таңдаңыз.",
+      "2": "Заттың сынын, сапасын білдіретін сөз табын анықтаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Етістік. Екінші тапсырманың дұрыс жауабы — Сын есім.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Етістіктің грамматикалық қызметін тану; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 38,
+      "verifiedAnswerTexts": [
+        "1 — Етістік",
+        "2 — Сын есім"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0039",
+    "subject": "kazakhLanguage",
+    "topic": "morphology",
+    "subtopic": "matching_adjective",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Заттың сынын, сапасын білдіретін сөз табын анықтаңыз. 2) Мағыналары жақын сөздердің атауын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Синонимдер"
+      },
+      {
+        "id": "B",
+        "text": "1 — Етістік"
+      },
+      {
+        "id": "C",
+        "text": "1 — Зат есім"
+      },
+      {
+        "id": "D",
+        "text": "1 — Сын есім"
+      },
+      {
+        "id": "E",
+        "text": "2 — Антонимдер"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "matches": {
+      "1": "Заттың сынын, сапасын білдіретін сөз табын анықтаңыз.",
+      "2": "Мағыналары жақын сөздердің атауын таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Сын есім. Екінші тапсырманың дұрыс жауабы — Синонимдер.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Сын есімді сөйлемнен тану; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 39,
+      "verifiedAnswerTexts": [
+        "2 — Синонимдер",
+        "1 — Сын есім"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLanguage_kk_0040",
+    "subject": "kazakhLanguage",
+    "topic": "lexis",
+    "subtopic": "matching_synonym",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Мағыналары жақын сөздердің атауын таңдаңыз. 2) Екі немесе одан да көп предикативтік бөліктен тұратын сөйлемді атаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Синонимдер"
+      },
+      {
+        "id": "B",
+        "text": "1 — Антонимдер"
+      },
+      {
+        "id": "C",
+        "text": "2 — Құрмалас сөйлем"
+      },
+      {
+        "id": "D",
+        "text": "2 — Жай сөйлем"
+      },
+      {
+        "id": "E",
+        "text": "1 — Омонимдер"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "matches": {
+      "1": "Мағыналары жақын сөздердің атауын таңдаңыз.",
+      "2": "Екі немесе одан да көп предикативтік бөліктен тұратын сөйлемді атаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Синонимдер. Екінші тапсырманың дұрыс жауабы — Құрмалас сөйлем.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Лексикалық қатынастарды ажырату; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 40,
+      "verifiedAnswerTexts": [
+        "1 — Синонимдер",
+        "2 — Құрмалас сөйлем"
+      ]
+    }
+  }
+]

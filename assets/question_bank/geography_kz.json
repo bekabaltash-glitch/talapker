@@ -1,0 +1,2047 @@
+[
+  {
+    "id": "geography_kk_0001",
+    "subject": "geography",
+    "topic": "physical_geography",
+    "subtopic": "oceans",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Жер шарындағы ауданы ең үлкен мұхитты таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Атлант мұхиты"
+      },
+      {
+        "id": "B",
+        "text": "Тынық мұхиты"
+      },
+      {
+        "id": "C",
+        "text": "Оңтүстік мұхит"
+      },
+      {
+        "id": "D",
+        "text": "Солтүстік Мұзды мұхит"
+      },
+      {
+        "id": "E",
+        "text": "Үнді мұхиты"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Тынық мұхиты Жердегі ең үлкен әрі ең терең мұхит болып саналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Мұхиттарды географиялық белгісімен ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 1,
+      "verifiedAnswerTexts": [
+        "Тынық мұхиты"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0002",
+    "subject": "geography",
+    "topic": "cartography",
+    "subtopic": "coordinates",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Экватордың географиялық ендігін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "90° солтүстік ендік"
+      },
+      {
+        "id": "B",
+        "text": "0° ендік"
+      },
+      {
+        "id": "C",
+        "text": "23,5° оңтүстік ендік"
+      },
+      {
+        "id": "D",
+        "text": "180° бойлық"
+      },
+      {
+        "id": "E",
+        "text": "45° солтүстік ендік"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Экватор Жерді Солтүстік және Оңтүстік жарты шарға бөліп, 0° ендік ретінде алынады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Географиялық координаталарды түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 2,
+      "verifiedAnswerTexts": [
+        "0° ендік"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0003",
+    "subject": "geography",
+    "topic": "earth_science",
+    "subtopic": "lithosphere",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Литосфера ұғымының дұрыс анықтамасын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Жердің ішкі өзегі ғана"
+      },
+      {
+        "id": "B",
+        "text": "Жердің қатты сыртқы қабығы"
+      },
+      {
+        "id": "C",
+        "text": "Атмосфераның төменгі қабаты"
+      },
+      {
+        "id": "D",
+        "text": "Тірі ағзалар жиынтығы"
+      },
+      {
+        "id": "E",
+        "text": "Тек мұхит сулары"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Литосфера жер қыртысы мен мантияның жоғарғы қатты бөлігін қамтиды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Жер қабықтарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 3,
+      "verifiedAnswerTexts": [
+        "Жердің қатты сыртқы қабығы"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0004",
+    "subject": "geography",
+    "topic": "atmosphere",
+    "subtopic": "troposphere",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Ауа райы құбылыстары негізінен өтетін қабатты көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Мезосфера"
+      },
+      {
+        "id": "B",
+        "text": "Термосфера"
+      },
+      {
+        "id": "C",
+        "text": "Тропосфера"
+      },
+      {
+        "id": "D",
+        "text": "Стратосфера"
+      },
+      {
+        "id": "E",
+        "text": "Экзосфера"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Бұлт, жауын-шашын және жел сияқты ауа райы құбылыстары тропосферада қалыптасады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Атмосфера қабаттарын сипаттау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 4,
+      "verifiedAnswerTexts": [
+        "Тропосфера"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0005",
+    "subject": "geography",
+    "topic": "geoinformatics",
+    "subtopic": "gis",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "ГАЖ-дың негізгі қызметін таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Химиялық реакция жүргізу"
+      },
+      {
+        "id": "B",
+        "text": "Дыбысты ғана өңдеу"
+      },
+      {
+        "id": "C",
+        "text": "Тек мәтін теру"
+      },
+      {
+        "id": "D",
+        "text": "Процессор құрастыру"
+      },
+      {
+        "id": "E",
+        "text": "Кеңістіктік деректерді жинау, талдау және картада көрсету"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Географиялық ақпараттық жүйе координатамен байланысқан деректерді сақтап, талдап, бейнелейді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Геоақпараттық технологияны түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 5,
+      "verifiedAnswerTexts": [
+        "Кеңістіктік деректерді жинау, талдау және картада көрсету"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0006",
+    "subject": "geography",
+    "topic": "kazakhstan_geography",
+    "subtopic": "location",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Қазақстанның дүниежүзілік географиялық ерекшелігін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Дүниежүзіндегі ең үлкен теңізге тікелей шығатын жолы жоқ мемлекет"
+      },
+      {
+        "id": "B",
+        "text": "Аралда орналасқан мемлекет"
+      },
+      {
+        "id": "C",
+        "text": "Еуропада ғана орналасқан мемлекет"
+      },
+      {
+        "id": "D",
+        "text": "Тек тропикте орналасқан мемлекет"
+      },
+      {
+        "id": "E",
+        "text": "Экватор үстіндегі мемлекет"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Қазақстан аумағы бойынша теңізге тікелей шығатын жолы жоқ мемлекеттердің ең үлкені.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Қазақстанның географиялық орнын сипаттау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 6,
+      "verifiedAnswerTexts": [
+        "Дүниежүзіндегі ең үлкен теңізге тікелей шығатын жолы жоқ мемлекет"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0007",
+    "subject": "geography",
+    "topic": "physical_geography",
+    "subtopic": "oceans",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Тынық мұхиты Жердегі ең үлкен әрі ең терең мұхит болып саналады.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Оңтүстік мұхит"
+      },
+      {
+        "id": "B",
+        "text": "Тынық мұхиты"
+      },
+      {
+        "id": "C",
+        "text": "Үнді мұхиты"
+      },
+      {
+        "id": "D",
+        "text": "Атлант мұхиты"
+      },
+      {
+        "id": "E",
+        "text": "Солтүстік Мұзды мұхит"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Тынық мұхиты Жердегі ең үлкен әрі ең терең мұхит болып саналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Мұхиттарды географиялық белгісімен ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 7,
+      "verifiedAnswerTexts": [
+        "Тынық мұхиты"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0008",
+    "subject": "geography",
+    "topic": "cartography",
+    "subtopic": "coordinates",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Экватор Жерді Солтүстік және Оңтүстік жарты шарға бөліп, 0° ендік ретінде алынады.",
+    "options": [
+      {
+        "id": "A",
+        "text": "0° ендік"
+      },
+      {
+        "id": "B",
+        "text": "90° солтүстік ендік"
+      },
+      {
+        "id": "C",
+        "text": "45° солтүстік ендік"
+      },
+      {
+        "id": "D",
+        "text": "180° бойлық"
+      },
+      {
+        "id": "E",
+        "text": "23,5° оңтүстік ендік"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Экватор Жерді Солтүстік және Оңтүстік жарты шарға бөліп, 0° ендік ретінде алынады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Географиялық координаталарды түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 8,
+      "verifiedAnswerTexts": [
+        "0° ендік"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0009",
+    "subject": "geography",
+    "topic": "earth_science",
+    "subtopic": "lithosphere",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Литосфера жер қыртысы мен мантияның жоғарғы қатты бөлігін қамтиды.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Тірі ағзалар жиынтығы"
+      },
+      {
+        "id": "B",
+        "text": "Жердің ішкі өзегі ғана"
+      },
+      {
+        "id": "C",
+        "text": "Атмосфераның төменгі қабаты"
+      },
+      {
+        "id": "D",
+        "text": "Тек мұхит сулары"
+      },
+      {
+        "id": "E",
+        "text": "Жердің қатты сыртқы қабығы"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Литосфера жер қыртысы мен мантияның жоғарғы қатты бөлігін қамтиды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Жер қабықтарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 9,
+      "verifiedAnswerTexts": [
+        "Жердің қатты сыртқы қабығы"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0010",
+    "subject": "geography",
+    "topic": "atmosphere",
+    "subtopic": "troposphere",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Бұлт, жауын-шашын және жел сияқты ауа райы құбылыстары тропосферада қалыптасады.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Тропосфера"
+      },
+      {
+        "id": "B",
+        "text": "Термосфера"
+      },
+      {
+        "id": "C",
+        "text": "Стратосфера"
+      },
+      {
+        "id": "D",
+        "text": "Мезосфера"
+      },
+      {
+        "id": "E",
+        "text": "Экзосфера"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Бұлт, жауын-шашын және жел сияқты ауа райы құбылыстары тропосферада қалыптасады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Атмосфера қабаттарын сипаттау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 10,
+      "verifiedAnswerTexts": [
+        "Тропосфера"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0011",
+    "subject": "geography",
+    "topic": "geoinformatics",
+    "subtopic": "gis",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Географиялық ақпараттық жүйе координатамен байланысқан деректерді сақтап, талдап, бейнелейді.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Дыбысты ғана өңдеу"
+      },
+      {
+        "id": "B",
+        "text": "Процессор құрастыру"
+      },
+      {
+        "id": "C",
+        "text": "Тек мәтін теру"
+      },
+      {
+        "id": "D",
+        "text": "Химиялық реакция жүргізу"
+      },
+      {
+        "id": "E",
+        "text": "Кеңістіктік деректерді жинау, талдау және картада көрсету"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Географиялық ақпараттық жүйе координатамен байланысқан деректерді сақтап, талдап, бейнелейді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Геоақпараттық технологияны түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 11,
+      "verifiedAnswerTexts": [
+        "Кеңістіктік деректерді жинау, талдау және картада көрсету"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0012",
+    "subject": "geography",
+    "topic": "kazakhstan_geography",
+    "subtopic": "location",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Қазақстан аумағы бойынша теңізге тікелей шығатын жолы жоқ мемлекеттердің ең үлкені.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Еуропада ғана орналасқан мемлекет"
+      },
+      {
+        "id": "B",
+        "text": "Дүниежүзіндегі ең үлкен теңізге тікелей шығатын жолы жоқ мемлекет"
+      },
+      {
+        "id": "C",
+        "text": "Экватор үстіндегі мемлекет"
+      },
+      {
+        "id": "D",
+        "text": "Аралда орналасқан мемлекет"
+      },
+      {
+        "id": "E",
+        "text": "Тек тропикте орналасқан мемлекет"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Қазақстан аумағы бойынша теңізге тікелей шығатын жолы жоқ мемлекеттердің ең үлкені.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Қазақстанның географиялық орнын сипаттау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 12,
+      "verifiedAnswerTexts": [
+        "Дүниежүзіндегі ең үлкен теңізге тікелей шығатын жолы жоқ мемлекет"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0013",
+    "subject": "geography",
+    "topic": "physical_geography",
+    "subtopic": "oceans",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "physical_geography бөлімі бойынша дұрыс жауапты табыңыз. Жер шарындағы ауданы ең үлкен мұхитты таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Солтүстік Мұзды мұхит"
+      },
+      {
+        "id": "B",
+        "text": "Үнді мұхиты"
+      },
+      {
+        "id": "C",
+        "text": "Оңтүстік мұхит"
+      },
+      {
+        "id": "D",
+        "text": "Атлант мұхиты"
+      },
+      {
+        "id": "E",
+        "text": "Тынық мұхиты"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Тынық мұхиты Жердегі ең үлкен әрі ең терең мұхит болып саналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Мұхиттарды географиялық белгісімен ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 13,
+      "verifiedAnswerTexts": [
+        "Тынық мұхиты"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0014",
+    "subject": "geography",
+    "topic": "cartography",
+    "subtopic": "coordinates",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "cartography бөлімі бойынша дұрыс жауапты табыңыз. Экватордың географиялық ендігін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "45° солтүстік ендік"
+      },
+      {
+        "id": "B",
+        "text": "180° бойлық"
+      },
+      {
+        "id": "C",
+        "text": "0° ендік"
+      },
+      {
+        "id": "D",
+        "text": "23,5° оңтүстік ендік"
+      },
+      {
+        "id": "E",
+        "text": "90° солтүстік ендік"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Экватор Жерді Солтүстік және Оңтүстік жарты шарға бөліп, 0° ендік ретінде алынады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Географиялық координаталарды түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 14,
+      "verifiedAnswerTexts": [
+        "0° ендік"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0015",
+    "subject": "geography",
+    "topic": "earth_science",
+    "subtopic": "lithosphere",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "earth_science бөлімі бойынша дұрыс жауапты табыңыз. Литосфера ұғымының дұрыс анықтамасын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Жердің қатты сыртқы қабығы"
+      },
+      {
+        "id": "B",
+        "text": "Атмосфераның төменгі қабаты"
+      },
+      {
+        "id": "C",
+        "text": "Жердің ішкі өзегі ғана"
+      },
+      {
+        "id": "D",
+        "text": "Тек мұхит сулары"
+      },
+      {
+        "id": "E",
+        "text": "Тірі ағзалар жиынтығы"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Литосфера жер қыртысы мен мантияның жоғарғы қатты бөлігін қамтиды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Жер қабықтарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 15,
+      "verifiedAnswerTexts": [
+        "Жердің қатты сыртқы қабығы"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0016",
+    "subject": "geography",
+    "topic": "atmosphere",
+    "subtopic": "troposphere",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "atmosphere бөлімі бойынша дұрыс жауапты табыңыз. Ауа райы құбылыстары негізінен өтетін қабатты көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Экзосфера"
+      },
+      {
+        "id": "B",
+        "text": "Термосфера"
+      },
+      {
+        "id": "C",
+        "text": "Тропосфера"
+      },
+      {
+        "id": "D",
+        "text": "Стратосфера"
+      },
+      {
+        "id": "E",
+        "text": "Мезосфера"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Бұлт, жауын-шашын және жел сияқты ауа райы құбылыстары тропосферада қалыптасады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Атмосфера қабаттарын сипаттау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 16,
+      "verifiedAnswerTexts": [
+        "Тропосфера"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0017",
+    "subject": "geography",
+    "topic": "geoinformatics",
+    "subtopic": "gis",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "geoinformatics бөлімі бойынша дұрыс жауапты табыңыз. ГАЖ-дың негізгі қызметін таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Химиялық реакция жүргізу"
+      },
+      {
+        "id": "B",
+        "text": "Процессор құрастыру"
+      },
+      {
+        "id": "C",
+        "text": "Кеңістіктік деректерді жинау, талдау және картада көрсету"
+      },
+      {
+        "id": "D",
+        "text": "Дыбысты ғана өңдеу"
+      },
+      {
+        "id": "E",
+        "text": "Тек мәтін теру"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Географиялық ақпараттық жүйе координатамен байланысқан деректерді сақтап, талдап, бейнелейді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Геоақпараттық технологияны түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 17,
+      "verifiedAnswerTexts": [
+        "Кеңістіктік деректерді жинау, талдау және картада көрсету"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0018",
+    "subject": "geography",
+    "topic": "kazakhstan_geography",
+    "subtopic": "location",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "kazakhstan_geography бөлімі бойынша дұрыс жауапты табыңыз. Қазақстанның дүниежүзілік географиялық ерекшелігін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Экватор үстіндегі мемлекет"
+      },
+      {
+        "id": "B",
+        "text": "Тек тропикте орналасқан мемлекет"
+      },
+      {
+        "id": "C",
+        "text": "Аралда орналасқан мемлекет"
+      },
+      {
+        "id": "D",
+        "text": "Дүниежүзіндегі ең үлкен теңізге тікелей шығатын жолы жоқ мемлекет"
+      },
+      {
+        "id": "E",
+        "text": "Еуропада ғана орналасқан мемлекет"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Қазақстан аумағы бойынша теңізге тікелей шығатын жолы жоқ мемлекеттердің ең үлкені.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Қазақстанның географиялық орнын сипаттау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 18,
+      "verifiedAnswerTexts": [
+        "Дүниежүзіндегі ең үлкен теңізге тікелей шығатын жолы жоқ мемлекет"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0019",
+    "subject": "geography",
+    "topic": "physical_geography",
+    "subtopic": "oceans",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Жер шарындағы ауданы ең үлкен мұхитты таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Тынық мұхиты"
+      },
+      {
+        "id": "B",
+        "text": "Атлант мұхиты"
+      },
+      {
+        "id": "C",
+        "text": "Оңтүстік мұхит"
+      },
+      {
+        "id": "D",
+        "text": "Солтүстік Мұзды мұхит"
+      },
+      {
+        "id": "E",
+        "text": "Үнді мұхиты"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Тынық мұхиты Жердегі ең үлкен әрі ең терең мұхит болып саналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Мұхиттарды географиялық белгісімен ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 19,
+      "verifiedAnswerTexts": [
+        "Тынық мұхиты"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0020",
+    "subject": "geography",
+    "topic": "cartography",
+    "subtopic": "coordinates",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Экватордың географиялық ендігін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "0° ендік"
+      },
+      {
+        "id": "B",
+        "text": "180° бойлық"
+      },
+      {
+        "id": "C",
+        "text": "45° солтүстік ендік"
+      },
+      {
+        "id": "D",
+        "text": "90° солтүстік ендік"
+      },
+      {
+        "id": "E",
+        "text": "23,5° оңтүстік ендік"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Экватор Жерді Солтүстік және Оңтүстік жарты шарға бөліп, 0° ендік ретінде алынады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Географиялық координаталарды түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 20,
+      "verifiedAnswerTexts": [
+        "0° ендік"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0021",
+    "subject": "geography",
+    "topic": "earth_science",
+    "subtopic": "lithosphere",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Литосфера ұғымының дұрыс анықтамасын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Жердің қатты сыртқы қабығы"
+      },
+      {
+        "id": "B",
+        "text": "Тек мұхит сулары"
+      },
+      {
+        "id": "C",
+        "text": "Тірі ағзалар жиынтығы"
+      },
+      {
+        "id": "D",
+        "text": "Жердің ішкі өзегі ғана"
+      },
+      {
+        "id": "E",
+        "text": "Атмосфераның төменгі қабаты"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Литосфера жер қыртысы мен мантияның жоғарғы қатты бөлігін қамтиды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Жер қабықтарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 21,
+      "verifiedAnswerTexts": [
+        "Жердің қатты сыртқы қабығы"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0022",
+    "subject": "geography",
+    "topic": "atmosphere",
+    "subtopic": "troposphere",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Ауа райы құбылыстары негізінен өтетін қабатты көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Термосфера"
+      },
+      {
+        "id": "B",
+        "text": "Стратосфера"
+      },
+      {
+        "id": "C",
+        "text": "Мезосфера"
+      },
+      {
+        "id": "D",
+        "text": "Экзосфера"
+      },
+      {
+        "id": "E",
+        "text": "Тропосфера"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Бұлт, жауын-шашын және жел сияқты ауа райы құбылыстары тропосферада қалыптасады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Атмосфера қабаттарын сипаттау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 22,
+      "verifiedAnswerTexts": [
+        "Тропосфера"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0023",
+    "subject": "geography",
+    "topic": "geoinformatics",
+    "subtopic": "gis",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: ГАЖ-дың негізгі қызметін таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Дыбысты ғана өңдеу"
+      },
+      {
+        "id": "B",
+        "text": "Процессор құрастыру"
+      },
+      {
+        "id": "C",
+        "text": "Химиялық реакция жүргізу"
+      },
+      {
+        "id": "D",
+        "text": "Кеңістіктік деректерді жинау, талдау және картада көрсету"
+      },
+      {
+        "id": "E",
+        "text": "Тек мәтін теру"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Географиялық ақпараттық жүйе координатамен байланысқан деректерді сақтап, талдап, бейнелейді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Геоақпараттық технологияны түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 23,
+      "verifiedAnswerTexts": [
+        "Кеңістіктік деректерді жинау, талдау және картада көрсету"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0024",
+    "subject": "geography",
+    "topic": "kazakhstan_geography",
+    "subtopic": "location",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Қазақстанның дүниежүзілік географиялық ерекшелігін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Дүниежүзіндегі ең үлкен теңізге тікелей шығатын жолы жоқ мемлекет"
+      },
+      {
+        "id": "B",
+        "text": "Еуропада ғана орналасқан мемлекет"
+      },
+      {
+        "id": "C",
+        "text": "Тек тропикте орналасқан мемлекет"
+      },
+      {
+        "id": "D",
+        "text": "Аралда орналасқан мемлекет"
+      },
+      {
+        "id": "E",
+        "text": "Экватор үстіндегі мемлекет"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Қазақстан аумағы бойынша теңізге тікелей шығатын жолы жоқ мемлекеттердің ең үлкені.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Қазақстанның географиялық орнын сипаттау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 24,
+      "verifiedAnswerTexts": [
+        "Дүниежүзіндегі ең үлкен теңізге тікелей шығатын жолы жоқ мемлекет"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0025",
+    "subject": "geography",
+    "topic": "physical_geography",
+    "subtopic": "oceans",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Жер шарындағы ауданы ең үлкен мұхитты таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Тынық мұхиты"
+      },
+      {
+        "id": "B",
+        "text": "Үнді мұхиты"
+      },
+      {
+        "id": "C",
+        "text": "Солтүстік Мұзды мұхит"
+      },
+      {
+        "id": "D",
+        "text": "Атлант мұхиты"
+      },
+      {
+        "id": "E",
+        "text": "Оңтүстік мұхит"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Тынық мұхиты Жердегі ең үлкен әрі ең терең мұхит болып саналады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Мұхиттарды географиялық белгісімен ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 25,
+      "verifiedAnswerTexts": [
+        "Тынық мұхиты"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0026",
+    "subject": "geography",
+    "topic": "cartography",
+    "subtopic": "coordinates",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Экватордың географиялық ендігін көрсетіңіз.",
+    "context": "Экватор Жерді Солтүстік және Оңтүстік жарты шарға бөліп, 0° ендік ретінде алынады. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "90° солтүстік ендік"
+      },
+      {
+        "id": "B",
+        "text": "0° ендік"
+      },
+      {
+        "id": "C",
+        "text": "45° солтүстік ендік"
+      },
+      {
+        "id": "D",
+        "text": "180° бойлық"
+      },
+      {
+        "id": "E",
+        "text": "23,5° оңтүстік ендік"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Экватор Жерді Солтүстік және Оңтүстік жарты шарға бөліп, 0° ендік ретінде алынады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Географиялық координаталарды түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 26,
+      "verifiedAnswerTexts": [
+        "0° ендік"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0027",
+    "subject": "geography",
+    "topic": "earth_science",
+    "subtopic": "lithosphere",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Литосфера ұғымының дұрыс анықтамасын таңдаңыз.",
+    "context": "Литосфера жер қыртысы мен мантияның жоғарғы қатты бөлігін қамтиды. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Тек мұхит сулары"
+      },
+      {
+        "id": "B",
+        "text": "Жердің қатты сыртқы қабығы"
+      },
+      {
+        "id": "C",
+        "text": "Жердің ішкі өзегі ғана"
+      },
+      {
+        "id": "D",
+        "text": "Тірі ағзалар жиынтығы"
+      },
+      {
+        "id": "E",
+        "text": "Атмосфераның төменгі қабаты"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Литосфера жер қыртысы мен мантияның жоғарғы қатты бөлігін қамтиды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Жер қабықтарын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 27,
+      "verifiedAnswerTexts": [
+        "Жердің қатты сыртқы қабығы"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0028",
+    "subject": "geography",
+    "topic": "atmosphere",
+    "subtopic": "troposphere",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Ауа райы құбылыстары негізінен өтетін қабатты көрсетіңіз.",
+    "context": "Бұлт, жауын-шашын және жел сияқты ауа райы құбылыстары тропосферада қалыптасады. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Стратосфера"
+      },
+      {
+        "id": "B",
+        "text": "Мезосфера"
+      },
+      {
+        "id": "C",
+        "text": "Тропосфера"
+      },
+      {
+        "id": "D",
+        "text": "Экзосфера"
+      },
+      {
+        "id": "E",
+        "text": "Термосфера"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Бұлт, жауын-шашын және жел сияқты ауа райы құбылыстары тропосферада қалыптасады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Атмосфера қабаттарын сипаттау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 28,
+      "verifiedAnswerTexts": [
+        "Тропосфера"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0029",
+    "subject": "geography",
+    "topic": "geoinformatics",
+    "subtopic": "gis",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "ГАЖ-дың негізгі қызметін таңдаңыз.",
+    "context": "Географиялық ақпараттық жүйе координатамен байланысқан деректерді сақтап, талдап, бейнелейді. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Дыбысты ғана өңдеу"
+      },
+      {
+        "id": "B",
+        "text": "Химиялық реакция жүргізу"
+      },
+      {
+        "id": "C",
+        "text": "Процессор құрастыру"
+      },
+      {
+        "id": "D",
+        "text": "Кеңістіктік деректерді жинау, талдау және картада көрсету"
+      },
+      {
+        "id": "E",
+        "text": "Тек мәтін теру"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Географиялық ақпараттық жүйе координатамен байланысқан деректерді сақтап, талдап, бейнелейді.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Геоақпараттық технологияны түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 29,
+      "verifiedAnswerTexts": [
+        "Кеңістіктік деректерді жинау, талдау және картада көрсету"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0030",
+    "subject": "geography",
+    "topic": "kazakhstan_geography",
+    "subtopic": "location",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Қазақстанның дүниежүзілік географиялық ерекшелігін көрсетіңіз.",
+    "context": "Қазақстан аумағы бойынша теңізге тікелей шығатын жолы жоқ мемлекеттердің ең үлкені. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Дүниежүзіндегі ең үлкен теңізге тікелей шығатын жолы жоқ мемлекет"
+      },
+      {
+        "id": "B",
+        "text": "Аралда орналасқан мемлекет"
+      },
+      {
+        "id": "C",
+        "text": "Экватор үстіндегі мемлекет"
+      },
+      {
+        "id": "D",
+        "text": "Еуропада ғана орналасқан мемлекет"
+      },
+      {
+        "id": "E",
+        "text": "Тек тропикте орналасқан мемлекет"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Қазақстан аумағы бойынша теңізге тікелей шығатын жолы жоқ мемлекеттердің ең үлкені.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Қазақстанның географиялық орнын сипаттау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 30,
+      "verifiedAnswerTexts": [
+        "Дүниежүзіндегі ең үлкен теңізге тікелей шығатын жолы жоқ мемлекет"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0031",
+    "subject": "geography",
+    "topic": "physical_geography",
+    "subtopic": "oceans",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Жер шарындағы ауданы ең үлкен мұхитты таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Тынық мұхиты"
+      },
+      {
+        "id": "B",
+        "text": "Мариан шұңғымасы Тынық мұхитында орналасқан"
+      },
+      {
+        "id": "C",
+        "text": "Солтүстік Мұзды мұхит"
+      },
+      {
+        "id": "D",
+        "text": "Үнді мұхиты"
+      },
+      {
+        "id": "E",
+        "text": "Атлант мұхиты"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Тынық мұхиты Жердегі ең үлкен әрі ең терең мұхит болып саналады. Сондықтан «Тынық мұхиты» жауабы мен «Мариан шұңғымасы Тынық мұхитында орналасқан» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Мұхиттарды географиялық белгісімен ажырату",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 31,
+      "verifiedAnswerTexts": [
+        "Тынық мұхиты",
+        "Мариан шұңғымасы Тынық мұхитында орналасқан"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0032",
+    "subject": "geography",
+    "topic": "cartography",
+    "subtopic": "coordinates",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Экватордың географиялық ендігін көрсетіңіз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "180° бойлық"
+      },
+      {
+        "id": "B",
+        "text": "90° солтүстік ендік"
+      },
+      {
+        "id": "C",
+        "text": "Экватор — ең ұзын параллель"
+      },
+      {
+        "id": "D",
+        "text": "23,5° оңтүстік ендік"
+      },
+      {
+        "id": "E",
+        "text": "0° ендік"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "explanation": "Экватор Жерді Солтүстік және Оңтүстік жарты шарға бөліп, 0° ендік ретінде алынады. Сондықтан «0° ендік» жауабы мен «Экватор — ең ұзын параллель» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Географиялық координаталарды түсіну",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 32,
+      "verifiedAnswerTexts": [
+        "Экватор — ең ұзын параллель",
+        "0° ендік"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0033",
+    "subject": "geography",
+    "topic": "earth_science",
+    "subtopic": "lithosphere",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Литосфера ұғымының дұрыс анықтамасын таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Литосфера жеке тақталарға бөлінген"
+      },
+      {
+        "id": "B",
+        "text": "Тек мұхит сулары"
+      },
+      {
+        "id": "C",
+        "text": "Жердің қатты сыртқы қабығы"
+      },
+      {
+        "id": "D",
+        "text": "Атмосфераның төменгі қабаты"
+      },
+      {
+        "id": "E",
+        "text": "Жердің ішкі өзегі ғана"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Литосфера жер қыртысы мен мантияның жоғарғы қатты бөлігін қамтиды. Сондықтан «Жердің қатты сыртқы қабығы» жауабы мен «Литосфера жеке тақталарға бөлінген» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Жер қабықтарын ажырату",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 33,
+      "verifiedAnswerTexts": [
+        "Литосфера жеке тақталарға бөлінген",
+        "Жердің қатты сыртқы қабығы"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0034",
+    "subject": "geography",
+    "topic": "atmosphere",
+    "subtopic": "troposphere",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Ауа райы құбылыстары негізінен өтетін қабатты көрсетіңіз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Термосфера"
+      },
+      {
+        "id": "B",
+        "text": "Тропосфера атмосфераның ең төменгі қабаты"
+      },
+      {
+        "id": "C",
+        "text": "Тропосфера"
+      },
+      {
+        "id": "D",
+        "text": "Мезосфера"
+      },
+      {
+        "id": "E",
+        "text": "Стратосфера"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "Бұлт, жауын-шашын және жел сияқты ауа райы құбылыстары тропосферада қалыптасады. Сондықтан «Тропосфера» жауабы мен «Тропосфера атмосфераның ең төменгі қабаты» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Атмосфера қабаттарын сипаттау",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 34,
+      "verifiedAnswerTexts": [
+        "Тропосфера атмосфераның ең төменгі қабаты",
+        "Тропосфера"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0035",
+    "subject": "geography",
+    "topic": "geoinformatics",
+    "subtopic": "gis",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "ГАЖ-дың негізгі қызметін таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Дыбысты ғана өңдеу"
+      },
+      {
+        "id": "B",
+        "text": "Химиялық реакция жүргізу"
+      },
+      {
+        "id": "C",
+        "text": "ГАЖ қабаттық деректер моделін қолдана алады"
+      },
+      {
+        "id": "D",
+        "text": "Тек мәтін теру"
+      },
+      {
+        "id": "E",
+        "text": "Кеңістіктік деректерді жинау, талдау және картада көрсету"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "explanation": "Географиялық ақпараттық жүйе координатамен байланысқан деректерді сақтап, талдап, бейнелейді. Сондықтан «Кеңістіктік деректерді жинау, талдау және картада көрсету» жауабы мен «ГАЖ қабаттық деректер моделін қолдана алады» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Геоақпараттық технологияны түсіну",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 35,
+      "verifiedAnswerTexts": [
+        "ГАЖ қабаттық деректер моделін қолдана алады",
+        "Кеңістіктік деректерді жинау, талдау және картада көрсету"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0036",
+    "subject": "geography",
+    "topic": "kazakhstan_geography",
+    "subtopic": "matching_location",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Қазақстанның дүниежүзілік географиялық ерекшелігін көрсетіңіз. 2) Жер шарындағы ауданы ең үлкен мұхитты таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Тынық мұхиты"
+      },
+      {
+        "id": "B",
+        "text": "1 — Аралда орналасқан мемлекет"
+      },
+      {
+        "id": "C",
+        "text": "1 — Экватор үстіндегі мемлекет"
+      },
+      {
+        "id": "D",
+        "text": "2 — Атлант мұхиты"
+      },
+      {
+        "id": "E",
+        "text": "1 — Дүниежүзіндегі ең үлкен теңізге тікелей шығатын жолы жоқ мемлекет"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "matches": {
+      "1": "Қазақстанның дүниежүзілік географиялық ерекшелігін көрсетіңіз.",
+      "2": "Жер шарындағы ауданы ең үлкен мұхитты таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Дүниежүзіндегі ең үлкен теңізге тікелей шығатын жолы жоқ мемлекет. Екінші тапсырманың дұрыс жауабы — Тынық мұхиты.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Қазақстанның географиялық орнын сипаттау; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 36,
+      "verifiedAnswerTexts": [
+        "2 — Тынық мұхиты",
+        "1 — Дүниежүзіндегі ең үлкен теңізге тікелей шығатын жолы жоқ мемлекет"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0037",
+    "subject": "geography",
+    "topic": "physical_geography",
+    "subtopic": "matching_oceans",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Жер шарындағы ауданы ең үлкен мұхитты таңдаңыз. 2) Экватордың географиялық ендігін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Үнді мұхиты"
+      },
+      {
+        "id": "B",
+        "text": "1 — Атлант мұхиты"
+      },
+      {
+        "id": "C",
+        "text": "2 — 0° ендік"
+      },
+      {
+        "id": "D",
+        "text": "2 — 90° солтүстік ендік"
+      },
+      {
+        "id": "E",
+        "text": "1 — Тынық мұхиты"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "matches": {
+      "1": "Жер шарындағы ауданы ең үлкен мұхитты таңдаңыз.",
+      "2": "Экватордың географиялық ендігін көрсетіңіз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Тынық мұхиты. Екінші тапсырманың дұрыс жауабы — 0° ендік.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Мұхиттарды географиялық белгісімен ажырату; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 37,
+      "verifiedAnswerTexts": [
+        "2 — 0° ендік",
+        "1 — Тынық мұхиты"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0038",
+    "subject": "geography",
+    "topic": "cartography",
+    "subtopic": "matching_coordinates",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Экватордың географиялық ендігін көрсетіңіз. 2) Литосфера ұғымының дұрыс анықтамасын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — 0° ендік"
+      },
+      {
+        "id": "B",
+        "text": "1 — 90° солтүстік ендік"
+      },
+      {
+        "id": "C",
+        "text": "2 — Атмосфераның төменгі қабаты"
+      },
+      {
+        "id": "D",
+        "text": "2 — Жердің қатты сыртқы қабығы"
+      },
+      {
+        "id": "E",
+        "text": "1 — 180° бойлық"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "matches": {
+      "1": "Экватордың географиялық ендігін көрсетіңіз.",
+      "2": "Литосфера ұғымының дұрыс анықтамасын таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — 0° ендік. Екінші тапсырманың дұрыс жауабы — Жердің қатты сыртқы қабығы.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Географиялық координаталарды түсіну; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 38,
+      "verifiedAnswerTexts": [
+        "1 — 0° ендік",
+        "2 — Жердің қатты сыртқы қабығы"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0039",
+    "subject": "geography",
+    "topic": "earth_science",
+    "subtopic": "matching_lithosphere",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Литосфера ұғымының дұрыс анықтамасын таңдаңыз. 2) Ауа райы құбылыстары негізінен өтетін қабатты көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Тек мұхит сулары"
+      },
+      {
+        "id": "B",
+        "text": "2 — Тропосфера"
+      },
+      {
+        "id": "C",
+        "text": "1 — Атмосфераның төменгі қабаты"
+      },
+      {
+        "id": "D",
+        "text": "2 — Стратосфера"
+      },
+      {
+        "id": "E",
+        "text": "1 — Жердің қатты сыртқы қабығы"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "E"
+    ],
+    "matches": {
+      "1": "Литосфера ұғымының дұрыс анықтамасын таңдаңыз.",
+      "2": "Ауа райы құбылыстары негізінен өтетін қабатты көрсетіңіз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Жердің қатты сыртқы қабығы. Екінші тапсырманың дұрыс жауабы — Тропосфера.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Жер қабықтарын ажырату; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 39,
+      "verifiedAnswerTexts": [
+        "2 — Тропосфера",
+        "1 — Жердің қатты сыртқы қабығы"
+      ]
+    }
+  },
+  {
+    "id": "geography_kk_0040",
+    "subject": "geography",
+    "topic": "atmosphere",
+    "subtopic": "matching_troposphere",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Ауа райы құбылыстары негізінен өтетін қабатты көрсетіңіз. 2) ГАЖ-дың негізгі қызметін таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Стратосфера"
+      },
+      {
+        "id": "B",
+        "text": "2 — Тек мәтін теру"
+      },
+      {
+        "id": "C",
+        "text": "2 — Кеңістіктік деректерді жинау, талдау және картада көрсету"
+      },
+      {
+        "id": "D",
+        "text": "1 — Тропосфера"
+      },
+      {
+        "id": "E",
+        "text": "1 — Мезосфера"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "matches": {
+      "1": "Ауа райы құбылыстары негізінен өтетін қабатты көрсетіңіз.",
+      "2": "ГАЖ-дың негізгі қызметін таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Тропосфера. Екінші тапсырманың дұрыс жауабы — Кеңістіктік деректерді жинау, талдау және картада көрсету.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Атмосфера қабаттарын сипаттау; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 40,
+      "verifiedAnswerTexts": [
+        "2 — Кеңістіктік деректерді жинау, талдау және картада көрсету",
+        "1 — Тропосфера"
+      ]
+    }
+  }
+]

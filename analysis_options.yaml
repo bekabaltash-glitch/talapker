@@ -1,0 +1,12 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - scripts/seed_questions/generated/**
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    use_super_parameters: true
+    sort_child_properties_last: true
+

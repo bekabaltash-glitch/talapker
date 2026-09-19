@@ -1,0 +1,2047 @@
+[
+  {
+    "id": "russianLanguage_kk_0001",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "noun",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Укажите часть речи, которая обозначает предмет.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Имя прилагательное"
+      },
+      {
+        "id": "B",
+        "text": "Наречие"
+      },
+      {
+        "id": "C",
+        "text": "Предлог"
+      },
+      {
+        "id": "D",
+        "text": "Глагол"
+      },
+      {
+        "id": "E",
+        "text": "Имя существительное"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Имя существительное обозначает предмет и отвечает на вопросы «кто?» или «что?».",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Различать части речи",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 1,
+      "verifiedAnswerTexts": [
+        "Имя существительное"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0002",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "verb",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Укажите часть речи, которая обозначает действие.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Существительное"
+      },
+      {
+        "id": "B",
+        "text": "Числительное"
+      },
+      {
+        "id": "C",
+        "text": "Глагол"
+      },
+      {
+        "id": "D",
+        "text": "Союз"
+      },
+      {
+        "id": "E",
+        "text": "Прилагательное"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Глагол обозначает действие или состояние и отвечает на вопросы «что делать?» и «что сделать?».",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять грамматическое значение глагола",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 2,
+      "verifiedAnswerTexts": [
+        "Глагол"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0003",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "adjective",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Какая часть речи обозначает признак предмета?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Местоимение"
+      },
+      {
+        "id": "B",
+        "text": "Глагол"
+      },
+      {
+        "id": "C",
+        "text": "Наречие"
+      },
+      {
+        "id": "D",
+        "text": "Имя прилагательное"
+      },
+      {
+        "id": "E",
+        "text": "Предлог"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Имя прилагательное обозначает признак предмета и согласуется с существительным.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Распознавать имя прилагательное",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 3,
+      "verifiedAnswerTexts": [
+        "Имя прилагательное"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0004",
+    "subject": "russianLanguage",
+    "topic": "lexis",
+    "subtopic": "synonyms",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Как называются слова одной части речи, близкие по значению?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Омонимы"
+      },
+      {
+        "id": "B",
+        "text": "Антонимы"
+      },
+      {
+        "id": "C",
+        "text": "Синонимы"
+      },
+      {
+        "id": "D",
+        "text": "Архаизмы"
+      },
+      {
+        "id": "E",
+        "text": "Паронимы"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Синонимы различаются звучанием, но имеют одинаковое или близкое лексическое значение.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Различать лексические отношения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 4,
+      "verifiedAnswerTexts": [
+        "Синонимы"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0005",
+    "subject": "russianLanguage",
+    "topic": "syntax",
+    "subtopic": "complex_sentence",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Как называется предложение с двумя или более грамматическими основами?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Простое предложение"
+      },
+      {
+        "id": "B",
+        "text": "Назывное предложение"
+      },
+      {
+        "id": "C",
+        "text": "Неполное предложение"
+      },
+      {
+        "id": "D",
+        "text": "Безличное предложение"
+      },
+      {
+        "id": "E",
+        "text": "Сложное предложение"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Сложное предложение включает две или более предикативные части, связанные по смыслу и грамматически.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять структуру предложения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 5,
+      "verifiedAnswerTexts": [
+        "Сложное предложение"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0006",
+    "subject": "russianLanguage",
+    "topic": "word_formation",
+    "subtopic": "prefix",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Как называется значимая часть слова, стоящая перед корнем?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Суффикс"
+      },
+      {
+        "id": "B",
+        "text": "Приставка"
+      },
+      {
+        "id": "C",
+        "text": "Основа"
+      },
+      {
+        "id": "D",
+        "text": "Постфикс"
+      },
+      {
+        "id": "E",
+        "text": "Окончание"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Приставка находится перед корнем и обычно служит для образования новых слов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Выполнять морфемный анализ",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 6,
+      "verifiedAnswerTexts": [
+        "Приставка"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0007",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "noun",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Имя существительное обозначает предмет и отвечает на вопросы «кто?» или «что?».",
+    "options": [
+      {
+        "id": "A",
+        "text": "Наречие"
+      },
+      {
+        "id": "B",
+        "text": "Глагол"
+      },
+      {
+        "id": "C",
+        "text": "Имя прилагательное"
+      },
+      {
+        "id": "D",
+        "text": "Предлог"
+      },
+      {
+        "id": "E",
+        "text": "Имя существительное"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Имя существительное обозначает предмет и отвечает на вопросы «кто?» или «что?».",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Различать части речи",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 7,
+      "verifiedAnswerTexts": [
+        "Имя существительное"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0008",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "verb",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Глагол обозначает действие или состояние и отвечает на вопросы «что делать?» и «что сделать?».",
+    "options": [
+      {
+        "id": "A",
+        "text": "Прилагательное"
+      },
+      {
+        "id": "B",
+        "text": "Глагол"
+      },
+      {
+        "id": "C",
+        "text": "Союз"
+      },
+      {
+        "id": "D",
+        "text": "Числительное"
+      },
+      {
+        "id": "E",
+        "text": "Существительное"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Глагол обозначает действие или состояние и отвечает на вопросы «что делать?» и «что сделать?».",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять грамматическое значение глагола",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 8,
+      "verifiedAnswerTexts": [
+        "Глагол"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0009",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "adjective",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Имя прилагательное обозначает признак предмета и согласуется с существительным.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Наречие"
+      },
+      {
+        "id": "B",
+        "text": "Глагол"
+      },
+      {
+        "id": "C",
+        "text": "Местоимение"
+      },
+      {
+        "id": "D",
+        "text": "Имя прилагательное"
+      },
+      {
+        "id": "E",
+        "text": "Предлог"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Имя прилагательное обозначает признак предмета и согласуется с существительным.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Распознавать имя прилагательное",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 9,
+      "verifiedAnswerTexts": [
+        "Имя прилагательное"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0010",
+    "subject": "russianLanguage",
+    "topic": "lexis",
+    "subtopic": "synonyms",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Синонимы различаются звучанием, но имеют одинаковое или близкое лексическое значение.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Антонимы"
+      },
+      {
+        "id": "B",
+        "text": "Синонимы"
+      },
+      {
+        "id": "C",
+        "text": "Омонимы"
+      },
+      {
+        "id": "D",
+        "text": "Архаизмы"
+      },
+      {
+        "id": "E",
+        "text": "Паронимы"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Синонимы различаются звучанием, но имеют одинаковое или близкое лексическое значение.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Различать лексические отношения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 10,
+      "verifiedAnswerTexts": [
+        "Синонимы"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0011",
+    "subject": "russianLanguage",
+    "topic": "syntax",
+    "subtopic": "complex_sentence",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Сложное предложение включает две или более предикативные части, связанные по смыслу и грамматически.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Простое предложение"
+      },
+      {
+        "id": "B",
+        "text": "Безличное предложение"
+      },
+      {
+        "id": "C",
+        "text": "Неполное предложение"
+      },
+      {
+        "id": "D",
+        "text": "Назывное предложение"
+      },
+      {
+        "id": "E",
+        "text": "Сложное предложение"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Сложное предложение включает две или более предикативные части, связанные по смыслу и грамматически.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять структуру предложения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 11,
+      "verifiedAnswerTexts": [
+        "Сложное предложение"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0012",
+    "subject": "russianLanguage",
+    "topic": "word_formation",
+    "subtopic": "prefix",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Приставка находится перед корнем и обычно служит для образования новых слов.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Суффикс"
+      },
+      {
+        "id": "B",
+        "text": "Приставка"
+      },
+      {
+        "id": "C",
+        "text": "Окончание"
+      },
+      {
+        "id": "D",
+        "text": "Постфикс"
+      },
+      {
+        "id": "E",
+        "text": "Основа"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Приставка находится перед корнем и обычно служит для образования новых слов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Выполнять морфемный анализ",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 12,
+      "verifiedAnswerTexts": [
+        "Приставка"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0013",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "noun",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "morphology бөлімі бойынша дұрыс жауапты табыңыз. Укажите часть речи, которая обозначает предмет.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Имя прилагательное"
+      },
+      {
+        "id": "B",
+        "text": "Глагол"
+      },
+      {
+        "id": "C",
+        "text": "Предлог"
+      },
+      {
+        "id": "D",
+        "text": "Наречие"
+      },
+      {
+        "id": "E",
+        "text": "Имя существительное"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Имя существительное обозначает предмет и отвечает на вопросы «кто?» или «что?».",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Различать части речи",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 13,
+      "verifiedAnswerTexts": [
+        "Имя существительное"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0014",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "verb",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "morphology бөлімі бойынша дұрыс жауапты табыңыз. Укажите часть речи, которая обозначает действие.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Числительное"
+      },
+      {
+        "id": "B",
+        "text": "Союз"
+      },
+      {
+        "id": "C",
+        "text": "Существительное"
+      },
+      {
+        "id": "D",
+        "text": "Глагол"
+      },
+      {
+        "id": "E",
+        "text": "Прилагательное"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Глагол обозначает действие или состояние и отвечает на вопросы «что делать?» и «что сделать?».",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять грамматическое значение глагола",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 14,
+      "verifiedAnswerTexts": [
+        "Глагол"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0015",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "adjective",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "morphology бөлімі бойынша дұрыс жауапты табыңыз. Какая часть речи обозначает признак предмета?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Местоимение"
+      },
+      {
+        "id": "B",
+        "text": "Наречие"
+      },
+      {
+        "id": "C",
+        "text": "Предлог"
+      },
+      {
+        "id": "D",
+        "text": "Имя прилагательное"
+      },
+      {
+        "id": "E",
+        "text": "Глагол"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Имя прилагательное обозначает признак предмета и согласуется с существительным.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Распознавать имя прилагательное",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 15,
+      "verifiedAnswerTexts": [
+        "Имя прилагательное"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0016",
+    "subject": "russianLanguage",
+    "topic": "lexis",
+    "subtopic": "synonyms",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "lexis бөлімі бойынша дұрыс жауапты табыңыз. Как называются слова одной части речи, близкие по значению?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Омонимы"
+      },
+      {
+        "id": "B",
+        "text": "Архаизмы"
+      },
+      {
+        "id": "C",
+        "text": "Антонимы"
+      },
+      {
+        "id": "D",
+        "text": "Паронимы"
+      },
+      {
+        "id": "E",
+        "text": "Синонимы"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Синонимы различаются звучанием, но имеют одинаковое или близкое лексическое значение.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Различать лексические отношения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 16,
+      "verifiedAnswerTexts": [
+        "Синонимы"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0017",
+    "subject": "russianLanguage",
+    "topic": "syntax",
+    "subtopic": "complex_sentence",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "syntax бөлімі бойынша дұрыс жауапты табыңыз. Как называется предложение с двумя или более грамматическими основами?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Назывное предложение"
+      },
+      {
+        "id": "B",
+        "text": "Неполное предложение"
+      },
+      {
+        "id": "C",
+        "text": "Простое предложение"
+      },
+      {
+        "id": "D",
+        "text": "Сложное предложение"
+      },
+      {
+        "id": "E",
+        "text": "Безличное предложение"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Сложное предложение включает две или более предикативные части, связанные по смыслу и грамматически.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять структуру предложения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 17,
+      "verifiedAnswerTexts": [
+        "Сложное предложение"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0018",
+    "subject": "russianLanguage",
+    "topic": "word_formation",
+    "subtopic": "prefix",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "word_formation бөлімі бойынша дұрыс жауапты табыңыз. Как называется значимая часть слова, стоящая перед корнем?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Суффикс"
+      },
+      {
+        "id": "B",
+        "text": "Основа"
+      },
+      {
+        "id": "C",
+        "text": "Приставка"
+      },
+      {
+        "id": "D",
+        "text": "Постфикс"
+      },
+      {
+        "id": "E",
+        "text": "Окончание"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Приставка находится перед корнем и обычно служит для образования новых слов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Выполнять морфемный анализ",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 18,
+      "verifiedAnswerTexts": [
+        "Приставка"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0019",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "noun",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Укажите часть речи, которая обозначает предмет.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Наречие"
+      },
+      {
+        "id": "B",
+        "text": "Предлог"
+      },
+      {
+        "id": "C",
+        "text": "Имя прилагательное"
+      },
+      {
+        "id": "D",
+        "text": "Имя существительное"
+      },
+      {
+        "id": "E",
+        "text": "Глагол"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Имя существительное обозначает предмет и отвечает на вопросы «кто?» или «что?».",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Различать части речи",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 19,
+      "verifiedAnswerTexts": [
+        "Имя существительное"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0020",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "verb",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Укажите часть речи, которая обозначает действие.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Существительное"
+      },
+      {
+        "id": "B",
+        "text": "Числительное"
+      },
+      {
+        "id": "C",
+        "text": "Союз"
+      },
+      {
+        "id": "D",
+        "text": "Прилагательное"
+      },
+      {
+        "id": "E",
+        "text": "Глагол"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Глагол обозначает действие или состояние и отвечает на вопросы «что делать?» и «что сделать?».",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять грамматическое значение глагола",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 20,
+      "verifiedAnswerTexts": [
+        "Глагол"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0021",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "adjective",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Какая часть речи обозначает признак предмета?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Наречие"
+      },
+      {
+        "id": "B",
+        "text": "Предлог"
+      },
+      {
+        "id": "C",
+        "text": "Местоимение"
+      },
+      {
+        "id": "D",
+        "text": "Глагол"
+      },
+      {
+        "id": "E",
+        "text": "Имя прилагательное"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Имя прилагательное обозначает признак предмета и согласуется с существительным.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Распознавать имя прилагательное",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 21,
+      "verifiedAnswerTexts": [
+        "Имя прилагательное"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0022",
+    "subject": "russianLanguage",
+    "topic": "lexis",
+    "subtopic": "synonyms",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Как называются слова одной части речи, близкие по значению?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Антонимы"
+      },
+      {
+        "id": "B",
+        "text": "Архаизмы"
+      },
+      {
+        "id": "C",
+        "text": "Омонимы"
+      },
+      {
+        "id": "D",
+        "text": "Паронимы"
+      },
+      {
+        "id": "E",
+        "text": "Синонимы"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Синонимы различаются звучанием, но имеют одинаковое или близкое лексическое значение.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Различать лексические отношения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 22,
+      "verifiedAnswerTexts": [
+        "Синонимы"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0023",
+    "subject": "russianLanguage",
+    "topic": "syntax",
+    "subtopic": "complex_sentence",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Как называется предложение с двумя или более грамматическими основами?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сложное предложение"
+      },
+      {
+        "id": "B",
+        "text": "Простое предложение"
+      },
+      {
+        "id": "C",
+        "text": "Назывное предложение"
+      },
+      {
+        "id": "D",
+        "text": "Безличное предложение"
+      },
+      {
+        "id": "E",
+        "text": "Неполное предложение"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Сложное предложение включает две или более предикативные части, связанные по смыслу и грамматически.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять структуру предложения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 23,
+      "verifiedAnswerTexts": [
+        "Сложное предложение"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0024",
+    "subject": "russianLanguage",
+    "topic": "word_formation",
+    "subtopic": "prefix",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Как называется значимая часть слова, стоящая перед корнем?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Основа"
+      },
+      {
+        "id": "B",
+        "text": "Суффикс"
+      },
+      {
+        "id": "C",
+        "text": "Постфикс"
+      },
+      {
+        "id": "D",
+        "text": "Окончание"
+      },
+      {
+        "id": "E",
+        "text": "Приставка"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Приставка находится перед корнем и обычно служит для образования новых слов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Выполнять морфемный анализ",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 24,
+      "verifiedAnswerTexts": [
+        "Приставка"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0025",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "noun",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Укажите часть речи, которая обозначает предмет.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Глагол"
+      },
+      {
+        "id": "B",
+        "text": "Имя прилагательное"
+      },
+      {
+        "id": "C",
+        "text": "Предлог"
+      },
+      {
+        "id": "D",
+        "text": "Имя существительное"
+      },
+      {
+        "id": "E",
+        "text": "Наречие"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Имя существительное обозначает предмет и отвечает на вопросы «кто?» или «что?».",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Различать части речи",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 25,
+      "verifiedAnswerTexts": [
+        "Имя существительное"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0026",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "verb",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Укажите часть речи, которая обозначает действие.",
+    "context": "Глагол обозначает действие или состояние и отвечает на вопросы «что делать?» и «что сделать?». Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Прилагательное"
+      },
+      {
+        "id": "B",
+        "text": "Глагол"
+      },
+      {
+        "id": "C",
+        "text": "Числительное"
+      },
+      {
+        "id": "D",
+        "text": "Существительное"
+      },
+      {
+        "id": "E",
+        "text": "Союз"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Глагол обозначает действие или состояние и отвечает на вопросы «что делать?» и «что сделать?».",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять грамматическое значение глагола",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 26,
+      "verifiedAnswerTexts": [
+        "Глагол"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0027",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "adjective",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Какая часть речи обозначает признак предмета?",
+    "context": "Имя прилагательное обозначает признак предмета и согласуется с существительным. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Предлог"
+      },
+      {
+        "id": "B",
+        "text": "Имя прилагательное"
+      },
+      {
+        "id": "C",
+        "text": "Наречие"
+      },
+      {
+        "id": "D",
+        "text": "Глагол"
+      },
+      {
+        "id": "E",
+        "text": "Местоимение"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Имя прилагательное обозначает признак предмета и согласуется с существительным.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Распознавать имя прилагательное",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 27,
+      "verifiedAnswerTexts": [
+        "Имя прилагательное"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0028",
+    "subject": "russianLanguage",
+    "topic": "lexis",
+    "subtopic": "synonyms",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Как называются слова одной части речи, близкие по значению?",
+    "context": "Синонимы различаются звучанием, но имеют одинаковое или близкое лексическое значение. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Синонимы"
+      },
+      {
+        "id": "B",
+        "text": "Паронимы"
+      },
+      {
+        "id": "C",
+        "text": "Антонимы"
+      },
+      {
+        "id": "D",
+        "text": "Архаизмы"
+      },
+      {
+        "id": "E",
+        "text": "Омонимы"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Синонимы различаются звучанием, но имеют одинаковое или близкое лексическое значение.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Различать лексические отношения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 28,
+      "verifiedAnswerTexts": [
+        "Синонимы"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0029",
+    "subject": "russianLanguage",
+    "topic": "syntax",
+    "subtopic": "complex_sentence",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Как называется предложение с двумя или более грамматическими основами?",
+    "context": "Сложное предложение включает две или более предикативные части, связанные по смыслу и грамматически. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Безличное предложение"
+      },
+      {
+        "id": "B",
+        "text": "Сложное предложение"
+      },
+      {
+        "id": "C",
+        "text": "Назывное предложение"
+      },
+      {
+        "id": "D",
+        "text": "Неполное предложение"
+      },
+      {
+        "id": "E",
+        "text": "Простое предложение"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Сложное предложение включает две или более предикативные части, связанные по смыслу и грамматически.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять структуру предложения",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 29,
+      "verifiedAnswerTexts": [
+        "Сложное предложение"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0030",
+    "subject": "russianLanguage",
+    "topic": "word_formation",
+    "subtopic": "prefix",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Как называется значимая часть слова, стоящая перед корнем?",
+    "context": "Приставка находится перед корнем и обычно служит для образования новых слов. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Постфикс"
+      },
+      {
+        "id": "B",
+        "text": "Суффикс"
+      },
+      {
+        "id": "C",
+        "text": "Основа"
+      },
+      {
+        "id": "D",
+        "text": "Приставка"
+      },
+      {
+        "id": "E",
+        "text": "Окончание"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Приставка находится перед корнем и обычно служит для образования новых слов.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Выполнять морфемный анализ",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 30,
+      "verifiedAnswerTexts": [
+        "Приставка"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0031",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "noun",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Укажите часть речи, которая обозначает предмет. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Существительное изменяется по падежам."
+      },
+      {
+        "id": "B",
+        "text": "Имя прилагательное"
+      },
+      {
+        "id": "C",
+        "text": "Глагол"
+      },
+      {
+        "id": "D",
+        "text": "Наречие"
+      },
+      {
+        "id": "E",
+        "text": "Имя существительное"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "explanation": "Имя существительное обозначает предмет и отвечает на вопросы «кто?» или «что?». Сондықтан «Имя существительное» жауабы мен «Существительное изменяется по падежам.» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Различать части речи",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 31,
+      "verifiedAnswerTexts": [
+        "Существительное изменяется по падежам.",
+        "Имя существительное"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0032",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "verb",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Укажите часть речи, которая обозначает действие. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Существительное"
+      },
+      {
+        "id": "B",
+        "text": "Прилагательное"
+      },
+      {
+        "id": "C",
+        "text": "Глагол"
+      },
+      {
+        "id": "D",
+        "text": "Числительное"
+      },
+      {
+        "id": "E",
+        "text": "Глагол изменяется по временам."
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "explanation": "Глагол обозначает действие или состояние и отвечает на вопросы «что делать?» и «что сделать?». Сондықтан «Глагол» жауабы мен «Глагол изменяется по временам.» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять грамматическое значение глагола",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 32,
+      "verifiedAnswerTexts": [
+        "Глагол",
+        "Глагол изменяется по временам."
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0033",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "adjective",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Какая часть речи обозначает признак предмета? Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Имя прилагательное"
+      },
+      {
+        "id": "B",
+        "text": "Наречие"
+      },
+      {
+        "id": "C",
+        "text": "Местоимение"
+      },
+      {
+        "id": "D",
+        "text": "Прилагательное отвечает на вопросы «какой?» и «чей?»."
+      },
+      {
+        "id": "E",
+        "text": "Глагол"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "explanation": "Имя прилагательное обозначает признак предмета и согласуется с существительным. Сондықтан «Имя прилагательное» жауабы мен «Прилагательное отвечает на вопросы «какой?» и «чей?».» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Распознавать имя прилагательное",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 33,
+      "verifiedAnswerTexts": [
+        "Имя прилагательное",
+        "Прилагательное отвечает на вопросы «какой?» и «чей?»."
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0034",
+    "subject": "russianLanguage",
+    "topic": "lexis",
+    "subtopic": "synonyms",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Как называются слова одной части речи, близкие по значению? Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Паронимы"
+      },
+      {
+        "id": "B",
+        "text": "Синонимы помогают избегать неоправданных повторов."
+      },
+      {
+        "id": "C",
+        "text": "Антонимы"
+      },
+      {
+        "id": "D",
+        "text": "Синонимы"
+      },
+      {
+        "id": "E",
+        "text": "Омонимы"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "Синонимы различаются звучанием, но имеют одинаковое или близкое лексическое значение. Сондықтан «Синонимы» жауабы мен «Синонимы помогают избегать неоправданных повторов.» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Различать лексические отношения",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 34,
+      "verifiedAnswerTexts": [
+        "Синонимы помогают избегать неоправданных повторов.",
+        "Синонимы"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0035",
+    "subject": "russianLanguage",
+    "topic": "syntax",
+    "subtopic": "complex_sentence",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Как называется предложение с двумя или более грамматическими основами? Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Простое предложение"
+      },
+      {
+        "id": "B",
+        "text": "Части сложного предложения могут соединяться союзами."
+      },
+      {
+        "id": "C",
+        "text": "Назывное предложение"
+      },
+      {
+        "id": "D",
+        "text": "Неполное предложение"
+      },
+      {
+        "id": "E",
+        "text": "Сложное предложение"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "E"
+    ],
+    "explanation": "Сложное предложение включает две или более предикативные части, связанные по смыслу и грамматически. Сондықтан «Сложное предложение» жауабы мен «Части сложного предложения могут соединяться союзами.» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять структуру предложения",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 35,
+      "verifiedAnswerTexts": [
+        "Части сложного предложения могут соединяться союзами.",
+        "Сложное предложение"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0036",
+    "subject": "russianLanguage",
+    "topic": "word_formation",
+    "subtopic": "matching_prefix",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Как называется значимая часть слова, стоящая перед корнем? 2) Укажите часть речи, которая обозначает предмет.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Имя существительное"
+      },
+      {
+        "id": "B",
+        "text": "1 — Окончание"
+      },
+      {
+        "id": "C",
+        "text": "2 — Имя прилагательное"
+      },
+      {
+        "id": "D",
+        "text": "1 — Суффикс"
+      },
+      {
+        "id": "E",
+        "text": "1 — Приставка"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "matches": {
+      "1": "Как называется значимая часть слова, стоящая перед корнем?",
+      "2": "Укажите часть речи, которая обозначает предмет."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Приставка. Екінші тапсырманың дұрыс жауабы — Имя существительное.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Выполнять морфемный анализ; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 36,
+      "verifiedAnswerTexts": [
+        "2 — Имя существительное",
+        "1 — Приставка"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0037",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "matching_noun",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Укажите часть речи, которая обозначает предмет. 2) Укажите часть речи, которая обозначает действие.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Глагол"
+      },
+      {
+        "id": "B",
+        "text": "1 — Глагол"
+      },
+      {
+        "id": "C",
+        "text": "1 — Имя прилагательное"
+      },
+      {
+        "id": "D",
+        "text": "2 — Существительное"
+      },
+      {
+        "id": "E",
+        "text": "1 — Имя существительное"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "matches": {
+      "1": "Укажите часть речи, которая обозначает предмет.",
+      "2": "Укажите часть речи, которая обозначает действие."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Имя существительное. Екінші тапсырманың дұрыс жауабы — Глагол.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Различать части речи; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 37,
+      "verifiedAnswerTexts": [
+        "2 — Глагол",
+        "1 — Имя существительное"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0038",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "matching_verb",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Укажите часть речи, которая обозначает действие. 2) Какая часть речи обозначает признак предмета?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Глагол"
+      },
+      {
+        "id": "B",
+        "text": "1 — Глагол"
+      },
+      {
+        "id": "C",
+        "text": "1 — Прилагательное"
+      },
+      {
+        "id": "D",
+        "text": "2 — Имя прилагательное"
+      },
+      {
+        "id": "E",
+        "text": "1 — Существительное"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "matches": {
+      "1": "Укажите часть речи, которая обозначает действие.",
+      "2": "Какая часть речи обозначает признак предмета?"
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Глагол. Екінші тапсырманың дұрыс жауабы — Имя прилагательное.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Определять грамматическое значение глагола; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 38,
+      "verifiedAnswerTexts": [
+        "1 — Глагол",
+        "2 — Имя прилагательное"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0039",
+    "subject": "russianLanguage",
+    "topic": "morphology",
+    "subtopic": "matching_adjective",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Какая часть речи обозначает признак предмета? 2) Как называются слова одной части речи, близкие по значению?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Синонимы"
+      },
+      {
+        "id": "B",
+        "text": "1 — Глагол"
+      },
+      {
+        "id": "C",
+        "text": "2 — Антонимы"
+      },
+      {
+        "id": "D",
+        "text": "1 — Имя прилагательное"
+      },
+      {
+        "id": "E",
+        "text": "1 — Наречие"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "matches": {
+      "1": "Какая часть речи обозначает признак предмета?",
+      "2": "Как называются слова одной части речи, близкие по значению?"
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Имя прилагательное. Екінші тапсырманың дұрыс жауабы — Синонимы.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Распознавать имя прилагательное; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 39,
+      "verifiedAnswerTexts": [
+        "2 — Синонимы",
+        "1 — Имя прилагательное"
+      ]
+    }
+  },
+  {
+    "id": "russianLanguage_kk_0040",
+    "subject": "russianLanguage",
+    "topic": "lexis",
+    "subtopic": "matching_synonyms",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Как называются слова одной части речи, близкие по значению? 2) Как называется предложение с двумя или более грамматическими основами?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Антонимы"
+      },
+      {
+        "id": "B",
+        "text": "1 — Омонимы"
+      },
+      {
+        "id": "C",
+        "text": "2 — Сложное предложение"
+      },
+      {
+        "id": "D",
+        "text": "1 — Синонимы"
+      },
+      {
+        "id": "E",
+        "text": "2 — Простое предложение"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "matches": {
+      "1": "Как называются слова одной части речи, близкие по значению?",
+      "2": "Как называется предложение с двумя или более грамматическими основами?"
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Синонимы. Екінші тапсырманың дұрыс жауабы — Сложное предложение.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/06_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA-%D1%81-%D0%BD%D0%B5%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%BC-%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%BC-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf",
+    "curriculumObjective": "Различать лексические отношения; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 40,
+      "verifiedAnswerTexts": [
+        "2 — Сложное предложение",
+        "1 — Синонимы"
+      ]
+    }
+  }
+]

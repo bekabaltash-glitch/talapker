@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function owner(uid) { return signedIn() && request.auth.uid == uid; }
+    function admin() { return signedIn() && request.auth.token.admin == true; }
+
+    match /questions/{questionId} {
+      allow read: if resource.data.status == 'approved' && resource.data.isActive == true;
+      allow create, update, delete: if admin();
+    }
+
+    match /users/{uid} {
+      allow read: if owner(uid) || admin();
+      allow create: if owner(uid) && request.resource.data.keys().hasOnly([
+        'nickname', 'avatarKey', 'language', 'profileCombination', 'targetScore',
+        'examDate', 'createdAt', 'updatedAt'
+      ]);
+      allow update: if owner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'nickname', 'avatarKey', 'language', 'profileCombination', 'targetScore',
+          'examDate', 'updatedAt'
+        ]);
+      allow delete: if owner(uid);
+
+      match /questionStats/{questionId} {
+        allow read: if owner(uid) || admin();
+        allow write: if false;
+      }
+      match /topicStats/{topicId} {
+        allow read: if owner(uid) || admin();
+        allow write: if false;
+      }
+      match /achievements/{achievementId} {
+        allow read: if owner(uid) || admin();
+        allow write: if false;
+      }
+    }
+
+    match /examAttempts/{attemptId} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || admin());
+      // Clients may save an unfinished attempt, but never a score or answer key.
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'in_progress'
+        && !request.resource.data.keys().hasAny(['score', 'subjectScores', 'correctAnswers']);
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && resource.data.status == 'in_progress'
+        && request.resource.data.status == 'in_progress'
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'uid', 'questionIds', 'score', 'subjectScores', 'correctAnswers'
+        ]);
+      allow delete: if admin();
+    }
+
+    match /questionReports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.type in ['wrong_answer', 'wording', 'duplicate', 'image', 'other']
+        && request.resource.data.status == 'open';
+      allow read: if admin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update, delete: if admin();
+    }
+
+    match /dailyChallenges/{date} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
+    match /leaderboards/{period}/entries/{uid} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

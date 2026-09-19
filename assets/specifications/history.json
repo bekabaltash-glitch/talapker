@@ -1,0 +1,16 @@
+{
+  "subject": "history",
+  "version": "2026.1",
+  "source": "https://new.testcenter.kz/wp-content/uploads/2025/10/22_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B%D1%81%D1%82%D0%B0%D0%BD-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+  "difficulty": {"easy": 0.50, "medium": 0.30, "hard": 0.20},
+  "allowedTypes": ["singleChoice"],
+  "topics": [
+    {"id": "ancient", "weight": 0.12, "objectives": ["stone_bronze_ages", "early_nomads"]},
+    {"id": "medieval", "weight": 0.25, "objectives": ["turkic_states", "mongol_period", "kazakh_ethnogenesis", "kazakh_khanate"]},
+    {"id": "early_modern", "weight": 0.23, "objectives": ["zhongar_wars", "russian_relations", "colonization", "national_liberation"]},
+    {"id": "twentieth_century_first_half", "weight": 0.20, "objectives": ["alash", "revolutions", "soviet_transformation", "war"]},
+    {"id": "twentieth_century_second_half", "weight": 0.10, "objectives": ["postwar_kazakhstan", "late_soviet_period"]},
+    {"id": "independence", "weight": 0.10, "objectives": ["statehood", "economy", "foreign_policy", "culture"]}
+  ]
+}
+

@@ -1,0 +1,2047 @@
+[
+  {
+    "id": "kazakhLiterature_kk_0001",
+    "subject": "kazakhLiterature",
+    "topic": "literary_history",
+    "subtopic": "authors",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "«Абай жолы» роман-эпопеясының авторын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Бейімбет Майлин"
+      },
+      {
+        "id": "B",
+        "text": "Ғабит Мүсірепов"
+      },
+      {
+        "id": "C",
+        "text": "Ілияс Есенберлин"
+      },
+      {
+        "id": "D",
+        "text": "Сәбит Мұқанов"
+      },
+      {
+        "id": "E",
+        "text": "Мұхтар Әуезов"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Мұхтар Әуезов «Абай жолы» роман-эпопеясында Абай дәуірін кең суреттеді.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Автор мен шығарманы сәйкестендіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 1,
+      "verifiedAnswerTexts": [
+        "Мұхтар Әуезов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0002",
+    "subject": "kazakhLiterature",
+    "topic": "literary_history",
+    "subtopic": "prose",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "«Көксерек» әңгімесінің авторын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сәкен Сейфуллин"
+      },
+      {
+        "id": "B",
+        "text": "Жүсіпбек Аймауытов"
+      },
+      {
+        "id": "C",
+        "text": "Міржақып Дулатов"
+      },
+      {
+        "id": "D",
+        "text": "Мағжан Жұмабаев"
+      },
+      {
+        "id": "E",
+        "text": "Мұхтар Әуезов"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "«Көксерек» — Мұхтар Әуезовтің адам мен табиғат тартысын суреттейтін әңгімесі.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Прозалық шығарманың авторын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 2,
+      "verifiedAnswerTexts": [
+        "Мұхтар Әуезов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0003",
+    "subject": "kazakhLiterature",
+    "topic": "abai_studies",
+    "subtopic": "words_of_edification",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Абайдың философиялық-прозалық мұрасын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Батырлар жыры"
+      },
+      {
+        "id": "B",
+        "text": "Мысалдар кітабы"
+      },
+      {
+        "id": "C",
+        "text": "Шежіре"
+      },
+      {
+        "id": "D",
+        "text": "Айтыс жинағы"
+      },
+      {
+        "id": "E",
+        "text": "Қара сөздер"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Абайдың «Қара сөздері» адамгершілік, білім, еңбек және қоғам туралы ой-толғамдардан тұрады.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Абай мұрасының жанрлық ерекшелігін тану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 3,
+      "verifiedAnswerTexts": [
+        "Қара сөздер"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0004",
+    "subject": "kazakhLiterature",
+    "topic": "folklore",
+    "subtopic": "epic",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "«Қыз Жібек» шығармасының жанрын анықтаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Новелла"
+      },
+      {
+        "id": "B",
+        "text": "Мысал"
+      },
+      {
+        "id": "C",
+        "text": "Ғылыми мақала"
+      },
+      {
+        "id": "D",
+        "text": "Лиро-эпостық жыр"
+      },
+      {
+        "id": "E",
+        "text": "Комедия"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "«Қыз Жібек» — махаббат пен әлеуметтік қайшылықты суреттейтін қазақтың лиро-эпостық жыры.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Фольклор жанрларын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 4,
+      "verifiedAnswerTexts": [
+        "Лиро-эпостық жыр"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0005",
+    "subject": "kazakhLiterature",
+    "topic": "twentieth_century",
+    "subtopic": "novel",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "«Ақбілек» романының авторын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сұлтанмахмұт Торайғыров"
+      },
+      {
+        "id": "B",
+        "text": "Жүсіпбек Аймауытов"
+      },
+      {
+        "id": "C",
+        "text": "Бердібек Соқпақбаев"
+      },
+      {
+        "id": "D",
+        "text": "Ілияс Жансүгіров"
+      },
+      {
+        "id": "E",
+        "text": "Ахмет Байтұрсынұлы"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "«Ақбілек» романын Жүсіпбек Аймауытов жазып, кейіпкер тағдырын тарихи өзгерістермен байланыстырды.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Қазақ романының авторын анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 5,
+      "verifiedAnswerTexts": [
+        "Жүсіпбек Аймауытов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0006",
+    "subject": "kazakhLiterature",
+    "topic": "poetry",
+    "subtopic": "magzhan",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "«Мен жастарға сенемін» өлеңінің авторын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Фариза Оңғарсынова"
+      },
+      {
+        "id": "B",
+        "text": "Абай Құнанбайұлы"
+      },
+      {
+        "id": "C",
+        "text": "Мағжан Жұмабаев"
+      },
+      {
+        "id": "D",
+        "text": "Қасым Аманжолов"
+      },
+      {
+        "id": "E",
+        "text": "Мұқағали Мақатаев"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "«Мен жастарға сенемін» өлеңінде Мағжан Жұмабаев жас ұрпаққа үміт артады.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Поэзиялық шығарманың авторы мен идеясын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 6,
+      "verifiedAnswerTexts": [
+        "Мағжан Жұмабаев"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0007",
+    "subject": "kazakhLiterature",
+    "topic": "literary_history",
+    "subtopic": "authors",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Мұхтар Әуезов «Абай жолы» роман-эпопеясында Абай дәуірін кең суреттеді.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сәбит Мұқанов"
+      },
+      {
+        "id": "B",
+        "text": "Ғабит Мүсірепов"
+      },
+      {
+        "id": "C",
+        "text": "Бейімбет Майлин"
+      },
+      {
+        "id": "D",
+        "text": "Мұхтар Әуезов"
+      },
+      {
+        "id": "E",
+        "text": "Ілияс Есенберлин"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Мұхтар Әуезов «Абай жолы» роман-эпопеясында Абай дәуірін кең суреттеді.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Автор мен шығарманы сәйкестендіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 7,
+      "verifiedAnswerTexts": [
+        "Мұхтар Әуезов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0008",
+    "subject": "kazakhLiterature",
+    "topic": "literary_history",
+    "subtopic": "prose",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: «Көксерек» — Мұхтар Әуезовтің адам мен табиғат тартысын суреттейтін әңгімесі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Жүсіпбек Аймауытов"
+      },
+      {
+        "id": "B",
+        "text": "Мағжан Жұмабаев"
+      },
+      {
+        "id": "C",
+        "text": "Сәкен Сейфуллин"
+      },
+      {
+        "id": "D",
+        "text": "Міржақып Дулатов"
+      },
+      {
+        "id": "E",
+        "text": "Мұхтар Әуезов"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "«Көксерек» — Мұхтар Әуезовтің адам мен табиғат тартысын суреттейтін әңгімесі.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Прозалық шығарманың авторын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 8,
+      "verifiedAnswerTexts": [
+        "Мұхтар Әуезов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0009",
+    "subject": "kazakhLiterature",
+    "topic": "abai_studies",
+    "subtopic": "words_of_edification",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Абайдың «Қара сөздері» адамгершілік, білім, еңбек және қоғам туралы ой-толғамдардан тұрады.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Айтыс жинағы"
+      },
+      {
+        "id": "B",
+        "text": "Қара сөздер"
+      },
+      {
+        "id": "C",
+        "text": "Шежіре"
+      },
+      {
+        "id": "D",
+        "text": "Мысалдар кітабы"
+      },
+      {
+        "id": "E",
+        "text": "Батырлар жыры"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Абайдың «Қара сөздері» адамгершілік, білім, еңбек және қоғам туралы ой-толғамдардан тұрады.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Абай мұрасының жанрлық ерекшелігін тану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 9,
+      "verifiedAnswerTexts": [
+        "Қара сөздер"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0010",
+    "subject": "kazakhLiterature",
+    "topic": "folklore",
+    "subtopic": "epic",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: «Қыз Жібек» — махаббат пен әлеуметтік қайшылықты суреттейтін қазақтың лиро-эпостық жыры.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Новелла"
+      },
+      {
+        "id": "B",
+        "text": "Комедия"
+      },
+      {
+        "id": "C",
+        "text": "Мысал"
+      },
+      {
+        "id": "D",
+        "text": "Ғылыми мақала"
+      },
+      {
+        "id": "E",
+        "text": "Лиро-эпостық жыр"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "«Қыз Жібек» — махаббат пен әлеуметтік қайшылықты суреттейтін қазақтың лиро-эпостық жыры.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Фольклор жанрларын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 10,
+      "verifiedAnswerTexts": [
+        "Лиро-эпостық жыр"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0011",
+    "subject": "kazakhLiterature",
+    "topic": "twentieth_century",
+    "subtopic": "novel",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: «Ақбілек» романын Жүсіпбек Аймауытов жазып, кейіпкер тағдырын тарихи өзгерістермен байланыстырды.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сұлтанмахмұт Торайғыров"
+      },
+      {
+        "id": "B",
+        "text": "Бердібек Соқпақбаев"
+      },
+      {
+        "id": "C",
+        "text": "Ахмет Байтұрсынұлы"
+      },
+      {
+        "id": "D",
+        "text": "Жүсіпбек Аймауытов"
+      },
+      {
+        "id": "E",
+        "text": "Ілияс Жансүгіров"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "«Ақбілек» романын Жүсіпбек Аймауытов жазып, кейіпкер тағдырын тарихи өзгерістермен байланыстырды.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Қазақ романының авторын анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 11,
+      "verifiedAnswerTexts": [
+        "Жүсіпбек Аймауытов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0012",
+    "subject": "kazakhLiterature",
+    "topic": "poetry",
+    "subtopic": "magzhan",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: «Мен жастарға сенемін» өлеңінде Мағжан Жұмабаев жас ұрпаққа үміт артады.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Қасым Аманжолов"
+      },
+      {
+        "id": "B",
+        "text": "Мағжан Жұмабаев"
+      },
+      {
+        "id": "C",
+        "text": "Мұқағали Мақатаев"
+      },
+      {
+        "id": "D",
+        "text": "Фариза Оңғарсынова"
+      },
+      {
+        "id": "E",
+        "text": "Абай Құнанбайұлы"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "«Мен жастарға сенемін» өлеңінде Мағжан Жұмабаев жас ұрпаққа үміт артады.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Поэзиялық шығарманың авторы мен идеясын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 12,
+      "verifiedAnswerTexts": [
+        "Мағжан Жұмабаев"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0013",
+    "subject": "kazakhLiterature",
+    "topic": "literary_history",
+    "subtopic": "authors",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "literary_history бөлімі бойынша дұрыс жауапты табыңыз. «Абай жолы» роман-эпопеясының авторын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сәбит Мұқанов"
+      },
+      {
+        "id": "B",
+        "text": "Ілияс Есенберлин"
+      },
+      {
+        "id": "C",
+        "text": "Мұхтар Әуезов"
+      },
+      {
+        "id": "D",
+        "text": "Ғабит Мүсірепов"
+      },
+      {
+        "id": "E",
+        "text": "Бейімбет Майлин"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Мұхтар Әуезов «Абай жолы» роман-эпопеясында Абай дәуірін кең суреттеді.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Автор мен шығарманы сәйкестендіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 13,
+      "verifiedAnswerTexts": [
+        "Мұхтар Әуезов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0014",
+    "subject": "kazakhLiterature",
+    "topic": "literary_history",
+    "subtopic": "prose",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "literary_history бөлімі бойынша дұрыс жауапты табыңыз. «Көксерек» әңгімесінің авторын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Мағжан Жұмабаев"
+      },
+      {
+        "id": "B",
+        "text": "Сәкен Сейфуллин"
+      },
+      {
+        "id": "C",
+        "text": "Мұхтар Әуезов"
+      },
+      {
+        "id": "D",
+        "text": "Жүсіпбек Аймауытов"
+      },
+      {
+        "id": "E",
+        "text": "Міржақып Дулатов"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "«Көксерек» — Мұхтар Әуезовтің адам мен табиғат тартысын суреттейтін әңгімесі.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Прозалық шығарманың авторын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 14,
+      "verifiedAnswerTexts": [
+        "Мұхтар Әуезов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0015",
+    "subject": "kazakhLiterature",
+    "topic": "abai_studies",
+    "subtopic": "words_of_edification",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "abai_studies бөлімі бойынша дұрыс жауапты табыңыз. Абайдың философиялық-прозалық мұрасын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Қара сөздер"
+      },
+      {
+        "id": "B",
+        "text": "Айтыс жинағы"
+      },
+      {
+        "id": "C",
+        "text": "Мысалдар кітабы"
+      },
+      {
+        "id": "D",
+        "text": "Батырлар жыры"
+      },
+      {
+        "id": "E",
+        "text": "Шежіре"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Абайдың «Қара сөздері» адамгершілік, білім, еңбек және қоғам туралы ой-толғамдардан тұрады.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Абай мұрасының жанрлық ерекшелігін тану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 15,
+      "verifiedAnswerTexts": [
+        "Қара сөздер"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0016",
+    "subject": "kazakhLiterature",
+    "topic": "folklore",
+    "subtopic": "epic",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "folklore бөлімі бойынша дұрыс жауапты табыңыз. «Қыз Жібек» шығармасының жанрын анықтаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Новелла"
+      },
+      {
+        "id": "B",
+        "text": "Мысал"
+      },
+      {
+        "id": "C",
+        "text": "Ғылыми мақала"
+      },
+      {
+        "id": "D",
+        "text": "Лиро-эпостық жыр"
+      },
+      {
+        "id": "E",
+        "text": "Комедия"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "«Қыз Жібек» — махаббат пен әлеуметтік қайшылықты суреттейтін қазақтың лиро-эпостық жыры.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Фольклор жанрларын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 16,
+      "verifiedAnswerTexts": [
+        "Лиро-эпостық жыр"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0017",
+    "subject": "kazakhLiterature",
+    "topic": "twentieth_century",
+    "subtopic": "novel",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "twentieth_century бөлімі бойынша дұрыс жауапты табыңыз. «Ақбілек» романының авторын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сұлтанмахмұт Торайғыров"
+      },
+      {
+        "id": "B",
+        "text": "Жүсіпбек Аймауытов"
+      },
+      {
+        "id": "C",
+        "text": "Ахмет Байтұрсынұлы"
+      },
+      {
+        "id": "D",
+        "text": "Ілияс Жансүгіров"
+      },
+      {
+        "id": "E",
+        "text": "Бердібек Соқпақбаев"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "«Ақбілек» романын Жүсіпбек Аймауытов жазып, кейіпкер тағдырын тарихи өзгерістермен байланыстырды.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Қазақ романының авторын анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 17,
+      "verifiedAnswerTexts": [
+        "Жүсіпбек Аймауытов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0018",
+    "subject": "kazakhLiterature",
+    "topic": "poetry",
+    "subtopic": "magzhan",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "poetry бөлімі бойынша дұрыс жауапты табыңыз. «Мен жастарға сенемін» өлеңінің авторын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Фариза Оңғарсынова"
+      },
+      {
+        "id": "B",
+        "text": "Абай Құнанбайұлы"
+      },
+      {
+        "id": "C",
+        "text": "Мұқағали Мақатаев"
+      },
+      {
+        "id": "D",
+        "text": "Мағжан Жұмабаев"
+      },
+      {
+        "id": "E",
+        "text": "Қасым Аманжолов"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "«Мен жастарға сенемін» өлеңінде Мағжан Жұмабаев жас ұрпаққа үміт артады.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Поэзиялық шығарманың авторы мен идеясын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 18,
+      "verifiedAnswerTexts": [
+        "Мағжан Жұмабаев"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0019",
+    "subject": "kazakhLiterature",
+    "topic": "literary_history",
+    "subtopic": "authors",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: «Абай жолы» роман-эпопеясының авторын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Мұхтар Әуезов"
+      },
+      {
+        "id": "B",
+        "text": "Ғабит Мүсірепов"
+      },
+      {
+        "id": "C",
+        "text": "Ілияс Есенберлин"
+      },
+      {
+        "id": "D",
+        "text": "Сәбит Мұқанов"
+      },
+      {
+        "id": "E",
+        "text": "Бейімбет Майлин"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Мұхтар Әуезов «Абай жолы» роман-эпопеясында Абай дәуірін кең суреттеді.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Автор мен шығарманы сәйкестендіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 19,
+      "verifiedAnswerTexts": [
+        "Мұхтар Әуезов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0020",
+    "subject": "kazakhLiterature",
+    "topic": "literary_history",
+    "subtopic": "prose",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: «Көксерек» әңгімесінің авторын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Міржақып Дулатов"
+      },
+      {
+        "id": "B",
+        "text": "Мағжан Жұмабаев"
+      },
+      {
+        "id": "C",
+        "text": "Мұхтар Әуезов"
+      },
+      {
+        "id": "D",
+        "text": "Жүсіпбек Аймауытов"
+      },
+      {
+        "id": "E",
+        "text": "Сәкен Сейфуллин"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "«Көксерек» — Мұхтар Әуезовтің адам мен табиғат тартысын суреттейтін әңгімесі.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Прозалық шығарманың авторын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 20,
+      "verifiedAnswerTexts": [
+        "Мұхтар Әуезов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0021",
+    "subject": "kazakhLiterature",
+    "topic": "abai_studies",
+    "subtopic": "words_of_edification",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Абайдың философиялық-прозалық мұрасын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Қара сөздер"
+      },
+      {
+        "id": "B",
+        "text": "Шежіре"
+      },
+      {
+        "id": "C",
+        "text": "Мысалдар кітабы"
+      },
+      {
+        "id": "D",
+        "text": "Айтыс жинағы"
+      },
+      {
+        "id": "E",
+        "text": "Батырлар жыры"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Абайдың «Қара сөздері» адамгершілік, білім, еңбек және қоғам туралы ой-толғамдардан тұрады.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Абай мұрасының жанрлық ерекшелігін тану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 21,
+      "verifiedAnswerTexts": [
+        "Қара сөздер"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0022",
+    "subject": "kazakhLiterature",
+    "topic": "folklore",
+    "subtopic": "epic",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: «Қыз Жібек» шығармасының жанрын анықтаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Комедия"
+      },
+      {
+        "id": "B",
+        "text": "Новелла"
+      },
+      {
+        "id": "C",
+        "text": "Мысал"
+      },
+      {
+        "id": "D",
+        "text": "Лиро-эпостық жыр"
+      },
+      {
+        "id": "E",
+        "text": "Ғылыми мақала"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "«Қыз Жібек» — махаббат пен әлеуметтік қайшылықты суреттейтін қазақтың лиро-эпостық жыры.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Фольклор жанрларын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 22,
+      "verifiedAnswerTexts": [
+        "Лиро-эпостық жыр"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0023",
+    "subject": "kazakhLiterature",
+    "topic": "twentieth_century",
+    "subtopic": "novel",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: «Ақбілек» романының авторын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ахмет Байтұрсынұлы"
+      },
+      {
+        "id": "B",
+        "text": "Сұлтанмахмұт Торайғыров"
+      },
+      {
+        "id": "C",
+        "text": "Бердібек Соқпақбаев"
+      },
+      {
+        "id": "D",
+        "text": "Ілияс Жансүгіров"
+      },
+      {
+        "id": "E",
+        "text": "Жүсіпбек Аймауытов"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "«Ақбілек» романын Жүсіпбек Аймауытов жазып, кейіпкер тағдырын тарихи өзгерістермен байланыстырды.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Қазақ романының авторын анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 23,
+      "verifiedAnswerTexts": [
+        "Жүсіпбек Аймауытов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0024",
+    "subject": "kazakhLiterature",
+    "topic": "poetry",
+    "subtopic": "magzhan",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: «Мен жастарға сенемін» өлеңінің авторын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Қасым Аманжолов"
+      },
+      {
+        "id": "B",
+        "text": "Мұқағали Мақатаев"
+      },
+      {
+        "id": "C",
+        "text": "Мағжан Жұмабаев"
+      },
+      {
+        "id": "D",
+        "text": "Абай Құнанбайұлы"
+      },
+      {
+        "id": "E",
+        "text": "Фариза Оңғарсынова"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "«Мен жастарға сенемін» өлеңінде Мағжан Жұмабаев жас ұрпаққа үміт артады.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Поэзиялық шығарманың авторы мен идеясын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 24,
+      "verifiedAnswerTexts": [
+        "Мағжан Жұмабаев"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0025",
+    "subject": "kazakhLiterature",
+    "topic": "literary_history",
+    "subtopic": "authors",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "«Абай жолы» роман-эпопеясының авторын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ілияс Есенберлин"
+      },
+      {
+        "id": "B",
+        "text": "Бейімбет Майлин"
+      },
+      {
+        "id": "C",
+        "text": "Мұхтар Әуезов"
+      },
+      {
+        "id": "D",
+        "text": "Ғабит Мүсірепов"
+      },
+      {
+        "id": "E",
+        "text": "Сәбит Мұқанов"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Мұхтар Әуезов «Абай жолы» роман-эпопеясында Абай дәуірін кең суреттеді.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Автор мен шығарманы сәйкестендіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 25,
+      "verifiedAnswerTexts": [
+        "Мұхтар Әуезов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0026",
+    "subject": "kazakhLiterature",
+    "topic": "literary_history",
+    "subtopic": "prose",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "«Көксерек» әңгімесінің авторын таңдаңыз.",
+    "context": "«Көксерек» — Мұхтар Әуезовтің адам мен табиғат тартысын суреттейтін әңгімесі. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Міржақып Дулатов"
+      },
+      {
+        "id": "B",
+        "text": "Жүсіпбек Аймауытов"
+      },
+      {
+        "id": "C",
+        "text": "Мұхтар Әуезов"
+      },
+      {
+        "id": "D",
+        "text": "Сәкен Сейфуллин"
+      },
+      {
+        "id": "E",
+        "text": "Мағжан Жұмабаев"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "«Көксерек» — Мұхтар Әуезовтің адам мен табиғат тартысын суреттейтін әңгімесі.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Прозалық шығарманың авторын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 26,
+      "verifiedAnswerTexts": [
+        "Мұхтар Әуезов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0027",
+    "subject": "kazakhLiterature",
+    "topic": "abai_studies",
+    "subtopic": "words_of_edification",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Абайдың философиялық-прозалық мұрасын көрсетіңіз.",
+    "context": "Абайдың «Қара сөздері» адамгершілік, білім, еңбек және қоғам туралы ой-толғамдардан тұрады. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Шежіре"
+      },
+      {
+        "id": "B",
+        "text": "Мысалдар кітабы"
+      },
+      {
+        "id": "C",
+        "text": "Батырлар жыры"
+      },
+      {
+        "id": "D",
+        "text": "Қара сөздер"
+      },
+      {
+        "id": "E",
+        "text": "Айтыс жинағы"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Абайдың «Қара сөздері» адамгершілік, білім, еңбек және қоғам туралы ой-толғамдардан тұрады.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Абай мұрасының жанрлық ерекшелігін тану",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 27,
+      "verifiedAnswerTexts": [
+        "Қара сөздер"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0028",
+    "subject": "kazakhLiterature",
+    "topic": "folklore",
+    "subtopic": "epic",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "«Қыз Жібек» шығармасының жанрын анықтаңыз.",
+    "context": "«Қыз Жібек» — махаббат пен әлеуметтік қайшылықты суреттейтін қазақтың лиро-эпостық жыры. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Мысал"
+      },
+      {
+        "id": "B",
+        "text": "Новелла"
+      },
+      {
+        "id": "C",
+        "text": "Лиро-эпостық жыр"
+      },
+      {
+        "id": "D",
+        "text": "Ғылыми мақала"
+      },
+      {
+        "id": "E",
+        "text": "Комедия"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "«Қыз Жібек» — махаббат пен әлеуметтік қайшылықты суреттейтін қазақтың лиро-эпостық жыры.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Фольклор жанрларын ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 28,
+      "verifiedAnswerTexts": [
+        "Лиро-эпостық жыр"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0029",
+    "subject": "kazakhLiterature",
+    "topic": "twentieth_century",
+    "subtopic": "novel",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "«Ақбілек» романының авторын таңдаңыз.",
+    "context": "«Ақбілек» романын Жүсіпбек Аймауытов жазып, кейіпкер тағдырын тарихи өзгерістермен байланыстырды. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Жүсіпбек Аймауытов"
+      },
+      {
+        "id": "B",
+        "text": "Сұлтанмахмұт Торайғыров"
+      },
+      {
+        "id": "C",
+        "text": "Ілияс Жансүгіров"
+      },
+      {
+        "id": "D",
+        "text": "Бердібек Соқпақбаев"
+      },
+      {
+        "id": "E",
+        "text": "Ахмет Байтұрсынұлы"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "«Ақбілек» романын Жүсіпбек Аймауытов жазып, кейіпкер тағдырын тарихи өзгерістермен байланыстырды.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Қазақ романының авторын анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 29,
+      "verifiedAnswerTexts": [
+        "Жүсіпбек Аймауытов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0030",
+    "subject": "kazakhLiterature",
+    "topic": "poetry",
+    "subtopic": "magzhan",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "«Мен жастарға сенемін» өлеңінің авторын көрсетіңіз.",
+    "context": "«Мен жастарға сенемін» өлеңінде Мағжан Жұмабаев жас ұрпаққа үміт артады. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Мағжан Жұмабаев"
+      },
+      {
+        "id": "B",
+        "text": "Фариза Оңғарсынова"
+      },
+      {
+        "id": "C",
+        "text": "Қасым Аманжолов"
+      },
+      {
+        "id": "D",
+        "text": "Мұқағали Мақатаев"
+      },
+      {
+        "id": "E",
+        "text": "Абай Құнанбайұлы"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "«Мен жастарға сенемін» өлеңінде Мағжан Жұмабаев жас ұрпаққа үміт артады.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Поэзиялық шығарманың авторы мен идеясын білу",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 30,
+      "verifiedAnswerTexts": [
+        "Мағжан Жұмабаев"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0031",
+    "subject": "kazakhLiterature",
+    "topic": "literary_history",
+    "subtopic": "authors",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "«Абай жолы» роман-эпопеясының авторын көрсетіңіз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Сәбит Мұқанов"
+      },
+      {
+        "id": "B",
+        "text": "Ғабит Мүсірепов"
+      },
+      {
+        "id": "C",
+        "text": "Ілияс Есенберлин"
+      },
+      {
+        "id": "D",
+        "text": "Мұхтар Әуезов"
+      },
+      {
+        "id": "E",
+        "text": "Шығарма роман-эпопея жанрына жатады"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "explanation": "Мұхтар Әуезов «Абай жолы» роман-эпопеясында Абай дәуірін кең суреттеді. Сондықтан «Мұхтар Әуезов» жауабы мен «Шығарма роман-эпопея жанрына жатады» тұжырымы дұрыс.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Автор мен шығарманы сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 31,
+      "verifiedAnswerTexts": [
+        "Мұхтар Әуезов",
+        "Шығарма роман-эпопея жанрына жатады"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0032",
+    "subject": "kazakhLiterature",
+    "topic": "literary_history",
+    "subtopic": "prose",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "«Көксерек» әңгімесінің авторын таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Жүсіпбек Аймауытов"
+      },
+      {
+        "id": "B",
+        "text": "Сәкен Сейфуллин"
+      },
+      {
+        "id": "C",
+        "text": "Мағжан Жұмабаев"
+      },
+      {
+        "id": "D",
+        "text": "Мұхтар Әуезов"
+      },
+      {
+        "id": "E",
+        "text": "Көксерек — түз тағысы бейнесі"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "explanation": "«Көксерек» — Мұхтар Әуезовтің адам мен табиғат тартысын суреттейтін әңгімесі. Сондықтан «Мұхтар Әуезов» жауабы мен «Көксерек — түз тағысы бейнесі» тұжырымы дұрыс.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Прозалық шығарманың авторын білу",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 32,
+      "verifiedAnswerTexts": [
+        "Мұхтар Әуезов",
+        "Көксерек — түз тағысы бейнесі"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0033",
+    "subject": "kazakhLiterature",
+    "topic": "abai_studies",
+    "subtopic": "words_of_edification",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Абайдың философиялық-прозалық мұрасын көрсетіңіз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Шежіре"
+      },
+      {
+        "id": "B",
+        "text": "Қара сөздер"
+      },
+      {
+        "id": "C",
+        "text": "Қара сөздер ғақлиялық прозаға жатады"
+      },
+      {
+        "id": "D",
+        "text": "Айтыс жинағы"
+      },
+      {
+        "id": "E",
+        "text": "Батырлар жыры"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "Абайдың «Қара сөздері» адамгершілік, білім, еңбек және қоғам туралы ой-толғамдардан тұрады. Сондықтан «Қара сөздер» жауабы мен «Қара сөздер ғақлиялық прозаға жатады» тұжырымы дұрыс.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Абай мұрасының жанрлық ерекшелігін тану",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 33,
+      "verifiedAnswerTexts": [
+        "Қара сөздер",
+        "Қара сөздер ғақлиялық прозаға жатады"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0034",
+    "subject": "kazakhLiterature",
+    "topic": "folklore",
+    "subtopic": "epic",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "«Қыз Жібек» шығармасының жанрын анықтаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Лиро-эпостық жыр"
+      },
+      {
+        "id": "B",
+        "text": "Ғылыми мақала"
+      },
+      {
+        "id": "C",
+        "text": "Төлеген мен Жібек — жырдың негізгі кейіпкерлері"
+      },
+      {
+        "id": "D",
+        "text": "Мысал"
+      },
+      {
+        "id": "E",
+        "text": "Комедия"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "«Қыз Жібек» — махаббат пен әлеуметтік қайшылықты суреттейтін қазақтың лиро-эпостық жыры. Сондықтан «Лиро-эпостық жыр» жауабы мен «Төлеген мен Жібек — жырдың негізгі кейіпкерлері» тұжырымы дұрыс.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Фольклор жанрларын ажырату",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 34,
+      "verifiedAnswerTexts": [
+        "Лиро-эпостық жыр",
+        "Төлеген мен Жібек — жырдың негізгі кейіпкерлері"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0035",
+    "subject": "kazakhLiterature",
+    "topic": "twentieth_century",
+    "subtopic": "novel",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "«Ақбілек» романының авторын таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ақбілек — романның басты кейіпкері"
+      },
+      {
+        "id": "B",
+        "text": "Ахмет Байтұрсынұлы"
+      },
+      {
+        "id": "C",
+        "text": "Сұлтанмахмұт Торайғыров"
+      },
+      {
+        "id": "D",
+        "text": "Жүсіпбек Аймауытов"
+      },
+      {
+        "id": "E",
+        "text": "Ілияс Жансүгіров"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "explanation": "«Ақбілек» романын Жүсіпбек Аймауытов жазып, кейіпкер тағдырын тарихи өзгерістермен байланыстырды. Сондықтан «Жүсіпбек Аймауытов» жауабы мен «Ақбілек — романның басты кейіпкері» тұжырымы дұрыс.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Қазақ романының авторын анықтау",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 35,
+      "verifiedAnswerTexts": [
+        "Ақбілек — романның басты кейіпкері",
+        "Жүсіпбек Аймауытов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0036",
+    "subject": "kazakhLiterature",
+    "topic": "poetry",
+    "subtopic": "matching_magzhan",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) «Мен жастарға сенемін» өлеңінің авторын көрсетіңіз. 2) «Абай жолы» роман-эпопеясының авторын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Сәбит Мұқанов"
+      },
+      {
+        "id": "B",
+        "text": "1 — Мұқағали Мақатаев"
+      },
+      {
+        "id": "C",
+        "text": "2 — Мұхтар Әуезов"
+      },
+      {
+        "id": "D",
+        "text": "1 — Абай Құнанбайұлы"
+      },
+      {
+        "id": "E",
+        "text": "1 — Мағжан Жұмабаев"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "matches": {
+      "1": "«Мен жастарға сенемін» өлеңінің авторын көрсетіңіз.",
+      "2": "«Абай жолы» роман-эпопеясының авторын көрсетіңіз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Мағжан Жұмабаев. Екінші тапсырманың дұрыс жауабы — Мұхтар Әуезов.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Поэзиялық шығарманың авторы мен идеясын білу; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 36,
+      "verifiedAnswerTexts": [
+        "2 — Мұхтар Әуезов",
+        "1 — Мағжан Жұмабаев"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0037",
+    "subject": "kazakhLiterature",
+    "topic": "literary_history",
+    "subtopic": "matching_authors",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) «Абай жолы» роман-эпопеясының авторын көрсетіңіз. 2) «Көксерек» әңгімесінің авторын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Сәбит Мұқанов"
+      },
+      {
+        "id": "B",
+        "text": "1 — Мұхтар Әуезов"
+      },
+      {
+        "id": "C",
+        "text": "1 — Ғабит Мүсірепов"
+      },
+      {
+        "id": "D",
+        "text": "2 — Мұхтар Әуезов"
+      },
+      {
+        "id": "E",
+        "text": "2 — Мағжан Жұмабаев"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "matches": {
+      "1": "«Абай жолы» роман-эпопеясының авторын көрсетіңіз.",
+      "2": "«Көксерек» әңгімесінің авторын таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Мұхтар Әуезов. Екінші тапсырманың дұрыс жауабы — Мұхтар Әуезов.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Автор мен шығарманы сәйкестендіру; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 37,
+      "verifiedAnswerTexts": [
+        "1 — Мұхтар Әуезов",
+        "2 — Мұхтар Әуезов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0038",
+    "subject": "kazakhLiterature",
+    "topic": "literary_history",
+    "subtopic": "matching_prose",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) «Көксерек» әңгімесінің авторын таңдаңыз. 2) Абайдың философиялық-прозалық мұрасын көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Қара сөздер"
+      },
+      {
+        "id": "B",
+        "text": "1 — Сәкен Сейфуллин"
+      },
+      {
+        "id": "C",
+        "text": "2 — Батырлар жыры"
+      },
+      {
+        "id": "D",
+        "text": "1 — Мағжан Жұмабаев"
+      },
+      {
+        "id": "E",
+        "text": "1 — Мұхтар Әуезов"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "matches": {
+      "1": "«Көксерек» әңгімесінің авторын таңдаңыз.",
+      "2": "Абайдың философиялық-прозалық мұрасын көрсетіңіз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Мұхтар Әуезов. Екінші тапсырманың дұрыс жауабы — Қара сөздер.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Прозалық шығарманың авторын білу; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 38,
+      "verifiedAnswerTexts": [
+        "2 — Қара сөздер",
+        "1 — Мұхтар Әуезов"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0039",
+    "subject": "kazakhLiterature",
+    "topic": "abai_studies",
+    "subtopic": "matching_words_of_edification",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Абайдың философиялық-прозалық мұрасын көрсетіңіз. 2) «Қыз Жібек» шығармасының жанрын анықтаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Қара сөздер"
+      },
+      {
+        "id": "B",
+        "text": "1 — Батырлар жыры"
+      },
+      {
+        "id": "C",
+        "text": "1 — Айтыс жинағы"
+      },
+      {
+        "id": "D",
+        "text": "2 — Лиро-эпостық жыр"
+      },
+      {
+        "id": "E",
+        "text": "2 — Мысал"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "matches": {
+      "1": "Абайдың философиялық-прозалық мұрасын көрсетіңіз.",
+      "2": "«Қыз Жібек» шығармасының жанрын анықтаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Қара сөздер. Екінші тапсырманың дұрыс жауабы — Лиро-эпостық жыр.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Абай мұрасының жанрлық ерекшелігін тану; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 39,
+      "verifiedAnswerTexts": [
+        "1 — Қара сөздер",
+        "2 — Лиро-эпостық жыр"
+      ]
+    }
+  },
+  {
+    "id": "kazakhLiterature_kk_0040",
+    "subject": "kazakhLiterature",
+    "topic": "folklore",
+    "subtopic": "matching_epic",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) «Қыз Жібек» шығармасының жанрын анықтаңыз. 2) «Ақбілек» романының авторын таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Ғылыми мақала"
+      },
+      {
+        "id": "B",
+        "text": "1 — Мысал"
+      },
+      {
+        "id": "C",
+        "text": "1 — Лиро-эпостық жыр"
+      },
+      {
+        "id": "D",
+        "text": "2 — Жүсіпбек Аймауытов"
+      },
+      {
+        "id": "E",
+        "text": "2 — Ахмет Байтұрсынұлы"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "matches": {
+      "1": "«Қыз Жібек» шығармасының жанрын анықтаңыз.",
+      "2": "«Ақбілек» романының авторын таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Лиро-эпостық жыр. Екінші тапсырманың дұрыс жауабы — Жүсіпбек Аймауытов.",
+    "sourceSpecification": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+    "curriculumObjective": "Фольклор жанрларын ажырату; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 40,
+      "verifiedAnswerTexts": [
+        "1 — Лиро-эпостық жыр",
+        "2 — Жүсіпбек Аймауытов"
+      ]
+    }
+  }
+]

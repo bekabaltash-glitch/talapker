@@ -1,0 +1,16 @@
+{
+  "subject": "informatics",
+  "version": "2026.1",
+  "source": "https://new.testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+  "difficulty": {"easy": 0.50, "medium": 0.30, "hard": 0.20},
+  "allowedTypes": ["singleChoice", "contextSingle", "multipleChoice", "matching"],
+  "topics": [
+    {"id": "computer_systems", "weight": 0.10, "objectives": ["computer_devices", "networks", "network_organization", "information_security"]},
+    {"id": "information_processes", "weight": 0.14, "objectives": ["representation_measurement_coding", "number_systems", "computer_logic"]},
+    {"id": "computational_thinking", "weight": 0.28, "objectives": ["python_algorithms", "functions", "recursion", "strings", "files", "sorting", "graphs"]},
+    {"id": "hardware_software", "weight": 0.08, "objectives": ["hardware", "software"]},
+    {"id": "information_systems", "weight": 0.22, "objectives": ["relational_databases", "database_design", "sql", "it_trends", "startup", "3d_modelling"]},
+    {"id": "information_objects", "weight": 0.18, "objectives": ["create_transform_information_objects", "web_design"]}
+  ]
+}
+

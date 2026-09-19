@@ -1,0 +1,2047 @@
+[
+  {
+    "id": "foreignLanguage_kk_0001",
+    "subject": "foreignLanguage",
+    "topic": "verb_forms",
+    "subtopic": "present_simple",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Choose the grammatically correct sentence.",
+    "options": [
+      {
+        "id": "A",
+        "text": "She do studies every day."
+      },
+      {
+        "id": "B",
+        "text": "She studies every day."
+      },
+      {
+        "id": "C",
+        "text": "She study every day."
+      },
+      {
+        "id": "D",
+        "text": "She studying every day."
+      },
+      {
+        "id": "E",
+        "text": "She studied every day now."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "In the Present Simple, a third-person singular subject takes the verb form “studies”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use the Present Simple accurately",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 1,
+      "verifiedAnswerTexts": [
+        "She studies every day."
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0002",
+    "subject": "foreignLanguage",
+    "topic": "verb_forms",
+    "subtopic": "past_simple",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Choose the correct Past Simple form of “go”.",
+    "options": [
+      {
+        "id": "A",
+        "text": "going"
+      },
+      {
+        "id": "B",
+        "text": "went"
+      },
+      {
+        "id": "C",
+        "text": "goed"
+      },
+      {
+        "id": "D",
+        "text": "gone"
+      },
+      {
+        "id": "E",
+        "text": "goes"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "“Go” is an irregular verb; its Past Simple form is “went”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Recognise irregular verb forms",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 2,
+      "verifiedAnswerTexts": [
+        "went"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0003",
+    "subject": "foreignLanguage",
+    "topic": "language_use",
+    "subtopic": "present_perfect",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Choose the correct preposition: “I have lived here ___ 2022.”",
+    "options": [
+      {
+        "id": "A",
+        "text": "for"
+      },
+      {
+        "id": "B",
+        "text": "since"
+      },
+      {
+        "id": "C",
+        "text": "at"
+      },
+      {
+        "id": "D",
+        "text": "by"
+      },
+      {
+        "id": "E",
+        "text": "during"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "“Since” introduces the starting point of an action that continues to the present.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Distinguish since and for",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 3,
+      "verifiedAnswerTexts": [
+        "since"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0004",
+    "subject": "foreignLanguage",
+    "topic": "lexis",
+    "subtopic": "quantifiers",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Choose the correct word: “How ___ water do you need?”",
+    "options": [
+      {
+        "id": "A",
+        "text": "number"
+      },
+      {
+        "id": "B",
+        "text": "several"
+      },
+      {
+        "id": "C",
+        "text": "much"
+      },
+      {
+        "id": "D",
+        "text": "few"
+      },
+      {
+        "id": "E",
+        "text": "many"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "“Water” is uncountable, so the question uses “much”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use quantifiers with countable and uncountable nouns",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 4,
+      "verifiedAnswerTexts": [
+        "much"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0005",
+    "subject": "foreignLanguage",
+    "topic": "syntax",
+    "subtopic": "conditionals",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Complete the first conditional: “If it rains, we ___ at home.”",
+    "options": [
+      {
+        "id": "A",
+        "text": "will stay"
+      },
+      {
+        "id": "B",
+        "text": "would stay"
+      },
+      {
+        "id": "C",
+        "text": "stay yesterday"
+      },
+      {
+        "id": "D",
+        "text": "stayed"
+      },
+      {
+        "id": "E",
+        "text": "had stayed"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "The first conditional uses Present Simple in the if-clause and will + verb in the main clause.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use the first conditional",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 5,
+      "verifiedAnswerTexts": [
+        "will stay"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0006",
+    "subject": "foreignLanguage",
+    "topic": "syntax",
+    "subtopic": "passive_voice",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Choose the correct passive form: “The report ___ every Friday.”",
+    "options": [
+      {
+        "id": "A",
+        "text": "is written"
+      },
+      {
+        "id": "B",
+        "text": "wrote"
+      },
+      {
+        "id": "C",
+        "text": "writes"
+      },
+      {
+        "id": "D",
+        "text": "has write"
+      },
+      {
+        "id": "E",
+        "text": "is writing"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "A repeated passive action in the present uses am/is/are + past participle: “is written”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Form the Present Simple passive",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 6,
+      "verifiedAnswerTexts": [
+        "is written"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0007",
+    "subject": "foreignLanguage",
+    "topic": "verb_forms",
+    "subtopic": "present_simple",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: In the Present Simple, a third-person singular subject takes the verb form “studies”.",
+    "options": [
+      {
+        "id": "A",
+        "text": "She studies every day."
+      },
+      {
+        "id": "B",
+        "text": "She studying every day."
+      },
+      {
+        "id": "C",
+        "text": "She do studies every day."
+      },
+      {
+        "id": "D",
+        "text": "She study every day."
+      },
+      {
+        "id": "E",
+        "text": "She studied every day now."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "In the Present Simple, a third-person singular subject takes the verb form “studies”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use the Present Simple accurately",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 7,
+      "verifiedAnswerTexts": [
+        "She studies every day."
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0008",
+    "subject": "foreignLanguage",
+    "topic": "verb_forms",
+    "subtopic": "past_simple",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: “Go” is an irregular verb; its Past Simple form is “went”.",
+    "options": [
+      {
+        "id": "A",
+        "text": "goed"
+      },
+      {
+        "id": "B",
+        "text": "gone"
+      },
+      {
+        "id": "C",
+        "text": "going"
+      },
+      {
+        "id": "D",
+        "text": "goes"
+      },
+      {
+        "id": "E",
+        "text": "went"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "“Go” is an irregular verb; its Past Simple form is “went”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Recognise irregular verb forms",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 8,
+      "verifiedAnswerTexts": [
+        "went"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0009",
+    "subject": "foreignLanguage",
+    "topic": "language_use",
+    "subtopic": "present_perfect",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: “Since” introduces the starting point of an action that continues to the present.",
+    "options": [
+      {
+        "id": "A",
+        "text": "since"
+      },
+      {
+        "id": "B",
+        "text": "during"
+      },
+      {
+        "id": "C",
+        "text": "for"
+      },
+      {
+        "id": "D",
+        "text": "by"
+      },
+      {
+        "id": "E",
+        "text": "at"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "“Since” introduces the starting point of an action that continues to the present.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Distinguish since and for",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 9,
+      "verifiedAnswerTexts": [
+        "since"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0010",
+    "subject": "foreignLanguage",
+    "topic": "lexis",
+    "subtopic": "quantifiers",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: “Water” is uncountable, so the question uses “much”.",
+    "options": [
+      {
+        "id": "A",
+        "text": "number"
+      },
+      {
+        "id": "B",
+        "text": "much"
+      },
+      {
+        "id": "C",
+        "text": "several"
+      },
+      {
+        "id": "D",
+        "text": "many"
+      },
+      {
+        "id": "E",
+        "text": "few"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "“Water” is uncountable, so the question uses “much”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use quantifiers with countable and uncountable nouns",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 10,
+      "verifiedAnswerTexts": [
+        "much"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0011",
+    "subject": "foreignLanguage",
+    "topic": "syntax",
+    "subtopic": "conditionals",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: The first conditional uses Present Simple in the if-clause and will + verb in the main clause.",
+    "options": [
+      {
+        "id": "A",
+        "text": "will stay"
+      },
+      {
+        "id": "B",
+        "text": "had stayed"
+      },
+      {
+        "id": "C",
+        "text": "stayed"
+      },
+      {
+        "id": "D",
+        "text": "stay yesterday"
+      },
+      {
+        "id": "E",
+        "text": "would stay"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "The first conditional uses Present Simple in the if-clause and will + verb in the main clause.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use the first conditional",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 11,
+      "verifiedAnswerTexts": [
+        "will stay"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0012",
+    "subject": "foreignLanguage",
+    "topic": "syntax",
+    "subtopic": "passive_voice",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: A repeated passive action in the present uses am/is/are + past participle: “is written”.",
+    "options": [
+      {
+        "id": "A",
+        "text": "has write"
+      },
+      {
+        "id": "B",
+        "text": "wrote"
+      },
+      {
+        "id": "C",
+        "text": "is writing"
+      },
+      {
+        "id": "D",
+        "text": "is written"
+      },
+      {
+        "id": "E",
+        "text": "writes"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "A repeated passive action in the present uses am/is/are + past participle: “is written”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Form the Present Simple passive",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 12,
+      "verifiedAnswerTexts": [
+        "is written"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0013",
+    "subject": "foreignLanguage",
+    "topic": "verb_forms",
+    "subtopic": "present_simple",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "verb_forms бөлімі бойынша дұрыс жауапты табыңыз. Choose the grammatically correct sentence.",
+    "options": [
+      {
+        "id": "A",
+        "text": "She study every day."
+      },
+      {
+        "id": "B",
+        "text": "She studies every day."
+      },
+      {
+        "id": "C",
+        "text": "She studied every day now."
+      },
+      {
+        "id": "D",
+        "text": "She studying every day."
+      },
+      {
+        "id": "E",
+        "text": "She do studies every day."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "In the Present Simple, a third-person singular subject takes the verb form “studies”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use the Present Simple accurately",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 13,
+      "verifiedAnswerTexts": [
+        "She studies every day."
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0014",
+    "subject": "foreignLanguage",
+    "topic": "verb_forms",
+    "subtopic": "past_simple",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "verb_forms бөлімі бойынша дұрыс жауапты табыңыз. Choose the correct Past Simple form of “go”.",
+    "options": [
+      {
+        "id": "A",
+        "text": "goed"
+      },
+      {
+        "id": "B",
+        "text": "went"
+      },
+      {
+        "id": "C",
+        "text": "gone"
+      },
+      {
+        "id": "D",
+        "text": "going"
+      },
+      {
+        "id": "E",
+        "text": "goes"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "“Go” is an irregular verb; its Past Simple form is “went”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Recognise irregular verb forms",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 14,
+      "verifiedAnswerTexts": [
+        "went"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0015",
+    "subject": "foreignLanguage",
+    "topic": "language_use",
+    "subtopic": "present_perfect",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "language_use бөлімі бойынша дұрыс жауапты табыңыз. Choose the correct preposition: “I have lived here ___ 2022.”",
+    "options": [
+      {
+        "id": "A",
+        "text": "since"
+      },
+      {
+        "id": "B",
+        "text": "for"
+      },
+      {
+        "id": "C",
+        "text": "by"
+      },
+      {
+        "id": "D",
+        "text": "at"
+      },
+      {
+        "id": "E",
+        "text": "during"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "“Since” introduces the starting point of an action that continues to the present.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Distinguish since and for",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 15,
+      "verifiedAnswerTexts": [
+        "since"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0016",
+    "subject": "foreignLanguage",
+    "topic": "lexis",
+    "subtopic": "quantifiers",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "lexis бөлімі бойынша дұрыс жауапты табыңыз. Choose the correct word: “How ___ water do you need?”",
+    "options": [
+      {
+        "id": "A",
+        "text": "many"
+      },
+      {
+        "id": "B",
+        "text": "several"
+      },
+      {
+        "id": "C",
+        "text": "few"
+      },
+      {
+        "id": "D",
+        "text": "number"
+      },
+      {
+        "id": "E",
+        "text": "much"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "“Water” is uncountable, so the question uses “much”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use quantifiers with countable and uncountable nouns",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 16,
+      "verifiedAnswerTexts": [
+        "much"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0017",
+    "subject": "foreignLanguage",
+    "topic": "syntax",
+    "subtopic": "conditionals",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "syntax бөлімі бойынша дұрыс жауапты табыңыз. Complete the first conditional: “If it rains, we ___ at home.”",
+    "options": [
+      {
+        "id": "A",
+        "text": "will stay"
+      },
+      {
+        "id": "B",
+        "text": "stayed"
+      },
+      {
+        "id": "C",
+        "text": "stay yesterday"
+      },
+      {
+        "id": "D",
+        "text": "had stayed"
+      },
+      {
+        "id": "E",
+        "text": "would stay"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "The first conditional uses Present Simple in the if-clause and will + verb in the main clause.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use the first conditional",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 17,
+      "verifiedAnswerTexts": [
+        "will stay"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0018",
+    "subject": "foreignLanguage",
+    "topic": "syntax",
+    "subtopic": "passive_voice",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "syntax бөлімі бойынша дұрыс жауапты табыңыз. Choose the correct passive form: “The report ___ every Friday.”",
+    "options": [
+      {
+        "id": "A",
+        "text": "is written"
+      },
+      {
+        "id": "B",
+        "text": "writes"
+      },
+      {
+        "id": "C",
+        "text": "has write"
+      },
+      {
+        "id": "D",
+        "text": "is writing"
+      },
+      {
+        "id": "E",
+        "text": "wrote"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "A repeated passive action in the present uses am/is/are + past participle: “is written”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Form the Present Simple passive",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 18,
+      "verifiedAnswerTexts": [
+        "is written"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0019",
+    "subject": "foreignLanguage",
+    "topic": "verb_forms",
+    "subtopic": "present_simple",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Choose the grammatically correct sentence.",
+    "options": [
+      {
+        "id": "A",
+        "text": "She do studies every day."
+      },
+      {
+        "id": "B",
+        "text": "She studied every day now."
+      },
+      {
+        "id": "C",
+        "text": "She studies every day."
+      },
+      {
+        "id": "D",
+        "text": "She study every day."
+      },
+      {
+        "id": "E",
+        "text": "She studying every day."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "In the Present Simple, a third-person singular subject takes the verb form “studies”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use the Present Simple accurately",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 19,
+      "verifiedAnswerTexts": [
+        "She studies every day."
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0020",
+    "subject": "foreignLanguage",
+    "topic": "verb_forms",
+    "subtopic": "past_simple",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Choose the correct Past Simple form of “go”.",
+    "options": [
+      {
+        "id": "A",
+        "text": "goes"
+      },
+      {
+        "id": "B",
+        "text": "went"
+      },
+      {
+        "id": "C",
+        "text": "goed"
+      },
+      {
+        "id": "D",
+        "text": "going"
+      },
+      {
+        "id": "E",
+        "text": "gone"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "“Go” is an irregular verb; its Past Simple form is “went”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Recognise irregular verb forms",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 20,
+      "verifiedAnswerTexts": [
+        "went"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0021",
+    "subject": "foreignLanguage",
+    "topic": "language_use",
+    "subtopic": "present_perfect",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Choose the correct preposition: “I have lived here ___ 2022.”",
+    "options": [
+      {
+        "id": "A",
+        "text": "during"
+      },
+      {
+        "id": "B",
+        "text": "at"
+      },
+      {
+        "id": "C",
+        "text": "for"
+      },
+      {
+        "id": "D",
+        "text": "by"
+      },
+      {
+        "id": "E",
+        "text": "since"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "“Since” introduces the starting point of an action that continues to the present.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Distinguish since and for",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 21,
+      "verifiedAnswerTexts": [
+        "since"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0022",
+    "subject": "foreignLanguage",
+    "topic": "lexis",
+    "subtopic": "quantifiers",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Choose the correct word: “How ___ water do you need?”",
+    "options": [
+      {
+        "id": "A",
+        "text": "much"
+      },
+      {
+        "id": "B",
+        "text": "number"
+      },
+      {
+        "id": "C",
+        "text": "few"
+      },
+      {
+        "id": "D",
+        "text": "several"
+      },
+      {
+        "id": "E",
+        "text": "many"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "“Water” is uncountable, so the question uses “much”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use quantifiers with countable and uncountable nouns",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 22,
+      "verifiedAnswerTexts": [
+        "much"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0023",
+    "subject": "foreignLanguage",
+    "topic": "syntax",
+    "subtopic": "conditionals",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Complete the first conditional: “If it rains, we ___ at home.”",
+    "options": [
+      {
+        "id": "A",
+        "text": "will stay"
+      },
+      {
+        "id": "B",
+        "text": "stayed"
+      },
+      {
+        "id": "C",
+        "text": "stay yesterday"
+      },
+      {
+        "id": "D",
+        "text": "would stay"
+      },
+      {
+        "id": "E",
+        "text": "had stayed"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "The first conditional uses Present Simple in the if-clause and will + verb in the main clause.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use the first conditional",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 23,
+      "verifiedAnswerTexts": [
+        "will stay"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0024",
+    "subject": "foreignLanguage",
+    "topic": "syntax",
+    "subtopic": "passive_voice",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Choose the correct passive form: “The report ___ every Friday.”",
+    "options": [
+      {
+        "id": "A",
+        "text": "is written"
+      },
+      {
+        "id": "B",
+        "text": "wrote"
+      },
+      {
+        "id": "C",
+        "text": "has write"
+      },
+      {
+        "id": "D",
+        "text": "is writing"
+      },
+      {
+        "id": "E",
+        "text": "writes"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "A repeated passive action in the present uses am/is/are + past participle: “is written”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Form the Present Simple passive",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 24,
+      "verifiedAnswerTexts": [
+        "is written"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0025",
+    "subject": "foreignLanguage",
+    "topic": "verb_forms",
+    "subtopic": "present_simple",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Choose the grammatically correct sentence.",
+    "options": [
+      {
+        "id": "A",
+        "text": "She studied every day now."
+      },
+      {
+        "id": "B",
+        "text": "She study every day."
+      },
+      {
+        "id": "C",
+        "text": "She studies every day."
+      },
+      {
+        "id": "D",
+        "text": "She studying every day."
+      },
+      {
+        "id": "E",
+        "text": "She do studies every day."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "In the Present Simple, a third-person singular subject takes the verb form “studies”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use the Present Simple accurately",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 25,
+      "verifiedAnswerTexts": [
+        "She studies every day."
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0026",
+    "subject": "foreignLanguage",
+    "topic": "verb_forms",
+    "subtopic": "past_simple",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Choose the correct Past Simple form of “go”.",
+    "context": "“Go” is an irregular verb; its Past Simple form is “went”. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "goed"
+      },
+      {
+        "id": "B",
+        "text": "went"
+      },
+      {
+        "id": "C",
+        "text": "going"
+      },
+      {
+        "id": "D",
+        "text": "gone"
+      },
+      {
+        "id": "E",
+        "text": "goes"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "“Go” is an irregular verb; its Past Simple form is “went”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Recognise irregular verb forms",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 26,
+      "verifiedAnswerTexts": [
+        "went"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0027",
+    "subject": "foreignLanguage",
+    "topic": "language_use",
+    "subtopic": "present_perfect",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Choose the correct preposition: “I have lived here ___ 2022.”",
+    "context": "“Since” introduces the starting point of an action that continues to the present. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "at"
+      },
+      {
+        "id": "B",
+        "text": "during"
+      },
+      {
+        "id": "C",
+        "text": "since"
+      },
+      {
+        "id": "D",
+        "text": "for"
+      },
+      {
+        "id": "E",
+        "text": "by"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "“Since” introduces the starting point of an action that continues to the present.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Distinguish since and for",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 27,
+      "verifiedAnswerTexts": [
+        "since"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0028",
+    "subject": "foreignLanguage",
+    "topic": "lexis",
+    "subtopic": "quantifiers",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Choose the correct word: “How ___ water do you need?”",
+    "context": "“Water” is uncountable, so the question uses “much”. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "much"
+      },
+      {
+        "id": "B",
+        "text": "several"
+      },
+      {
+        "id": "C",
+        "text": "many"
+      },
+      {
+        "id": "D",
+        "text": "number"
+      },
+      {
+        "id": "E",
+        "text": "few"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "“Water” is uncountable, so the question uses “much”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use quantifiers with countable and uncountable nouns",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 28,
+      "verifiedAnswerTexts": [
+        "much"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0029",
+    "subject": "foreignLanguage",
+    "topic": "syntax",
+    "subtopic": "conditionals",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Complete the first conditional: “If it rains, we ___ at home.”",
+    "context": "The first conditional uses Present Simple in the if-clause and will + verb in the main clause. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "had stayed"
+      },
+      {
+        "id": "B",
+        "text": "stayed"
+      },
+      {
+        "id": "C",
+        "text": "stay yesterday"
+      },
+      {
+        "id": "D",
+        "text": "will stay"
+      },
+      {
+        "id": "E",
+        "text": "would stay"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "The first conditional uses Present Simple in the if-clause and will + verb in the main clause.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use the first conditional",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 29,
+      "verifiedAnswerTexts": [
+        "will stay"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0030",
+    "subject": "foreignLanguage",
+    "topic": "syntax",
+    "subtopic": "passive_voice",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Choose the correct passive form: “The report ___ every Friday.”",
+    "context": "A repeated passive action in the present uses am/is/are + past participle: “is written”. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "is written"
+      },
+      {
+        "id": "B",
+        "text": "wrote"
+      },
+      {
+        "id": "C",
+        "text": "writes"
+      },
+      {
+        "id": "D",
+        "text": "is writing"
+      },
+      {
+        "id": "E",
+        "text": "has write"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "A repeated passive action in the present uses am/is/are + past participle: “is written”.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Form the Present Simple passive",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 30,
+      "verifiedAnswerTexts": [
+        "is written"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0031",
+    "subject": "foreignLanguage",
+    "topic": "verb_forms",
+    "subtopic": "present_simple",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Choose the grammatically correct sentence. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "She studied every day now."
+      },
+      {
+        "id": "B",
+        "text": "She studies every day."
+      },
+      {
+        "id": "C",
+        "text": "The sentence describes a regular action."
+      },
+      {
+        "id": "D",
+        "text": "She study every day."
+      },
+      {
+        "id": "E",
+        "text": "She studying every day."
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "In the Present Simple, a third-person singular subject takes the verb form “studies”. Сондықтан «She studies every day.» жауабы мен «The sentence describes a regular action.» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use the Present Simple accurately",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 31,
+      "verifiedAnswerTexts": [
+        "She studies every day.",
+        "The sentence describes a regular action."
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0032",
+    "subject": "foreignLanguage",
+    "topic": "verb_forms",
+    "subtopic": "past_simple",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Choose the correct Past Simple form of “go”. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "going"
+      },
+      {
+        "id": "B",
+        "text": "goed"
+      },
+      {
+        "id": "C",
+        "text": "gone"
+      },
+      {
+        "id": "D",
+        "text": "went"
+      },
+      {
+        "id": "E",
+        "text": "“Gone” is the past participle form."
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "explanation": "“Go” is an irregular verb; its Past Simple form is “went”. Сондықтан «went» жауабы мен «“Gone” is the past participle form.» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Recognise irregular verb forms",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 32,
+      "verifiedAnswerTexts": [
+        "went",
+        "“Gone” is the past participle form."
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0033",
+    "subject": "foreignLanguage",
+    "topic": "language_use",
+    "subtopic": "present_perfect",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Choose the correct preposition: “I have lived here ___ 2022.” Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "“For” is used with a period of time."
+      },
+      {
+        "id": "B",
+        "text": "for"
+      },
+      {
+        "id": "C",
+        "text": "since"
+      },
+      {
+        "id": "D",
+        "text": "by"
+      },
+      {
+        "id": "E",
+        "text": "at"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "“Since” introduces the starting point of an action that continues to the present. Сондықтан «since» жауабы мен «“For” is used with a period of time.» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Distinguish since and for",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 33,
+      "verifiedAnswerTexts": [
+        "“For” is used with a period of time.",
+        "since"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0034",
+    "subject": "foreignLanguage",
+    "topic": "lexis",
+    "subtopic": "quantifiers",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Choose the correct word: “How ___ water do you need?” Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "few"
+      },
+      {
+        "id": "B",
+        "text": "“Many” is used with countable plural nouns."
+      },
+      {
+        "id": "C",
+        "text": "many"
+      },
+      {
+        "id": "D",
+        "text": "much"
+      },
+      {
+        "id": "E",
+        "text": "several"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "“Water” is uncountable, so the question uses “much”. Сондықтан «much» жауабы мен «“Many” is used with countable plural nouns.» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use quantifiers with countable and uncountable nouns",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 34,
+      "verifiedAnswerTexts": [
+        "“Many” is used with countable plural nouns.",
+        "much"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0035",
+    "subject": "foreignLanguage",
+    "topic": "syntax",
+    "subtopic": "conditionals",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Complete the first conditional: “If it rains, we ___ at home.” Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "stayed"
+      },
+      {
+        "id": "B",
+        "text": "would stay"
+      },
+      {
+        "id": "C",
+        "text": "will stay"
+      },
+      {
+        "id": "D",
+        "text": "The sentence describes a real future possibility."
+      },
+      {
+        "id": "E",
+        "text": "stay yesterday"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "explanation": "The first conditional uses Present Simple in the if-clause and will + verb in the main clause. Сондықтан «will stay» жауабы мен «The sentence describes a real future possibility.» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use the first conditional",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 35,
+      "verifiedAnswerTexts": [
+        "will stay",
+        "The sentence describes a real future possibility."
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0036",
+    "subject": "foreignLanguage",
+    "topic": "syntax",
+    "subtopic": "matching_passive_voice",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Choose the correct passive form: “The report ___ every Friday.” 2) Choose the grammatically correct sentence.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — She study every day."
+      },
+      {
+        "id": "B",
+        "text": "1 — is writing"
+      },
+      {
+        "id": "C",
+        "text": "1 — writes"
+      },
+      {
+        "id": "D",
+        "text": "1 — is written"
+      },
+      {
+        "id": "E",
+        "text": "2 — She studies every day."
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "matches": {
+      "1": "Choose the correct passive form: “The report ___ every Friday.”",
+      "2": "Choose the grammatically correct sentence."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — is written. Екінші тапсырманың дұрыс жауабы — She studies every day..",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Form the Present Simple passive; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 36,
+      "verifiedAnswerTexts": [
+        "1 — is written",
+        "2 — She studies every day."
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0037",
+    "subject": "foreignLanguage",
+    "topic": "verb_forms",
+    "subtopic": "matching_present_simple",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Choose the grammatically correct sentence. 2) Choose the correct Past Simple form of “go”.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — She studying every day."
+      },
+      {
+        "id": "B",
+        "text": "2 — went"
+      },
+      {
+        "id": "C",
+        "text": "1 — She studies every day."
+      },
+      {
+        "id": "D",
+        "text": "2 — goed"
+      },
+      {
+        "id": "E",
+        "text": "1 — She study every day."
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "matches": {
+      "1": "Choose the grammatically correct sentence.",
+      "2": "Choose the correct Past Simple form of “go”."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — She studies every day.. Екінші тапсырманың дұрыс жауабы — went.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use the Present Simple accurately; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 37,
+      "verifiedAnswerTexts": [
+        "2 — went",
+        "1 — She studies every day."
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0038",
+    "subject": "foreignLanguage",
+    "topic": "verb_forms",
+    "subtopic": "matching_past_simple",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Choose the correct Past Simple form of “go”. 2) Choose the correct preposition: “I have lived here ___ 2022.”",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — goed"
+      },
+      {
+        "id": "B",
+        "text": "1 — went"
+      },
+      {
+        "id": "C",
+        "text": "1 — gone"
+      },
+      {
+        "id": "D",
+        "text": "2 — since"
+      },
+      {
+        "id": "E",
+        "text": "2 — for"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "matches": {
+      "1": "Choose the correct Past Simple form of “go”.",
+      "2": "Choose the correct preposition: “I have lived here ___ 2022.”"
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — went. Екінші тапсырманың дұрыс жауабы — since.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Recognise irregular verb forms; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 38,
+      "verifiedAnswerTexts": [
+        "1 — went",
+        "2 — since"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0039",
+    "subject": "foreignLanguage",
+    "topic": "language_use",
+    "subtopic": "matching_present_perfect",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Choose the correct preposition: “I have lived here ___ 2022.” 2) Choose the correct word: “How ___ water do you need?”",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — much"
+      },
+      {
+        "id": "B",
+        "text": "1 — for"
+      },
+      {
+        "id": "C",
+        "text": "1 — since"
+      },
+      {
+        "id": "D",
+        "text": "2 — many"
+      },
+      {
+        "id": "E",
+        "text": "1 — at"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "matches": {
+      "1": "Choose the correct preposition: “I have lived here ___ 2022.”",
+      "2": "Choose the correct word: “How ___ water do you need?”"
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — since. Екінші тапсырманың дұрыс жауабы — much.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Distinguish since and for; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 39,
+      "verifiedAnswerTexts": [
+        "2 — much",
+        "1 — since"
+      ]
+    }
+  },
+  {
+    "id": "foreignLanguage_kk_0040",
+    "subject": "foreignLanguage",
+    "topic": "lexis",
+    "subtopic": "matching_quantifiers",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Choose the correct word: “How ___ water do you need?” 2) Complete the first conditional: “If it rains, we ___ at home.”",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — few"
+      },
+      {
+        "id": "B",
+        "text": "1 — many"
+      },
+      {
+        "id": "C",
+        "text": "1 — much"
+      },
+      {
+        "id": "D",
+        "text": "2 — will stay"
+      },
+      {
+        "id": "E",
+        "text": "2 — stayed"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "matches": {
+      "1": "Choose the correct word: “How ___ water do you need?”",
+      "2": "Complete the first conditional: “If it rains, we ___ at home.”"
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — much. Екінші тапсырманың дұрыс жауабы — will stay.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Use quantifiers with countable and uncountable nouns; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 40,
+      "verifiedAnswerTexts": [
+        "1 — much",
+        "2 — will stay"
+      ]
+    }
+  }
+]

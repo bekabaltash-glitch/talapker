@@ -1,0 +1,20 @@
+{
+  "subject": "mathematics",
+  "version": "2026.1",
+  "source": "https://new.testcenter.kz/wp-content/uploads/2025/10/09_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+  "difficulty": {"easy": 0.50, "medium": 0.30, "hard": 0.20},
+  "allowedTypes": ["singleChoice", "contextSingle", "multipleChoice", "matching"],
+  "topics": [
+    {"id": "numbers", "weight": 0.10, "objectives": ["radicals", "powers", "trigonometry", "algebraic_transformations"]},
+    {"id": "equations", "weight": 0.14, "objectives": ["linear", "quadratic", "rational", "trigonometric", "irrational", "exponential", "logarithmic"]},
+    {"id": "equation_systems", "weight": 0.08, "objectives": ["linear_systems", "nonlinear_systems", "advanced_systems"]},
+    {"id": "inequalities", "weight": 0.10, "objectives": ["linear", "quadratic", "rational", "trigonometric", "irrational", "exponential", "logarithmic"]},
+    {"id": "inequality_systems", "weight": 0.06, "objectives": ["linear_systems", "rational_systems", "nonlinear_systems"]},
+    {"id": "sequences", "weight": 0.07, "objectives": ["arithmetic_progression", "geometric_progression"]},
+    {"id": "modelling_analysis", "weight": 0.15, "objectives": ["calculus_basics", "mathematical_modelling"]},
+    {"id": "planimetry", "weight": 0.13, "objectives": ["figures", "relative_position", "metric_relations", "vectors_transformations"]},
+    {"id": "stereometry", "weight": 0.12, "objectives": ["spatial_figures", "spatial_metric_relations"]},
+    {"id": "spatial_vectors", "weight": 0.05, "objectives": ["vectors_and_transformations_in_space"]}
+  ]
+}
+

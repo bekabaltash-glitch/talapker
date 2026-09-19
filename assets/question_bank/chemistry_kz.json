@@ -1,0 +1,2047 @@
+[
+  {
+    "id": "chemistry_kk_0001",
+    "subject": "chemistry",
+    "topic": "atomic_structure",
+    "subtopic": "atomic_number",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Элементтің реттік саны нені көрсетеді?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Молекулалар санын"
+      },
+      {
+        "id": "B",
+        "text": "Нейтрондар санын"
+      },
+      {
+        "id": "C",
+        "text": "Электрон қабаттарының санын"
+      },
+      {
+        "id": "D",
+        "text": "Ядродағы протондар санын"
+      },
+      {
+        "id": "E",
+        "text": "Изотоптар санын"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Бейтарап атомда реттік сан ядроның протондар санына, сондай-ақ электрондар санына тең.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Атом құрылысы мен реттік сан байланысын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 1,
+      "verifiedAnswerTexts": [
+        "Ядродағы протондар санын"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0002",
+    "subject": "chemistry",
+    "topic": "solutions",
+    "subtopic": "ph",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "pH мәні 7-ден кіші ерітіндінің ортасын анықтаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Бейтарап орта"
+      },
+      {
+        "id": "B",
+        "text": "Тек тұзды орта"
+      },
+      {
+        "id": "C",
+        "text": "Қышқыл орта"
+      },
+      {
+        "id": "D",
+        "text": "Газ тәрізді орта"
+      },
+      {
+        "id": "E",
+        "text": "Сілтілік орта"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Сулы ерітіндіде pH < 7 болса орта қышқыл, pH = 7 болса бейтарап болады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Ерітінді ортасын pH арқылы анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 2,
+      "verifiedAnswerTexts": [
+        "Қышқыл орта"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0003",
+    "subject": "chemistry",
+    "topic": "reaction_rates",
+    "subtopic": "catalyst",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Катализатордың реакциядағы қызметін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Реакцияны әрқашан тоқтатады"
+      },
+      {
+        "id": "B",
+        "text": "Реакция жылдамдығын өзгертіп, өзі жұмсалмайды"
+      },
+      {
+        "id": "C",
+        "text": "Өнім массасын міндетті түрде арттырады"
+      },
+      {
+        "id": "D",
+        "text": "Тепе-теңдік константасын өзгертеді"
+      },
+      {
+        "id": "E",
+        "text": "Тек температураны төмендетеді"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Катализатор активтену энергиясы төмен жол ұсынады және реакция соңында қайта түзіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Катализатордың әсерін түсіндіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 3,
+      "verifiedAnswerTexts": [
+        "Реакция жылдамдығын өзгертіп, өзі жұмсалмайды"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0004",
+    "subject": "chemistry",
+    "topic": "quantitative_chemistry",
+    "subtopic": "avogadro",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Авогадро тұрақтысының жуық мәнін таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "9,81 моль⁻¹"
+      },
+      {
+        "id": "B",
+        "text": "1,60·10⁻¹⁹ моль⁻¹"
+      },
+      {
+        "id": "C",
+        "text": "3,00·10⁸ моль⁻¹"
+      },
+      {
+        "id": "D",
+        "text": "22,4 моль⁻¹"
+      },
+      {
+        "id": "E",
+        "text": "6,02·10²³ моль⁻¹"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Бір моль заттағы құрылымдық бөлшектер саны 6,02·10²³-ке тең.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Зат мөлшері мен бөлшектер санын байланыстыру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 4,
+      "verifiedAnswerTexts": [
+        "6,02·10²³ моль⁻¹"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0005",
+    "subject": "chemistry",
+    "topic": "redox",
+    "subtopic": "oxidation",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Тотығу үдерісін дұрыс сипаттайтын жауапты табыңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Электрон беру"
+      },
+      {
+        "id": "B",
+        "text": "Нейтрон бөлу"
+      },
+      {
+        "id": "C",
+        "text": "Тек еріту"
+      },
+      {
+        "id": "D",
+        "text": "Протон санын өзгерту"
+      },
+      {
+        "id": "E",
+        "text": "Электрон қосып алу"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Тотығу кезінде бөлшек электрон береді және оның тотығу дәрежесі жоғарылайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Тотығу-тотықсыздану үдерістерін ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 5,
+      "verifiedAnswerTexts": [
+        "Электрон беру"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0006",
+    "subject": "chemistry",
+    "topic": "chemical_bonding",
+    "subtopic": "covalent_bond",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Коваленттік байланыстың түзілу негізін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Еркін протондар ағыны"
+      },
+      {
+        "id": "B",
+        "text": "Ортақ электрон жұбы"
+      },
+      {
+        "id": "C",
+        "text": "Механикалық араласу"
+      },
+      {
+        "id": "D",
+        "text": "Тек металл катиондары"
+      },
+      {
+        "id": "E",
+        "text": "Нейтрондардың алмасуы"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Коваленттік байланыс атомдар арасында бір немесе бірнеше ортақ электрон жұбы арқылы түзіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Химиялық байланыстың табиғатын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 6,
+      "verifiedAnswerTexts": [
+        "Ортақ электрон жұбы"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0007",
+    "subject": "chemistry",
+    "topic": "atomic_structure",
+    "subtopic": "atomic_number",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Бейтарап атомда реттік сан ядроның протондар санына, сондай-ақ электрондар санына тең.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Нейтрондар санын"
+      },
+      {
+        "id": "B",
+        "text": "Молекулалар санын"
+      },
+      {
+        "id": "C",
+        "text": "Ядродағы протондар санын"
+      },
+      {
+        "id": "D",
+        "text": "Электрон қабаттарының санын"
+      },
+      {
+        "id": "E",
+        "text": "Изотоптар санын"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Бейтарап атомда реттік сан ядроның протондар санына, сондай-ақ электрондар санына тең.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Атом құрылысы мен реттік сан байланысын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 7,
+      "verifiedAnswerTexts": [
+        "Ядродағы протондар санын"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0008",
+    "subject": "chemistry",
+    "topic": "solutions",
+    "subtopic": "ph",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Сулы ерітіндіде pH < 7 болса орта қышқыл, pH = 7 болса бейтарап болады.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Тек тұзды орта"
+      },
+      {
+        "id": "B",
+        "text": "Сілтілік орта"
+      },
+      {
+        "id": "C",
+        "text": "Бейтарап орта"
+      },
+      {
+        "id": "D",
+        "text": "Қышқыл орта"
+      },
+      {
+        "id": "E",
+        "text": "Газ тәрізді орта"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Сулы ерітіндіде pH < 7 болса орта қышқыл, pH = 7 болса бейтарап болады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Ерітінді ортасын pH арқылы анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 8,
+      "verifiedAnswerTexts": [
+        "Қышқыл орта"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0009",
+    "subject": "chemistry",
+    "topic": "reaction_rates",
+    "subtopic": "catalyst",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Катализатор активтену энергиясы төмен жол ұсынады және реакция соңында қайта түзіледі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Реакцияны әрқашан тоқтатады"
+      },
+      {
+        "id": "B",
+        "text": "Тепе-теңдік константасын өзгертеді"
+      },
+      {
+        "id": "C",
+        "text": "Өнім массасын міндетті түрде арттырады"
+      },
+      {
+        "id": "D",
+        "text": "Тек температураны төмендетеді"
+      },
+      {
+        "id": "E",
+        "text": "Реакция жылдамдығын өзгертіп, өзі жұмсалмайды"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Катализатор активтену энергиясы төмен жол ұсынады және реакция соңында қайта түзіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Катализатордың әсерін түсіндіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 9,
+      "verifiedAnswerTexts": [
+        "Реакция жылдамдығын өзгертіп, өзі жұмсалмайды"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0010",
+    "subject": "chemistry",
+    "topic": "quantitative_chemistry",
+    "subtopic": "avogadro",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Бір моль заттағы құрылымдық бөлшектер саны 6,02·10²³-ке тең.",
+    "options": [
+      {
+        "id": "A",
+        "text": "9,81 моль⁻¹"
+      },
+      {
+        "id": "B",
+        "text": "22,4 моль⁻¹"
+      },
+      {
+        "id": "C",
+        "text": "3,00·10⁸ моль⁻¹"
+      },
+      {
+        "id": "D",
+        "text": "6,02·10²³ моль⁻¹"
+      },
+      {
+        "id": "E",
+        "text": "1,60·10⁻¹⁹ моль⁻¹"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Бір моль заттағы құрылымдық бөлшектер саны 6,02·10²³-ке тең.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Зат мөлшері мен бөлшектер санын байланыстыру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 10,
+      "verifiedAnswerTexts": [
+        "6,02·10²³ моль⁻¹"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0011",
+    "subject": "chemistry",
+    "topic": "redox",
+    "subtopic": "oxidation",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Тотығу кезінде бөлшек электрон береді және оның тотығу дәрежесі жоғарылайды.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Электрон беру"
+      },
+      {
+        "id": "B",
+        "text": "Нейтрон бөлу"
+      },
+      {
+        "id": "C",
+        "text": "Протон санын өзгерту"
+      },
+      {
+        "id": "D",
+        "text": "Электрон қосып алу"
+      },
+      {
+        "id": "E",
+        "text": "Тек еріту"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Тотығу кезінде бөлшек электрон береді және оның тотығу дәрежесі жоғарылайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Тотығу-тотықсыздану үдерістерін ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 11,
+      "verifiedAnswerTexts": [
+        "Электрон беру"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0012",
+    "subject": "chemistry",
+    "topic": "chemical_bonding",
+    "subtopic": "covalent_bond",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Берілген сипаттамаға сәйкес ұғымды анықтаңыз: Коваленттік байланыс атомдар арасында бір немесе бірнеше ортақ электрон жұбы арқылы түзіледі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Еркін протондар ағыны"
+      },
+      {
+        "id": "B",
+        "text": "Ортақ электрон жұбы"
+      },
+      {
+        "id": "C",
+        "text": "Нейтрондардың алмасуы"
+      },
+      {
+        "id": "D",
+        "text": "Механикалық араласу"
+      },
+      {
+        "id": "E",
+        "text": "Тек металл катиондары"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Коваленттік байланыс атомдар арасында бір немесе бірнеше ортақ электрон жұбы арқылы түзіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Химиялық байланыстың табиғатын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 12,
+      "verifiedAnswerTexts": [
+        "Ортақ электрон жұбы"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0013",
+    "subject": "chemistry",
+    "topic": "atomic_structure",
+    "subtopic": "atomic_number",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "atomic_structure бөлімі бойынша дұрыс жауапты табыңыз. Элементтің реттік саны нені көрсетеді?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Нейтрондар санын"
+      },
+      {
+        "id": "B",
+        "text": "Изотоптар санын"
+      },
+      {
+        "id": "C",
+        "text": "Ядродағы протондар санын"
+      },
+      {
+        "id": "D",
+        "text": "Электрон қабаттарының санын"
+      },
+      {
+        "id": "E",
+        "text": "Молекулалар санын"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Бейтарап атомда реттік сан ядроның протондар санына, сондай-ақ электрондар санына тең.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Атом құрылысы мен реттік сан байланысын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 13,
+      "verifiedAnswerTexts": [
+        "Ядродағы протондар санын"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0014",
+    "subject": "chemistry",
+    "topic": "solutions",
+    "subtopic": "ph",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "solutions бөлімі бойынша дұрыс жауапты табыңыз. pH мәні 7-ден кіші ерітіндінің ортасын анықтаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Газ тәрізді орта"
+      },
+      {
+        "id": "B",
+        "text": "Бейтарап орта"
+      },
+      {
+        "id": "C",
+        "text": "Тек тұзды орта"
+      },
+      {
+        "id": "D",
+        "text": "Сілтілік орта"
+      },
+      {
+        "id": "E",
+        "text": "Қышқыл орта"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Сулы ерітіндіде pH < 7 болса орта қышқыл, pH = 7 болса бейтарап болады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Ерітінді ортасын pH арқылы анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 14,
+      "verifiedAnswerTexts": [
+        "Қышқыл орта"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0015",
+    "subject": "chemistry",
+    "topic": "reaction_rates",
+    "subtopic": "catalyst",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "reaction_rates бөлімі бойынша дұрыс жауапты табыңыз. Катализатордың реакциядағы қызметін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Реакция жылдамдығын өзгертіп, өзі жұмсалмайды"
+      },
+      {
+        "id": "B",
+        "text": "Өнім массасын міндетті түрде арттырады"
+      },
+      {
+        "id": "C",
+        "text": "Тек температураны төмендетеді"
+      },
+      {
+        "id": "D",
+        "text": "Тепе-теңдік константасын өзгертеді"
+      },
+      {
+        "id": "E",
+        "text": "Реакцияны әрқашан тоқтатады"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Катализатор активтену энергиясы төмен жол ұсынады және реакция соңында қайта түзіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Катализатордың әсерін түсіндіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 15,
+      "verifiedAnswerTexts": [
+        "Реакция жылдамдығын өзгертіп, өзі жұмсалмайды"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0016",
+    "subject": "chemistry",
+    "topic": "quantitative_chemistry",
+    "subtopic": "avogadro",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "quantitative_chemistry бөлімі бойынша дұрыс жауапты табыңыз. Авогадро тұрақтысының жуық мәнін таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "6,02·10²³ моль⁻¹"
+      },
+      {
+        "id": "B",
+        "text": "3,00·10⁸ моль⁻¹"
+      },
+      {
+        "id": "C",
+        "text": "1,60·10⁻¹⁹ моль⁻¹"
+      },
+      {
+        "id": "D",
+        "text": "9,81 моль⁻¹"
+      },
+      {
+        "id": "E",
+        "text": "22,4 моль⁻¹"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Бір моль заттағы құрылымдық бөлшектер саны 6,02·10²³-ке тең.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Зат мөлшері мен бөлшектер санын байланыстыру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 16,
+      "verifiedAnswerTexts": [
+        "6,02·10²³ моль⁻¹"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0017",
+    "subject": "chemistry",
+    "topic": "redox",
+    "subtopic": "oxidation",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "redox бөлімі бойынша дұрыс жауапты табыңыз. Тотығу үдерісін дұрыс сипаттайтын жауапты табыңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Протон санын өзгерту"
+      },
+      {
+        "id": "B",
+        "text": "Тек еріту"
+      },
+      {
+        "id": "C",
+        "text": "Электрон қосып алу"
+      },
+      {
+        "id": "D",
+        "text": "Электрон беру"
+      },
+      {
+        "id": "E",
+        "text": "Нейтрон бөлу"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Тотығу кезінде бөлшек электрон береді және оның тотығу дәрежесі жоғарылайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Тотығу-тотықсыздану үдерістерін ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 17,
+      "verifiedAnswerTexts": [
+        "Электрон беру"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0018",
+    "subject": "chemistry",
+    "topic": "chemical_bonding",
+    "subtopic": "covalent_bond",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "medium",
+    "text": "chemical_bonding бөлімі бойынша дұрыс жауапты табыңыз. Коваленттік байланыстың түзілу негізін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Тек металл катиондары"
+      },
+      {
+        "id": "B",
+        "text": "Механикалық араласу"
+      },
+      {
+        "id": "C",
+        "text": "Еркін протондар ағыны"
+      },
+      {
+        "id": "D",
+        "text": "Ортақ электрон жұбы"
+      },
+      {
+        "id": "E",
+        "text": "Нейтрондардың алмасуы"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Коваленттік байланыс атомдар арасында бір немесе бірнеше ортақ электрон жұбы арқылы түзіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Химиялық байланыстың табиғатын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 18,
+      "verifiedAnswerTexts": [
+        "Ортақ электрон жұбы"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0019",
+    "subject": "chemistry",
+    "topic": "atomic_structure",
+    "subtopic": "atomic_number",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: Элементтің реттік саны нені көрсетеді?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Молекулалар санын"
+      },
+      {
+        "id": "B",
+        "text": "Нейтрондар санын"
+      },
+      {
+        "id": "C",
+        "text": "Электрон қабаттарының санын"
+      },
+      {
+        "id": "D",
+        "text": "Ядродағы протондар санын"
+      },
+      {
+        "id": "E",
+        "text": "Изотоптар санын"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Бейтарап атомда реттік сан ядроның протондар санына, сондай-ақ электрондар санына тең.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Атом құрылысы мен реттік сан байланысын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 19,
+      "verifiedAnswerTexts": [
+        "Ядродағы протондар санын"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0020",
+    "subject": "chemistry",
+    "topic": "solutions",
+    "subtopic": "ph",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "hard",
+    "text": "Білімді қолдану тапсырмасы: pH мәні 7-ден кіші ерітіндінің ортасын анықтаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Қышқыл орта"
+      },
+      {
+        "id": "B",
+        "text": "Сілтілік орта"
+      },
+      {
+        "id": "C",
+        "text": "Бейтарап орта"
+      },
+      {
+        "id": "D",
+        "text": "Тек тұзды орта"
+      },
+      {
+        "id": "E",
+        "text": "Газ тәрізді орта"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Сулы ерітіндіде pH < 7 болса орта қышқыл, pH = 7 болса бейтарап болады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Ерітінді ортасын pH арқылы анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 20,
+      "verifiedAnswerTexts": [
+        "Қышқыл орта"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0021",
+    "subject": "chemistry",
+    "topic": "reaction_rates",
+    "subtopic": "catalyst",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Катализатордың реакциядағы қызметін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Тепе-теңдік константасын өзгертеді"
+      },
+      {
+        "id": "B",
+        "text": "Реакцияны әрқашан тоқтатады"
+      },
+      {
+        "id": "C",
+        "text": "Өнім массасын міндетті түрде арттырады"
+      },
+      {
+        "id": "D",
+        "text": "Реакция жылдамдығын өзгертіп, өзі жұмсалмайды"
+      },
+      {
+        "id": "E",
+        "text": "Тек температураны төмендетеді"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Катализатор активтену энергиясы төмен жол ұсынады және реакция соңында қайта түзіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Катализатордың әсерін түсіндіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 21,
+      "verifiedAnswerTexts": [
+        "Реакция жылдамдығын өзгертіп, өзі жұмсалмайды"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0022",
+    "subject": "chemistry",
+    "topic": "quantitative_chemistry",
+    "subtopic": "avogadro",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Авогадро тұрақтысының жуық мәнін таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1,60·10⁻¹⁹ моль⁻¹"
+      },
+      {
+        "id": "B",
+        "text": "3,00·10⁸ моль⁻¹"
+      },
+      {
+        "id": "C",
+        "text": "9,81 моль⁻¹"
+      },
+      {
+        "id": "D",
+        "text": "22,4 моль⁻¹"
+      },
+      {
+        "id": "E",
+        "text": "6,02·10²³ моль⁻¹"
+      }
+    ],
+    "correctAnswers": [
+      "E"
+    ],
+    "explanation": "Бір моль заттағы құрылымдық бөлшектер саны 6,02·10²³-ке тең.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Зат мөлшері мен бөлшектер санын байланыстыру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 22,
+      "verifiedAnswerTexts": [
+        "6,02·10²³ моль⁻¹"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0023",
+    "subject": "chemistry",
+    "topic": "redox",
+    "subtopic": "oxidation",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Тотығу үдерісін дұрыс сипаттайтын жауапты табыңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Электрон қосып алу"
+      },
+      {
+        "id": "B",
+        "text": "Протон санын өзгерту"
+      },
+      {
+        "id": "C",
+        "text": "Электрон беру"
+      },
+      {
+        "id": "D",
+        "text": "Тек еріту"
+      },
+      {
+        "id": "E",
+        "text": "Нейтрон бөлу"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Тотығу кезінде бөлшек электрон береді және оның тотығу дәрежесі жоғарылайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Тотығу-тотықсыздану үдерістерін ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 23,
+      "verifiedAnswerTexts": [
+        "Электрон беру"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0024",
+    "subject": "chemistry",
+    "topic": "chemical_bonding",
+    "subtopic": "covalent_bond",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Білімді қолдану тапсырмасы: Коваленттік байланыстың түзілу негізін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Нейтрондардың алмасуы"
+      },
+      {
+        "id": "B",
+        "text": "Механикалық араласу"
+      },
+      {
+        "id": "C",
+        "text": "Еркін протондар ағыны"
+      },
+      {
+        "id": "D",
+        "text": "Ортақ электрон жұбы"
+      },
+      {
+        "id": "E",
+        "text": "Тек металл катиондары"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Коваленттік байланыс атомдар арасында бір немесе бірнеше ортақ электрон жұбы арқылы түзіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Химиялық байланыстың табиғатын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 24,
+      "verifiedAnswerTexts": [
+        "Ортақ электрон жұбы"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0025",
+    "subject": "chemistry",
+    "topic": "atomic_structure",
+    "subtopic": "atomic_number",
+    "language": "kk",
+    "type": "singleChoice",
+    "difficulty": "easy",
+    "text": "Элементтің реттік саны нені көрсетеді?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Нейтрондар санын"
+      },
+      {
+        "id": "B",
+        "text": "Изотоптар санын"
+      },
+      {
+        "id": "C",
+        "text": "Молекулалар санын"
+      },
+      {
+        "id": "D",
+        "text": "Ядродағы протондар санын"
+      },
+      {
+        "id": "E",
+        "text": "Электрон қабаттарының санын"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Бейтарап атомда реттік сан ядроның протондар санына, сондай-ақ электрондар санына тең.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Атом құрылысы мен реттік сан байланысын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 25,
+      "verifiedAnswerTexts": [
+        "Ядродағы протондар санын"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0026",
+    "subject": "chemistry",
+    "topic": "solutions",
+    "subtopic": "ph",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "pH мәні 7-ден кіші ерітіндінің ортасын анықтаңыз.",
+    "context": "Сулы ерітіндіде pH < 7 болса орта қышқыл, pH = 7 болса бейтарап болады. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Газ тәрізді орта"
+      },
+      {
+        "id": "B",
+        "text": "Бейтарап орта"
+      },
+      {
+        "id": "C",
+        "text": "Сілтілік орта"
+      },
+      {
+        "id": "D",
+        "text": "Қышқыл орта"
+      },
+      {
+        "id": "E",
+        "text": "Тек тұзды орта"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Сулы ерітіндіде pH < 7 болса орта қышқыл, pH = 7 болса бейтарап болады.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Ерітінді ортасын pH арқылы анықтау",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 26,
+      "verifiedAnswerTexts": [
+        "Қышқыл орта"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0027",
+    "subject": "chemistry",
+    "topic": "reaction_rates",
+    "subtopic": "catalyst",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Катализатордың реакциядағы қызметін көрсетіңіз.",
+    "context": "Катализатор активтену энергиясы төмен жол ұсынады және реакция соңында қайта түзіледі. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Реакция жылдамдығын өзгертіп, өзі жұмсалмайды"
+      },
+      {
+        "id": "B",
+        "text": "Өнім массасын міндетті түрде арттырады"
+      },
+      {
+        "id": "C",
+        "text": "Тек температураны төмендетеді"
+      },
+      {
+        "id": "D",
+        "text": "Реакцияны әрқашан тоқтатады"
+      },
+      {
+        "id": "E",
+        "text": "Тепе-теңдік константасын өзгертеді"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Катализатор активтену энергиясы төмен жол ұсынады және реакция соңында қайта түзіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Катализатордың әсерін түсіндіру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 27,
+      "verifiedAnswerTexts": [
+        "Реакция жылдамдығын өзгертіп, өзі жұмсалмайды"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0028",
+    "subject": "chemistry",
+    "topic": "quantitative_chemistry",
+    "subtopic": "avogadro",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "medium",
+    "text": "Авогадро тұрақтысының жуық мәнін таңдаңыз.",
+    "context": "Бір моль заттағы құрылымдық бөлшектер саны 6,02·10²³-ке тең. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1,60·10⁻¹⁹ моль⁻¹"
+      },
+      {
+        "id": "B",
+        "text": "22,4 моль⁻¹"
+      },
+      {
+        "id": "C",
+        "text": "6,02·10²³ моль⁻¹"
+      },
+      {
+        "id": "D",
+        "text": "3,00·10⁸ моль⁻¹"
+      },
+      {
+        "id": "E",
+        "text": "9,81 моль⁻¹"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Бір моль заттағы құрылымдық бөлшектер саны 6,02·10²³-ке тең.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Зат мөлшері мен бөлшектер санын байланыстыру",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 28,
+      "verifiedAnswerTexts": [
+        "6,02·10²³ моль⁻¹"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0029",
+    "subject": "chemistry",
+    "topic": "redox",
+    "subtopic": "oxidation",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Тотығу үдерісін дұрыс сипаттайтын жауапты табыңыз.",
+    "context": "Тотығу кезінде бөлшек электрон береді және оның тотығу дәрежесі жоғарылайды. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Нейтрон бөлу"
+      },
+      {
+        "id": "B",
+        "text": "Электрон беру"
+      },
+      {
+        "id": "C",
+        "text": "Тек еріту"
+      },
+      {
+        "id": "D",
+        "text": "Электрон қосып алу"
+      },
+      {
+        "id": "E",
+        "text": "Протон санын өзгерту"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Тотығу кезінде бөлшек электрон береді және оның тотығу дәрежесі жоғарылайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Тотығу-тотықсыздану үдерістерін ажырату",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 29,
+      "verifiedAnswerTexts": [
+        "Электрон беру"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0030",
+    "subject": "chemistry",
+    "topic": "chemical_bonding",
+    "subtopic": "covalent_bond",
+    "language": "kk",
+    "type": "contextSingle",
+    "difficulty": "hard",
+    "text": "Коваленттік байланыстың түзілу негізін көрсетіңіз.",
+    "context": "Коваленттік байланыс атомдар арасында бір немесе бірнеше ортақ электрон жұбы арқылы түзіледі. Бұл мәлімет пәннің негізгі ұғымдарын жаңа жағдайда тануға және себеп-салдар байланысын түсіндіруге көмектеседі.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ортақ электрон жұбы"
+      },
+      {
+        "id": "B",
+        "text": "Тек металл катиондары"
+      },
+      {
+        "id": "C",
+        "text": "Механикалық араласу"
+      },
+      {
+        "id": "D",
+        "text": "Еркін протондар ағыны"
+      },
+      {
+        "id": "E",
+        "text": "Нейтрондардың алмасуы"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Коваленттік байланыс атомдар арасында бір немесе бірнеше ортақ электрон жұбы арқылы түзіледі.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Химиялық байланыстың табиғатын түсіну",
+    "points": 1,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 30,
+      "verifiedAnswerTexts": [
+        "Ортақ электрон жұбы"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0031",
+    "subject": "chemistry",
+    "topic": "atomic_structure",
+    "subtopic": "atomic_number",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Элементтің реттік саны нені көрсетеді? Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ядродағы протондар санын"
+      },
+      {
+        "id": "B",
+        "text": "Нейтрондар санын"
+      },
+      {
+        "id": "C",
+        "text": "Электрон қабаттарының санын"
+      },
+      {
+        "id": "D",
+        "text": "Молекулалар санын"
+      },
+      {
+        "id": "E",
+        "text": "Реттік сан Z әрпімен белгіленеді"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "explanation": "Бейтарап атомда реттік сан ядроның протондар санына, сондай-ақ электрондар санына тең. Сондықтан «Ядродағы протондар санын» жауабы мен «Реттік сан Z әрпімен белгіленеді» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Атом құрылысы мен реттік сан байланысын түсіну",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 31,
+      "verifiedAnswerTexts": [
+        "Ядродағы протондар санын",
+        "Реттік сан Z әрпімен белгіленеді"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0032",
+    "subject": "chemistry",
+    "topic": "solutions",
+    "subtopic": "ph",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "pH мәні 7-ден кіші ерітіндінің ортасын анықтаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Бейтарап орта"
+      },
+      {
+        "id": "B",
+        "text": "Сілтілік орта"
+      },
+      {
+        "id": "C",
+        "text": "Тек тұзды орта"
+      },
+      {
+        "id": "D",
+        "text": "Қышқыл орта"
+      },
+      {
+        "id": "E",
+        "text": "Қышқыл ортада H⁺ иондары басым"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "explanation": "Сулы ерітіндіде pH < 7 болса орта қышқыл, pH = 7 болса бейтарап болады. Сондықтан «Қышқыл орта» жауабы мен «Қышқыл ортада H⁺ иондары басым» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Ерітінді ортасын pH арқылы анықтау",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 32,
+      "verifiedAnswerTexts": [
+        "Қышқыл орта",
+        "Қышқыл ортада H⁺ иондары басым"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0033",
+    "subject": "chemistry",
+    "topic": "reaction_rates",
+    "subtopic": "catalyst",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Катализатордың реакциядағы қызметін көрсетіңіз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Тек температураны төмендетеді"
+      },
+      {
+        "id": "B",
+        "text": "Өнім массасын міндетті түрде арттырады"
+      },
+      {
+        "id": "C",
+        "text": "Реакция жылдамдығын өзгертіп, өзі жұмсалмайды"
+      },
+      {
+        "id": "D",
+        "text": "Катализатор активтену энергиясын төмендетеді"
+      },
+      {
+        "id": "E",
+        "text": "Реакцияны әрқашан тоқтатады"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "explanation": "Катализатор активтену энергиясы төмен жол ұсынады және реакция соңында қайта түзіледі. Сондықтан «Реакция жылдамдығын өзгертіп, өзі жұмсалмайды» жауабы мен «Катализатор активтену энергиясын төмендетеді» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Катализатордың әсерін түсіндіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 33,
+      "verifiedAnswerTexts": [
+        "Реакция жылдамдығын өзгертіп, өзі жұмсалмайды",
+        "Катализатор активтену энергиясын төмендетеді"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0034",
+    "subject": "chemistry",
+    "topic": "quantitative_chemistry",
+    "subtopic": "avogadro",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Авогадро тұрақтысының жуық мәнін таңдаңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1,60·10⁻¹⁹ моль⁻¹"
+      },
+      {
+        "id": "B",
+        "text": "6,02·10²³ моль⁻¹"
+      },
+      {
+        "id": "C",
+        "text": "3,00·10⁸ моль⁻¹"
+      },
+      {
+        "id": "D",
+        "text": "Тұрақты Nₐ таңбасымен белгіленеді"
+      },
+      {
+        "id": "E",
+        "text": "9,81 моль⁻¹"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "Бір моль заттағы құрылымдық бөлшектер саны 6,02·10²³-ке тең. Сондықтан «6,02·10²³ моль⁻¹» жауабы мен «Тұрақты Nₐ таңбасымен белгіленеді» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Зат мөлшері мен бөлшектер санын байланыстыру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 34,
+      "verifiedAnswerTexts": [
+        "6,02·10²³ моль⁻¹",
+        "Тұрақты Nₐ таңбасымен белгіленеді"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0035",
+    "subject": "chemistry",
+    "topic": "redox",
+    "subtopic": "oxidation",
+    "language": "kk",
+    "type": "multipleChoice",
+    "difficulty": "easy",
+    "text": "Тотығу үдерісін дұрыс сипаттайтын жауапты табыңыз. Негізгі жауапты және оны дұрыс толықтыратын тұжырымды таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Электрон беру"
+      },
+      {
+        "id": "B",
+        "text": "Тотықсыздану электрон қосып алумен жүреді"
+      },
+      {
+        "id": "C",
+        "text": "Электрон қосып алу"
+      },
+      {
+        "id": "D",
+        "text": "Нейтрон бөлу"
+      },
+      {
+        "id": "E",
+        "text": "Протон санын өзгерту"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Тотығу кезінде бөлшек электрон береді және оның тотығу дәрежесі жоғарылайды. Сондықтан «Электрон беру» жауабы мен «Тотықсыздану электрон қосып алумен жүреді» тұжырымы дұрыс.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Тотығу-тотықсыздану үдерістерін ажырату",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 35,
+      "verifiedAnswerTexts": [
+        "Электрон беру",
+        "Тотықсыздану электрон қосып алумен жүреді"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0036",
+    "subject": "chemistry",
+    "topic": "chemical_bonding",
+    "subtopic": "matching_covalent_bond",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Коваленттік байланыстың түзілу негізін көрсетіңіз. 2) Элементтің реттік саны нені көрсетеді?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Нейтрондар санын"
+      },
+      {
+        "id": "B",
+        "text": "1 — Нейтрондардың алмасуы"
+      },
+      {
+        "id": "C",
+        "text": "2 — Ядродағы протондар санын"
+      },
+      {
+        "id": "D",
+        "text": "1 — Еркін протондар ағыны"
+      },
+      {
+        "id": "E",
+        "text": "1 — Ортақ электрон жұбы"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "matches": {
+      "1": "Коваленттік байланыстың түзілу негізін көрсетіңіз.",
+      "2": "Элементтің реттік саны нені көрсетеді?"
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Ортақ электрон жұбы. Екінші тапсырманың дұрыс жауабы — Ядродағы протондар санын.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Химиялық байланыстың табиғатын түсіну; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 36,
+      "verifiedAnswerTexts": [
+        "2 — Ядродағы протондар санын",
+        "1 — Ортақ электрон жұбы"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0037",
+    "subject": "chemistry",
+    "topic": "atomic_structure",
+    "subtopic": "matching_atomic_number",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Элементтің реттік саны нені көрсетеді? 2) pH мәні 7-ден кіші ерітіндінің ортасын анықтаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Нейтрондар санын"
+      },
+      {
+        "id": "B",
+        "text": "1 — Ядродағы протондар санын"
+      },
+      {
+        "id": "C",
+        "text": "2 — Қышқыл орта"
+      },
+      {
+        "id": "D",
+        "text": "2 — Сілтілік орта"
+      },
+      {
+        "id": "E",
+        "text": "1 — Электрон қабаттарының санын"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "matches": {
+      "1": "Элементтің реттік саны нені көрсетеді?",
+      "2": "pH мәні 7-ден кіші ерітіндінің ортасын анықтаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Ядродағы протондар санын. Екінші тапсырманың дұрыс жауабы — Қышқыл орта.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Атом құрылысы мен реттік сан байланысын түсіну; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 37,
+      "verifiedAnswerTexts": [
+        "1 — Ядродағы протондар санын",
+        "2 — Қышқыл орта"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0038",
+    "subject": "chemistry",
+    "topic": "solutions",
+    "subtopic": "matching_ph",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "medium",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) pH мәні 7-ден кіші ерітіндінің ортасын анықтаңыз. 2) Катализатордың реакциядағы қызметін көрсетіңіз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Қышқыл орта"
+      },
+      {
+        "id": "B",
+        "text": "1 — Бейтарап орта"
+      },
+      {
+        "id": "C",
+        "text": "2 — Өнім массасын міндетті түрде арттырады"
+      },
+      {
+        "id": "D",
+        "text": "2 — Реакция жылдамдығын өзгертіп, өзі жұмсалмайды"
+      },
+      {
+        "id": "E",
+        "text": "1 — Сілтілік орта"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "matches": {
+      "1": "pH мәні 7-ден кіші ерітіндінің ортасын анықтаңыз.",
+      "2": "Катализатордың реакциядағы қызметін көрсетіңіз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Қышқыл орта. Екінші тапсырманың дұрыс жауабы — Реакция жылдамдығын өзгертіп, өзі жұмсалмайды.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Ерітінді ортасын pH арқылы анықтау; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 38,
+      "verifiedAnswerTexts": [
+        "1 — Қышқыл орта",
+        "2 — Реакция жылдамдығын өзгертіп, өзі жұмсалмайды"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0039",
+    "subject": "chemistry",
+    "topic": "reaction_rates",
+    "subtopic": "matching_catalyst",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Катализатордың реакциядағы қызметін көрсетіңіз. 2) Авогадро тұрақтысының жуық мәнін таңдаңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 — Реакция жылдамдығын өзгертіп, өзі жұмсалмайды"
+      },
+      {
+        "id": "B",
+        "text": "1 — Өнім массасын міндетті түрде арттырады"
+      },
+      {
+        "id": "C",
+        "text": "2 — 6,02·10²³ моль⁻¹"
+      },
+      {
+        "id": "D",
+        "text": "2 — 3,00·10⁸ моль⁻¹"
+      },
+      {
+        "id": "E",
+        "text": "1 — Тек температураны төмендетеді"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "matches": {
+      "1": "Катализатордың реакциядағы қызметін көрсетіңіз.",
+      "2": "Авогадро тұрақтысының жуық мәнін таңдаңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — Реакция жылдамдығын өзгертіп, өзі жұмсалмайды. Екінші тапсырманың дұрыс жауабы — 6,02·10²³ моль⁻¹.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Катализатордың әсерін түсіндіру; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 39,
+      "verifiedAnswerTexts": [
+        "1 — Реакция жылдамдығын өзгертіп, өзі жұмсалмайды",
+        "2 — 6,02·10²³ моль⁻¹"
+      ]
+    }
+  },
+  {
+    "id": "chemistry_kk_0040",
+    "subject": "chemistry",
+    "topic": "quantitative_chemistry",
+    "subtopic": "matching_avogadro",
+    "language": "kk",
+    "type": "matching",
+    "difficulty": "hard",
+    "text": "Екі тапсырманы жауаптарымен сәйкестендіріңіз: 1) Авогадро тұрақтысының жуық мәнін таңдаңыз. 2) Тотығу үдерісін дұрыс сипаттайтын жауапты табыңыз.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 — Электрон беру"
+      },
+      {
+        "id": "B",
+        "text": "1 — 3,00·10⁸ моль⁻¹"
+      },
+      {
+        "id": "C",
+        "text": "1 — 6,02·10²³ моль⁻¹"
+      },
+      {
+        "id": "D",
+        "text": "1 — 9,81 моль⁻¹"
+      },
+      {
+        "id": "E",
+        "text": "2 — Электрон қосып алу"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "matches": {
+      "1": "Авогадро тұрақтысының жуық мәнін таңдаңыз.",
+      "2": "Тотығу үдерісін дұрыс сипаттайтын жауапты табыңыз."
+    },
+    "explanation": "Бірінші тапсырманың дұрыс жауабы — 6,02·10²³ моль⁻¹. Екінші тапсырманың дұрыс жауабы — Электрон беру.",
+    "sourceSpecification": "https://new.testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+    "curriculumObjective": "Зат мөлшері мен бөлшектер санын байланыстыру; ұғымдарды сәйкестендіру",
+    "points": 2,
+    "createdAt": "2026-09-19T00:00:00.000Z",
+    "version": 2,
+    "status": "needs_review",
+    "isActive": false,
+    "generator": {
+      "name": "talapker-verified-parametric-v2",
+      "seed": 40,
+      "verifiedAnswerTexts": [
+        "2 — Электрон беру",
+        "1 — 6,02·10²³ моль⁻¹"
+      ]
+    }
+  }
+]
