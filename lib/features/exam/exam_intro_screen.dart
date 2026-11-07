@@ -62,12 +62,12 @@ class _ExamIntroScreenState extends ConsumerState<ExamIntroScreen> {
                     children: [
                       const Pill(
                           label: '2026 формат', icon: Icons.verified_rounded),
-                      const SizedBox(height: 13),
+                      const SizedBox(height: 16),
                       Text('ҰБТ симуляциясы',
                           style: Theme.of(context)
                               .textTheme
                               .headlineSmall
-                              ?.copyWith(fontWeight: FontWeight.w900)),
+                              ?.copyWith(fontWeight: FontWeight.w700)),
                       const SizedBox(height: 5),
                       Text('Нақты емтихан ырғағын сезініңіз',
                           style: TextStyle(
@@ -78,7 +78,7 @@ class _ExamIntroScreenState extends ConsumerState<ExamIntroScreen> {
               ),
             ]),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 24),
           Row(children: [
             Expanded(
                 child: _Metric(value: '120', label: strings.t('questions'))),
@@ -88,13 +88,13 @@ class _ExamIntroScreenState extends ConsumerState<ExamIntroScreen> {
             Expanded(
                 child: _Metric(value: '140', label: strings.t('maxScore'))),
           ]),
-          const SizedBox(height: 22),
+          const SizedBox(height: 24),
           Text('Пәндер',
               style: Theme.of(context)
                   .textTheme
                   .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w900)),
-          const SizedBox(height: 10),
+                  ?.copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
           SurfaceCard(
               child: Column(children: [
             for (var i = 0; i < examSubjects.length; i++) ...[
@@ -103,7 +103,7 @@ class _ExamIntroScreenState extends ConsumerState<ExamIntroScreen> {
                     child: Text(examSubjects[i].label(language.name),
                         style: const TextStyle(fontWeight: FontWeight.w700))),
                 Text('${examSubjects[i].examCount}',
-                    style: const TextStyle(fontWeight: FontWeight.w900)),
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
               ]),
               if (i != examSubjects.length - 1)
                 const Padding(
@@ -112,11 +112,11 @@ class _ExamIntroScreenState extends ConsumerState<ExamIntroScreen> {
             ],
           ])),
           if (_error != null) ...[
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             Text(_error!,
                 style: TextStyle(color: Theme.of(context).colorScheme.error)),
           ],
-          const SizedBox(height: 22),
+          const SizedBox(height: 24),
           FilledButton(
             onPressed: _loading ? null : _start,
             child: _loading
@@ -127,7 +127,7 @@ class _ExamIntroScreenState extends ConsumerState<ExamIntroScreen> {
                         strokeWidth: 2, color: Colors.white))
                 : Text(strings.t('beginExam')),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           Text(
             language == AppLanguage.kk
                 ? 'Белсенді тест құрылғыда сақталады. Қолданба жабылса, жалғастыра аласыз.'
@@ -192,7 +192,7 @@ class _Metric extends StatelessWidget {
         child: Column(children: [
           Text(value,
               style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: Theme.of(context).colorScheme.primary)),
           const SizedBox(height: 3),
           Text(label,

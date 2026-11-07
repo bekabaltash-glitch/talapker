@@ -29,7 +29,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
       appBar: AppBar(backgroundColor: Colors.transparent),
       body: AppPage(
         child: ListView(children: [
-          const SizedBox(height: 18),
+          const SizedBox(height: 24),
           Container(
             width: 70,
             height: 70,
@@ -45,13 +45,13 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               style: Theme.of(context)
                   .textTheme
                   .headlineMedium
-                  ?.copyWith(fontWeight: FontWeight.w900)),
+                  ?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
           Text('Аккаунт тест нәтижелерін құрылғылар арасында синхрондайды.',
               style: TextStyle(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                   height: 1.45)),
-          const SizedBox(height: 28),
+          const SizedBox(height: 32),
           TextField(
               controller: _phone,
               keyboardType: TextInputType.phone,
@@ -59,10 +59,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               decoration: const InputDecoration(
                   labelText: 'Телефон нөмірі',
                   prefixIcon: Icon(Icons.phone_outlined))),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           FilledButton(
               onPressed: ready && !_busy ? _phoneSignIn : null,
-              child: const Text('SMS арқылы жалғастыру')),
+              child: _busy ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Text('SMS арқылы жалғастыру')),
           const Padding(
               padding: EdgeInsets.symmetric(vertical: 18),
               child: Row(children: [
@@ -80,20 +80,20 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   minimumSize: const Size(40, 54),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16)))),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           TextButton(
               onPressed: () => Navigator.pop(context),
               child: const Text('Қонақ ретінде жалғастыру')),
           if (!ready) ...[
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             SurfaceCard(
                 color: Theme.of(context).colorScheme.surfaceContainerHighest,
                 child: const Text(
-                    'Бұлтпен кіру үшін Firebase конфигурациясын қосып, қолданбаны USE_FIREBASE=true параметрімен іске қосыңыз.',
+                    'Бұлтпен синхрондау әзірге қолжетімсіз. Қонақ ретінде дайындықты жалғастыра аласыз.',
                     style: TextStyle(fontSize: 12))),
           ],
           if (_error != null) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             Text(_error!,
                 style: TextStyle(color: Theme.of(context).colorScheme.error)),
           ],

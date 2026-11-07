@@ -28,8 +28,10 @@ class LanguageController extends Notifier<AppLanguage> {
 class ThemeController extends Notifier<ThemeMode> {
   @override
   ThemeMode build() => ThemeMode.system;
-  void toggle() {
-    state = state == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+  void toggle() => setMode(state == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark);
+
+  void setMode(ThemeMode mode) {
+    state = mode;
     ref.read(preferencesProvider.future).then(
           (preferences) => preferences.setString('theme_mode', state.name),
         );

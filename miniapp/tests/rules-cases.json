@@ -1,0 +1,3133 @@
+[
+  {
+    "label": "Owner can read own member",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice",
+      "method": "get",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "email_verified": true,
+          "telegram": true
+        }
+      }
+    }
+  },
+  {
+    "label": "Another member cannot read private member",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice",
+      "method": "get",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "email_verified": true,
+          "telegram": true
+        }
+      }
+    }
+  },
+  {
+    "label": "Unauthenticated account cannot read rewards",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/rewards/bob",
+      "method": "get"
+    }
+  },
+  {
+    "label": "Existing referral attribution is immutable",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/bob",
+      "method": "update",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "email_verified": true,
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "invitedBy": "mallory",
+          "createdAt": "2026-10-28T16:00:00Z"
+        }
+      },
+      "time": "2026-10-28T16:00:00Z"
+    },
+    "resource": {
+      "data": {
+        "invitedBy": "alice",
+        "createdAt": "2026-10-28T16:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Non-Telegram login cannot mint referral reward",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/rewards/bob",
+      "method": "create",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "email_verified": false,
+          "telegram": false
+        }
+      },
+      "resource": {
+        "data": {
+          "friendUid": "bob",
+          "createdAt": "2026-10-28T16:00:00Z"
+        }
+      },
+      "time": "2026-10-28T16:00:00Z"
+    }
+  },
+  {
+    "label": "Self-referral cannot mint reward",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/bob/rewards/bob",
+      "method": "create",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "email_verified": true,
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "friendUid": "bob",
+          "createdAt": "2026-10-28T16:00:00Z"
+        }
+      },
+      "time": "2026-10-28T16:00:00Z"
+    }
+  },
+  {
+    "label": "Reward replay updates are denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/rewards/bob",
+      "method": "update",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "email_verified": true,
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "friendUid": "bob",
+          "createdAt": "2026-10-28T16:00:00Z"
+        }
+      },
+      "time": "2026-10-28T16:00:00Z"
+    },
+    "resource": {
+      "data": {
+        "friendUid": "bob",
+        "createdAt": "2026-10-28T16:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Consumed credit cannot be reset",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/welcome",
+      "method": "delete",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "email_verified": true,
+          "telegram": true
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "sessionId": "a-long-session-uuid",
+        "createdAt": "2026-10-28T16:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Public code lookup reveals only code document",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/inviteCodes/alice",
+      "method": "get"
+    }
+  },
+  {
+    "label": "Member can create initial account",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/bob",
+      "method": "create",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "email_verified": false,
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "invitedBy": "",
+          "createdAt": "2026-10-28T16:00:00Z"
+        }
+      },
+      "time": "2026-10-28T16:00:00Z"
+    },
+    "expressionReportLevel": "FULL"
+  },
+  {
+    "label": "Verified Telegram friend can create one attributed reward",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/rewards/bob",
+      "method": "create",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "email_verified": true,
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "friendUid": "bob",
+          "createdAt": "2026-10-28T16:00:00Z"
+        }
+      },
+      "time": "2026-10-28T16:00:00Z"
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "alice"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Owner can redeem welcome credit",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/welcome",
+      "method": "create",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "email_verified": true,
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "a-real-session-uuid",
+          "createdAt": "2026-10-28T16:00:00Z"
+        }
+      },
+      "time": "2026-10-28T16:00:00Z"
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/a-real-session-uuid"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "alice"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Owner can redeem a friend reward",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/bob",
+      "method": "create",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "email_verified": true,
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "a-real-session-uuid",
+          "createdAt": "2026-10-28T16:00:00Z"
+        }
+      },
+      "time": "2026-10-28T16:00:00Z"
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/a-real-session-uuid"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "alice"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Verified email alone cannot mint a Telegram reward",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/rewards/bob",
+      "method": "create",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "email_verified": true,
+          "telegram": false
+        }
+      },
+      "resource": {
+        "data": {
+          "friendUid": "bob",
+          "createdAt": "2026-10-28T16:00:00Z"
+        }
+      },
+      "time": "2026-10-28T16:00:00Z"
+    }
+  },
+  {
+    "label": "Payment: bank details are not public",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/settings/manualPayments",
+      "method": "get",
+      "time": "2026-10-29T13:00:00Z"
+    }
+  },
+  {
+    "label": "Payment: verified customers can read receiving details",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/settings/manualPayments",
+      "method": "get",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      }
+    }
+  },
+  {
+    "label": "Payment: client cannot change recipient details",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/settings/manualPayments",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  {
+    "label": "Payment: valid quoted package can be requested",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "five",
+          "quantity": 5,
+          "amountKzt": 800,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: discount cannot be forged",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "five",
+          "quantity": 5,
+          "amountKzt": 1,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: quantity cannot be forged",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "five",
+          "quantity": 20,
+          "amountKzt": 800,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: cannot create payment for someone else",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "bob",
+          "packageId": "five",
+          "quantity": 5,
+          "amountKzt": 800,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: customer claiming paid does not approve payment",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "five",
+          "quantity": 5,
+          "amountKzt": 800,
+          "status": "submitted",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "submittedAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "packageId": "five",
+        "quantity": 5,
+        "amountKzt": 800,
+        "status": "pending",
+        "createdAt": "2026-10-29T13:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Payment: customer can close unpaid request",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "five",
+          "quantity": 5,
+          "amountKzt": 800,
+          "status": "canceled",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "canceledAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "packageId": "five",
+        "quantity": 5,
+        "amountKzt": 800,
+        "status": "pending",
+        "createdAt": "2026-10-29T13:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Payment: submitted payment cannot be canceled by customer",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "five",
+          "quantity": 5,
+          "amountKzt": 800,
+          "status": "canceled",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "canceledAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "packageId": "five",
+        "quantity": 5,
+        "amountKzt": 800,
+        "status": "submitted",
+        "createdAt": "2026-10-29T13:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Payment: customer cannot change amount while submitting",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "five",
+          "quantity": 5,
+          "amountKzt": 1,
+          "status": "submitted",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "submittedAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "packageId": "five",
+        "quantity": 5,
+        "amountKzt": 800,
+        "status": "pending",
+        "createdAt": "2026-10-29T13:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Payment: owner can approve only with matching atomic ledger and purchase",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "five",
+          "quantity": 5,
+          "amountKzt": 800,
+          "status": "approved",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+          "bankReference": "BANK123456"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "packageId": "five",
+        "quantity": 5,
+        "amountKzt": 800,
+        "status": "pending",
+        "createdAt": "2026-10-29T13:00:00Z"
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "approved",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "bankReference": "BANK123456",
+              "paymentCode": "TP-ABCDEFGH",
+              "reference": "BANK123456",
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: another Telegram user cannot approve",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "five",
+          "quantity": 5,
+          "amountKzt": 800,
+          "status": "approved",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+          "bankReference": "BANK123456"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "packageId": "five",
+        "quantity": 5,
+        "amountKzt": 800,
+        "status": "pending",
+        "createdAt": "2026-10-29T13:00:00Z"
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "approved",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "bankReference": "BANK123456",
+              "paymentCode": "TP-ABCDEFGH",
+              "reference": "BANK123456",
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: owner without signed Telegram claim cannot approve",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": false
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "five",
+          "quantity": 5,
+          "amountKzt": 800,
+          "status": "approved",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+          "bankReference": "BANK123456"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "packageId": "five",
+        "quantity": 5,
+        "amountKzt": 800,
+        "status": "pending",
+        "createdAt": "2026-10-29T13:00:00Z"
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "approved",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "bankReference": "BANK123456",
+              "paymentCode": "TP-ABCDEFGH",
+              "reference": "BANK123456",
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: approval without ledger and purchase is denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "five",
+          "quantity": 5,
+          "amountKzt": 800,
+          "status": "approved",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+          "bankReference": "BANK123456"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "packageId": "five",
+        "quantity": 5,
+        "amountKzt": 800,
+        "status": "pending",
+        "createdAt": "2026-10-29T13:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Payment: same bank operation cannot be reused",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "five",
+          "quantity": 5,
+          "amountKzt": 800,
+          "status": "approved",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+          "bankReference": "BANK123456"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "packageId": "five",
+        "quantity": 5,
+        "amountKzt": 800,
+        "status": "pending",
+        "createdAt": "2026-10-29T13:00:00Z"
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "approved",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "bankReference": "BANK123456",
+              "paymentCode": "TP-ABCDEFGH",
+              "reference": "BANK123456",
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: approval cannot grant a larger package",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "five",
+          "quantity": 5,
+          "amountKzt": 800,
+          "status": "approved",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+          "bankReference": "BANK123456"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "packageId": "five",
+        "quantity": 5,
+        "amountKzt": 800,
+        "status": "pending",
+        "createdAt": "2026-10-29T13:00:00Z"
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 20,
+              "amountKzt": 800,
+              "status": "approved",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "bankReference": "BANK123456",
+              "paymentCode": "TP-ABCDEFGH",
+              "reference": "BANK123456",
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: approved payment cannot be edited again",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "five",
+          "quantity": 5,
+          "amountKzt": 800,
+          "status": "approved",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+          "bankReference": "BANK123456"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "packageId": "five",
+        "quantity": 5,
+        "amountKzt": 800,
+        "status": "approved",
+        "createdAt": "2026-10-29T13:00:00Z",
+        "approvedAt": "2026-10-29T13:00:00Z",
+        "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+        "bankReference": "BANK123456"
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "approved",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "bankReference": "BANK123456",
+              "paymentCode": "TP-ABCDEFGH",
+              "reference": "BANK123456",
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: approved payment cannot be deleted",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "delete",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "packageId": "five",
+        "quantity": 5,
+        "amountKzt": 800,
+        "status": "approved",
+        "createdAt": "2026-10-29T13:00:00Z",
+        "approvedAt": "2026-10-29T13:00:00Z",
+        "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+        "bankReference": "BANK123456"
+      }
+    }
+  },
+  {
+    "label": "Payment: matching approved purchase is permitted for owner batch",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "paymentCode": "TP-ABCDEFGH",
+          "quantity": 5,
+          "amountKzt": 800,
+          "bankReference": "BANK123456",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "pending",
+              "createdAt": "2026-10-29T13:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "approved",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "bankReference": "BANK123456"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: customer cannot grant own purchase",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "paymentCode": "TP-ABCDEFGH",
+          "quantity": 5,
+          "amountKzt": 800,
+          "bankReference": "BANK123456",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "pending",
+              "createdAt": "2026-10-29T13:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "approved",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "bankReference": "BANK123456"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: purchase size must match the approved order",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "paymentCode": "TP-ABCDEFGH",
+          "quantity": 20,
+          "amountKzt": 800,
+          "bankReference": "BANK123456",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "pending",
+              "createdAt": "2026-10-29T13:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "approved",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "bankReference": "BANK123456"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: purchase cannot be minted from an old approval",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "paymentCode": "TP-ABCDEFGH",
+          "quantity": 5,
+          "amountKzt": 800,
+          "bankReference": "BANK123456",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "approved",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "bankReference": "BANK123456"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "approved",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "bankReference": "BANK123456"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: purchase cannot be mutated",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "paymentCode": "TP-ABCDEFGH",
+          "quantity": 5,
+          "amountKzt": 800,
+          "bankReference": "BANK123456",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "paymentCode": "TP-ABCDEFGH",
+        "quantity": 5,
+        "amountKzt": 800,
+        "bankReference": "BANK123456",
+        "createdAt": "2026-10-29T13:00:00Z",
+        "approvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+      }
+    }
+  },
+  {
+    "label": "Payment: other customers cannot read purchase history",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH",
+      "method": "get",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "telegram": true
+        }
+      }
+    }
+  },
+  {
+    "label": "Payment: bank reference is linked to a matching payment",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/bankTransfers/BANK123456",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "paymentCode": "TP-ABCDEFGH",
+          "uid": "alice",
+          "quantity": 5,
+          "amountKzt": 800,
+          "reference": "BANK123456",
+          "approvedAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "pending",
+              "createdAt": "2026-10-29T13:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "approved",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "bankReference": "BANK123456"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: bank reference cannot be repointed",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/bankTransfers/BANK123456",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "paymentCode": "TP-ABCDEFGH",
+          "uid": "alice",
+          "quantity": 5,
+          "amountKzt": 800,
+          "reference": "BANK123456",
+          "approvedAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "paymentCode": "TP-ABCDEFGH",
+        "uid": "alice",
+        "quantity": 5,
+        "amountKzt": 800,
+        "reference": "BANK123456",
+        "approvedAt": "2026-10-29T13:00:00Z",
+        "approvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+      }
+    }
+  },
+  {
+    "label": "Payment: customers cannot enumerate bank transfers",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/bankTransfers",
+      "method": "list",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      }
+    }
+  },
+  {
+    "label": "Payment: checkout pointer must be created atomically",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/checkout/current",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "code": "TP-ABCDEFGH",
+          "updatedAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "pending",
+              "createdAt": "2026-10-29T13:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: checkout cannot point to another customer",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/checkout/current",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "code": "TP-ABCDEFGH",
+          "updatedAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "bob",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "pending",
+              "createdAt": "2026-10-29T13:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: active request blocks a second pending checkout",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/checkout/current",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "code": "TP-ABCDEFGH",
+          "updatedAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "code": "TP-BCDEFGHJ",
+        "updatedAt": "2026-10-29T13:00:00Z"
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/payments/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/checkout/current"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "pending",
+              "createdAt": "2026-10-29T13:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "five",
+              "quantity": 5,
+              "amountKzt": 800,
+              "status": "pending",
+              "createdAt": "2026-10-29T13:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: paid package redemption index 0",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/TP-ABCDEFGH_0",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "test-session-00001",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/test-session-00001"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/rewards/TP-ABCDEFGH_0"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "quantity": 20
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: paid package redemption index 19",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/TP-ABCDEFGH_19",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "test-session-00001",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/test-session-00001"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/rewards/TP-ABCDEFGH_19"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "quantity": 20
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: paid package redemption index 20",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/TP-ABCDEFGH_20",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "test-session-00001",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/test-session-00001"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/rewards/TP-ABCDEFGH_20"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "quantity": 20
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: paid package redemption index 01",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/TP-ABCDEFGH_01",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "test-session-00001",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/test-session-00001"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/rewards/TP-ABCDEFGH_01"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "quantity": 20
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Launch: owner reads own test start",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678",
+      "method": "get",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      }
+    }
+  },
+  {
+    "label": "Launch: another member cannot read a test start",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678",
+      "method": "get",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "telegram": true
+        }
+      }
+    }
+  },
+  {
+    "label": "Launch: non-Telegram identity cannot read a test start",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678",
+      "method": "get",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": false
+        }
+      }
+    }
+  },
+  {
+    "label": "Launch: one atomic session pointer accompanies its new credit redemption",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678",
+      "method": "create",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "creditId": "welcome",
+          "createdAt": "2026-11-02T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "launch-session-12345678",
+              "createdAt": "2026-11-02T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Launch: pointer without its matching new redemption is rejected",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678",
+      "method": "create",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "creditId": "welcome",
+          "createdAt": "2026-11-02T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {}
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Launch: pointer cannot refer to a different session in the redemption",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678",
+      "method": "create",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "creditId": "welcome",
+          "createdAt": "2026-11-02T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "other-session-12345678",
+              "createdAt": "2026-11-02T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Launch: pointer cannot bind an already spent credit",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678",
+      "method": "create",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "creditId": "welcome",
+          "createdAt": "2026-11-02T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "launch-session-12345678",
+              "createdAt": "2026-11-02T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Launch: pointer cannot be written for another account",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678",
+      "method": "create",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "creditId": "welcome",
+          "createdAt": "2026-11-02T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "launch-session-12345678",
+              "createdAt": "2026-11-02T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Launch: pointer cannot be written by non-Telegram login",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678",
+      "method": "create",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": false
+        }
+      },
+      "resource": {
+        "data": {
+          "creditId": "welcome",
+          "createdAt": "2026-11-02T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "launch-session-12345678",
+              "createdAt": "2026-11-02T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Launch: pointer cannot be changed",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678",
+      "method": "update",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "creditId": "reward",
+          "createdAt": "2026-11-02T10:00:00Z"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "creditId": "welcome",
+        "createdAt": "2026-11-02T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Launch: pointer cannot be deleted",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678",
+      "method": "delete",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "creditId": "welcome",
+        "createdAt": "2026-11-02T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Launch: pointer timestamp must be the commit timestamp",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678",
+      "method": "create",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "creditId": "welcome",
+          "createdAt": "2020-01-01T00:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "launch-session-12345678",
+              "createdAt": "2026-11-02T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Launch: pointer rejects extra fields",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678",
+      "method": "create",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "creditId": "welcome",
+          "createdAt": "2026-11-02T10:00:00Z",
+          "uid": "bob"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "launch-session-12345678",
+              "createdAt": "2026-11-02T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Launch: pointer requires an existing member",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678",
+      "method": "create",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "creditId": "welcome",
+          "createdAt": "2026-11-02T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "launch-session-12345678",
+              "createdAt": "2026-11-02T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Launch: pointer identifier must use the supported session format",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/short",
+      "method": "create",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "creditId": "welcome",
+          "createdAt": "2026-11-02T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/welcome"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "launch-session-12345678",
+              "createdAt": "2026-11-02T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Launch: a bound session cannot consume a second otherwise valid reward credit",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/verified-friend",
+      "method": "create",
+      "time": "2026-11-02T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "launch-session-12345678",
+          "createdAt": "2026-11-02T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/launch-session-12345678"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "welcome",
+              "createdAt": "2026-11-02T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/rewards/verified-friend"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      }
+    ]
+  }
+]

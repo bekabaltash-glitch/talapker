@@ -40,20 +40,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               children: [
                 Text('TALAPKER',
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w900, letterSpacing: 1.8)),
+                        fontWeight: FontWeight.w700, letterSpacing: 1.8)),
                 const Spacer(),
                 Text('${_page + 1}/4',
                     style: TextStyle(
                         color: Theme.of(context).colorScheme.onSurfaceVariant)),
               ],
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 24),
             ClipRRect(
               borderRadius: BorderRadius.circular(99),
               child:
                   LinearProgressIndicator(value: (_page + 1) / 4, minHeight: 5),
             ),
-            const SizedBox(height: 22),
+            const SizedBox(height: 24),
             Expanded(
               child: PageView(
                 controller: _controller,
@@ -150,7 +150,7 @@ class _Welcome extends StatelessWidget {
       ),
     ];
     return ListView(padding: EdgeInsets.zero, children: [
-      const SizedBox(height: 20),
+      const SizedBox(height: 24),
       Container(
         width: 82,
         height: 82,
@@ -160,13 +160,13 @@ class _Welcome extends StatelessWidget {
         child: const Icon(Icons.auto_stories_rounded,
             color: Colors.white, size: 38),
       ),
-      const SizedBox(height: 28),
+      const SizedBox(height: 32),
       Text(AppStrings(language).t('tagline'),
           style: Theme.of(context)
               .textTheme
               .headlineMedium
-              ?.copyWith(fontWeight: FontWeight.w900, height: 1.12)),
-      const SizedBox(height: 28),
+              ?.copyWith(fontWeight: FontWeight.w700, height: 1.12)),
+      const SizedBox(height: 32),
       ...features.map((item) => Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: SurfaceCard(
@@ -174,8 +174,8 @@ class _Welcome extends StatelessWidget {
               child: Row(children: [
                 Icon(item.$1, color: Theme.of(context).colorScheme.primary),
                 const SizedBox(width: 13),
-                Text(item.$2,
-                    style: const TextStyle(fontWeight: FontWeight.w700)),
+                Expanded(child: Text(item.$2,
+                    style: const TextStyle(fontWeight: FontWeight.w600))),
               ]),
             ),
           )),
@@ -196,12 +196,12 @@ class _Language extends StatelessWidget {
             style: Theme.of(context)
                 .textTheme
                 .headlineMedium
-                ?.copyWith(fontWeight: FontWeight.w900)),
+                ?.copyWith(fontWeight: FontWeight.w700)),
         const SizedBox(height: 8),
         Text('Выберите язык интерфейса',
             style: TextStyle(
                 color: Theme.of(context).colorScheme.onSurfaceVariant)),
-        const SizedBox(height: 30),
+        const SizedBox(height: 32),
         ...AppLanguage.values.map((item) => Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: InkWell(
@@ -213,7 +213,7 @@ class _Language extends StatelessWidget {
                       : null,
                   child: Row(children: [
                     Text(item == AppLanguage.kk ? 'ҚЗ' : 'РУ',
-                        style: const TextStyle(fontWeight: FontWeight.w900)),
+                        style: const TextStyle(fontWeight: FontWeight.w700)),
                     const SizedBox(width: 16),
                     Expanded(
                         child: Text(item.label,
@@ -246,12 +246,12 @@ class _ProfileSubjects extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const SizedBox(height: 18),
+        const SizedBox(height: 24),
         Text('Бейіндік пәндер',
             style: Theme.of(context)
                 .textTheme
                 .headlineMedium
-                ?.copyWith(fontWeight: FontWeight.w900)),
+                ?.copyWith(fontWeight: FontWeight.w700)),
         const SizedBox(height: 8),
         Text(
           language == AppLanguage.kk
@@ -273,7 +273,7 @@ class _ProfileSubjects extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
                 onTap: () => onSelected(combination.id),
                 child: SurfaceCard(
-                  padding: const EdgeInsets.all(15),
+                  padding: const EdgeInsets.all(16),
                   color: selected
                       ? Theme.of(context).colorScheme.primaryContainer
                       : null,
@@ -291,8 +291,8 @@ class _ProfileSubjects extends StatelessWidget {
                       ),
                       child: Text('${index + 1}',
                           style: TextStyle(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontWeight: FontWeight.w900)),
+                              color: Theme.of(context).colorScheme.onPrimaryContainer,
+                              fontWeight: FontWeight.w700)),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -301,7 +301,7 @@ class _ProfileSubjects extends StatelessWidget {
                             children: [
                           Text(combination.first.label(language.name),
                               style:
-                                  const TextStyle(fontWeight: FontWeight.w800)),
+                                  const TextStyle(fontWeight: FontWeight.w600)),
                           const SizedBox(height: 3),
                           Text(combination.second.label(language.name),
                               style: TextStyle(
@@ -342,14 +342,14 @@ class _Goal extends StatelessWidget {
             style: Theme.of(context)
                 .textTheme
                 .headlineMedium
-                ?.copyWith(fontWeight: FontWeight.w900)),
+                ?.copyWith(fontWeight: FontWeight.w700)),
         const SizedBox(height: 24),
         Text('Мақсатты балл',
             style: Theme.of(context)
                 .textTheme
                 .titleMedium
-                ?.copyWith(fontWeight: FontWeight.w800)),
-        const SizedBox(height: 12),
+                ?.copyWith(fontWeight: FontWeight.w600)),
+        const SizedBox(height: 16),
         Wrap(
             spacing: 9,
             children: [80, 100, 120, 130]
@@ -358,13 +358,13 @@ class _Goal extends StatelessWidget {
                     selected: target == value,
                     onSelected: (_) => onTarget(value)))
                 .toList()),
-        const SizedBox(height: 28),
+        const SizedBox(height: 32),
         Text('ҰБТ күні',
             style: Theme.of(context)
                 .textTheme
                 .titleMedium
-                ?.copyWith(fontWeight: FontWeight.w800)),
-        const SizedBox(height: 12),
+                ?.copyWith(fontWeight: FontWeight.w600)),
+        const SizedBox(height: 16),
         InkWell(
           onTap: onDate,
           borderRadius: BorderRadius.circular(22),

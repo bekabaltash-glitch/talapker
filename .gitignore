@@ -13,3 +13,23 @@ firebase-debug.log
 .appdata/
 .agents/
 *.log
+
+.firebase/
+
+miniapp/node_modules/
+**/node_modules/
+**/__pycache__/
+*.py[cod]
+.DS_Store
+dist/
+site.tar.gz
+
+# Local credentials and private signing material
+.env*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+*firebase-adminsdk*.json
+*service-account*.json
+*service_account*.json

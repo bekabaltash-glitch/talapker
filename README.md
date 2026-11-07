@@ -1,5 +1,9 @@
 # TALAPKER
 
+## Published Telegram web interface
+
+The maintained Mini App web interface is in [`miniapp/`](miniapp/README.md) and is hosted at https://talapker-mini-20261028.web.app/. It uses the existing question bank and a separate buildless web UI. The Flutter source below is retained. Bot @talapker_unt_bot belongs to the user's LTLS Telegram account. Automatic verified Telegram login, the public verification API and Telegram-only Firestore rules were published on 2026-10-29; a real LTLS login and its initial full-test credit were verified inside Telegram. Email and password forms are removed.
+
 Production-oriented Flutter foundation for a Kazakhstan UNT preparation product. The first profile combination is Mathematics + Informatics. The UI is Kazakh-first with Russian support and an English-ready locale boundary.
 
 ## What is implemented

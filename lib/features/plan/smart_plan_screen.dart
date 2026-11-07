@@ -59,7 +59,7 @@ class SmartPlanScreen extends ConsumerWidget {
           return AppPage(
             child: ListView(children: [
               _PlanHero(plan: plan, language: language),
-              const SizedBox(height: 18),
+              const SizedBox(height: 24),
               _WhyCard(plan: plan, language: language),
               const SizedBox(height: 26),
               Text(
@@ -69,9 +69,9 @@ class SmartPlanScreen extends ConsumerWidget {
                 style: Theme.of(context)
                     .textTheme
                     .titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w900),
+                    ?.copyWith(fontWeight: FontWeight.w700),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               _MissionCard(
                 number: '01',
                 icon: Icons.center_focus_strong_rounded,
@@ -95,7 +95,7 @@ class SmartPlanScreen extends ConsumerWidget {
                   subject: plan.weakestSubject,
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               _MissionCard(
                 number: '02',
                 icon: Icons.timer_rounded,
@@ -109,7 +109,7 @@ class SmartPlanScreen extends ConsumerWidget {
                 button: language == AppLanguage.kk ? 'Спринт' : 'Спринт',
                 onTap: () => _openPractice(context, ExamMode.quick),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               _MissionCard(
                 number: '03',
                 icon: Icons.monitor_heart_rounded,
@@ -127,7 +127,7 @@ class SmartPlanScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 26),
               _WeekRoute(plan: plan, language: language),
-              const SizedBox(height: 28),
+              const SizedBox(height: 32),
             ]),
           );
         },
@@ -177,7 +177,7 @@ class _PlanHero extends StatelessWidget {
                   : 'Осталось ${plan.daysRemaining} дн.',
               style: const TextStyle(
                 color: Colors.white,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ]),
@@ -192,7 +192,7 @@ class _PlanHero extends StatelessWidget {
                     : 'Маршрут ${plan.currentScore} → ${plan.targetScore} баллов'),
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   color: Colors.white,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                 ),
           ),
           const SizedBox(height: 9),
@@ -206,7 +206,7 @@ class _PlanHero extends StatelessWidget {
                     : 'До цели ${plan.scoreGap} баллов. Решай по ${plan.dailyQuestions} вопросов в день.'),
             style: TextStyle(color: Colors.white.withValues(alpha: .82)),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 24),
           ClipRRect(
             borderRadius: BorderRadius.circular(99),
             child: LinearProgressIndicator(
@@ -239,9 +239,9 @@ class _WhyCard extends StatelessWidget {
                   language == AppLanguage.kk
                       ? 'Неге дәл осы жоспар?'
                       : 'Почему именно этот план?',
-                  style: const TextStyle(fontWeight: FontWeight.w900),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 8),
                 Text(
                   plan.weakestAccuracy == null
                       ? (language == AppLanguage.kk
@@ -283,7 +283,7 @@ class _MissionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SurfaceCard(
-        padding: const EdgeInsets.all(15),
+        padding: const EdgeInsets.all(16),
         child: Row(children: [
           SizedBox(
             width: 34,
@@ -291,7 +291,7 @@ class _MissionCard extends StatelessWidget {
               number,
               style: TextStyle(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -309,7 +309,7 @@ class _MissionCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title,
-                    style: const TextStyle(fontWeight: FontWeight.w900)),
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 3),
                 Text(
                   subtitle,
@@ -341,9 +341,9 @@ class _WeekRoute extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(
           language == AppLanguage.kk ? '7 күндік маршрут' : 'Маршрут на 7 дней',
-          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
         Text(
           language == AppLanguage.kk
               ? 'Күнделікті қысқа жұмыс + тұрақты толық бақылау'
@@ -352,7 +352,7 @@ class _WeekRoute extends StatelessWidget {
             color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 24),
         Row(
           children: [
             for (var index = 0; index < days.length; index++)
@@ -383,7 +383,7 @@ class _WeekRoute extends StatelessWidget {
                   const SizedBox(height: 7),
                   Text(days[index],
                       style: const TextStyle(
-                          fontSize: 11, fontWeight: FontWeight.w800)),
+                          fontSize: 11, fontWeight: FontWeight.w600)),
                 ]),
               ),
           ],

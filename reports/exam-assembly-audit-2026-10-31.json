@@ -1,0 +1,506 @@
+[
+  {
+    "profiles": [
+      "mathematics",
+      "informatics"
+    ],
+    "runs": 200,
+    "exact_50_30_20": 1,
+    "ranges": {
+      "easy": {
+        "min": 49,
+        "max": 73,
+        "mean": 59.895
+      },
+      "medium": {
+        "min": 25,
+        "max": 47,
+        "mean": 36.045
+      },
+      "hard": {
+        "min": 14,
+        "max": 37,
+        "mean": 24.06
+      }
+    },
+    "example_contexts": [
+      {
+        "subject": "reading",
+        "questions": 10,
+        "distinctContexts": 10
+      },
+      {
+        "subject": "mathematics",
+        "questions": 5,
+        "distinctContexts": 5
+      },
+      {
+        "subject": "informatics",
+        "questions": 5,
+        "distinctContexts": 5
+      }
+    ]
+  },
+  {
+    "profiles": [
+      "mathematics",
+      "physics"
+    ],
+    "runs": 200,
+    "exact_50_30_20": 2,
+    "ranges": {
+      "easy": {
+        "min": 51,
+        "max": 72,
+        "mean": 59.81
+      },
+      "medium": {
+        "min": 25,
+        "max": 46,
+        "mean": 35.69
+      },
+      "hard": {
+        "min": 17,
+        "max": 36,
+        "mean": 24.5
+      }
+    },
+    "example_contexts": [
+      {
+        "subject": "reading",
+        "questions": 10,
+        "distinctContexts": 10
+      },
+      {
+        "subject": "mathematics",
+        "questions": 5,
+        "distinctContexts": 5
+      },
+      {
+        "subject": "physics",
+        "questions": 5,
+        "distinctContexts": 5
+      }
+    ]
+  },
+  {
+    "profiles": [
+      "mathematics",
+      "geography"
+    ],
+    "runs": 200,
+    "exact_50_30_20": 1,
+    "ranges": {
+      "easy": {
+        "min": 49,
+        "max": 71,
+        "mean": 59.9
+      },
+      "medium": {
+        "min": 26,
+        "max": 46,
+        "mean": 36.195
+      },
+      "hard": {
+        "min": 15,
+        "max": 34,
+        "mean": 23.905
+      }
+    },
+    "example_contexts": [
+      {
+        "subject": "reading",
+        "questions": 10,
+        "distinctContexts": 10
+      },
+      {
+        "subject": "mathematics",
+        "questions": 5,
+        "distinctContexts": 5
+      },
+      {
+        "subject": "geography",
+        "questions": 5,
+        "distinctContexts": 5
+      }
+    ]
+  },
+  {
+    "profiles": [
+      "biology",
+      "chemistry"
+    ],
+    "runs": 200,
+    "exact_50_30_20": 4,
+    "ranges": {
+      "easy": {
+        "min": 52,
+        "max": 69,
+        "mean": 60.23
+      },
+      "medium": {
+        "min": 28,
+        "max": 44,
+        "mean": 35.89
+      },
+      "hard": {
+        "min": 18,
+        "max": 32,
+        "mean": 23.88
+      }
+    },
+    "example_contexts": [
+      {
+        "subject": "reading",
+        "questions": 10,
+        "distinctContexts": 10
+      },
+      {
+        "subject": "biology",
+        "questions": 5,
+        "distinctContexts": 5
+      },
+      {
+        "subject": "chemistry",
+        "questions": 5,
+        "distinctContexts": 5
+      }
+    ]
+  },
+  {
+    "profiles": [
+      "biology",
+      "geography"
+    ],
+    "runs": 200,
+    "exact_50_30_20": 10,
+    "ranges": {
+      "easy": {
+        "min": 51,
+        "max": 72,
+        "mean": 59.915
+      },
+      "medium": {
+        "min": 26,
+        "max": 44,
+        "mean": 35.97
+      },
+      "hard": {
+        "min": 18,
+        "max": 32,
+        "mean": 24.115
+      }
+    },
+    "example_contexts": [
+      {
+        "subject": "reading",
+        "questions": 10,
+        "distinctContexts": 10
+      },
+      {
+        "subject": "biology",
+        "questions": 5,
+        "distinctContexts": 5
+      },
+      {
+        "subject": "geography",
+        "questions": 5,
+        "distinctContexts": 5
+      }
+    ]
+  },
+  {
+    "profiles": [
+      "foreignLanguage",
+      "worldHistory"
+    ],
+    "runs": 200,
+    "exact_50_30_20": 2,
+    "ranges": {
+      "easy": {
+        "min": 53,
+        "max": 68,
+        "mean": 60.175
+      },
+      "medium": {
+        "min": 29,
+        "max": 44,
+        "mean": 35.91
+      },
+      "hard": {
+        "min": 18,
+        "max": 33,
+        "mean": 23.915
+      }
+    },
+    "example_contexts": [
+      {
+        "subject": "reading",
+        "questions": 10,
+        "distinctContexts": 10
+      },
+      {
+        "subject": "foreignLanguage",
+        "questions": 5,
+        "distinctContexts": 5
+      },
+      {
+        "subject": "worldHistory",
+        "questions": 5,
+        "distinctContexts": 5
+      }
+    ]
+  },
+  {
+    "profiles": [
+      "geography",
+      "foreignLanguage"
+    ],
+    "runs": 200,
+    "exact_50_30_20": 4,
+    "ranges": {
+      "easy": {
+        "min": 51,
+        "max": 68,
+        "mean": 59.59
+      },
+      "medium": {
+        "min": 29,
+        "max": 45,
+        "mean": 36.34
+      },
+      "hard": {
+        "min": 18,
+        "max": 31,
+        "mean": 24.07
+      }
+    },
+    "example_contexts": [
+      {
+        "subject": "reading",
+        "questions": 10,
+        "distinctContexts": 10
+      },
+      {
+        "subject": "geography",
+        "questions": 5,
+        "distinctContexts": 5
+      },
+      {
+        "subject": "foreignLanguage",
+        "questions": 5,
+        "distinctContexts": 5
+      }
+    ]
+  },
+  {
+    "profiles": [
+      "worldHistory",
+      "law"
+    ],
+    "runs": 200,
+    "exact_50_30_20": 8,
+    "ranges": {
+      "easy": {
+        "min": 53,
+        "max": 70,
+        "mean": 60.215
+      },
+      "medium": {
+        "min": 28,
+        "max": 43,
+        "mean": 35.535
+      },
+      "hard": {
+        "min": 18,
+        "max": 32,
+        "mean": 24.25
+      }
+    },
+    "example_contexts": [
+      {
+        "subject": "reading",
+        "questions": 10,
+        "distinctContexts": 10
+      },
+      {
+        "subject": "worldHistory",
+        "questions": 5,
+        "distinctContexts": 5
+      },
+      {
+        "subject": "law",
+        "questions": 5,
+        "distinctContexts": 5
+      }
+    ]
+  },
+  {
+    "profiles": [
+      "worldHistory",
+      "geography"
+    ],
+    "runs": 200,
+    "exact_50_30_20": 2,
+    "ranges": {
+      "easy": {
+        "min": 53,
+        "max": 70,
+        "mean": 59.95
+      },
+      "medium": {
+        "min": 28,
+        "max": 44,
+        "mean": 35.955
+      },
+      "hard": {
+        "min": 18,
+        "max": 32,
+        "mean": 24.095
+      }
+    },
+    "example_contexts": [
+      {
+        "subject": "reading",
+        "questions": 10,
+        "distinctContexts": 10
+      },
+      {
+        "subject": "worldHistory",
+        "questions": 5,
+        "distinctContexts": 5
+      },
+      {
+        "subject": "geography",
+        "questions": 5,
+        "distinctContexts": 5
+      }
+    ]
+  },
+  {
+    "profiles": [
+      "kazakhLanguage",
+      "kazakhLiterature"
+    ],
+    "runs": 200,
+    "exact_50_30_20": 9,
+    "ranges": {
+      "easy": {
+        "min": 52,
+        "max": 68,
+        "mean": 60.085
+      },
+      "medium": {
+        "min": 28,
+        "max": 43,
+        "mean": 35.98
+      },
+      "hard": {
+        "min": 17,
+        "max": 32,
+        "mean": 23.935
+      }
+    },
+    "example_contexts": [
+      {
+        "subject": "reading",
+        "questions": 10,
+        "distinctContexts": 10
+      },
+      {
+        "subject": "kazakhLanguage",
+        "questions": 5,
+        "distinctContexts": 5
+      },
+      {
+        "subject": "kazakhLiterature",
+        "questions": 5,
+        "distinctContexts": 5
+      }
+    ]
+  },
+  {
+    "profiles": [
+      "russianLanguage",
+      "russianLiterature"
+    ],
+    "runs": 200,
+    "exact_50_30_20": 3,
+    "ranges": {
+      "easy": {
+        "min": 49,
+        "max": 66,
+        "mean": 59.905
+      },
+      "medium": {
+        "min": 29,
+        "max": 45,
+        "mean": 36.105
+      },
+      "hard": {
+        "min": 19,
+        "max": 31,
+        "mean": 23.99
+      }
+    },
+    "example_contexts": [
+      {
+        "subject": "reading",
+        "questions": 10,
+        "distinctContexts": 10
+      },
+      {
+        "subject": "russianLanguage",
+        "questions": 5,
+        "distinctContexts": 5
+      },
+      {
+        "subject": "russianLiterature",
+        "questions": 5,
+        "distinctContexts": 5
+      }
+    ]
+  },
+  {
+    "profiles": [
+      "chemistry",
+      "physics"
+    ],
+    "runs": 200,
+    "exact_50_30_20": 3,
+    "ranges": {
+      "easy": {
+        "min": 54,
+        "max": 67,
+        "mean": 59.825
+      },
+      "medium": {
+        "min": 30,
+        "max": 44,
+        "mean": 36.21
+      },
+      "hard": {
+        "min": 18,
+        "max": 31,
+        "mean": 23.965
+      }
+    },
+    "example_contexts": [
+      {
+        "subject": "reading",
+        "questions": 10,
+        "distinctContexts": 10
+      },
+      {
+        "subject": "chemistry",
+        "questions": 5,
+        "distinctContexts": 5
+      },
+      {
+        "subject": "physics",
+        "questions": 5,
+        "distinctContexts": 5
+      }
+    ]
+  }
+]

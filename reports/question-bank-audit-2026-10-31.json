@@ -1,0 +1,441 @@
+{
+  "date": "2026-10-31",
+  "total": 3640,
+  "difficulties": {
+    "easy": 1820,
+    "medium": 1092,
+    "hard": 728
+  },
+  "duplicate_ids": 0,
+  "structural_issues": [],
+  "subjects": [
+    {
+      "subject": "biology",
+      "count": 40,
+      "difficulties": {
+        "easy": 20,
+        "medium": 12,
+        "hard": 8
+      },
+      "types": {
+        "singleChoice": 25,
+        "contextSingle": 5,
+        "multipleChoice": 5,
+        "matching": 5
+      },
+      "topics": 5,
+      "subtopics": 11,
+      "unique_stems": 39,
+      "duplicate_stem_excess": 1,
+      "numeric_normalized_stems": 39,
+      "answer_in_context_count": 5,
+      "answer_in_context_ids": [
+        "biology_kk_0026",
+        "biology_kk_0027",
+        "biology_kk_0028",
+        "biology_kk_0029",
+        "biology_kk_0030"
+      ],
+      "live_sha256_matches": true
+    },
+    {
+      "subject": "chemistry",
+      "count": 40,
+      "difficulties": {
+        "easy": 20,
+        "medium": 12,
+        "hard": 8
+      },
+      "types": {
+        "singleChoice": 25,
+        "contextSingle": 5,
+        "multipleChoice": 5,
+        "matching": 5
+      },
+      "topics": 6,
+      "subtopics": 11,
+      "unique_stems": 39,
+      "duplicate_stem_excess": 1,
+      "numeric_normalized_stems": 39,
+      "answer_in_context_count": 1,
+      "answer_in_context_ids": [
+        "chemistry_kk_0030"
+      ],
+      "live_sha256_matches": true
+    },
+    {
+      "subject": "foreignLanguage",
+      "count": 40,
+      "difficulties": {
+        "easy": 20,
+        "medium": 12,
+        "hard": 8
+      },
+      "types": {
+        "singleChoice": 25,
+        "contextSingle": 5,
+        "multipleChoice": 5,
+        "matching": 5
+      },
+      "topics": 4,
+      "subtopics": 11,
+      "unique_stems": 39,
+      "duplicate_stem_excess": 1,
+      "numeric_normalized_stems": 39,
+      "answer_in_context_count": 4,
+      "answer_in_context_ids": [
+        "foreignLanguage_kk_0026",
+        "foreignLanguage_kk_0027",
+        "foreignLanguage_kk_0028",
+        "foreignLanguage_kk_0030"
+      ],
+      "live_sha256_matches": true
+    },
+    {
+      "subject": "geography",
+      "count": 40,
+      "difficulties": {
+        "easy": 20,
+        "medium": 12,
+        "hard": 8
+      },
+      "types": {
+        "singleChoice": 25,
+        "contextSingle": 5,
+        "multipleChoice": 5,
+        "matching": 5
+      },
+      "topics": 6,
+      "subtopics": 11,
+      "unique_stems": 39,
+      "duplicate_stem_excess": 1,
+      "numeric_normalized_stems": 39,
+      "answer_in_context_count": 2,
+      "answer_in_context_ids": [
+        "geography_kk_0026",
+        "geography_kk_0028"
+      ],
+      "live_sha256_matches": true
+    },
+    {
+      "subject": "history",
+      "count": 500,
+      "difficulties": {
+        "easy": 250,
+        "medium": 150,
+        "hard": 100
+      },
+      "types": {
+        "singleChoice": 500
+      },
+      "topics": 6,
+      "subtopics": 10,
+      "unique_stems": 449,
+      "duplicate_stem_excess": 51,
+      "numeric_normalized_stems": 412,
+      "answer_in_context_count": 0,
+      "answer_in_context_ids": [],
+      "live_sha256_matches": true
+    },
+    {
+      "subject": "informatics",
+      "count": 1000,
+      "difficulties": {
+        "easy": 500,
+        "medium": 300,
+        "hard": 200
+      },
+      "types": {
+        "singleChoice": 625,
+        "contextSingle": 125,
+        "multipleChoice": 125,
+        "matching": 125
+      },
+      "topics": 6,
+      "subtopics": 20,
+      "unique_stems": 976,
+      "duplicate_stem_excess": 24,
+      "numeric_normalized_stems": 39,
+      "answer_in_context_count": 0,
+      "answer_in_context_ids": [],
+      "live_sha256_matches": true
+    },
+    {
+      "subject": "kazakhLanguage",
+      "count": 40,
+      "difficulties": {
+        "easy": 20,
+        "medium": 12,
+        "hard": 8
+      },
+      "types": {
+        "singleChoice": 25,
+        "contextSingle": 5,
+        "multipleChoice": 5,
+        "matching": 5
+      },
+      "topics": 4,
+      "subtopics": 11,
+      "unique_stems": 39,
+      "duplicate_stem_excess": 1,
+      "numeric_normalized_stems": 39,
+      "answer_in_context_count": 4,
+      "answer_in_context_ids": [
+        "kazakhLanguage_kk_0026",
+        "kazakhLanguage_kk_0027",
+        "kazakhLanguage_kk_0028",
+        "kazakhLanguage_kk_0029"
+      ],
+      "live_sha256_matches": true
+    },
+    {
+      "subject": "kazakhLiterature",
+      "count": 40,
+      "difficulties": {
+        "easy": 20,
+        "medium": 12,
+        "hard": 8
+      },
+      "types": {
+        "singleChoice": 25,
+        "contextSingle": 5,
+        "multipleChoice": 5,
+        "matching": 5
+      },
+      "topics": 5,
+      "subtopics": 11,
+      "unique_stems": 39,
+      "duplicate_stem_excess": 1,
+      "numeric_normalized_stems": 39,
+      "answer_in_context_count": 5,
+      "answer_in_context_ids": [
+        "kazakhLiterature_kk_0026",
+        "kazakhLiterature_kk_0027",
+        "kazakhLiterature_kk_0028",
+        "kazakhLiterature_kk_0029",
+        "kazakhLiterature_kk_0030"
+      ],
+      "live_sha256_matches": true
+    },
+    {
+      "subject": "law",
+      "count": 40,
+      "difficulties": {
+        "easy": 20,
+        "medium": 12,
+        "hard": 8
+      },
+      "types": {
+        "singleChoice": 25,
+        "contextSingle": 5,
+        "multipleChoice": 5,
+        "matching": 5
+      },
+      "topics": 4,
+      "subtopics": 11,
+      "unique_stems": 39,
+      "duplicate_stem_excess": 1,
+      "numeric_normalized_stems": 39,
+      "answer_in_context_count": 2,
+      "answer_in_context_ids": [
+        "law_kk_0026",
+        "law_kk_0027"
+      ],
+      "live_sha256_matches": true
+    },
+    {
+      "subject": "mathLiteracy",
+      "count": 400,
+      "difficulties": {
+        "easy": 200,
+        "medium": 120,
+        "hard": 80
+      },
+      "types": {
+        "singleChoice": 400
+      },
+      "topics": 4,
+      "subtopics": 12,
+      "unique_stems": 400,
+      "duplicate_stem_excess": 0,
+      "numeric_normalized_stems": 12,
+      "answer_in_context_count": 0,
+      "answer_in_context_ids": [],
+      "live_sha256_matches": true
+    },
+    {
+      "subject": "mathematics",
+      "count": 1000,
+      "difficulties": {
+        "easy": 500,
+        "medium": 300,
+        "hard": 200
+      },
+      "types": {
+        "singleChoice": 625,
+        "contextSingle": 125,
+        "multipleChoice": 125,
+        "matching": 125
+      },
+      "topics": 12,
+      "subtopics": 23,
+      "unique_stems": 954,
+      "duplicate_stem_excess": 46,
+      "numeric_normalized_stems": 37,
+      "answer_in_context_count": 0,
+      "answer_in_context_ids": [],
+      "live_sha256_matches": true
+    },
+    {
+      "subject": "physics",
+      "count": 40,
+      "difficulties": {
+        "easy": 20,
+        "medium": 12,
+        "hard": 8
+      },
+      "types": {
+        "singleChoice": 25,
+        "contextSingle": 5,
+        "multipleChoice": 5,
+        "matching": 5
+      },
+      "topics": 5,
+      "subtopics": 11,
+      "unique_stems": 39,
+      "duplicate_stem_excess": 1,
+      "numeric_normalized_stems": 39,
+      "answer_in_context_count": 5,
+      "answer_in_context_ids": [
+        "physics_kk_0026",
+        "physics_kk_0027",
+        "physics_kk_0028",
+        "physics_kk_0029",
+        "physics_kk_0030"
+      ],
+      "live_sha256_matches": true
+    },
+    {
+      "subject": "reading",
+      "count": 300,
+      "difficulties": {
+        "easy": 150,
+        "medium": 90,
+        "hard": 60
+      },
+      "types": {
+        "singleChoice": 300
+      },
+      "topics": 3,
+      "subtopics": 5,
+      "unique_stems": 300,
+      "duplicate_stem_excess": 0,
+      "numeric_normalized_stems": 30,
+      "answer_in_context_count": 20,
+      "answer_in_context_ids": [
+        "reading_kk_0003",
+        "reading_kk_0004",
+        "reading_kk_0033",
+        "reading_kk_0034",
+        "reading_kk_0063",
+        "reading_kk_0064",
+        "reading_kk_0093",
+        "reading_kk_0094",
+        "reading_kk_0123",
+        "reading_kk_0124",
+        "reading_kk_0153",
+        "reading_kk_0154",
+        "reading_kk_0183",
+        "reading_kk_0184",
+        "reading_kk_0213",
+        "reading_kk_0214",
+        "reading_kk_0243",
+        "reading_kk_0244",
+        "reading_kk_0273",
+        "reading_kk_0274"
+      ],
+      "live_sha256_matches": true
+    },
+    {
+      "subject": "russianLanguage",
+      "count": 40,
+      "difficulties": {
+        "easy": 20,
+        "medium": 12,
+        "hard": 8
+      },
+      "types": {
+        "singleChoice": 25,
+        "contextSingle": 5,
+        "multipleChoice": 5,
+        "matching": 5
+      },
+      "topics": 4,
+      "subtopics": 11,
+      "unique_stems": 39,
+      "duplicate_stem_excess": 1,
+      "numeric_normalized_stems": 39,
+      "answer_in_context_count": 5,
+      "answer_in_context_ids": [
+        "russianLanguage_kk_0026",
+        "russianLanguage_kk_0027",
+        "russianLanguage_kk_0028",
+        "russianLanguage_kk_0029",
+        "russianLanguage_kk_0030"
+      ],
+      "live_sha256_matches": true
+    },
+    {
+      "subject": "russianLiterature",
+      "count": 40,
+      "difficulties": {
+        "easy": 20,
+        "medium": 12,
+        "hard": 8
+      },
+      "types": {
+        "singleChoice": 25,
+        "contextSingle": 5,
+        "multipleChoice": 5,
+        "matching": 5
+      },
+      "topics": 5,
+      "subtopics": 11,
+      "unique_stems": 39,
+      "duplicate_stem_excess": 1,
+      "numeric_normalized_stems": 39,
+      "answer_in_context_count": 0,
+      "answer_in_context_ids": [],
+      "live_sha256_matches": true
+    },
+    {
+      "subject": "worldHistory",
+      "count": 40,
+      "difficulties": {
+        "easy": 20,
+        "medium": 12,
+        "hard": 8
+      },
+      "types": {
+        "singleChoice": 25,
+        "contextSingle": 5,
+        "multipleChoice": 5,
+        "matching": 5
+      },
+      "topics": 6,
+      "subtopics": 11,
+      "unique_stems": 39,
+      "duplicate_stem_excess": 1,
+      "numeric_normalized_stems": 39,
+      "answer_in_context_count": 5,
+      "answer_in_context_ids": [
+        "worldHistory_kk_0026",
+        "worldHistory_kk_0027",
+        "worldHistory_kk_0028",
+        "worldHistory_kk_0029",
+        "worldHistory_kk_0030"
+      ],
+      "live_sha256_matches": true
+    }
+  ]
+}

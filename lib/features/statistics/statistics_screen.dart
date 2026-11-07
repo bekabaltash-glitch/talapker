@@ -65,15 +65,15 @@ class _StatisticsContent extends StatelessWidget {
           style: Theme.of(context)
               .textTheme
               .headlineMedium
-              ?.copyWith(fontWeight: FontWeight.w900)),
-      const SizedBox(height: 20),
+              ?.copyWith(fontWeight: FontWeight.w700)),
+      const SizedBox(height: 24),
       GridView.count(
         crossAxisCount: 2,
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         crossAxisSpacing: 10,
         mainAxisSpacing: 10,
-        childAspectRatio: 1.55,
+        mainAxisExtent: 152 * MediaQuery.textScalerOf(context).scale(1),
         children: [
           _Metric(
               icon: Icons.stars_rounded,
@@ -95,25 +95,25 @@ class _StatisticsContent extends StatelessWidget {
               icon: Icons.timer_rounded,
               label: language == AppLanguage.kk ? 'Оқу уақыты' : 'Время учёбы',
               value: _duration(totalSeconds, language),
-              color: AppColors.danger),
+              color: AppColors.accent),
         ],
       ),
-      const SizedBox(height: 18),
+      const SizedBox(height: 24),
       _ForecastCard(full: full, language: language, strings: strings),
       if (attempts.isEmpty) ...[
-        const SizedBox(height: 18),
+        const SizedBox(height: 24),
         SurfaceCard(
           child: Column(children: [
             const Icon(Icons.insights_rounded,
                 size: 38, color: AppColors.accent),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             Text(
               language == AppLanguage.kk
                   ? 'Статистика әлі жиналмады'
                   : 'Статистики пока нет',
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Text(
               language == AppLanguage.kk
                   ? 'Бірінші тестті аяқтағаннан кейін нәтиже тарихы мен пәндік прогресс осы жерде көрінеді.'
@@ -125,9 +125,9 @@ class _StatisticsContent extends StatelessWidget {
           ]),
         ),
       ] else ...[
-        const SizedBox(height: 18),
+        const SizedBox(height: 24),
         _ScoreHistory(attempts: attempts.take(7).toList().reversed.toList()),
-        const SizedBox(height: 18),
+        const SizedBox(height: 24),
         _SubjectMastery(attempts: attempts, language: language),
       ],
     ]);
@@ -181,11 +181,11 @@ class _ForecastCard extends StatelessWidget {
           const SizedBox(width: 10),
           Text(strings.t('estimate'),
               style:
-                  const TextStyle(fontWeight: FontWeight.w900, fontSize: 17)),
+                  const TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
         ]),
         const SizedBox(height: 16),
         Text(forecast,
-            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 17)),
         const SizedBox(height: 8),
         Text(strings.t('estimateNote'),
             style: TextStyle(
@@ -205,8 +205,8 @@ class _ScoreHistory extends StatelessWidget {
   Widget build(BuildContext context) => SurfaceCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('Соңғы нәтижелер',
-              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
-          const SizedBox(height: 18),
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 24),
           SizedBox(
             height: 130,
             child: Row(
@@ -221,7 +221,7 @@ class _ScoreHistory extends StatelessWidget {
                         children: [
                           Text('${attempt.score}',
                               style: const TextStyle(
-                                  fontSize: 11, fontWeight: FontWeight.w800)),
+                                  fontSize: 11, fontWeight: FontWeight.w600)),
                           const SizedBox(height: 5),
                           AnimatedContainer(
                             duration: const Duration(milliseconds: 450),
@@ -265,7 +265,7 @@ class _SubjectMastery extends StatelessWidget {
             language == AppLanguage.kk
                 ? 'Пәндік прогресс'
                 : 'Прогресс по предметам',
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
         const SizedBox(height: 16),
         for (final subject in maximums.keys) ...[
           Row(children: [
@@ -274,7 +274,7 @@ class _SubjectMastery extends StatelessWidget {
                     style: const TextStyle(fontWeight: FontWeight.w700))),
             Text(
                 '${(100 * (scores[subject] ?? 0) / maximums[subject]!).round()}%',
-                style: const TextStyle(fontWeight: FontWeight.w900)),
+                style: const TextStyle(fontWeight: FontWeight.w700)),
           ]),
           const SizedBox(height: 7),
           ClipRRect(
@@ -305,7 +305,7 @@ class _Metric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SurfaceCard(
-        padding: const EdgeInsets.all(15),
+        padding: const EdgeInsets.all(16),
         child: Row(children: [
           Container(
               padding: const EdgeInsets.all(9),
@@ -321,7 +321,7 @@ class _Metric extends StatelessWidget {
                   children: [
                 Text(value,
                     style: const TextStyle(
-                        fontSize: 20, fontWeight: FontWeight.w900)),
+                        fontSize: 20, fontWeight: FontWeight.w700)),
                 Text(label,
                     style: TextStyle(
                         fontSize: 11,
@@ -341,11 +341,11 @@ class _ErrorState extends StatelessWidget {
   Widget build(BuildContext context) => Center(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           const Icon(Icons.cloud_off_rounded, size: 42),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           Text(language == AppLanguage.kk
               ? 'Статистиканы жүктеу мүмкін болмады'
               : 'Не удалось загрузить статистику'),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           OutlinedButton(
             onPressed: onRetry,
             child: Text(language == AppLanguage.kk ? 'Қайталау' : 'Повторить'),

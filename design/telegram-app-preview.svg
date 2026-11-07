@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#f7f8f1"/>
+  <circle cx="550" cy="65" r="150" fill="#eee9ff"/>
+  <circle cx="610" cy="370" r="110" fill="#dfeee5"/>
+  <rect x="40" y="40" width="52" height="52" rx="17" fill="#6554c0"/>
+  <path d="M54 61h24M66 61v20M59 55h14" fill="none" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="40" y="151" fill="#252530" font-family="Arial,sans-serif" font-size="44" font-weight="700">TALAPKER</text>
+  <text x="42" y="190" fill="#6554c0" font-family="Arial,sans-serif" font-size="25" font-weight="700">ҰБТ тесттері</text>
+  <text x="42" y="228" fill="#747480" font-family="Arial,sans-serif" font-size="17">Біліміңді тексер. Алға бас.</text>
+  <rect x="40" y="266" width="184" height="45" rx="17" fill="#6554c0"/>
+  <text x="66" y="295" fill="white" font-family="Arial,sans-serif" font-size="18" font-weight="700">Тестті бастау →</text>
+  <g transform="translate(425 113) rotate(11 70 90)">
+    <rect width="140" height="184" rx="24" fill="#f8f5ff" stroke="#d6cdef" stroke-width="3"/>
+    <path d="M29 43h45M29 65h79M29 87h69" fill="none" stroke="#c3b6e4" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="70" cy="138" r="25" fill="#dfeee5"/>
+    <path d="m59 138 8 8 16-19" fill="none" stroke="#3d7961" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M388 76v24m-12-12h24M580 112v20m-10-10h20" stroke="#a597d8" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,177 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function telegramUser() { return signedIn() && request.auth.token.telegram == true; }
+    function owner(uid) { return signedIn() && request.auth.uid == uid; }
+    function paymentAdmin() { return telegramUser() && request.auth.uid == 'tg_b8bb23e5933312e135d9748161988d02'; }
+    function offer(d) {
+      return (d.packageId == 'single' && d.quantity == 1 && d.amountKzt == 200)
+        || (d.packageId == 'five' && d.quantity == 5 && d.amountKzt == 800)
+        || (d.packageId == 'ten' && d.quantity == 10 && d.amountKzt == 1400)
+        || (d.packageId == 'twenty' && d.quantity == 20 && d.amountKzt == 2400);
+    }
+    function paidCredit(uid, creditId) {
+      return creditId.matches('TP-[A-HJ-NP-Z2-9]{8}_[0-9]{1,2}')
+        && creditId.split('_')[1].matches('([0-9]|1[0-9])')
+        && exists(/databases/$(database)/documents/members/$(uid)/purchases/$(creditId.split('_')[0]))
+        && int(creditId.split('_')[1]) < get(/databases/$(database)/documents/members/$(uid)/purchases/$(creditId.split('_')[0])).data.quantity;
+    }
+    function approvePayment(code) {
+      let d = request.resource.data;
+      let transfer = getAfter(/databases/$(database)/documents/bankTransfers/$(d.bankReference)).data;
+      let purchase = getAfter(/databases/$(database)/documents/members/$(d.uid)/purchases/$(code)).data;
+      return paymentAdmin() && resource.data.status in ['pending', 'submitted'] && d.status == 'approved'
+        && d.diff(resource.data).affectedKeys().hasOnly(['status', 'approvedAt', 'approvedBy', 'bankReference'])
+        && d.approvedAt == request.time && d.approvedBy == request.auth.uid
+        && d.bankReference.matches('[A-Z0-9]{6,40}')
+        && !exists(/databases/$(database)/documents/bankTransfers/$(d.bankReference))
+        && !exists(/databases/$(database)/documents/members/$(d.uid)/purchases/$(code))
+        && transfer.paymentCode == code && transfer.uid == d.uid && transfer.amountKzt == d.amountKzt
+        && transfer.quantity == d.quantity && transfer.approvedBy == request.auth.uid && transfer.approvedAt == request.time
+        && purchase.paymentCode == code && purchase.amountKzt == d.amountKzt && purchase.quantity == d.quantity
+        && purchase.bankReference == d.bankReference && purchase.approvedBy == request.auth.uid && purchase.createdAt == request.time;
+    }
+    match /settings/manualPayments {
+      // Receiving details are available only to verified Telegram accounts.
+      allow get: if telegramUser();
+      allow list, write: if false;
+    }
+    match /payments/{code} {
+      allow read: if owner(resource.data.uid) || paymentAdmin();
+      allow create: if telegramUser() && code.matches('TP-[A-HJ-NP-Z2-9]{8}')
+        && request.resource.data.keys().hasOnly(['uid', 'packageId', 'quantity', 'amountKzt', 'status', 'createdAt'])
+        && owner(request.resource.data.uid) && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time && offer(request.resource.data)
+        && get(/databases/$(database)/documents/settings/manualPayments).data.enabled == true
+        && exists(/databases/$(database)/documents/members/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/members/$(request.auth.uid)/checkout/current).data.code == code;
+      allow update: if approvePayment(code) || (
+        owner(resource.data.uid) && telegramUser() && resource.data.status == 'pending'
+        && ((request.resource.data.status == 'submitted'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'submittedAt'])
+          && request.resource.data.submittedAt == request.time)
+        || (request.resource.data.status == 'canceled'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'canceledAt'])
+          && request.resource.data.canceledAt == request.time))
+      ) || (paymentAdmin() && resource.data.status in ['pending', 'submitted']
+        && request.resource.data.status == 'rejected'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'rejectedAt', 'reviewedBy', 'reason'])
+        && request.resource.data.rejectedAt == request.time && request.resource.data.reviewedBy == request.auth.uid
+        && request.resource.data.reason is string && request.resource.data.reason.size() > 0 && request.resource.data.reason.size() <= 200);
+      allow delete: if false;
+    }
+    match /bankTransfers/{reference} {
+      allow read: if paymentAdmin();
+      allow create: if paymentAdmin()
+        && request.resource.data.keys().hasOnly(['paymentCode', 'uid', 'quantity', 'amountKzt', 'reference', 'approvedAt', 'approvedBy'])
+        && reference.matches('[A-Z0-9]{6,40}') && request.resource.data.reference == reference
+        && request.resource.data.approvedAt == request.time && request.resource.data.approvedBy == request.auth.uid
+        && get(/databases/$(database)/documents/payments/$(request.resource.data.paymentCode)).data.status in ['pending', 'submitted']
+        && getAfter(/databases/$(database)/documents/payments/$(request.resource.data.paymentCode)).data.status == 'approved'
+        && getAfter(/databases/$(database)/documents/payments/$(request.resource.data.paymentCode)).data.bankReference == reference
+        && getAfter(/databases/$(database)/documents/payments/$(request.resource.data.paymentCode)).data.uid == request.resource.data.uid
+        && getAfter(/databases/$(database)/documents/payments/$(request.resource.data.paymentCode)).data.quantity == request.resource.data.quantity
+        && getAfter(/databases/$(database)/documents/payments/$(request.resource.data.paymentCode)).data.amountKzt == request.resource.data.amountKzt;
+      allow update, delete: if false;
+    }
+    match /inviteCodes/{uid} {
+      // Codes reveal only an opaque UID, never an email or account profile.
+      allow get: if true;
+      allow list: if false;
+      allow create: if owner(uid) && telegramUser()
+        && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.createdAt == request.time
+        && exists(/databases/$(database)/documents/members/$(uid));
+      allow update, delete: if false;
+    }
+    match /members/{uid} {
+      allow get: if owner(uid);
+      allow list: if false;
+      allow create: if owner(uid) && telegramUser()
+        && request.resource.data.keys().hasOnly(['invitedBy', 'createdAt'])
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.invitedBy is string
+        && (request.resource.data.invitedBy == '' || (
+          request.resource.data.invitedBy != uid
+          && request.auth.token.telegram_referrer == request.resource.data.invitedBy
+          && exists(/databases/$(database)/documents/members/$(request.resource.data.invitedBy))
+        ));
+      // Attribution is immutable, so an existing member cannot switch inviters.
+      allow update, delete: if false;
+      match /rewards/{friendUid} {
+        allow get: if owner(uid) || owner(friendUid);
+        allow list: if owner(uid);
+        allow create: if owner(friendUid) && uid != friendUid
+          && telegramUser()
+          && request.resource.data.keys().hasOnly(['friendUid', 'createdAt'])
+          && request.resource.data.friendUid == friendUid
+          && request.resource.data.createdAt == request.time
+          && get(/databases/$(database)/documents/members/$(friendUid)).data.invitedBy == uid
+          && exists(/databases/$(database)/documents/members/$(uid));
+        // One document per verified friend. Replays cannot mint more credits.
+        allow update, delete: if false;
+      }
+      match /checkout/{key} {
+        allow read: if owner(uid);
+        allow create, update: if key == 'current' && owner(uid) && telegramUser()
+          && request.resource.data.keys().hasOnly(['code', 'updatedAt'])
+          && request.resource.data.updatedAt == request.time
+          && !exists(/databases/$(database)/documents/payments/$(request.resource.data.code))
+          && getAfter(/databases/$(database)/documents/payments/$(request.resource.data.code)).data.uid == uid
+          && getAfter(/databases/$(database)/documents/payments/$(request.resource.data.code)).data.status == 'pending'
+          && (!exists(/databases/$(database)/documents/members/$(uid)/checkout/current)
+            || get(/databases/$(database)/documents/payments/$(resource.data.code)).data.status in ['approved', 'rejected', 'canceled']);
+        allow delete: if false;
+      }
+      match /purchases/{code} {
+        allow read: if owner(uid) || paymentAdmin();
+        allow create: if paymentAdmin()
+          && request.resource.data.keys().hasOnly(['paymentCode', 'quantity', 'amountKzt', 'bankReference', 'createdAt', 'approvedBy'])
+          && request.resource.data.paymentCode == code && request.resource.data.createdAt == request.time
+          && request.resource.data.approvedBy == request.auth.uid
+          && get(/databases/$(database)/documents/payments/$(code)).data.status in ['pending', 'submitted']
+          && getAfter(/databases/$(database)/documents/payments/$(code)).data.status == 'approved'
+          && getAfter(/databases/$(database)/documents/payments/$(code)).data.uid == uid
+          && getAfter(/databases/$(database)/documents/payments/$(code)).data.quantity == request.resource.data.quantity
+          && getAfter(/databases/$(database)/documents/payments/$(code)).data.amountKzt == request.resource.data.amountKzt
+          && getAfter(/databases/$(database)/documents/payments/$(code)).data.bankReference == request.resource.data.bankReference;
+        allow update, delete: if false;
+      }
+      match /testStarts/{sessionId} {
+        allow read: if owner(uid) && telegramUser();
+        // One immutable session -> one credit. Both records must be created atomically.
+        allow create: if owner(uid) && telegramUser()
+          && sessionId.matches('[A-Za-z0-9_-]{16,100}')
+          && request.resource.data.keys().hasOnly(['creditId', 'createdAt'])
+          && request.resource.data.creditId is string
+          && request.resource.data.createdAt == request.time
+          && exists(/databases/$(database)/documents/members/$(uid))
+          && !exists(/databases/$(database)/documents/members/$(uid)/redemptions/$(request.resource.data.creditId))
+          && getAfter(/databases/$(database)/documents/members/$(uid)/redemptions/$(request.resource.data.creditId)).data.sessionId == sessionId
+          && getAfter(/databases/$(database)/documents/members/$(uid)/redemptions/$(request.resource.data.creditId)).data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+      match /redemptions/{creditId} {
+        allow read: if owner(uid);
+        allow create: if owner(uid) && telegramUser()
+          && request.resource.data.keys().hasOnly(['sessionId', 'createdAt'])
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.sessionId is string
+          && request.resource.data.sessionId.size() >= 16
+          && request.resource.data.sessionId.size() <= 100
+          // Legacy clients may omit the pointer, but cannot spend a second credit
+          // once a v2 client has bound this session to its original credit.
+          && (!request.resource.data.sessionId.matches('[A-Za-z0-9_-]{16,100}')
+            || !exists(/databases/$(database)/documents/members/$(uid)/testStarts/$(request.resource.data.sessionId))
+            || get(/databases/$(database)/documents/members/$(uid)/testStarts/$(request.resource.data.sessionId)).data.creditId == creditId)
+          && exists(/databases/$(database)/documents/members/$(uid))
+          && (creditId == 'welcome' || exists(/databases/$(database)/documents/members/$(uid)/rewards/$(creditId)) || paidCredit(uid, creditId));
+        // A credit is redeemed exactly once, including across devices and tabs.
+        allow update, delete: if false;
+      }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

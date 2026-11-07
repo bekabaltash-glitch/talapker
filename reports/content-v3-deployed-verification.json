@@ -1,0 +1,113 @@
+{
+  "url": "https://talapker-mini-20261028.web.app/?v=6",
+  "contentVersion": 3,
+  "totalQuestions": 19246,
+  "files": [
+    {
+      "path": "index.html",
+      "matches": true,
+      "bytes": 1009
+    },
+    {
+      "path": "app.js",
+      "matches": true,
+      "bytes": 59670
+    },
+    {
+      "path": "model.js",
+      "matches": true,
+      "bytes": 13204
+    },
+    {
+      "path": "styles.css",
+      "matches": true,
+      "bytes": 33614
+    },
+    {
+      "path": "data/catalog.json",
+      "matches": true,
+      "bytes": 335
+    },
+    {
+      "path": "data/mathematics.json",
+      "matches": true,
+      "bytes": 1914551
+    },
+    {
+      "path": "data/informatics.json",
+      "matches": true,
+      "bytes": 2212439
+    },
+    {
+      "path": "data/physics.json",
+      "matches": true,
+      "bytes": 1622787
+    },
+    {
+      "path": "data/chemistry.json",
+      "matches": true,
+      "bytes": 1223472
+    },
+    {
+      "path": "data/biology.json",
+      "matches": true,
+      "bytes": 1182941
+    },
+    {
+      "path": "data/geography.json",
+      "matches": true,
+      "bytes": 1380880
+    },
+    {
+      "path": "data/foreignLanguage.json",
+      "matches": true,
+      "bytes": 1919956
+    },
+    {
+      "path": "data/law.json",
+      "matches": true,
+      "bytes": 3768015
+    },
+    {
+      "path": "data/kazakhLanguage.json",
+      "matches": true,
+      "bytes": 2390531
+    },
+    {
+      "path": "data/russianLanguage.json",
+      "matches": true,
+      "bytes": 2431052
+    },
+    {
+      "path": "data/kazakhLiterature.json",
+      "matches": true,
+      "bytes": 3716569
+    },
+    {
+      "path": "data/russianLiterature.json",
+      "matches": true,
+      "bytes": 4095028
+    },
+    {
+      "path": "data/worldHistory.json",
+      "matches": true,
+      "bytes": 2242902
+    },
+    {
+      "path": "data/history.json",
+      "matches": true,
+      "bytes": 2360562
+    },
+    {
+      "path": "data/mathLiteracy.json",
+      "matches": true,
+      "bytes": 823122
+    },
+    {
+      "path": "data/reading.json",
+      "matches": true,
+      "bytes": 2624473
+    }
+  ],
+  "allMatched": true
+}

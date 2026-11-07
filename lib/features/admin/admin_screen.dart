@@ -29,7 +29,7 @@ class AdminQuestionReviewScreen extends StatelessWidget {
             return AppPage(
               child: ListView.separated(
                 itemCount: snapshot.data!.docs.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 10),
+                separatorBuilder: (_, __) => const SizedBox(height: 8),
                 itemBuilder: (context, index) {
                   final doc = snapshot.data!.docs[index];
                   final data = doc.data();
@@ -39,11 +39,11 @@ class AdminQuestionReviewScreen extends StatelessWidget {
                           children: [
                         Text(data['text'] as String? ?? '',
                             style:
-                                const TextStyle(fontWeight: FontWeight.w800)),
+                                const TextStyle(fontWeight: FontWeight.w600)),
                         const SizedBox(height: 8),
                         Text(
                             '${data['subject']} • ${data['topic']} • ${data['difficulty']}'),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 16),
                         Row(children: [
                           Expanded(
                               child: OutlinedButton(

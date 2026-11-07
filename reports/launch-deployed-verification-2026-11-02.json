@@ -1,0 +1,187 @@
+{
+  "date": "2026-11-02",
+  "origin": "https://talapker-mini-20261028.web.app",
+  "frontend": 7,
+  "bankQuery": 4,
+  "files": [
+    {
+      "file": "payment-model.js",
+      "match": true,
+      "sha256": "a57e34b75bc96d45b6fefb4ed06f03f3c0da0923e63542973fbafa3583dbbbbc",
+      "bytes": 1485
+    },
+    {
+      "file": "index.html",
+      "match": true,
+      "sha256": "eb063ee1d7fb5324f47303a0c913fe22466ee04e1b86890e38dbbee1d86290d5",
+      "bytes": 1009
+    },
+    {
+      "file": "styles.css",
+      "match": true,
+      "sha256": "9b92b9af0987bce72dc60d00becfe3261a431bf8b91ddc5df55ed514fa851dc8",
+      "bytes": 33614
+    },
+    {
+      "file": "cloud.js",
+      "match": true,
+      "sha256": "9ef8a688a58eb731ab367de5f249cea94fbaa17af51e744e8ab69c503dbea78e",
+      "bytes": 13092
+    },
+    {
+      "file": "telegram-init.js",
+      "match": true,
+      "sha256": "7dd92102835644fe1950f14275f72a2a9d6ec8ad6056fba2ea5d93cb689d2902",
+      "bytes": 307
+    },
+    {
+      "file": "brand.svg",
+      "match": true,
+      "sha256": "4bd1ded7084b736c92b6825c2faed64b8eb4a0c6b77350d042e7a5fc401802dc",
+      "bytes": 225
+    },
+    {
+      "file": "telegram-config.js",
+      "match": true,
+      "sha256": "8a0bba07c2c083e543ba8e5578d8cfe7141aa2dadf1103a99b6bed0704ed5d9b",
+      "bytes": 426
+    },
+    {
+      "file": "firebase-config.js",
+      "match": true,
+      "sha256": "d76b216c461c3a4fa6ce08ee2b644449ad6252d909e175425762efc51c7e77d6",
+      "bytes": 401
+    },
+    {
+      "file": "model.js",
+      "match": true,
+      "sha256": "c5c697090ba38c593d40912aa40bafa3d98438f98ff8a778cacdd57dfff276b9",
+      "bytes": 13204
+    },
+    {
+      "file": "app.js",
+      "match": true,
+      "sha256": "120e3c0630569a2ab2d3a39484fcfc862559f5b1574bc81551067c801eacec25",
+      "bytes": 69102
+    },
+    {
+      "file": "privacy.html",
+      "match": true,
+      "sha256": "97b8c5aafc457b1564f0c6dcddc97ec568266355b0c16ea742bc07fda2e17b80",
+      "bytes": 3839
+    },
+    {
+      "file": "data/informatics.json",
+      "match": true,
+      "sha256": "d0f9aacdf40654957a8e5d094b8eb16807bc4b9b1a87b33e6f97dcaa93455f67",
+      "bytes": 2212384
+    },
+    {
+      "file": "data/law.json",
+      "match": true,
+      "sha256": "55b3cbd1b29719081f394df04daa827baae06446cba7ef0e7fdbce4c9c5a6ec3",
+      "bytes": 3860063
+    },
+    {
+      "file": "data/kazakhLiterature.json",
+      "match": true,
+      "sha256": "d19d7d1c8b10e3a4d4253a3b4b48f9a51f2d8f3e13208764d6e2d3f7226946d2",
+      "bytes": 3809142
+    },
+    {
+      "file": "data/chemistry.json",
+      "match": true,
+      "sha256": "b1dd7f98a8353a868ff9eb9c48908c9762411487ca453bb88c32c7d058367682",
+      "bytes": 1223479
+    },
+    {
+      "file": "data/reading.json",
+      "match": true,
+      "sha256": "fbd8c6d2880728f48ca98a38278187a05c034ef7d86f1f2c99852d316e00cca2",
+      "bytes": 2625373
+    },
+    {
+      "file": "data/geography.json",
+      "match": true,
+      "sha256": "05be08632a29dece303123d305c0d9432262c9d89c2064de32eeef0497960ab0",
+      "bytes": 1380894
+    },
+    {
+      "file": "data/russianLiterature.json",
+      "match": true,
+      "sha256": "78d59f12224955142854900f7f37903c2a77c8ff47584c76076c6389dd952ffe",
+      "bytes": 4191512
+    },
+    {
+      "file": "data/history.json",
+      "match": true,
+      "sha256": "98c912b5954dca80fc3d0825241f9ff4329d202fb066e369e5c7db8709d41b16",
+      "bytes": 2541002
+    },
+    {
+      "file": "data/materials.json",
+      "match": true,
+      "sha256": "1b6f7cf86acc40620ac6cefeab7a1416f4f47842d8fee0c8780117cf4b62b3fd",
+      "bytes": 21761
+    },
+    {
+      "file": "data/biology.json",
+      "match": true,
+      "sha256": "7ad4a065d52424b96696609d094537478433429969afc0eb3215d4c2868a167c",
+      "bytes": 1187511
+    },
+    {
+      "file": "data/physics.json",
+      "match": true,
+      "sha256": "21c9c35fc5d35ae7ff78c1a0a414aa6adeea258d83c52634e8b79e2a18114111",
+      "bytes": 1622713
+    },
+    {
+      "file": "data/kazakhLanguage.json",
+      "match": true,
+      "sha256": "f01d1c7ecd444cbb2e0b27842cfd9eca04c32735913768a77a5f78fa58a7d974",
+      "bytes": 2422397
+    },
+    {
+      "file": "data/mathematics.json",
+      "match": true,
+      "sha256": "6d98ba22052eeb8384cd0b13bc253f2b7513269b9e2b928493736231a8d89052",
+      "bytes": 1915633
+    },
+    {
+      "file": "data/russianLanguage.json",
+      "match": true,
+      "sha256": "22329008a62610f3516b5e7bb703721a3e28cfd64c186aa515c795057d42a268",
+      "bytes": 2515837
+    },
+    {
+      "file": "data/catalog.json",
+      "match": true,
+      "sha256": "a1165889e496265f27345546ad86a004f0aad209b5f5aa9fb09e7802265f1e04",
+      "bytes": 335
+    },
+    {
+      "file": "data/mathLiteracy.json",
+      "match": true,
+      "sha256": "23861c707fb2ad526067d8073ec7b1bccc1c99b99381c5fb923b9f4f0c647aa3",
+      "bytes": 838462
+    },
+    {
+      "file": "data/worldHistory.json",
+      "match": true,
+      "sha256": "235d24454de6e4d1f7b79bf264d355e37466cea6398cc94118f524d1b70f6e62",
+      "bytes": 2298085
+    },
+    {
+      "file": "data/foreignLanguage.json",
+      "match": true,
+      "sha256": "b12ed936e02dbdc1d09b1e0b4e143ee6b8cbd20d7670b685d3502eda6b0ed252",
+      "bytes": 1935029
+    }
+  ],
+  "apiHealth": {
+    "service": "TALAPKER Telegram sign-in",
+    "ready": true,
+    "botId": "9166719804"
+  }
+}

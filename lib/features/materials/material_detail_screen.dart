@@ -24,7 +24,7 @@ class MaterialDetailScreen extends StatelessWidget {
               style: Theme.of(context)
                   .textTheme
                   .headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.w900),
+                  ?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
             Text(
@@ -34,13 +34,13 @@ class MaterialDetailScreen extends StatelessWidget {
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 24),
             if (material.videoId != null) ...[
               ClipRRect(
                 borderRadius: BorderRadius.circular(20),
                 child: EmbeddedYoutubePlayer(videoId: material.videoId!),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
             ],
             SurfaceCard(
               child: Column(
@@ -53,7 +53,7 @@ class MaterialDetailScreen extends StatelessWidget {
                       Expanded(
                         child: Text(
                           'Дереккөз: ${material.provider}',
-                          style: const TextStyle(fontWeight: FontWeight.w800),
+                          style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ),
                     ],
@@ -66,7 +66,7 @@ class MaterialDetailScreen extends StatelessWidget {
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
                   TextButton.icon(
                     onPressed: () => launchUrl(
                       Uri.parse(material.sourceUrl),
@@ -84,14 +84,14 @@ class MaterialDetailScreen extends StatelessWidget {
               style: Theme.of(context)
                   .textTheme
                   .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w900),
+                  ?.copyWith(fontWeight: FontWeight.w700),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             for (var i = 0; i < material.notes.length; i++)
               Padding(
                 padding: const EdgeInsets.only(bottom: 9),
                 child: SurfaceCard(
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(16),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -106,7 +106,7 @@ class MaterialDetailScreen extends StatelessWidget {
                   ),
                 ),
               ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             FilledButton.icon(
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(
@@ -119,7 +119,7 @@ class MaterialDetailScreen extends StatelessWidget {
               icon: const Icon(Icons.quiz_rounded),
               label: const Text('Тақырыпты тестпен бекіту'),
             ),
-            const SizedBox(height: 28),
+            const SizedBox(height: 32),
           ],
         ),
       ),

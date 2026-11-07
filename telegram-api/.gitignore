@@ -1,0 +1,7 @@
+dist/
+site.tar.gz
+
+.env*
+.dev.vars*
+*.pem
+*.key

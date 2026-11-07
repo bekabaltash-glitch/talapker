@@ -53,7 +53,6 @@ class _PracticeSetupScreenState extends ConsumerState<PracticeSetupScreen> {
       body: AppPage(
         child: ListView(children: [
           SurfaceCard(
-            color: Theme.of(context).colorScheme.primaryContainer,
             child: Row(children: [
               Icon(_icon,
                   color: Theme.of(context).colorScheme.primary, size: 32),
@@ -64,7 +63,7 @@ class _PracticeSetupScreenState extends ConsumerState<PracticeSetupScreen> {
                   children: [
                     Text(title,
                         style: const TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.w900)),
+                            fontSize: 18, fontWeight: FontWeight.w600)),
                     const SizedBox(height: 4),
                     Text(
                       language == AppLanguage.kk
@@ -88,42 +87,57 @@ class _PracticeSetupScreenState extends ConsumerState<PracticeSetupScreen> {
               style: Theme.of(context)
                   .textTheme
                   .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w900),
+                  ?.copyWith(fontWeight: FontWeight.w600),
             ),
-            const SizedBox(height: 12),
-            for (final subject in subjects)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(20),
-                  onTap: () => setState(() => _subject = subject),
-                  child: SurfaceCard(
-                    padding: const EdgeInsets.all(15),
-                    color: _subject == subject
-                        ? Theme.of(context).colorScheme.primaryContainer
-                        : null,
-                    child: Row(children: [
-                      Icon(_subjectIcon(subject),
-                          color: Theme.of(context).colorScheme.primary),
-                      const SizedBox(width: 13),
-                      Expanded(
-                        child: Text(subject.label(language.name),
-                            style:
-                                const TextStyle(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 16),
+            SurfaceCard(
+              padding: EdgeInsets.zero,
+              child: Column(
+                children: [
+                  for (var index = 0; index < subjects.length; index++) ...[
+                    InkWell(
+                      onTap: () => setState(() => _subject = subjects[index]),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 160),
+                        color: _subject == subjects[index]
+                            ? Theme.of(context)
+                                .colorScheme
+                                .primary
+                                .withValues(alpha: .07)
+                            : Colors.transparent,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 15, vertical: 13),
+                        child: Row(children: [
+                          Icon(_subjectIcon(subjects[index]),
+                              size: 21,
+                              color: Theme.of(context).colorScheme.primary),
+                          const SizedBox(width: 13),
+                          Expanded(
+                            child: Text(subjects[index].label(language.name),
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w700)),
+                          ),
+                          Icon(
+                            _subject == subjects[index]
+                                ? Icons.check_circle_rounded
+                                : Icons.circle_outlined,
+                            size: 21,
+                            color: _subject == subjects[index]
+                                ? Theme.of(context).colorScheme.primary
+                                : Theme.of(context).colorScheme.outlineVariant,
+                          ),
+                        ]),
                       ),
-                      Icon(
-                        _subject == subject
-                            ? Icons.check_circle_rounded
-                            : Icons.circle_outlined,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                    ]),
-                  ),
-                ),
+                    ),
+                    if (index != subjects.length - 1)
+                      const Divider(height: 1, indent: 49),
+                  ],
+                ],
               ),
+            ),
           ],
           if (widget.mode == ExamMode.daily) ...[
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
             SurfaceCard(
               child: Row(children: [
                 const Icon(Icons.event_available_rounded),

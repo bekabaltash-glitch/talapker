@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app.dart';
 import '../../core/localization/app_strings.dart';
 import '../../core/providers.dart';
-import '../../core/theme/app_theme.dart';
 import '../../models/exam_models.dart';
 import '../../models/attempt_summary.dart';
 import '../../models/profile_combination.dart';
@@ -114,36 +113,48 @@ class _Dashboard extends ConsumerWidget {
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                      Text('TALAPKER',
+                          style: TextStyle(
+                              color: Theme.of(context).colorScheme.onPrimaryContainer,
+                              fontSize: 12,
+                              letterSpacing: 1.5,
+                              fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 8),
                       Text(strings.t('hello'),
                           style: Theme.of(context)
                               .textTheme
-                              .titleLarge
-                              ?.copyWith(fontWeight: FontWeight.w900)),
-                      const SizedBox(height: 4),
-                      Text('🔥 $streak күндік серия',
+                              .headlineSmall
+                              ?.copyWith(fontWeight: FontWeight.w600)),
+                      const SizedBox(height: 3),
+                      Text(language == AppLanguage.kk ? '$streak күндік серия' : '$streak дней подряд',
                           style: TextStyle(
                               color: Theme.of(context)
                                   .colorScheme
                                   .onSurfaceVariant,
                               fontWeight: FontWeight.w600)),
                     ])),
-                CircleAvatar(
-                  radius: 24,
-                  backgroundColor:
-                      Theme.of(context).colorScheme.primaryContainer,
-                  child: Text('Т',
-                      style: TextStyle(
-                          color: Theme.of(context).colorScheme.primary,
-                          fontWeight: FontWeight.w900)),
+                Container(
+                  width: 44,
+                  height: 44,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surface,
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: Theme.of(context).colorScheme.outlineVariant,
+                    ),
+                  ),
+                  child: const Text('Т',
+                      style: TextStyle(fontWeight: FontWeight.w700)),
                 ),
               ]),
-              const SizedBox(height: 22),
+              const SizedBox(height: 24),
               _HeroCard(
                   days: days,
                   target: target,
                   average: average,
                   strings: strings),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
               FilledButton(
                 onPressed: () async {
                   if (activeExam != null) {
@@ -173,24 +184,26 @@ class _Dashboard extends ConsumerWidget {
                           : 'Продолжить тест')),
                 ]),
               ),
-              const SizedBox(height: 26),
+              const SizedBox(height: 16),
               InkWell(
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(18),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => const SmartPlanScreen()),
                 ),
                 child: SurfaceCard(
-                  padding: const EdgeInsets.all(18),
-                  color: Theme.of(context).colorScheme.primaryContainer,
+                  padding: const EdgeInsets.all(24),
                   child: Row(children: [
                     Container(
-                      padding: const EdgeInsets.all(11),
+                      padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.primary,
-                        borderRadius: BorderRadius.circular(15),
+                        color: Theme.of(context)
+                            .colorScheme
+                            .primary
+                            .withValues(alpha: .10),
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      child:
-                          const Icon(Icons.route_rounded, color: Colors.white),
+                      child: Icon(Icons.route_rounded,
+                          color: Theme.of(context).colorScheme.primary),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -202,7 +215,7 @@ class _Dashboard extends ConsumerWidget {
                                 ? 'Ақылды дайындық жоспары'
                                 : 'Умный план подготовки',
                             style: const TextStyle(
-                                fontSize: 16, fontWeight: FontWeight.w900),
+                                fontSize: 15, fontWeight: FontWeight.w600),
                           ),
                           const SizedBox(height: 4),
                           Text(
@@ -223,85 +236,86 @@ class _Dashboard extends ConsumerWidget {
                   ]),
                 ),
               ),
-              const SizedBox(height: 26),
-              Text(strings.t('practice'),
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleLarge
-                      ?.copyWith(fontWeight: FontWeight.w900)),
-              const SizedBox(height: 13),
+              const SizedBox(height: 32),
+              SectionHeader(title: strings.t('practice')),
+              const SizedBox(height: 16),
               GridView.count(
                 crossAxisCount: MediaQuery.sizeOf(context).width > 560 ? 4 : 2,
-                childAspectRatio: 1.2,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
+                mainAxisExtent: 136 * MediaQuery.textScalerOf(context).scale(1),
+                crossAxisSpacing: 16,
+                mainAxisSpacing: 16,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
                   _Action(
                       icon: Icons.flash_on_rounded,
                       title: strings.t('quick'),
-                      color: AppColors.warning,
                       onTap: () => _openPractice(context, ExamMode.quick)),
                   _Action(
                       icon: Icons.layers_rounded,
                       title: language == AppLanguage.kk
                           ? 'Пән бойынша'
                           : 'По предмету',
-                      color: AppColors.accent,
                       onTap: () => _openPractice(context, ExamMode.subject)),
                   _Action(
                       icon: Icons.refresh_rounded,
                       title: strings.t('mistakes'),
-                      color: AppColors.danger,
                       onTap: () => _showUnavailable(context, language)),
                   _Action(
                       icon: Icons.calendar_today_rounded,
                       title: strings.t('daily'),
-                      color: AppColors.success,
                       onTap: () => _openPractice(context, ExamMode.daily)),
                 ],
               ),
-              const SizedBox(height: 28),
-              Text(strings.t('progress'),
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleLarge
-                      ?.copyWith(fontWeight: FontWeight.w900)),
-              const SizedBox(height: 13),
-              ...progressSubjects.map((subject) => Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: SurfaceCard(
-                      padding: const EdgeInsets.all(15),
-                      child: Row(children: [
-                        _SubjectIcon(subject: subject),
-                        const SizedBox(width: 13),
-                        Expanded(
-                            child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                              Text(subject.label(language.name),
-                                  style: const TextStyle(
-                                      fontWeight: FontWeight.w800)),
-                              const SizedBox(height: 5),
-                              Text(
-                                _subjectProgressText(
-                                    subject, attempts, language),
-                                style: TextStyle(
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .onSurfaceVariant,
-                                    fontSize: 12),
-                              ),
-                            ])),
-                        Text(_subjectProgressValue(subject, attempts),
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleLarge
-                                ?.copyWith(fontWeight: FontWeight.w900)),
-                      ]),
-                    ),
-                  )),
+              const SizedBox(height: 32),
+              SectionHeader(title: strings.t('progress')),
+              const SizedBox(height: 16),
+              SurfaceCard(
+                padding: EdgeInsets.zero,
+                child: Column(
+                  children: [
+                    for (var index = 0;
+                        index < progressSubjects.length;
+                        index++) ...[
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 15, vertical: 13),
+                        child: Row(children: [
+                          _SubjectIcon(subject: progressSubjects[index]),
+                          const SizedBox(width: 12),
+                          Expanded(
+                              child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                Text(
+                                    progressSubjects[index]
+                                        .label(language.name),
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w700)),
+                                const SizedBox(height: 3),
+                                Text(
+                                  _subjectProgressText(progressSubjects[index],
+                                      attempts, language),
+                                  style: TextStyle(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSurfaceVariant,
+                                      fontSize: 12),
+                                ),
+                              ])),
+                          Text(
+                              _subjectProgressValue(
+                                  progressSubjects[index], attempts),
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.w600, fontSize: 16)),
+                        ]),
+                      ),
+                      if (index != progressSubjects.length - 1)
+                        const Divider(height: 1, indent: 69),
+                    ],
+                  ],
+                ),
+              ),
             ]),
           ),
         ),
@@ -390,38 +404,34 @@ class _HeroCard extends StatelessWidget {
   final AppStrings strings;
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(22),
+        padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.primary,
-          borderRadius: BorderRadius.circular(26),
-          boxShadow: [
-            BoxShadow(
-                color: Theme.of(context)
-                    .colorScheme
-                    .primary
-                    .withValues(alpha: .26),
-                blurRadius: 30,
-                offset: const Offset(0, 14))
-          ],
+          color: Theme.of(context).colorScheme.secondaryContainer,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(
+            color: Theme.of(context).colorScheme.secondary.withValues(alpha: .25),
+          ),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(strings.t('days'),
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: .75),
-                  fontWeight: FontWeight.w600)),
-          const SizedBox(height: 4),
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12)),
+          const SizedBox(height: 8),
           Text('$days ${strings.t('dayUnit')}',
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 32,
-                  fontWeight: FontWeight.w900)),
-          const SizedBox(height: 18),
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurface,
+                  fontSize: 34,
+                  height: 1,
+                  fontWeight: FontWeight.w600)),
+          const SizedBox(height: 24),
           Row(children: [
             _HeroMetric(label: strings.t('target'), value: '$target балл'),
             Container(
                 width: 1,
                 height: 38,
-                color: Colors.white.withValues(alpha: .2),
+                color: Theme.of(context).colorScheme.outlineVariant,
                 margin: const EdgeInsets.symmetric(horizontal: 22)),
             _HeroMetric(
                 label: strings.t('average'),
@@ -441,32 +451,28 @@ class _HeroMetric extends StatelessWidget {
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(label,
             style: TextStyle(
-                color: Colors.white.withValues(alpha: .65), fontSize: 12)),
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+                fontSize: 12)),
         const SizedBox(height: 4),
         Text(value,
-            style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w800,
+            style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurface,
+                fontWeight: FontWeight.w600,
                 fontSize: 16)),
       ]));
 }
 
 class _Action extends StatelessWidget {
-  const _Action(
-      {required this.icon,
-      required this.title,
-      required this.color,
-      required this.onTap});
+  const _Action({required this.icon, required this.title, required this.onTap});
   final IconData icon;
   final String title;
-  final Color color;
   final VoidCallback onTap;
   @override
   Widget build(BuildContext context) => InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(18),
         child: SurfaceCard(
-          padding: const EdgeInsets.all(15),
+          padding: const EdgeInsets.all(16),
           child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -474,14 +480,18 @@ class _Action extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(9),
                   decoration: BoxDecoration(
-                      color: color.withValues(alpha: .12),
-                      borderRadius: BorderRadius.circular(13)),
-                  child: Icon(icon, color: color, size: 21),
+                      color: Theme.of(context)
+                          .colorScheme
+                          .primary
+                          .withValues(alpha: .09),
+                      borderRadius: BorderRadius.circular(11)),
+                  child: Icon(icon,
+                      color: Theme.of(context).colorScheme.primary, size: 20),
                 ),
                 Text(title,
                     maxLines: 2,
                     style: const TextStyle(
-                        fontWeight: FontWeight.w800, height: 1.14)),
+                        fontWeight: FontWeight.w700, height: 1.14)),
               ]),
         ),
       );
@@ -492,11 +502,11 @@ class _SubjectIcon extends StatelessWidget {
   final Subject subject;
   @override
   Widget build(BuildContext context) => Container(
-        width: 42,
-        height: 42,
+        width: 38,
+        height: 38,
         decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primaryContainer,
-            borderRadius: BorderRadius.circular(13)),
+            color: Theme.of(context).colorScheme.primary.withValues(alpha: .08),
+            borderRadius: BorderRadius.circular(11)),
         child: Icon(
             switch (subject) {
               Subject.history => Icons.account_balance_rounded,
@@ -521,91 +531,155 @@ class _Practice extends StatelessWidget {
               style: Theme.of(context)
                   .textTheme
                   .headlineMedium
-                  ?.copyWith(fontWeight: FontWeight.w900)),
-          const SizedBox(height: 20),
-          for (final item in [
-            (
-              'full',
-              Icons.fact_check_rounded,
-              strings.t('examTitle'),
-              '120 ${strings.t('questions')} • 240 ${strings.t('minutes')}'
+                  ?.copyWith(fontWeight: FontWeight.w600)),
+          const SizedBox(height: 8),
+          Text(
+            strings.language == AppLanguage.kk
+                ? 'Мақсатыңа сай форматты таңда'
+                : 'Выберите формат под свою цель',
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
-            (
-              'quick',
-              Icons.flash_on_rounded,
-              strings.t('quick'),
-              '10 ${strings.t('questions')} • 20 ${strings.t('minutes')}'
+          ),
+          const SizedBox(height: 24),
+          InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const ExamIntroScreen()),
             ),
-            (
-              'subject',
-              Icons.layers_rounded,
-              strings.language == AppLanguage.kk
-                  ? 'Пәндік тест'
-                  : 'Тест по предмету',
-              strings.language == AppLanguage.kk
-                  ? 'Пәнді таңдап, 10 сұрақ орындаңыз'
-                  : 'Выберите предмет и ответьте на 10 вопросов'
+            child: Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.primaryContainer,
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: Row(children: [
+                Icon(Icons.fact_check_outlined,
+                    color: Theme.of(context).colorScheme.onPrimaryContainer, size: 30),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(strings.t('examTitle'),
+                          style: TextStyle(
+                              color: Theme.of(context).colorScheme.onPrimaryContainer,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 18)),
+                      const SizedBox(height: 5),
+                      Text(
+                        '120 ${strings.t('questions')} • 240 ${strings.t('minutes')}',
+                        style: TextStyle(
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            fontSize: 13),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.arrow_forward_rounded, color: Theme.of(context).colorScheme.onPrimaryContainer),
+              ]),
             ),
-            (
-              'daily',
-              Icons.calendar_today_rounded,
-              strings.t('daily'),
-              strings.language == AppLanguage.kk
-                  ? 'Күн сайын жаңа тұрақты жинақ'
-                  : 'Новый набор на каждый день'
+          ),
+          const SizedBox(height: 24),
+          Text(
+            strings.language == AppLanguage.kk
+                ? 'Қысқа форматтар'
+                : 'Короткие форматы',
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 8),
+          SurfaceCard(
+            padding: EdgeInsets.zero,
+            child: Column(
+              children: [
+                for (var index = 0; index < 4; index++) ...[
+                  _PracticeRow(
+                    icon: [
+                      Icons.flash_on_rounded,
+                      Icons.layers_rounded,
+                      Icons.calendar_today_rounded,
+                      Icons.refresh_rounded,
+                    ][index],
+                    title: [
+                      strings.t('quick'),
+                      strings.language == AppLanguage.kk
+                          ? 'Пәндік тест'
+                          : 'Тест по предмету',
+                      strings.t('daily'),
+                      strings.t('mistakes'),
+                    ][index],
+                    subtitle: [
+                      '10 ${strings.t('questions')} • 20 ${strings.t('minutes')}',
+                      strings.language == AppLanguage.kk
+                          ? 'Пәнді таңдап, 10 сұрақ орында'
+                          : 'Выберите предмет и ответьте на 10 вопросов',
+                      strings.language == AppLanguage.kk
+                          ? 'Күн сайын жаңа жинақ'
+                          : 'Новый набор каждый день',
+                      strings.language == AppLanguage.kk
+                          ? 'Қате жауаптарды қайталау'
+                          : 'Повторить неверные ответы',
+                    ][index],
+                    onTap: () {
+                      switch (index) {
+                        case 0:
+                          _openPractice(context, ExamMode.quick);
+                        case 1:
+                          _openPractice(context, ExamMode.subject);
+                        case 2:
+                          _openPractice(context, ExamMode.daily);
+                        default:
+                          _showUnavailable(context, strings.language);
+                      }
+                    },
+                  ),
+                  if (index != 3) const Divider(height: 1, indent: 60),
+                ],
+              ],
             ),
-            (
-              'mistakes',
-              Icons.refresh_rounded,
-              strings.t('mistakes'),
-              strings.language == AppLanguage.kk
-                  ? 'Қате жауаптарды қайталау'
-                  : 'Повторить неверные ответы'
-            ),
-          ])
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(22),
-                onTap: () {
-                  switch (item.$1) {
-                    case 'full':
-                      Navigator.of(context).push(MaterialPageRoute(
-                          builder: (_) => const ExamIntroScreen()));
-                    case 'quick':
-                      _openPractice(context, ExamMode.quick);
-                    case 'subject':
-                      _openPractice(context, ExamMode.subject);
-                    case 'daily':
-                      _openPractice(context, ExamMode.daily);
-                    default:
-                      _showUnavailable(context, strings.language);
-                  }
-                },
-                child: SurfaceCard(
-                    child: Row(children: [
-                  Icon(item.$2, color: Theme.of(context).colorScheme.primary),
-                  const SizedBox(width: 15),
-                  Expanded(
-                      child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                        Text(item.$3,
-                            style: const TextStyle(
-                                fontWeight: FontWeight.w800, fontSize: 16)),
-                        const SizedBox(height: 4),
-                        Text(item.$4,
-                            style: TextStyle(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .onSurfaceVariant,
-                                fontSize: 13)),
-                      ])),
-                  const Icon(Icons.chevron_right_rounded),
-                ])),
+          ),
+        ]),
+      );
+}
+
+class _PracticeRow extends StatelessWidget {
+  const _PracticeRow({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          child: Row(children: [
+            Icon(icon, color: Theme.of(context).colorScheme.primary, size: 22),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title,
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 3),
+                  Text(subtitle,
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          fontSize: 12)),
+                ],
               ),
             ),
-        ]),
+            const Icon(Icons.chevron_right_rounded, size: 20),
+          ]),
+        ),
       );
 }
 
@@ -624,19 +698,19 @@ class _Profile extends ConsumerWidget {
             style: Theme.of(context)
                 .textTheme
                 .headlineMedium
-                ?.copyWith(fontWeight: FontWeight.w900)),
+                ?.copyWith(fontWeight: FontWeight.w700)),
         const SizedBox(height: 24),
         const Center(
             child: CircleAvatar(
                 radius: 44,
                 child: Text('Т',
                     style:
-                        TextStyle(fontSize: 28, fontWeight: FontWeight.w900)))),
-        const SizedBox(height: 12),
+                        TextStyle(fontSize: 28, fontWeight: FontWeight.w700)))),
+        const SizedBox(height: 16),
         const Center(
             child: Text('Қонақ',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900))),
-        const SizedBox(height: 28),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700))),
+        const SizedBox(height: 32),
         SurfaceCard(
             child: Column(children: [
           ListTile(
@@ -657,11 +731,12 @@ class _Profile extends ConsumerWidget {
           ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.dark_mode_outlined),
-              title: const Text('Қараңғы режим'),
-              trailing: IconButton(
-                  onPressed: () =>
-                      ref.read(themeModeProvider.notifier).toggle(),
-                  icon: const Icon(Icons.swap_horiz_rounded))),
+              title: Text(language == AppLanguage.kk ? 'Қараңғы режим' : 'Тёмная тема'),
+              trailing: Switch.adaptive(
+                  value: Theme.of(context).brightness == Brightness.dark,
+                  onChanged: (enabled) => ref.read(themeModeProvider.notifier).setMode(
+                    enabled ? ThemeMode.dark : ThemeMode.light,
+                  ))),
           const Divider(),
           ListTile(
             contentPadding: EdgeInsets.zero,
@@ -720,7 +795,7 @@ Future<void> _chooseCombination(
                   ? Theme.of(context).colorScheme.primaryContainer
                   : Theme.of(context).colorScheme.surfaceContainer,
               title: Text(item.first.label(language.name),
-                  style: const TextStyle(fontWeight: FontWeight.w800)),
+                  style: const TextStyle(fontWeight: FontWeight.w600)),
               subtitle: Text(item.second.label(language.name)),
               trailing: item.id == current.id
                   ? const Icon(Icons.check_circle_rounded)

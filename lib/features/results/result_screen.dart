@@ -72,7 +72,7 @@ class ResultScreen extends ConsumerWidget {
                           style: Theme.of(context)
                               .textTheme
                               .displaySmall
-                              ?.copyWith(fontWeight: FontWeight.w900)),
+                              ?.copyWith(fontWeight: FontWeight.w700)),
                     ),
                     Text('/ ${result.maxScore}',
                         style: TextStyle(
@@ -85,10 +85,10 @@ class ResultScreen extends ConsumerWidget {
               const SizedBox(height: 16),
               Text('${(result.percentage * 100).round()}%',
                   style: TextStyle(
-                      color: Theme.of(context).colorScheme.primary,
-                      fontWeight: FontWeight.w900,
+                      color: Theme.of(context).colorScheme.onPrimaryContainer,
+                      fontWeight: FontWeight.w700,
                       fontSize: 18)),
-              const SizedBox(height: 22),
+              const SizedBox(height: 24),
               Row(children: [
                 Expanded(
                     child: _Stat(
@@ -118,8 +118,8 @@ class ResultScreen extends ConsumerWidget {
               style: Theme.of(context)
                   .textTheme
                   .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w900)),
-          const SizedBox(height: 12),
+                  ?.copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 16),
           SurfaceCard(
               child: Column(children: [
             for (var i = 0; i < resultSubjects.length; i++) ...[
@@ -139,8 +139,8 @@ class ResultScreen extends ConsumerWidget {
               style: Theme.of(context)
                   .textTheme
                   .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w900)),
-          const SizedBox(height: 12),
+                  ?.copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 16),
           if (mistakes.isEmpty)
             SurfaceCard(
                 child: Row(children: [
@@ -177,7 +177,7 @@ class ResultScreen extends ConsumerWidget {
                           alignment: Alignment.centerLeft,
                           child: Text(
                               'Сіздің жауабыңыз: ${_answerTexts(question, session.answers[question.id] ?? const {})}')),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 8),
                       Align(
                           alignment: Alignment.centerLeft,
                           child: Text(
@@ -185,7 +185,7 @@ class ResultScreen extends ConsumerWidget {
                               style: const TextStyle(
                                   color: AppColors.success,
                                   fontWeight: FontWeight.w700))),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 8),
                       Align(
                           alignment: Alignment.centerLeft,
                           child: Text(question.explanation,
@@ -193,7 +193,7 @@ class ResultScreen extends ConsumerWidget {
                     ],
                   ),
                 )),
-          const SizedBox(height: 22),
+          const SizedBox(height: 24),
           FilledButton(
               onPressed: () => Navigator.of(context).pop(),
               child: Text(strings.t('home'))),
@@ -220,7 +220,7 @@ class _Stat extends StatelessWidget {
   Widget build(BuildContext context) => Column(children: [
         Text(value,
             style: TextStyle(
-                fontWeight: FontWeight.w900, color: color, fontSize: 17)),
+                fontWeight: FontWeight.w700, color: color, fontSize: 17)),
         const SizedBox(height: 4),
         Text(label,
             textAlign: TextAlign.center,
@@ -249,7 +249,7 @@ class _SubjectResult extends StatelessWidget {
             child: Text(subject.label(language.name),
                 style: const TextStyle(fontWeight: FontWeight.w700))),
         Text('$score / $maximum',
-            style: const TextStyle(fontWeight: FontWeight.w900)),
+            style: const TextStyle(fontWeight: FontWeight.w700)),
       ]),
       const SizedBox(height: 9),
       ClipRRect(

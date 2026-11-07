@@ -91,7 +91,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
         title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(question.subject.label(language.name),
               style:
-                  const TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+                  const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
           Text('${localIndex + 1} / ${subjectIndices.length}',
               style: TextStyle(
                   fontSize: 12,
@@ -113,7 +113,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
               const SizedBox(width: 6),
               Text(_format(_remaining),
                   style: const TextStyle(
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                       fontFeatures: [FontFeature.tabularFigures()])),
             ]),
           ),
@@ -150,7 +150,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
                       : 'Навигатор вопросов',
                 ),
               ]),
-              const SizedBox(height: 13),
+              const SizedBox(height: 16),
               if (question.type == QuestionType.multipleChoice ||
                   question.type == QuestionType.contextMultiple ||
                   question.type == QuestionType.matching) ...[
@@ -179,17 +179,17 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
                     ),
                   ]),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
               ],
               SurfaceCard(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(24),
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (question.context != null) ...[
                         Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.all(14),
+                          padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                               color: Theme.of(context)
                                   .colorScheme
@@ -199,14 +199,14 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
                           child: Text(question.context!,
                               style: const TextStyle(height: 1.45)),
                         ),
-                        const SizedBox(height: 18),
+                        const SizedBox(height: 24),
                       ],
                       Text(question.displayText,
                           style: Theme.of(context)
                               .textTheme
                               .titleLarge
                               ?.copyWith(
-                                  fontWeight: FontWeight.w800, height: 1.3)),
+                                  fontWeight: FontWeight.w600, height: 1.3)),
                       if (question.code != null) ...[
                         const SizedBox(height: 16),
                         Container(
@@ -224,7 +224,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
                       ],
                     ]),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
               ...question.options.map(
                 (option) => _Option(
                   option: option,
@@ -293,9 +293,9 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
               style: Theme.of(context)
                   .textTheme
                   .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w900),
+                  ?.copyWith(fontWeight: FontWeight.w700),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 24),
             Flexible(
               child: GridView.builder(
                 shrinkWrap: true,
@@ -323,13 +323,13 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
                                     .colorScheme
                                     .surfaceContainerHighest,
                         border: flagged
-                            ? Border.all(color: Colors.orange, width: 2)
+                            ? Border.all(color: Theme.of(context).colorScheme.onSecondaryContainer, width: 2)
                             : null,
                         borderRadius: BorderRadius.circular(11),
                       ),
                       child: Text('${index + 1}',
                           style: TextStyle(
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w600,
                               color: current ? Colors.white : null)),
                     ),
                   );
@@ -432,7 +432,7 @@ class _Option extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
-            padding: const EdgeInsets.all(15),
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: selected
                   ? Theme.of(context).colorScheme.primaryContainer
@@ -457,7 +457,7 @@ class _Option extends StatelessWidget {
                 ),
                 child: Text(option.id,
                     style: TextStyle(
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: selected ? Colors.white : null)),
               ),
               const SizedBox(width: 13),
