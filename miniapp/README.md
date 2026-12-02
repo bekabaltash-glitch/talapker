@@ -23,6 +23,12 @@ credential. Service-account keys and bot tokens must never be placed here.
 
 ## Behavior
 
+- TALAPKER Plus combines error analysis and 10 full exams per Almaty calendar day,
+  for 3,000 KZT per 30 days. Existing active paid/coin subscriptions gain the same
+  benefit without migration. Daily usage is shared across devices and starts count
+  once; unused allowance does not accumulate. Active subscribers use daily slots
+  while prepaid credits are retained for after the subscription.
+
 - Dashboard prioritizes full, daily, short, subject and mistake-review tests.
 - The interface uses white surfaces, compact rows, system typography and a single
   blue accent. Test entry stays first; referral links and credits appear before
@@ -181,3 +187,163 @@ Validation: 73 JavaScript/auth tests, 12 Python editorial tests, and 65 remote
 Firestore rules scenarios passed. 4,119 questions were independently recomputed.
 No real transfer was approved or test credit granted in launch verification.
 See reports/launch-readiness-2026-11-02.md for practical launch limitations.
+
+
+## Review subscription — 2026-11-16 (historical; combined in v11)
+
+The separate review30 offer costs 3,000 KZT for 30 days. It is a quantity-zero
+approved purchase, so it grants review time and no test credits. Existing payment
+quote, immutable bank-reference deduplication, and atomic owner approval apply.
+Review time is calculated from server-timestamped immutable purchases; early
+renewals stack remaining time and late renewals start from their approval date.
+Scores, weak topics and the student's selected answers remain free. Correct keys
+and explanations are absent from locked review DOM, including historical results.
+Authentication failure, cached purchase snapshots and expiry fail closed.
+
+Security boundary: this release implements the subscription UI/entitlement gate.
+The current public question JSON and local attempt snapshots still contain answer
+keys for offline client grading, so a technical user can bypass the gate. A hard
+content paywall requires server grading and private answer storage, with migration
+of public datasets and the offline/guest flows. Do not market this as secure DRM.
+No real subscription purchase, bank approval or grant was performed in validation.
+
+
+## Coins and prize shop — 2026-11-16
+
+Frontend v9 adds the Coins tab, referral/exam earnings, an immutable transaction
+ledger, digital exchanges, a real prize catalog and owner fulfillment controls.
+New referral rewards are coinOnly=true (+20); legacy +1-test grants remain usable.
+The server grades full canonical 120-question/140-point exams: 112/126/133+ scores
+earn 10/20/30 coins, at most one claim per Almaty day and once per attempt. Exam
+registration is immutable and tied to a reserved test credit; only signed claim
+attestations can create exam coin events. No IAM roles or signing secret changed.
+
+100 coins buys one full test; 250 buys seven review days. Physical prizes are
+added/edited/hidden by the owner, with frozen order price, atomic stock/debit,
+one-time refunds, order status and history. Stock decrements and debits must be
+paired with the new order; clients cannot mint balances or grant themselves
+subscriptions. Digital exchanges grant entitlements once and need no owner action.
+Coins cannot be purchased, transferred or cashed out. No fabricated physical
+prizes, inventory or coin balances are seeded. Owner support is @ltls777.
+
+API publication returned the new live origin
+https://talapker-telegram-api.jorahamyaibella1.chatgpt.site; telegram-config.js uses it.
+The Site identity and existing runtime secrets are retained. Worker version 2
+source commit: 3ee849076fe0412c6c19e2ebdb57929508acd2f7.
+
+Anti-cheating limit: server grading rejects a forged numeric score, but the
+existing public answer bank remains accessible. The system does not establish
+proctoring or prevent multiple real Telegram accounts. Physical rewards require
+owner review; monitor abuse and prize economics before stocking valuable goods.
+
+## Бірге дайындалу — v10 (2026-11-17)
+
+Басты бетте толық тест негізгі әрекет болып қалады. «Бүгінгі 5 сұрақ» жолы және төменгі мәзірдегі «Бірге» бөлімі бес жаңа мүмкіндікті ашады:
+
+- Жеке күнделікті бес сұрақ соңғы әлсіз тақырыпқа негізделеді; сол тақырыптың соңғы жеке жаттығуына үш күн өткенде қайта тексереді. Сұрақ саны аз болғандықтан өсім алдын ала көрсеткіш ретінде көрсетіледі.
+- Жеті аяқталған күнге 30 монета. Үзіліс күндерді өшірмейді, әрбір жеті күндік цикл тағы сыйлық береді. Күн Алматы уақытымен есептеледі. Күнделікті бес сұрақтың бәріне жауап беру керек; сыйлық сервер растаған нәтижемен бір транзакцияда ғана жазылады.
+- Достық дуэль: бір пән, ортақ 10 сұрақ, әр қатысушыға 10 минут, шақыру жеті күнге жарайды. Бір бос орынға бірінші қосылған дос кіреді. Сервердегі басталу уақытын қайта ашу өзгертпейді. Ортақ нәтижелер тек екеуі де аяқтаған соң оқылады; дұрыс жауаптар қосымша белсенді талдау жазылымын қажет етеді.
+- Оқу тобы: иесі топ пен ортақ он сұрақтық тапсырма құрады, сілтемемен қосылуды ашып/жаба алады. Тапсырмаға 20 минут беріледі. Мүшелер бір-бірінің ортақ тапсырма аттарын, балын және уақытын көреді; жеке тарих берілмейді. Қатысушы топтан шыға алады. Бұрынғы ортақ нәтиже топта қалады. Топ иесі топтан шықпайды, қосылуды жаба алады.
+- Нәтиже карточкасы: PNG сурет, жүктеу сілтемесі, қолдау бар құрылғыда файлмен бөлісу және Telegram-да чат таңдау. Сурет дайын болғанда алдын ала көрсетіледі. Хабар автоматты жіберілмейді.
+
+Топ рейтингі дүйсенбі–жексенбі аралығындағы тапсырмалардан есептеледі. Ең жоғары нәтиже пайызбен; өсім кемінде екі тапсырманың алғашқы және соңғы пайыздарының айырмасы. Тақырыптар әртүрлі болуы мүмкін екені интерфейсте көрсетілген. Дуэльде алдымен балл, тең болса сервер өлшеген уақыт салыстырылады.
+
+`growth-model.js` — күн/апта, сілтемелер, сұрақ таңдау және рейтинг; `growth.js` — рұқсатпен оқылатын Firestore әрекеттері. `/api/training-result` Firebase тұлғасын тексеріп, өзгермейтін сұрақтар тізімін сол адамның Firebase токенімен оқиды және канондық жауап кілттерімен бағалайды. Қол қойылған қысқа мерзімді растаусыз ортақ нәтиже/марафон күні жазылмайды. Жауаптар рейтинг құжаттарына сақталмайды.
+
+Бес сұраққа және дуэльге 10 минут; топ тапсырмасына 20 минут. Автоаяқталған нәтижені жеткізуге қосымша бір минут бар. Ескі/аяқталмаған нәтижелер құрылғыда қалады, бірақ мерзімі өткен соң марафонға не ортақ рейтингке қабылданбайды. Күн ауысқанда аяқталмаған бес сұрақ жаңа күнге сыйлық бермейді.
+
+Тексеру: 113 жергілікті тест және Firebase Rules сервисіндегі 155 allow/deny сценарийі. Браузерде 390×844 интерфейс пен нақты canvas PNG көрінісі тексерілді. Екі шынайы Telegram аккаунтымен қатар тест жүргізілген жоқ; тірі пайдаланушыға, балансқа немесе топқа жасанды QA жазбасы қосылмады.
+
+Қалған сенім шегі: сұрақтар мен дұрыс жауаптар бастапқы клиент банкіне кіреді. Сервер жалған баллды қабылдамайды, бірақ жауап кілтін іздеу не сырттан көмек алуды анықтайтын прокторинг жоқ. Бұл жаттығу жарысы, ресми бақыланатын емтихан емес.
+
+
+## Combined subscription — v11 (2026-11-17)
+
+The public subscription is TALAPKER Plus: 3,000 KZT / 30 days, with error analysis
+and 10 full exams per Almaty day. The persisted `review30` package ID and existing
+immutable quantity-zero purchases are retained for compatibility. Fulfilled
+250-coin `review7` orders likewise provide the combined benefit for their stacked
+seven-day term. Existing active subscribers automatically qualify.
+
+`wallet()` returns `subscriptionExpiresAt`, `subscriptionDay`, `subscriptionUsed`
+and `subscriptionRemaining`, while keeping `reviewExpiresAt` and prepaid `credits`
+compatible. Starting a full exam under an active subscription does not redeem
+welcome, legacy referral, purchased or coin-test credits. At ten daily starts the
+client asks the user to wait until midnight; extra package purchases are disabled
+while subscribed, and existing prepaid credits are retained after expiration.
+
+`/api/subscription-access` validates the Firebase ID token and reads all owner-only
+immutable purchases (paginated) plus fulfilled coin subscriptions through that
+user's Firestore permissions. The backend signs the exact expiry and current day;
+client-provided expiry/plan values have no effect. No privileged database role was
+added. A plan claim alone cannot spend a daily slot: Firestore requires the
+`subscriptionDays/{day}` counter, `sub_{day}_{slot}` redemption and session pointer
+in a single transaction. Each new start increases usage by exactly one, at most
+ten. Same-session retries, lost replies, renewals and multiple devices cannot
+reset or duplicate usage. A reserved session can still resume after expiry or
+midnight without consuming another slot.
+
+Validation: 123 full-suite tests, 178 Rules allow/deny cases, and a final 25-test UI
+run after offer-copy changes. Tests cover 12 concurrent requests yielding exactly
+ten starts, cross-day reset, renewal without reset, expiry, lost replies, cached
+snapshots, service failures, purchase pagination, signed claims and retained
+prepaid balance. Mobile offer/modal checked at 390×844. No real bank transaction,
+purchase approval, quota or production-user test was created during validation.
+
+
+## Learning game and points — v12 (2026-11-20)
+
+The interface now presents a player level, daily missions, Quiz Arena, a spendable
+point balance, and an optional progress target for a real stocked prize. Public
+wording changes from coins to points; persisted wallet amounts and collection
+IDs are unchanged. Levels use lifetime earned points and do not drop on spending.
+The 3,000 KZT/30-day combined subscription with ten full exams per day is unchanged.
+
+Daily personal five: +5 points once per Almaty day after a verified completion.
+Every seventh completed day adds +30 (a single +35 daily event). Existing v11
+clients can still write the former +30 marathon event; a v12 visit may claim the
+additional daily five from an immutable same-day result. Referral registration
+remains +20 once per verified friend; a canonical high-score full exam remains
++10/+20/+30 once per day. These rewards do not multiply with paid daily test slots.
+
+Quiz Arena has ten newly generated numeric reasoning questions, thirty seconds
+per question and five minutes total. A verified result of at least six correct
+answers awards +5 points once per day. Practice is repeatable and grants no points.
+Guest practice uses existing bank questions with shuffled A–D options. A timed
+session is persisted locally and elapsed background time never resets its timer.
+Old-day sessions are archived so a new day's game remains reachable.
+
+Reward-bearing quiz questions are generated by the backend. Correct answer
+labels and a canonical question hash are AES-GCM sealed with a per-user key derived
+from the server-only signer secret. The browser receives public questions and an
+opaque seal. An exact signed start authorizes one immutable quizStarts/{day}.
+Before scoring, quizAnswers/{day} irreversibly commits the first ten answers;
+the server reads that record, ignoring request-body answer/score changes. This
+prevents repeated grading requests from serving as an adaptive answer oracle.
+quizResults/{day}, an optional five-point event, and the wallet update are atomic.
+Canonical hashes survive Firestore map-key ordering. No new privileged database
+roles were added. Crypto and full-flow fake-API tests include tampering, identity
+binding, expired starts, replay, lost replies, concurrent writes and first-answer
+preservation. The worker still uses only the caller's Firestore credentials.
+
+Physical prizes remain owner-managed: name, description, emoji, point cost, stock
+and active status. None were fabricated or added to production for this release.
+A selected target is stored per account on the current device, does not spend
+points or reserve stock, and makes no completion-date guarantee. A price change
+after the exchange dialog now requires new confirmation. Server rules and
+transactions still protect stock, balance, ownership and one-time refunds.
+The admin helper explains the illustrative 840-point maximum over sixty completed
+days of daily-five/quiz rewards and eight marathon bonuses, excluding referrals
+and full-exam awards; it is not a laptop or timing promise.
+
+Validation: 145 Node tests pass; 212 Firebase Rules cases pass, preserving all
+previous payments/subscriptions/referrals/shared-test cases. Browser practice quiz
+completed on a 390×844 viewport. No real purchases, redemptions, production points,
+fake accounts or fake physical prizes were created during validation.
+
+Limits: these are practice games, without proctoring or protection against outside
+math solvers/multiple legitimate Telegram accounts. Reward-bearing quiz answer
+labels remain server-side, while the older full/practice bank still contains
+client answer keys. Previous-day quiz submissions cannot earn a current-day award;
+a start can be submitted within six minutes including delivery allowance. Scaling
+to 15,000 daily users has not been load-tested and needs a separate quota/cost plan.

@@ -3,15 +3,39 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Window} from 'happy-dom';
 import * as model from '../model.js';
+import * as growthModel from '../growth-model.js';
+import * as gameModel from '../game-model.js';
 import * as paymentModel from '../payment-model.js';
-import {telegramLink} from '../telegram-config.js';
+import {proProgress} from '../pro-progress.js';
+import {gameLimits} from '../game-limits.js';
+import * as subscription from '../subscription.js';
+import * as adminMetricsModel from '../admin-metrics-model.js';
+import * as adminMetricsView from '../admin-metrics-view.js';
+import * as prizeModel from '../prize-model.js';
+import {telegramLink,telegramConfig} from '../telegram-config.js';
+import {liveQuizUI} from '../live-quiz-ui.js';
+import {validLiveCode} from '../live-quiz-model.js';
 
 // Exercise the shipped event handlers with fake cloud/storage boundaries. The
 // normal app tests cover the real bank and model; these isolate failure recovery.
 const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
  .replace(/^import .*?;\n/,'const {SUBJECTS,COMBINATIONS,TOPICS,topicName,isMulti,shuffle,buildFullExam,buildPractice,isCorrect,questionScore,scoreSession,motivationDue,subjectCompleted,formatTime}=globalThis.__MODEL;\n')
- .replace("import {telegramLink as telegramUrl} from './telegram-config.js';",'const {telegramLink:telegramUrl}=globalThis.__TELEGRAM;')
- .replace("import {PACKAGES,paymentStatus,formatKzt} from './payment-model.js';",'const {PACKAGES,paymentStatus,formatKzt}=globalThis.__PAYMENT;')
+  .replace("import {telegramLink as telegramUrl,telegramConfig} from './telegram-config.js';",'const {telegramLink:telegramUrl,telegramConfig}=globalThis.__TELEGRAM;')
+  .replace("import {liveQuizUI} from './live-quiz-ui.js';",'const liveQuizUI=globalThis.__LIVE_UI;')
+  .replace("import {validLiveCode} from './live-quiz-model.js';",'const validLiveCode=globalThis.__LIVE_CODE;')
+  .replace("import('./live-quiz.js?v=24')",'Promise.resolve(globalThis.__LIVE_API)')
+ .replace("import {PACKAGES,SUBSCRIPTION_PLANS,DUEL_TICKET_PACKAGES,duelTicketOffer,paymentStatus,formatKzt} from './payment-model.js';",'const {PACKAGES,SUBSCRIPTION_PLANS,DUEL_TICKET_PACKAGES,duelTicketOffer,paymentStatus,formatKzt}=globalThis.__PAYMENT;')
+ .replace("import {proProgress} from './pro-progress.js';",'const proProgress=globalThis.__PRO_PROGRESS;')
+ .replace("import {PRIZE_SLOTS,PRIZE_MIN_DAYS,PRIZE_BASE_TOKENS,prizeShelf,safePrizeUrl,deliveryAddress} from './prize-model.js?v=33';",'const {PRIZE_SLOTS,PRIZE_MIN_DAYS,PRIZE_BASE_TOKENS,prizeShelf,safePrizeUrl,deliveryAddress}=globalThis.__PRIZE_MODEL;')
+ .replace("import {REFERRAL_PLUS_FRIENDS,REFERRAL_PLUS_DAYS} from './subscription.js';",'const {REFERRAL_PLUS_FRIENDS,REFERRAL_PLUS_DAYS}=globalThis.__SUBSCRIPTION;')
+ .replace("import {METRIC_SECTIONS,metricRange,summarizeMetrics} from './admin-metrics-model.js';",'const {METRIC_SECTIONS,metricRange,summarizeMetrics}=globalThis.__ADMIN_METRICS_MODEL;')
+ .replace("import {adminMetricsContent,adminMetricsCSV} from './admin-metrics-view.js';",'const {adminMetricsContent,adminMetricsCSV}=globalThis.__ADMIN_METRICS_VIEW;')
+ .replace("import('./admin-metrics-cloud.js')",'Promise.resolve(globalThis.__ADMIN_METRICS_CLOUD)')
+ .replace("import {gameLimits} from './game-limits.js';",'const gameLimits=globalThis.__GAME_LIMITS;')
+ .replace("import {trainingDay,trainingLink,incomingTraining,selectTraining,personalPlan,weeklyLeaders} from './growth-model.js?v=36';",'const {trainingDay,trainingLink,incomingTraining,selectTraining,personalPlan,weeklyLeaders}=globalThis.__GROWTH_MODEL;')
+  .replace("import('./growth.js?v=20')",'Promise.resolve(globalThis.__GROWTH)')
+  .replace("import {playerLevel,prizeProgress,quizPosition,validQuiz} from './game-model.js?v=12';",'const {playerLevel,prizeProgress,quizPosition,validQuiz}=globalThis.__GAME_MODEL;')
+ .replace("import('./game.js?v=43')",'Promise.resolve(globalThis.__GAME)')
  .replace("import('./cloud.js')",'Promise.resolve(globalThis.__CLOUD)')
  .replaceAll('Date.now()','globalThis.__NOW()');
 const settle=async()=>{for(let i=0;i<15;i++)await new Promise(resolve=>setImmediate(resolve));};
@@ -21,16 +45,17 @@ function activeSession(extra={}){
  return {id:'launch-session',mode:'quick',scoringVersion:2,questions:[question()],answers:{},index:0,startedAt:now,endsAt:now+120000,flagged:[],motivatedHour:0,motivatedSubjects:[],warnings:[],...extra};
 }
 const account=()=>({uid:'tg_'+'a'.repeat(32),credits:['welcome'],rewards:[],displayName:'Test',telegram:true,used:0});
-async function harness({seed={},raw={},legacy={},user=null,reserve=async()=>{},deferBanks=false,now=()=>Date.now()}={}){
+async function harness({seed={},raw={},legacy={},user=null,reserve=async()=>{},deferBanks=false,materials=null,now=()=>Date.now()}={}){
  const w=new Window({url:'https://talapker.test/',settings:{disableCSSFileLoading:true,disableJavaScriptFileLoading:true,enableJavaScriptEvaluation:true,suppressInsecureJavaScriptEnvironmentWarning:true}});
  w.document.body.innerHTML='<div id="app"></div><div id="toast" hidden></div><dialog id="modal"></dialog>';
  w.__MODEL={...model,buildFullExam:()=>[question()],buildPractice:()=>[question()]};
- w.__PAYMENT=paymentModel;w.__TELEGRAM={telegramLink};w.__NOW=now;
+ w.__GAME_MODEL=gameModel;w.__GAME={gameStatus:async()=>({progress:{days:0,lastDay:-1}})};w.__COINS={coinState:async()=>({wallet:{balance:0,earned:0,spent:0},prizes:[],events:[],orders:[]})};w.__GROWTH_MODEL=growthModel;w.__PAYMENT=paymentModel;w.__ADMIN_METRICS_MODEL=adminMetricsModel;w.__ADMIN_METRICS_VIEW=adminMetricsView;w.__ADMIN_METRICS_CLOUD={recordMetric:async()=>{}};w.__SUBSCRIPTION=subscription;w.__PRIZE_MODEL=prizeModel;w.__PRO_PROGRESS=proProgress;w.__GAME_LIMITS=gameLimits;w.__TELEGRAM={telegramLink,telegramConfig};w.__LIVE_UI=liveQuizUI;w.__LIVE_CODE=validLiveCode;w.__NOW=now;
  w.__CLOUD={ready:Promise.resolve(),currentUser:()=>user,wallet:async()=>user,claimReferral:async()=>{},reserveTest:reserve,paymentState:async()=>({settings:{enabled:false},orders:[],queue:[],admin:false}),errorMessage:error=>error.message};
  w.scrollTo=()=>{};w.setInterval=()=>1;
  const pendingBanks=[];
  w.fetch=async url=>{
   const path=String(url).split('?')[0];
+  if(materials&&path==='data/materials.json')return new w.Response(JSON.stringify(await materials()),{status:200});
   if(deferBanks&&path!=='data/catalog.json')await new Promise(resolve=>pendingBanks.push(resolve));
   return new w.Response(path==='data/catalog.json'?'{"total":1,"subjects":{"mathematics":1}}':'[]',{status:200});
  };
@@ -215,7 +240,7 @@ test('shared text stays collapsed across answers and grouped questions while con
 });
 
 test('invalid JSON and wrong top-level storage shapes recover to usable free practice',async()=>{
- const h=await harness({seed:{profiles:{invalid:true},history:{invalid:true},active:{questions:'corrupted'}},raw:{recentQuestionIds:'{broken json'}});
+ const h=await harness({seed:{profiles:{invalid:true},history:{invalid:true},active:{id:'old-test',questions:'corrupted'}},raw:{recentQuestionIds:'{broken json'}});
  try{
   assert.equal(h.w.document.querySelector('.mini-stat strong').textContent,'0');
   assert.ok(h.w.document.querySelector('.profile-selector'));
@@ -236,5 +261,34 @@ test('malformed saved answer values are discarded when a test resumes',async()=>
   assert.ok(h.w.document.querySelector('.question-card'));
   assert.equal(h.w.document.querySelector('[data-option="A"]').getAttribute('aria-pressed'),'false');
   await h.click('[data-option="A"]');assert.deepEqual(h.read('active').answers,{'launch-q':['A']});
+ }finally{await h.close();}
+});
+
+
+test('previously downloaded lessons survive a failed refresh and update on retry without losing completion',async()=>{
+ const lesson={id:'history-first',subject:'history',title:'Бірінші сабақ',summary:'Сабақ мәтіні',notes:[]};
+ const first=await harness({materials:()=>[lesson]});
+ let cached;
+ try{
+  cached=first.read('materialLibrary');
+  assert.deepEqual(cached,[lesson]);
+ }finally{await first.close();}
+ let offline=true;
+ const h=await harness({seed:{materialLibrary:cached},materials:()=>{
+  if(offline)throw new Error('offline');
+  return [lesson,{...lesson,id:'history-next',title:'Келесі тақырып'}];
+ }});
+ try{
+  await h.click('.study-hero [data-action="study-continue"]');
+  assert.ok(h.w.document.querySelector('#study-history-first[open]'));
+  assert.match(h.w.document.querySelector('.page-materials [role="status"]').textContent,/Сақталған сабақтар/);
+  await h.click('#study-history-first [data-action="study-complete"]');
+  offline=false;
+  await h.click('[data-action="study-retry"]');
+  assert.equal(h.read('materialLibrary').length,2);
+  assert.deepEqual(h.read('studyProgress').completed,['history-first']);
+  assert.equal(h.w.document.querySelector('.study-overview [role="progressbar"]').getAttribute('aria-valuenow'),'1');
+  assert.match(h.w.document.querySelector('.study-overview-copy').textContent,/Келесі тақырып/);
+  assert.equal(h.w.document.querySelector('[data-action="study-retry"]'),null);
  }finally{await h.close();}
 });

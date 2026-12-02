@@ -104,7 +104,7 @@ def combined_case(subject,level,k,kind='singleChoice'):
  prompt=instruction+'\n'+'\n'.join(f'{i+1}) {row[0]}' for i,row in enumerate(selected))
  correct,wrong=joint_answers(selected)
  exp='\n'.join(f'{i+1}) {row[3]}' for i,row in enumerate(selected))
- if kind=='singleChoice':return item(subject,'integrated_'+selected[0][4],level,prompt,correct,wrong,exp,selected[0][4],rationale=('Контекстке сай грамматикалық тұлғаны таңдап, ' if subject in ['foreignLanguage','kazakhLanguage','russianLanguage'] else 'Жағдайларды пәндік ұғымдармен талдап, ')+str(count)+' шарттың бәрін бір мезгілде сақтау.')
+ if kind=='singleChoice':return item(subject,'integrated_'+selected[0][4],level,prompt,correct,wrong,exp,selected[0][4],topics=[row[4] for row in selected],rationale=('Контекстке сай грамматикалық тұлғаны таңдап, ' if subject in ['foreignLanguage','kazakhLanguage','russianLanguage'] else 'Жағдайларды пәндік ұғымдармен талдап, ')+str(count)+' шарттың бәрін бір мезгілде сақтау.')
  truths=[];falses=[];per_row=6//count
  # Every row has the same number of displayed choices. An absent correct
  # answer in a multi-select row is allowed; its position is not predictable.
@@ -113,7 +113,7 @@ def combined_case(subject,level,k,kind='singleChoice'):
   if i in true_rows:truths.append(f'{i+1} — {row[1]}')
   needed=per_row-(1 if i in true_rows else 0)
   falses.extend(f'{i+1} — {bad}' for bad in r.sample(row[2],needed))
- return statements(subject,('analysis_' if kind=='multipleChoice' else 'matching_')+selected[0][4],level,prompt,truths,falses,exp,selected[0][4],kind=kind)
+ return statements(subject,('analysis_' if kind=='multipleChoice' else 'matching_')+selected[0][4],level,prompt,truths,falses,exp,selected[0][4],kind=kind,topics=[row[4] for row in selected])
 CASES['russianLanguage']=[row for row in CASES['russianLanguage'] if 'как будто' not in row[0]]
 CASES['law']=[
 ('Азамат өзі жасаған шарттың талаптарын оқып, еркін түрде келісті. Кейін тек «оқымадым» деген уәж айтты. Шартты бағалауда алдымен нені тексеру керек?','Келісімнің жарамдылық шарттары мен тараптардың ерік білдіруін',['Шартты автоматты түрде жоққа шығару','Тек тараптың көңіл күйін','Тек құжаттың қағаз түсін'],'Ерікті келісім, әрекет қабілеттілігі және заңға сәйкестік бірге тексеріледі; оқымау өздігінен барлық шартты жарамсыз етпейді.','civil_law'),
@@ -179,7 +179,7 @@ def context_reasoning(subject,k):
  cid=f'{subject}_dossier_{k:04d}'
  for j,ids in enumerate([[0,1],[1,2],[2,3,4],[0,3,4],[0,2,4]]):
   truth,wrong=joint_answers([selected[i] for i in ids],[i+1 for i in ids])
-  item(subject,'shared_text_analysis','medium' if j<2 else 'hard','Кестедегі '+', '.join(str(i+1) for i in ids)+'-фрагменттерге бірдей дұрыс келетін талдауды таңдаңыз.',truth,wrong,'\n'.join(f'{i+1}) {selected[i][3]}' for i in ids),selected[j][4],kind='contextSingle',context=context,context_id=cid,context_size=5,position=j,rationale=f'{len(ids)} фрагменттегі шарттарды жеке талдап, бәріне бірдей сәйкес келетін қорытындыны табу.')
+  item(subject,'shared_text_analysis','medium' if j<2 else 'hard','Кестедегі '+', '.join(str(i+1) for i in ids)+'-фрагменттерге бірдей дұрыс келетін талдауды таңдаңыз.',truth,wrong,'\n'.join(f'{i+1}) {selected[i][3]}' for i in ids),selected[ids[0]][4],kind='contextSingle',topics=[selected[i][4] for i in ids],context=context,context_id=cid,context_size=5,position=j,rationale=f'{len(ids)} фрагменттегі шарттарды жеке талдап, бәріне бірдей сәйкес келетін қорытындыны табу.')
 # Distractors stay inside the tested discipline; no obviously irrelevant colors,
 # filenames, or unrelated calculations that let a learner guess without analysis.
 LAW_DISTRACTORS=[

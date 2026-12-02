@@ -13,6 +13,7 @@ from fractions import Fraction
 
 import core
 import history
+import quality
 import quantitative
 import reading
 import reasoning
@@ -48,7 +49,7 @@ CUES = {
         ('image_depth', 'әр пиксельге 4 бит'), ('function_composition', 'g(f('),
         ('recursion_recurrence', 'F(0)=0'), ('graph_paths', 'Бағытталған ациклдік графта'),
         ('graph_shortest', 'Салмақты графта'), ('nested_triangle_sum', 's+=j'),
-        ('stable_sort_inversions', 'Көрші элементтерді'), ('sql_join_cardinality', 'INNER JOIN'),
+        ('stable_sort_inversions', 'кемімейтін ретке'), ('sql_join_cardinality', 'INNER JOIN'),
         ('compressed_transmission', 'бастапқы көлемінің 40%'), ('prefix_sum_update', 'A[1]-ге'),
         ('search_then_slice', 'B[::-1][0]'), ('file_record_budget', 'UTF-32'),
     ],
@@ -223,6 +224,23 @@ class EditorialRegression(unittest.TestCase):
         self.assertGreaterEqual(checked['matching'], 300)
         self.assertGreaterEqual(checked['multipleChoice'], 250)
         print('Independent composite read-back:', dict(checked))
+
+    def test_published_probability_choices_are_distinct_and_within_range(self):
+        data = core.ROOT / 'miniapp/data'
+        subjects = json.loads((data / 'catalog.json').read_text())['subjects']
+        checked = 0
+        for subject in subjects:
+            for q in json.loads((data / f'{subject}.json').read_text()):
+                for prompt, options in quality.numeric_groups(q):
+                    if not quality.asks_probability(prompt):
+                        continue
+                    values = [quality.fraction(option['text'][len(prefix):]) for prefix, option in options]
+                    if not values or None in values:
+                        continue
+                    self.assertEqual(len(set(values)), len(values), q['id'])
+                    self.assertTrue(all(0 <= value <= 1 for value in values), q['id'])
+                    checked += 1
+        self.assertGreaterEqual(checked, 300)
 
 
 if __name__ == '__main__':

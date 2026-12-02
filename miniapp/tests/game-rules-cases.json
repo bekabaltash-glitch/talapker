@@ -1,0 +1,4790 @@
+[
+  {
+    "label": "Game: sealed server start can be created once",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizStarts/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_payload": "sealed-fake",
+          "quiz_issued": 1795168780000
+        }
+      },
+      "resource": {
+        "data": {
+          "questions": [
+            {
+              "id": "q0",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q1",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q2",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q3",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q4",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q5",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q6",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q7",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q8",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q9",
+              "text": "Task",
+              "options": []
+            }
+          ],
+          "payload": "sealed-fake",
+          "issuedAt": 1795168780000,
+          "startedAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: client-only start without attestation denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizStarts/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "questions": [
+            {
+              "id": "q0",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q1",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q2",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q3",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q4",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q5",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q6",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q7",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q8",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q9",
+              "text": "Task",
+              "options": []
+            }
+          ],
+          "payload": "sealed-fake",
+          "issuedAt": 1795168780000,
+          "startedAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: start seal cannot be substituted",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizStarts/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_payload": "sealed-fake",
+          "quiz_issued": 1795168780000
+        }
+      },
+      "resource": {
+        "data": {
+          "questions": [
+            {
+              "id": "q0",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q1",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q2",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q3",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q4",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q5",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q6",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q7",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q8",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q9",
+              "text": "Task",
+              "options": []
+            }
+          ],
+          "payload": "tampered",
+          "issuedAt": 1795168780000,
+          "startedAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: start timer cannot be edited",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizStarts/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_payload": "sealed-fake",
+          "quiz_issued": 1795168780000
+        }
+      },
+      "resource": {
+        "data": {
+          "questions": [
+            {
+              "id": "q0",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q1",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q2",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q3",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q4",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q5",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q6",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q7",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q8",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q9",
+              "text": "Task",
+              "options": []
+            }
+          ],
+          "payload": "sealed-fake",
+          "issuedAt": 1795168800000,
+          "startedAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: a started daily quiz cannot restart",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizStarts/20777",
+      "method": "update",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_payload": "sealed-fake",
+          "quiz_issued": 1795168780000
+        }
+      },
+      "resource": {
+        "data": {
+          "questions": [
+            {
+              "id": "q0",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q1",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q2",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q3",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q4",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q5",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q6",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q7",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q8",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q9",
+              "text": "Task",
+              "options": []
+            }
+          ],
+          "payload": "sealed-fake",
+          "issuedAt": 1795168780000,
+          "startedAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: another account cannot create the start",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizStarts/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_payload": "sealed-fake",
+          "quiz_issued": 1795168780000
+        }
+      },
+      "resource": {
+        "data": {
+          "questions": [
+            {
+              "id": "q0",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q1",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q2",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q3",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q4",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q5",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q6",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q7",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q8",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q9",
+              "text": "Task",
+              "options": []
+            }
+          ],
+          "payload": "sealed-fake",
+          "issuedAt": 1795168780000,
+          "startedAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: answers commit once before any grading",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizAnswers/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "answers": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            null,
+            null,
+            null,
+            null
+          ],
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: answers cannot change after submission",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizAnswers/20777",
+      "method": "update",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "answers": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            null,
+            null,
+            null,
+            null
+          ],
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: answers cannot be deleted for another attempt",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizAnswers/20777",
+      "method": "delete",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "answers": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            null,
+            null,
+            null,
+            null
+          ],
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: invalid option denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizAnswers/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "answers": [
+            "Z",
+            "Z",
+            "Z",
+            "Z",
+            "Z",
+            "Z",
+            "Z",
+            "Z",
+            "Z",
+            "Z"
+          ],
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: wrong answer count denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizAnswers/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "answers": [
+            "A"
+          ],
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: answer commit needs real start",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizAnswers/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "answers": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            null,
+            null,
+            null,
+            null
+          ],
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: expired start cannot accept answers",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizAnswers/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "answers": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            null,
+            null,
+            null,
+            null
+          ],
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168400000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: finished quiz cannot recommit answers",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizAnswers/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "answers": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            null,
+            null,
+            null,
+            null
+          ],
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizResults/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizResults/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "score": 6
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: server result pairs points and wallet",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizResults/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_score": 6,
+          "quiz_coins": 5,
+          "quiz_seconds": 20
+        }
+      },
+      "resource": {
+        "data": {
+          "score": 6,
+          "maximum": 10,
+          "coins": 5,
+          "seconds": 20,
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "answers": [
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                null,
+                null,
+                null,
+                null
+              ],
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/quiz_20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "quiz",
+              "delta": 5,
+              "sourceId": "20777",
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 5,
+              "earned": 5,
+              "spent": 0,
+              "lastEventId": "quiz_20777",
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: score cannot be inflated",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizResults/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_score": 6,
+          "quiz_coins": 5,
+          "quiz_seconds": 20
+        }
+      },
+      "resource": {
+        "data": {
+          "score": 10,
+          "maximum": 10,
+          "coins": 5,
+          "seconds": 20,
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "answers": [
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                null,
+                null,
+                null,
+                null
+              ],
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/quiz_20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "quiz",
+              "delta": 5,
+              "sourceId": "20777",
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 5,
+              "earned": 5,
+              "spent": 0,
+              "lastEventId": "quiz_20777",
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: points cannot be inflated",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizResults/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_score": 6,
+          "quiz_coins": 5,
+          "quiz_seconds": 20
+        }
+      },
+      "resource": {
+        "data": {
+          "score": 6,
+          "maximum": 10,
+          "coins": 50,
+          "seconds": 20,
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "answers": [
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                null,
+                null,
+                null,
+                null
+              ],
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/quiz_20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "quiz",
+              "delta": 5,
+              "sourceId": "20777",
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 5,
+              "earned": 5,
+              "spent": 0,
+              "lastEventId": "quiz_20777",
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: client result without signed score denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizResults/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "score": 6,
+          "maximum": 10,
+          "coins": 5,
+          "seconds": 20,
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "answers": [
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                null,
+                null,
+                null,
+                null
+              ],
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/quiz_20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "quiz",
+              "delta": 5,
+              "sourceId": "20777",
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 5,
+              "earned": 5,
+              "spent": 0,
+              "lastEventId": "quiz_20777",
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: result requires already committed answers",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizResults/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_score": 6,
+          "quiz_coins": 5,
+          "quiz_seconds": 20
+        }
+      },
+      "resource": {
+        "data": {
+          "score": 6,
+          "maximum": 10,
+          "coins": 5,
+          "seconds": 20,
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/quiz_20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "quiz",
+              "delta": 5,
+              "sourceId": "20777",
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 5,
+              "earned": 5,
+              "spent": 0,
+              "lastEventId": "quiz_20777",
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: winning result requires ledger",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizResults/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_score": 6,
+          "quiz_coins": 5,
+          "quiz_seconds": 20
+        }
+      },
+      "resource": {
+        "data": {
+          "score": 6,
+          "maximum": 10,
+          "coins": 5,
+          "seconds": 20,
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "answers": [
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                null,
+                null,
+                null,
+                null
+              ],
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: result cannot be rewritten",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizResults/20777",
+      "method": "update",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_score": 6,
+          "quiz_coins": 5,
+          "quiz_seconds": 20
+        }
+      },
+      "resource": {
+        "data": {
+          "score": 6,
+          "maximum": 10,
+          "coins": 5,
+          "seconds": 20,
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "answers": [
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                null,
+                null,
+                null,
+                null
+              ],
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/quiz_20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "quiz",
+              "delta": 5,
+              "sourceId": "20777",
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 5,
+              "earned": 5,
+              "spent": 0,
+              "lastEventId": "quiz_20777",
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: yesterday attestation cannot earn today",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizResults/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20776,
+          "quiz_score": 6,
+          "quiz_coins": 5,
+          "quiz_seconds": 20
+        }
+      },
+      "resource": {
+        "data": {
+          "score": 6,
+          "maximum": 10,
+          "coins": 5,
+          "seconds": 20,
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "answers": [
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                null,
+                null,
+                null,
+                null
+              ],
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/quiz_20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "quiz",
+              "delta": 5,
+              "sourceId": "20777",
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 5,
+              "earned": 5,
+              "spent": 0,
+              "lastEventId": "quiz_20777",
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: low score finalizes with no points",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizResults/20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_score": 5,
+          "quiz_coins": 0,
+          "quiz_seconds": 20
+        }
+      },
+      "resource": {
+        "data": {
+          "score": 5,
+          "maximum": 10,
+          "coins": 0,
+          "seconds": 20,
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "answers": [
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                null,
+                null,
+                null,
+                null
+              ],
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: quiz reward is exactly five and requires new verified result",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/quiz_20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "quiz",
+          "delta": 5,
+          "sourceId": "20777",
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizResults/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "score": 6,
+              "maximum": 10,
+              "coins": 5,
+              "seconds": 20,
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 5,
+              "earned": 5,
+              "spent": 0,
+              "lastEventId": "quiz_20777",
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: quiz reward cannot be replayed after result",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/quiz_20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "quiz",
+          "delta": 5,
+          "sourceId": "20777",
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizResults/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizResults/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "score": 6,
+              "maximum": 10,
+              "coins": 5,
+              "seconds": 20,
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizResults/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "score": 6,
+              "maximum": 10,
+              "coins": 5,
+              "seconds": 20,
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 5,
+              "earned": 5,
+              "spent": 0,
+              "lastEventId": "quiz_20777",
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: wallet earned count includes quiz reward",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coins/wallet",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "balance": 5,
+          "earned": 5,
+          "spent": 0,
+          "lastEventId": "quiz_20777",
+          "updatedAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/quiz_20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "quiz",
+              "delta": 5,
+              "sourceId": "20777",
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: private answer list cannot be read by another user",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizAnswers/20777",
+      "method": "get",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "answers": [
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                null,
+                null,
+                null,
+                null
+              ],
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "answers": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          null,
+          null,
+          null,
+          null
+        ],
+        "createdAt": "2026-11-20T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Game: daily five gives five points from immutable result",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/daily_20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "daily",
+          "delta": 5,
+          "sourceId": "20777",
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/dailyResults/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20777,
+              "finishedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 1,
+              "lastDay": 20777,
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 5,
+              "earned": 5,
+              "spent": 0,
+              "lastEventId": "daily_20777",
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: daily points need a result",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/daily_20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "daily",
+          "delta": 5,
+          "sourceId": "20777",
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 1,
+              "lastDay": 20777,
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 5,
+              "earned": 5,
+              "spent": 0,
+              "lastEventId": "daily_20777",
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: regular day cannot claim marathon bonus",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/daily_20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "daily",
+          "delta": 35,
+          "sourceId": "20777",
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/dailyResults/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20777,
+              "finishedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 1,
+              "lastDay": 20777,
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 5,
+              "earned": 5,
+              "spent": 0,
+              "lastEventId": "daily_20777",
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: seventh day combines five daily and thirty marathon points",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/daily_20777",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "daily",
+          "delta": 35,
+          "sourceId": "20777",
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 6,
+              "lastDay": 20776
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/dailyResults/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20777,
+              "finishedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 7,
+              "lastDay": 20777,
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 35,
+              "earned": 35,
+              "spent": 0,
+              "lastEventId": "daily_20777",
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: new seventh-day progress accepts combined event",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/growth/progress",
+      "method": "update",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "days": 7,
+          "lastDay": 20777,
+          "updatedAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 6,
+              "lastDay": 20776
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/dailyResults/20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20777,
+              "finishedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/daily_20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "daily",
+              "delta": 35,
+              "sourceId": "20777",
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 35,
+              "earned": 35,
+              "spent": 0,
+              "lastEventId": "daily_20777",
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "days": 6,
+        "lastDay": 20776
+      }
+    }
+  },
+  {
+    "label": "Game: combined daily event increments earned exactly thirty five",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coins/wallet",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "balance": 35,
+          "earned": 35,
+          "spent": 0,
+          "lastEventId": "daily_20777",
+          "updatedAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/daily_20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "daily",
+              "delta": 35,
+              "sourceId": "20777",
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: spendable balance cannot exceed paired award",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coins/wallet",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "balance": 350,
+          "earned": 35,
+          "spent": 0,
+          "lastEventId": "daily_20777",
+          "updatedAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/daily_20777"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "daily",
+              "delta": 35,
+              "sourceId": "20777",
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: additional quiz uses its own signed slot",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizStarts/20777_2",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_payload": "sealed-fake",
+          "quiz_issued": 1795168780000,
+          "quiz_attempt": "20777_2",
+          "quiz_access_until": 1795168860000
+        }
+      },
+      "resource": {
+        "data": {
+          "questions": [
+            {
+              "id": "q0",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q1",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q2",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q3",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q4",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q5",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q6",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q7",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q8",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q9",
+              "text": "Task",
+              "options": []
+            }
+          ],
+          "payload": "sealed-fake",
+          "issuedAt": 1795168780000,
+          "startedAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: first quiz authorization cannot start an extra quiz",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizStarts/20777_2",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_payload": "sealed-fake",
+          "quiz_issued": 1795168780000
+        }
+      },
+      "resource": {
+        "data": {
+          "questions": [
+            {
+              "id": "q0",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q1",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q2",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q3",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q4",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q5",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q6",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q7",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q8",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q9",
+              "text": "Task",
+              "options": []
+            }
+          ],
+          "payload": "sealed-fake",
+          "issuedAt": 1795168780000,
+          "startedAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: expired extra quiz grant cannot start",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizStarts/20777_2",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_payload": "sealed-fake",
+          "quiz_issued": 1795168780000,
+          "quiz_attempt": "20777_2",
+          "quiz_access_until": 1795168799999
+        }
+      },
+      "resource": {
+        "data": {
+          "questions": [
+            {
+              "id": "q0",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q1",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q2",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q3",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q4",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q5",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q6",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q7",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q8",
+              "text": "Task",
+              "options": []
+            },
+            {
+              "id": "q9",
+              "text": "Task",
+              "options": []
+            }
+          ],
+          "payload": "sealed-fake",
+          "issuedAt": 1795168780000,
+          "startedAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: extra quiz accepts immutable answers",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizAnswers/20777_2",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "answers": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            null,
+            null,
+            null,
+            null
+          ],
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777_2"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777_2"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: additional quiz finalizes without tokens",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizResults/20777_2",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_score": 6,
+          "quiz_coins": 0,
+          "quiz_seconds": 20,
+          "quiz_attempt": "20777_2"
+        }
+      },
+      "resource": {
+        "data": {
+          "score": 6,
+          "maximum": 10,
+          "coins": 0,
+          "seconds": 20,
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777_2"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777_2"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777_2"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777_2"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "answers": [
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                null,
+                null,
+                null,
+                null
+              ],
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Game: additional quiz cannot mint the daily reward",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/quizResults/20777_2",
+      "method": "create",
+      "time": "2026-11-20T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "quiz_day": 20777,
+          "quiz_score": 6,
+          "quiz_coins": 5,
+          "quiz_seconds": 20,
+          "quiz_attempt": "20777_2"
+        }
+      },
+      "resource": {
+        "data": {
+          "score": 6,
+          "maximum": 10,
+          "coins": 5,
+          "seconds": 20,
+          "createdAt": "2026-11-20T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777_2"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizStarts/20777_2"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questions": [
+                {
+                  "id": "q0",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q1",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q2",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q3",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q4",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q5",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q6",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q7",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q8",
+                  "text": "Task",
+                  "options": []
+                },
+                {
+                  "id": "q9",
+                  "text": "Task",
+                  "options": []
+                }
+              ],
+              "payload": "sealed-fake",
+              "issuedAt": 1795168780000,
+              "startedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777_2"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/quizAnswers/20777_2"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "answers": [
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                "A",
+                null,
+                null,
+                null,
+                null
+              ],
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/quiz_20777_2"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "quiz",
+              "delta": 5,
+              "sourceId": "20777_2",
+              "createdAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 5,
+              "earned": 5,
+              "spent": 0,
+              "lastEventId": "quiz_20777_2",
+              "updatedAt": "2026-11-20T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  }
+]

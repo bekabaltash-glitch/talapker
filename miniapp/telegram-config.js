@@ -2,7 +2,7 @@ export const telegramConfig = {
   botUsername: 'talapker_unt_bot',
   appShortName: 'test',
   botId: '9166719804',
-  apiOrigin: 'https://talapker-telegram-api.wigglybrush128.chatgpt.site'
+  apiOrigin: 'https://talapker-telegram-api.jorahamyaibella1.chatgpt.site'
 };
 
 export function telegramLink(inviter='') {

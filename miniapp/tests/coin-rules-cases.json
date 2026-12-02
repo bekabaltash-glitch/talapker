@@ -1,0 +1,7178 @@
+[
+  {
+    "label": "Coins: first wallet requires paired event",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coins/wallet",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "balance": 20,
+          "earned": 20,
+          "spent": 0,
+          "lastEventId": "ref_bob",
+          "updatedAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/ref_bob"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "referral",
+              "delta": 20,
+              "sourceId": "bob",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: balance cannot be forged",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coins/wallet",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "balance": 200,
+          "earned": 20,
+          "spent": 0,
+          "lastEventId": "ref_bob",
+          "updatedAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/ref_bob"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "referral",
+              "delta": 20,
+              "sourceId": "bob",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: wallet without event denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coins/wallet",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "balance": 20,
+          "earned": 20,
+          "spent": 0,
+          "lastEventId": "ref_bob",
+          "updatedAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: another account cannot update wallet",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coins/wallet",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "balance": 20,
+          "earned": 20,
+          "spent": 0,
+          "lastEventId": "ref_bob",
+          "updatedAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/ref_bob"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "referral",
+              "delta": 20,
+              "sourceId": "bob",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: wallet cannot be deleted",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coins/wallet",
+      "method": "delete",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "balance": 20,
+          "earned": 20,
+          "spent": 0,
+          "lastEventId": "ref_bob",
+          "updatedAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/ref_bob"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "referral",
+              "delta": 20,
+              "sourceId": "bob",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: registered referral mints exactly 20",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/ref_bob",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "referral",
+          "delta": 20,
+          "sourceId": "bob",
+          "createdAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 0,
+              "earned": 0,
+              "spent": 0,
+              "lastEventId": "old",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/rewards/bob"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/rewards/bob"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "bob",
+              "coinOnly": true
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 20,
+              "earned": 20,
+              "spent": 0,
+              "lastEventId": "ref_bob",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: referral amount cannot be forged",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/ref_bob",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "referral",
+          "delta": 200,
+          "sourceId": "bob",
+          "createdAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 0,
+              "earned": 0,
+              "spent": 0,
+              "lastEventId": "old",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/rewards/bob"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/rewards/bob"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "bob",
+              "coinOnly": true
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 20,
+              "earned": 20,
+              "spent": 0,
+              "lastEventId": "ref_bob",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: referral requires registration proof",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/ref_bob",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "referral",
+          "delta": 20,
+          "sourceId": "bob",
+          "createdAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 0,
+              "earned": 0,
+              "spent": 0,
+              "lastEventId": "old",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 20,
+              "earned": 20,
+              "spent": 0,
+              "lastEventId": "ref_bob",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: referral event cannot be replay updated",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/ref_bob",
+      "method": "update",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "referral",
+          "delta": 20,
+          "sourceId": "bob",
+          "createdAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 0,
+              "earned": 0,
+              "spent": 0,
+              "lastEventId": "old",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/rewards/bob"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/rewards/bob"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "bob",
+              "coinOnly": true
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 20,
+              "earned": 20,
+              "spent": 0,
+              "lastEventId": "ref_bob",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: legacy exam token cannot mint points",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/exam_20773",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "coin_event_id": "exam_20773",
+          "coin_amount": 30,
+          "coin_session": "exam-session-123456",
+          "coin_day": 20773
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "exam",
+          "delta": 30,
+          "sourceId": "exam-session-123456",
+          "createdAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 0,
+              "earned": 0,
+              "spent": 0,
+              "lastEventId": "old",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinExamStarts/exam-session-123456"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinExamStarts/exam-session-123456"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questionIds": []
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 30,
+              "earned": 30,
+              "spent": 0,
+              "lastEventId": "exam_20773",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinExamClaims/exam-session-123456"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "eventId": "exam_20773",
+              "coins": 30,
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: client score without attestation denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/exam_20773",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "exam",
+          "delta": 30,
+          "sourceId": "exam-session-123456",
+          "createdAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 0,
+              "earned": 0,
+              "spent": 0,
+              "lastEventId": "old",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinExamStarts/exam-session-123456"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinExamStarts/exam-session-123456"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questionIds": []
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 30,
+              "earned": 30,
+              "spent": 0,
+              "lastEventId": "exam_20773",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinExamClaims/exam-session-123456"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "eventId": "exam_20773",
+              "coins": 30,
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: attestation expires at day boundary",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/exam_20773",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "coin_event_id": "exam_20773",
+          "coin_amount": 30,
+          "coin_session": "exam-session-123456",
+          "coin_day": 20772
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "exam",
+          "delta": 30,
+          "sourceId": "exam-session-123456",
+          "createdAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 0,
+              "earned": 0,
+              "spent": 0,
+              "lastEventId": "old",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinExamStarts/exam-session-123456"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinExamStarts/exam-session-123456"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "questionIds": []
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 30,
+              "earned": 30,
+              "spent": 0,
+              "lastEventId": "exam_20773",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinExamClaims/exam-session-123456"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "eventId": "exam_20773",
+              "coins": 30,
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: one attempt cannot earn on another day",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/exam_20773",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "coin_event_id": "exam_20773",
+          "coin_amount": 30,
+          "coin_session": "exam-session-123456",
+          "coin_day": 20773
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "exam",
+          "delta": 30,
+          "sourceId": "exam-session-123456",
+          "createdAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 0,
+              "earned": 0,
+              "spent": 0,
+              "lastEventId": "old",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinExamStarts/exam-session-123456"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinExamStarts/exam-session-123456"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {}
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinExamClaims/exam-session-123456"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinExamClaims/exam-session-123456"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "eventId": "old-day"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 30,
+              "earned": 30,
+              "spent": 0,
+              "lastEventId": "exam_20773",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinExamClaims/exam-session-123456"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "eventId": "exam_20773"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: owner can add prize",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/coinPrizes/book",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "title": "Кітап",
+          "description": "Оқу кітабы",
+          "emoji": "📖",
+          "cost": 50,
+          "stock": 1,
+          "active": true,
+          "lastOrderId": "",
+          "updatedAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: student cannot add prize",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinPrizes/book",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "title": "Кітап",
+          "description": "Оқу кітабы",
+          "emoji": "📖",
+          "cost": 50,
+          "stock": 1,
+          "active": true,
+          "lastOrderId": "",
+          "updatedAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: negative prize cost denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinPrizes/book",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "title": "Кітап",
+          "description": "Оқу кітабы",
+          "emoji": "📖",
+          "cost": -1,
+          "stock": 1,
+          "active": true,
+          "lastOrderId": "",
+          "updatedAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: negative stock denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinPrizes/book",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "title": "Кітап",
+          "description": "Оқу кітабы",
+          "emoji": "📖",
+          "cost": 50,
+          "stock": -1,
+          "active": true,
+          "lastOrderId": "",
+          "updatedAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: admin can publish a numbered product slot",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/coinPrizes/slot-1",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "title": "Кітап",
+          "description": "Оқу кітабы",
+          "emoji": "📖",
+          "cost": 50,
+          "stock": 1,
+          "active": true,
+          "lastOrderId": "",
+          "updatedAt": "2026-11-16T16:00:00Z",
+          "productUrl": "https://kaspi.kz/shop/p/book-123/",
+          "imageUrl": "https://example.com/book.jpg",
+          "productRevision": "33333333-3333-4333-8333-333333333333"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: non-HTTPS product media denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinPrizes/slot-1",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "title": "Кітап",
+          "description": "Оқу кітабы",
+          "emoji": "📖",
+          "cost": 50,
+          "stock": 1,
+          "active": true,
+          "lastOrderId": "",
+          "updatedAt": "2026-11-16T16:00:00Z",
+          "productUrl": "https://kaspi.kz/shop/p/book-123/",
+          "imageUrl": "http://example.com/book.jpg",
+          "productRevision": "33333333-3333-4333-8333-333333333333"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: physical exchange pairs stock and debit with old paid subscription",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 3000,
+              "createdAt": "2025-10-30T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 60
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: physical checkout requires an address",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 3000,
+              "createdAt": "2025-10-30T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 60
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: invalid delivery phone denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "invalid",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 3000,
+              "createdAt": "2025-10-30T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 60
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: owner can read order delivery",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "get",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "requested",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "prizeId": "book",
+        "title": "Кітап",
+        "cost": 50,
+        "kind": "physical",
+        "status": "requested",
+        "createdAt": "2026-11-16T16:00:00Z",
+        "subscriptionPurchaseId": "TP-ABCDEFGH",
+        "delivery": {
+          "recipient": "Test Recipient",
+          "phone": "+77000000000",
+          "locality": "Almaty",
+          "address": "Test street 1",
+          "postalCode": ""
+        }
+      }
+    }
+  },
+  {
+    "label": "Coins: administrator can read order delivery",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "get",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "requested",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "prizeId": "book",
+        "title": "Кітап",
+        "cost": 50,
+        "kind": "physical",
+        "status": "requested",
+        "createdAt": "2026-11-16T16:00:00Z",
+        "subscriptionPurchaseId": "TP-ABCDEFGH",
+        "delivery": {
+          "recipient": "Test Recipient",
+          "phone": "+77000000000",
+          "locality": "Almaty",
+          "address": "Test street 1",
+          "postalCode": ""
+        }
+      }
+    }
+  },
+  {
+    "label": "Coins: another student cannot read order delivery",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "get",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "requested",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "prizeId": "book",
+        "title": "Кітап",
+        "cost": 50,
+        "kind": "physical",
+        "status": "requested",
+        "createdAt": "2026-11-16T16:00:00Z",
+        "subscriptionPurchaseId": "TP-ABCDEFGH",
+        "delivery": {
+          "recipient": "Test Recipient",
+          "phone": "+77000000000",
+          "locality": "Almaty",
+          "address": "Test street 1",
+          "postalCode": ""
+        }
+      }
+    }
+  },
+  {
+    "label": "Coins: exchange without spend denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 3000,
+              "createdAt": "2025-10-30T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 60
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: exchange cannot change quoted cost",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 1,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 3000,
+              "createdAt": "2025-10-30T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 60
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: out of stock prize denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 3000,
+              "createdAt": "2025-10-30T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 60
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: non-purchaser cannot redeem a physical prize",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 60
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: another account purchase cannot qualify",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 60
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/bob/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/bob/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 3000,
+              "createdAt": "2025-10-30T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: purchased tests do not qualify as a subscription",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 5,
+              "amountKzt": 800,
+              "createdAt": "2025-10-30T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 60
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: purchased duel tickets do not qualify as a subscription",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 200,
+              "createdAt": "2025-10-30T10:00:00Z",
+              "packageId": "duel5"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 60
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: 59 verified daily tasks cannot claim a prize",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 3000,
+              "createdAt": "2025-10-30T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 59
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: prize cannot be claimed even a second before sixty elapsed days",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 3000,
+              "createdAt": "2025-10-30T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:01Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 60
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: pending progress cannot be counted in the same order",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 3000,
+              "createdAt": "2025-10-30T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 59
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 60
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: account without verified daily history cannot claim a prize",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 3000,
+              "createdAt": "2025-10-30T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: paid Pro can redeem the current product in a slot",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "slot-1",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          },
+          "productRevision": "33333333-3333-4333-8333-333333333333"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/slot-1"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/slot-1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z",
+              "productUrl": "https://kaspi.kz/shop/p/book-123/",
+              "imageUrl": "https://example.com/book.jpg",
+              "productRevision": "33333333-3333-4333-8333-333333333333"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 4900,
+              "createdAt": "2025-10-30T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 60
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/slot-1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z",
+              "productUrl": "https://kaspi.kz/shop/p/book-123/",
+              "imageUrl": "https://example.com/book.jpg",
+              "productRevision": "33333333-3333-4333-8333-333333333333"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: stale slot revision denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "slot-1",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          },
+          "productRevision": "11111111-1111-4111-8111-111111111111"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/slot-1"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/slot-1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z",
+              "productUrl": "https://kaspi.kz/shop/p/book-123/",
+              "imageUrl": "https://example.com/book.jpg",
+              "productRevision": "33333333-3333-4333-8333-333333333333"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 4900,
+              "createdAt": "2025-10-30T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 60
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/slot-1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z",
+              "productUrl": "https://kaspi.kz/shop/p/book-123/",
+              "imageUrl": "https://example.com/book.jpg",
+              "productRevision": "33333333-3333-4333-8333-333333333333"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: slot order cannot omit the product revision",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "slot-1",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "requested",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/slot-1"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/slot-1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z",
+              "productUrl": "https://kaspi.kz/shop/p/book-123/",
+              "imageUrl": "https://example.com/book.jpg",
+              "productRevision": "33333333-3333-4333-8333-333333333333"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 4900,
+              "createdAt": "2025-10-30T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "createdAt": "2026-09-17T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/growth/progress"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "days": 60
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/spend_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "spend",
+              "delta": -50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/slot-1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 0,
+              "active": true,
+              "lastOrderId": "11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z",
+              "productUrl": "https://kaspi.kz/shop/p/book-123/",
+              "imageUrl": "https://example.com/book.jpg",
+              "productRevision": "33333333-3333-4333-8333-333333333333"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: a signed-in user can check if a new order ID is unused",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "get",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: another account cannot read a placed order",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "get",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "requested",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "prizeId": "book",
+        "title": "Кітап",
+        "cost": 50,
+        "kind": "physical",
+        "status": "requested",
+        "createdAt": "2026-11-16T16:00:00Z",
+        "subscriptionPurchaseId": "TP-ABCDEFGH",
+        "delivery": {
+          "recipient": "Test Recipient",
+          "phone": "+77000000000",
+          "locality": "Almaty",
+          "address": "Test street 1",
+          "postalCode": ""
+        }
+      }
+    }
+  },
+  {
+    "label": "Coins: stock decrement requires paired exchange",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/coinPrizes/book",
+      "method": "update",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "title": "Кітап",
+          "description": "Оқу кітабы",
+          "emoji": "📖",
+          "cost": 50,
+          "stock": 0,
+          "active": true,
+          "lastOrderId": "11111111-1111-4111-8111-111111111111",
+          "updatedAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "requested",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              }
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "title": "Кітап",
+        "description": "Оқу кітабы",
+        "emoji": "📖",
+        "cost": 50,
+        "stock": 1,
+        "active": true,
+        "lastOrderId": "",
+        "updatedAt": "2026-11-16T16:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Coins: stock cannot decrement without exchange",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinPrizes/book",
+      "method": "update",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "title": "Кітап",
+          "description": "Оқу кітабы",
+          "emoji": "📖",
+          "cost": 50,
+          "stock": 0,
+          "active": true,
+          "lastOrderId": "11111111-1111-4111-8111-111111111111",
+          "updatedAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "title": "Кітап",
+        "description": "Оқу кітабы",
+        "emoji": "📖",
+        "cost": 50,
+        "stock": 1,
+        "active": true,
+        "lastOrderId": "",
+        "updatedAt": "2026-11-16T16:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Coins: customer cannot edit prize cost",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinPrizes/book",
+      "method": "update",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "title": "Кітап",
+          "description": "Оқу кітабы",
+          "emoji": "📖",
+          "cost": 1,
+          "stock": 0,
+          "active": true,
+          "lastOrderId": "11111111-1111-4111-8111-111111111111",
+          "updatedAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinPrizes/book"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "title": "Кітап",
+              "description": "Оқу кітабы",
+              "emoji": "📖",
+              "cost": 50,
+              "stock": 1,
+              "active": true,
+              "lastOrderId": "",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "requested",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              }
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "title": "Кітап",
+        "description": "Оқу кітабы",
+        "emoji": "📖",
+        "cost": 50,
+        "stock": 1,
+        "active": true,
+        "lastOrderId": "",
+        "updatedAt": "2026-11-16T16:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Coins: physical fulfillment is owner only",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "update",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "fulfilled",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          },
+          "note": "Берілді",
+          "resolvedAt": "2026-11-16T16:00:00Z",
+          "resolvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "requested",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "prizeId": "book",
+        "title": "Кітап",
+        "cost": 50,
+        "kind": "physical",
+        "status": "requested",
+        "createdAt": "2026-11-16T16:00:00Z",
+        "subscriptionPurchaseId": "TP-ABCDEFGH",
+        "delivery": {
+          "recipient": "Test Recipient",
+          "phone": "+77000000000",
+          "locality": "Almaty",
+          "address": "Test street 1",
+          "postalCode": ""
+        }
+      }
+    }
+  },
+  {
+    "label": "Coins: student cannot fulfill own request",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "update",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "fulfilled",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          },
+          "note": "Берілді",
+          "resolvedAt": "2026-11-16T16:00:00Z",
+          "resolvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "requested",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "prizeId": "book",
+        "title": "Кітап",
+        "cost": 50,
+        "kind": "physical",
+        "status": "requested",
+        "createdAt": "2026-11-16T16:00:00Z",
+        "subscriptionPurchaseId": "TP-ABCDEFGH",
+        "delivery": {
+          "recipient": "Test Recipient",
+          "phone": "+77000000000",
+          "locality": "Almaty",
+          "address": "Test street 1",
+          "postalCode": ""
+        }
+      }
+    }
+  },
+  {
+    "label": "Coins: rejection must return exact frozen cost",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "update",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "rejected",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          },
+          "note": "Қолда жоқ",
+          "resolvedAt": "2026-11-16T16:00:00Z",
+          "resolvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "requested",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coinEvents/refund_11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "kind": "refund",
+              "delta": 50,
+              "sourceId": "11111111-1111-4111-8111-111111111111",
+              "createdAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "prizeId": "book",
+        "title": "Кітап",
+        "cost": 50,
+        "kind": "physical",
+        "status": "requested",
+        "createdAt": "2026-11-16T16:00:00Z",
+        "subscriptionPurchaseId": "TP-ABCDEFGH",
+        "delivery": {
+          "recipient": "Test Recipient",
+          "phone": "+77000000000",
+          "locality": "Almaty",
+          "address": "Test street 1",
+          "postalCode": ""
+        }
+      }
+    }
+  },
+  {
+    "label": "Coins: rejection without refund denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111",
+      "method": "update",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "prizeId": "book",
+          "title": "Кітап",
+          "cost": 50,
+          "kind": "physical",
+          "status": "rejected",
+          "createdAt": "2026-11-16T16:00:00Z",
+          "subscriptionPurchaseId": "TP-ABCDEFGH",
+          "delivery": {
+            "recipient": "Test Recipient",
+            "phone": "+77000000000",
+            "locality": "Almaty",
+            "address": "Test street 1",
+            "postalCode": ""
+          },
+          "note": "Қолда жоқ",
+          "resolvedAt": "2026-11-16T16:00:00Z",
+          "resolvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "requested",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "prizeId": "book",
+        "title": "Кітап",
+        "cost": 50,
+        "kind": "physical",
+        "status": "requested",
+        "createdAt": "2026-11-16T16:00:00Z",
+        "subscriptionPurchaseId": "TP-ABCDEFGH",
+        "delivery": {
+          "recipient": "Test Recipient",
+          "phone": "+77000000000",
+          "locality": "Almaty",
+          "address": "Test street 1",
+          "postalCode": ""
+        }
+      }
+    }
+  },
+  {
+    "label": "Coins: owner can refund recipient exactly once",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/refund_11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "refund",
+          "delta": 50,
+          "sourceId": "11111111-1111-4111-8111-111111111111",
+          "createdAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "requested",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 100,
+              "earned": 100,
+              "spent": 0,
+              "lastEventId": "refund_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "rejected",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              },
+              "note": "Қолда жоқ",
+              "resolvedAt": "2026-11-16T16:00:00Z",
+              "resolvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: recipient cannot self refund",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/refund_11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "refund",
+          "delta": 50,
+          "sourceId": "11111111-1111-4111-8111-111111111111",
+          "createdAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "requested",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 100,
+              "earned": 100,
+              "spent": 0,
+              "lastEventId": "refund_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "rejected",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              },
+              "note": "Қолда жоқ",
+              "resolvedAt": "2026-11-16T16:00:00Z",
+              "resolvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: refund cannot be doubled",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coinEvents/refund_11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "kind": "refund",
+          "delta": 100,
+          "sourceId": "11111111-1111-4111-8111-111111111111",
+          "createdAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 50,
+              "earned": 100,
+              "spent": 50,
+              "lastEventId": "spend_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "requested",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/coins/wallet"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "balance": 100,
+              "earned": 100,
+              "spent": 0,
+              "lastEventId": "refund_11111111-1111-4111-8111-111111111111",
+              "updatedAt": "2026-11-16T16:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "prizeId": "book",
+              "title": "Кітап",
+              "cost": 50,
+              "kind": "physical",
+              "status": "rejected",
+              "createdAt": "2026-11-16T16:00:00Z",
+              "subscriptionPurchaseId": "TP-ABCDEFGH",
+              "delivery": {
+                "recipient": "Test Recipient",
+                "phone": "+77000000000",
+                "locality": "Almaty",
+                "address": "Test street 1",
+                "postalCode": ""
+              },
+              "note": "Қолда жоқ",
+              "resolvedAt": "2026-11-16T16:00:00Z",
+              "resolvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: private wallet cannot be read by another student",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coins/wallet",
+      "method": "get",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: owner can read own wallet",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/coins/wallet",
+      "method": "get",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: funded coin exchange grants one test entitlement",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/coin_11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "coin-credit-session-123",
+          "createdAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {}
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "kind": "test",
+              "status": "fulfilled"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: another users coin exchange cannot grant credit",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/coin_11111111-1111-4111-8111-111111111111",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "coin-credit-session-123",
+          "createdAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {}
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/coinExchanges/11111111-1111-4111-8111-111111111111"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "bob",
+              "kind": "test",
+              "status": "fulfilled"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: coin-only friend cannot also grant full test",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/bob",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "coin-credit-session-123",
+          "createdAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {}
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/rewards/bob"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/rewards/bob"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "coinOnly": true
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Coins: legacy friend test entitlement stays valid",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/bob",
+      "method": "create",
+      "time": "2026-11-16T16:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "coin-credit-session-123",
+          "createdAt": "2026-11-16T16:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {}
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/rewards/bob"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/rewards/bob"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "bob"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  }
+]
