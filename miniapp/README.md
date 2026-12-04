@@ -347,3 +347,26 @@ labels remain server-side, while the older full/practice bank still contains
 client answer keys. Previous-day quiz submissions cannot earn a current-day award;
 a start can be submitted within six minutes including delivery allowance. Scaling
 to 15,000 daily users has not been load-tested and needs a separate quota/cost plan.
+
+## First-visit interface — 2026-12-04
+
+The home screen starts with two direct actions: «Тест тапсыру» and «Квиз ойнау».
+Free practice formats use compact icon-and-label buttons; lessons use one compact
+row. Progress, missions, tokens, offers and question inventory are grouped under
+«Прогресс және бонустар», initially closed. Its open state survives background
+refreshes and in-app navigation during the current visit.
+
+The navigation label «Ойын» is now «Квиз». Personal and live quizzes lead that
+section as full-row buttons. Test setup shows subject selection, question count,
+duration, access and the start action; longer explanations open under «Тест туралы».
+Existing scoring, timers, saved answers, quotas and payment actions are retained.
+
+The 70% first-use task-success rate is a target, not a measured result. Validate
+with new users asked to start a test and a quiz without help, tracking completion,
+time to first action and wrong turns separately from automated regression tests.
+
+Local verification: 157 Node tests passed, plus eight browser scenarios with 60
+checks covering visible entry actions, test start/next/resume, quiz progression,
+and the compact setup at 320px. Visual checks covered 320–1440px. The marketing
+landing-page checker still reports 26 structural requirements that conflict with
+this compact application brief; its two actionable keyboard-focus findings were fixed.

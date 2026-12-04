@@ -49,15 +49,45 @@ async function harness(seed={},cloudUser=null,legacySeed={}){
   const click=async selector=>{const el=w.document.querySelector(selector);assert.ok(el,`Missing control ${selector}`);el.click();await settle();};
   return {w,click,close:()=>w.happyDOM.abort()};
 }
-test('the study card leads the dashboard and existing practice and navigation remain available',async()=>{
-  const {w,close}=await harness();
+test('first visit exposes test and quiz before optional details and both have a clear next step',async()=>{
+  const {w,click,close}=await harness();
   try{
-    assert.ok(w.document.querySelector('.topbar + .study-hero [data-action="study-continue"]'));
-    assert.match(w.document.querySelector('.test-hero').textContent,/Біліміңді тексер/);
-    assert.ok(w.document.querySelector('.test-hero [data-action="setup-full"]'));
+    const actions=w.document.querySelector('.topbar + .start-actions');
+    assert.ok(actions);
+    assert.equal(actions.querySelectorAll('button').length,2);
+    assert.match(actions.querySelector('[data-action="setup-full"]').textContent,/Тест тапсыру/);
+    assert.match(actions.querySelector('[data-action="quiz-open"]').textContent,/Квиз ойнау/);
+    assert.equal(w.document.querySelector('.home-more').open,false);
+    assert.ok(w.document.querySelector('.home-more .stat-row'));
     assert.equal(w.document.querySelectorAll('.format-card').length,3);
     assert.equal(w.document.querySelectorAll('.sidebar nav button').length,5);
-    assert.ok(w.document.querySelector('.resources[data-page="materials"]'));
+    assert.equal(w.document.querySelector('.mobile-nav [data-page="training"]').textContent,'Квиз');
+    assert.ok(w.document.querySelector('.study-shortcut [data-action="study-continue"]'));
+    await click('.start-actions [data-action="setup-full"]');
+    assert.ok(w.document.querySelector('#setup-profiles'));
+    assert.equal(w.document.querySelector('.setup-details').open,false);
+    assert.ok(w.document.querySelector('.setup-actions [data-action="start"]'));
+    assert.equal(w.localStorage.getItem('talapker_guestUsed'),null);
+    await click('[data-action="close-modal"]');
+    await click('.start-actions [data-action="quiz-open"]');
+    assert.match(w.document.querySelector('#modal-title').textContent,/Квиз/);
+    assert.ok(w.document.querySelector('.route-focus [data-action="quiz-start"]'));
+  }finally{await close();}
+});
+
+test('optional dashboard details preserve their open state across refresh and navigation',async()=>{
+  const {w,click,close}=await harness();
+  try{
+    await click('.home-more > summary');
+    assert.equal(w.document.querySelector('.home-more').open,true);
+    await click('.sidebar [data-page="home"]');
+    assert.equal(w.document.querySelector('.home-more').open,true);
+    await click('.home-more [data-page="payments"]');
+    assert.ok(w.document.querySelector('.package-grid'));
+    await click('.sidebar [data-page="home"]');
+    assert.equal(w.document.querySelector('.home-more').open,true);
+    await click('.home-more > summary');
+    assert.equal(w.document.querySelector('.home-more').open,false);
   }finally{await close();}
 });
 test('completed lessons update the study path and the last open lesson resumes after reload',async()=>{
@@ -409,9 +439,11 @@ test('live quiz host opens a room and a player joins, answers, and sees the reve
  });
  h.w.__LIVE_API=api(host.uid);p.w.__LIVE_API=api(player.uid);
  try{
+  await h.click('.mobile-nav [data-page="training"]');
   await h.click('[data-page="live"]');await h.click('[data-action="live-create"]');
   assert.match(h.w.document.querySelector('.live-room-bar').textContent,/ABCD2345/);
   assert.equal(h.w.document.querySelector('[data-action="live-open"]').disabled,true);
+  await p.click('.mobile-nav [data-page="training"]');
   await p.click('[data-page="live"]');
   p.w.document.querySelector('#live-code').value=code;
   p.w.document.querySelector('#live-name').value='Айша';
@@ -527,12 +559,12 @@ test('an administrator imports a product into a placeholder and saves their own 
  }finally{await close();}
 });
 
-test('exclusive thirty-day Plus offer shows referral progress and activation',async()=>{
+test('referral offer is reachable through optional bonuses and shows progress and activation',async()=>{
  const account={uid:'tg_'+'a'.repeat(32),telegram:true,credits:['welcome'],rewards:[],referralPlus:{registered:9,grantedAt:0}};
  const {w,click,close}=await harness({},account);
  try{
-  assert.match(w.document.querySelector('.invite-banner').textContent,/Эксклюзивті ұсыныс.*30 күндік Plus/s);
-  await click('.invite-banner');
+  await click('.home-more > summary');
+  await click('.home-more [data-page="invite"]');
   const offer=()=>w.document.querySelector('.referral-plus');
   assert.match(offer().textContent,/10 дос шақыр да, 30 күндік Plus ал/);
   assert.equal(offer().querySelector('progress').value,9);
