@@ -24,6 +24,32 @@ service cloud.firestore {
         && request.resource.data.id!=resource.data.id && request.resource.data.changedAt==request.time
         && (resource.data.changedAt==null || profileMonth(resource.data.changedAt)<profileMonth(request.time));
     }
+    match /members/{uid}/preferences/miu {
+      allow get: if owner(uid) && telegramUser();
+      function validMiuSave() {
+        return owner(uid) && telegramUser()
+        && request.resource.data.keys().hasOnly(['state','legacyImported','updatedAt'])
+        && request.resource.data.state is string
+        && request.resource.data.state.size() > 0 && request.resource.data.state.size() <= 30000
+        && request.resource.data.legacyImported is bool
+        && request.resource.data.updatedAt == request.time;
+      }
+      allow create: if validMiuSave();
+      allow update: if validMiuSave()
+        && (!resource.data.legacyImported || request.resource.data.legacyImported);
+    }
+    match /members/{uid}/miuSync/{stream} {
+      function validCheckpoint() {
+        return stream.matches('[a-f0-9]{32}')
+          && request.resource.data.keys().hasOnly(['through','updatedAt'])
+          && request.resource.data.through is int && request.resource.data.through > 0
+          && request.resource.data.updatedAt == request.time;
+      }
+      allow get: if owner(uid) && telegramUser();
+      allow create: if owner(uid) && telegramUser() && validCheckpoint();
+      allow update: if owner(uid) && telegramUser() && validCheckpoint()
+        && request.resource.data.through > resource.data.through;
+    }
     function consoleAdmin() {
       return signedIn() && request.auth.uid in ['admin_bekasyl','admin_admin2']
         && request.auth.token.get('console_admin',false) == true

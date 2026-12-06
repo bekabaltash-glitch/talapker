@@ -1,6 +1,7 @@
 import {streakCalendar} from './streak-calendar.js';
 import {motionAllowed,createFeedback,paintRoadmap,levelMedal,celebrationSparks,affectionParticles} from './motion.js';
-import {THEMES,DEFAULT_THEME,FREE_THEMES,FOODS,themeCost,themeStyle,ownsTheme,restoreState,applyOwnedTheme,buyTheme,petStatus,buyFood,feedPet,toggleSleep,levelInfo,levelTarget,awardRun,sprintQuestions,memoryDeck,MAZE,GATE,moveMaze,openMazeGate,streakInfo,recordStudyDay,catSVG} from './model.js';
+import {THEMES,DEFAULT_THEME,FREE_THEMES,FOODS,themeCost,themeStyle,ownsTheme,restoreState,buyTheme,petStatus,buyFood,feedPet,levelInfo,levelTarget,awardRun,sprintQuestions,memoryDeck,MAZE,GATE,moveMaze,openMazeGate,streakInfo,catSVG} from './model.js';
+import {applyCompanionAction,createCompanionSync} from './sync.js';
 export function createCompanionUI(host){
  const env=host.env||globalThis,document=env.document,localStorage=env.localStorage,crypto=env.crypto;
  const setTimeout=env.setTimeout.bind(env),clearTimeout=env.clearTimeout.bind(env),setInterval=env.setInterval.bind(env);
@@ -11,12 +12,30 @@ export function createCompanionUI(host){
  let petReaction='',reactionSeq=0,roadmapReveal=0,motionFrame=0;
  const feedback=createFeedback(env,()=>model.motion);
  const dialog=host.modal;let flameSequence=0;
+ let syncStatus='saving';
+ const sync=host.exchange&&createCompanionSync({
+  storage:localStorage,
+  id:()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),byte=>byte.toString(16).padStart(2,'0')).join(''),
+  schedule:setTimeout,cancel:clearTimeout,exchange:host.exchange,
+  update(next,status){
+   const changed=next&&JSON.stringify(next)!==JSON.stringify(model),statusChanged=status!==syncStatus;
+   syncStatus=status;
+   if(changed){model=next;save();applyTheme();}
+   if(dialog.open||page==='game'&&activeGame)return;
+   if(changed&&!host.active())host.syncPaint?.();
+   if((changed||statusChanged)&&page!=='result')renderPhone();
+  }
+ });
+ env.addEventListener?.('online',()=>sync?.request(true));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync?.request(true);});
  function load(id){let saved;try{saved=JSON.parse(localStorage.getItem('talapker_companion_'+id)||(id==='guest'?localStorage.getItem('talapker_game_concept_v2'):null)||'null');}catch{}return restoreState(saved);}
  function syncOwner(){
   const next=host.owner()||'guest';
   if(next===owner)return;
   save();
   owner=next;model=load(next);petReaction='';petHappy=false;reactionSeq++;
+  syncStatus='saving';
+  if(sync)model=sync.activate(host.account(),model);
   clearTimeout(reactPet.timer);
   roadmapReveal=0;activeGame=null;lastResult=null;themeOverride=null;
   if(page==='game'||page==='result')page='pet';
@@ -24,6 +43,12 @@ export function createCompanionUI(host){
   save();applyTheme();
  }
  const save=()=>{try{localStorage.setItem('talapker_companion_'+owner,JSON.stringify(model));}catch{}};
+ function commit(action,next=applyCompanionAction(model,action)){
+  if(next===model)return;
+  if(host.account?.()){syncStatus='saving';sync?.append(action);}
+  model=next;
+  save();
+ }
  const theme=()=>THEMES.find(t=>t.id===(themeOverride||model.theme))||THEMES.find(t=>t.id===DEFAULT_THEME);
  const uid=()=>crypto.randomUUID?.()||'miu-'+Date.now()+'-'+Math.random().toString(36).slice(2),info=()=>levelInfo(model.xp);
  const pet=opts=>catSVG({look:model.petLook,happy:petHappy,sleeping:petStatus(model).sleeping,...opts});
@@ -47,10 +72,7 @@ export function createCompanionUI(host){
  function study(expectedOwner){
   syncOwner();
   if(expectedOwner!==owner)return;
-  const updated=recordStudyDay(model.streak);
-  if(updated===model.streak)return;
-  model={...model,streak:updated};
-  save();
+  commit({kind:'study',at:Date.now()});
  }
  function leave(next){
   if(activeGame&&page==='game'){leaveGame('host:'+next);return false;}
@@ -106,10 +128,11 @@ function startGame(kind){if(!['sprint','memory','maze'].includes(kind))return;ac
 function finishGame(){
  const g=activeGame;if(!g||g.finished)return;g.finished=true;
  const before=info(),hadStudyDay=streakInfo(model.streak).today,reward=g.kind==='sprint'?10+g.correct*12:g.kind==='memory'?Math.max(30,80-Math.max(0,g.moves-6)*2):60;
- const awarded=awardRun(model,{id:g.id,kind:g.kind,score:g.kind==='sprint'?g.correct:g.kind==='memory'?6:g.moves,xp:reward});
- model=awarded.state;const after=info();
+ const at=Date.now(),run={id:g.id,kind:g.kind,score:g.kind==='sprint'?g.correct:g.kind==='memory'?6:g.moves,xp:reward,at};
+ const awarded=awardRun(model,run);
+ commit({kind:'run',at,run},awarded.state);const after=info();
  lastResult={kind:g.kind,score:g.correct,moves:g.moves,xp:awarded.gained,coins:awarded.coinsGained,levelledUp:awarded.levelledUp,levelFrom:before.level,levelTo:after.level,firstStudyDay:!hadStudyDay&&streakInfo(model.streak).today&&awarded.gained>0};
- roadmapReveal=awarded.levelledUp?after.level:0;save();activeGame=null;page='result';petHappy=true;petReaction='';
+ roadmapReveal=awarded.levelledUp?after.level:0;activeGame=null;page='result';petHappy=true;petReaction='';
  if(awarded.gained>0)feedback(awarded.levelledUp?'success':'light');renderPhone(false);
 }
 function sprintAnswer(value){const g=activeGame;if(!g||g.kind!=='sprint'||g.answered)return;const q=g.questions[g.index];g.left=Math.max(0,Math.ceil((g.endsAt-Date.now())/1000));if(g.left===0)value=null;g.answered=true;g.answer=value;if(value===q.answer)g.correct++;renderPhone();}
@@ -126,7 +149,7 @@ function leaveGame(next='games'){openDialog('Ойыннан шығасың ба?
 
 function touchPet(){
  if(petStatus(model).sleeping){toast(`${model.petName} ұйықтап жатыр. Алдымен оят.`);return;}
- model.careCount++;save();reactPet('pet',1250);feedback('light');renderPhone();
+ commit({kind:'touch',at:Date.now()});reactPet('pet',1250);feedback('light');renderPhone();
 }
 function showLevel(n){
  const l=info();if(n>l.level){const look=n===3?'scarf':n===6?'explorer':n===10?'scholar':null;
@@ -158,17 +181,17 @@ function themePreviewBar(){const t=theme(),owned=ownsTheme(model,t.id);return `<
 
 function previewTheme(id){
  if(!THEMES.some(t=>t.id===id))return;
- if(ownsTheme(model,id)){model=applyOwnedTheme(model,id).state;themeOverride=null;save();renderStudio();toast('Тақырып қолданылды.');return;}
+ if(ownsTheme(model,id)){commit({kind:'theme',id,at:Date.now()});themeOverride=null;renderStudio();toast('Тақырып қолданылды.');return;}
  previewReturnPage=page==='game'?'pet':page;themeOverride=id;page='pet';renderStudio();
 }
 
 function offerTheme(id){
- if(ownsTheme(model,id)){model=applyOwnedTheme(model,id).state;themeOverride=null;save();renderStudio();return;}
+ if(ownsTheme(model,id)){commit({kind:'theme',id,at:Date.now()});themeOverride=null;renderStudio();return;}
  const t=THEMES.find(t=>t.id===id),price=themeCost(id);if(!t)return;
  openDialog(esc(t.name),`<p>Осы тақырыпты бір рет ашып, қалаған кезіңде қолдана аласың.</p><div class="purchase-total"><span>Тақырып бағасы</span><b>${coinIcon()} ${price}</b></div><div class="purchase-balance"><span>Балансың</span><b>${model.coins} койн</b></div>${model.coins<price?`<p class="balance-error">Тағы ${price-model.coins} койн керек.</p>`:''}`,btn('Қайту','close-dialog','secondary')+(model.coins>=price?btn('Сатып алу','theme-buy','',`data-id="${id}"`):btn('Койн жинау','dialog-games')));
 }
 
-function purchaseTheme(id){const result=buyTheme(model,id);if(!result.ok){toast('Койн жеткіліксіз. Ойыннан жинап көр.');return;}model=result.state;themeOverride=null;save();closeDialog();renderStudio();toast(result.spent?'Тақырып сатып алынды және қолданылды.':'Тақырып қолданылды.');}
+function purchaseTheme(id){const result=buyTheme(model,id);if(!result.ok){toast('Койн жеткіліксіз. Ойыннан жинап көр.');return;}commit({kind:'buy-theme',id,at:Date.now()},result.state);themeOverride=null;closeDialog();renderStudio();toast(result.spent?'Тақырып сатып алынды және қолданылды.':'Тақырып қолданылды.');}
 
 function foodDialog(message=''){
  const care=petStatus(model);if(care.sleeping){openDialog('Миу демалып жатыр','<p>Тамақ беру үшін алдымен оят.</p>',btn('Ұйықтай берсін','close-dialog','secondary')+btn('Ояту','dialog-wake'));return;}
@@ -176,10 +199,10 @@ function foodDialog(message=''){
 }
 
 function feedCompanion(id){
- const result=feedPet(model,id);if(!result.ok){toast(result.error==='full'?'Миу тоқ. Кейін тамақтандырамыз.':result.error==='sleeping'?'Алдымен Миуды оят.':'Қорда тамақ жоқ. Бір порция сатып ал.');return;}
- model=result.state;save();closeDialog();reactPet('feed',1550);feedback('light');renderPhone();
+ const at=Date.now(),result=feedPet(model,id,at);if(!result.ok){toast(result.error==='full'?'Миу тоқ. Кейін тамақтандырамыз.':result.error==='sleeping'?'Алдымен Миуды оят.':'Қорда тамақ жоқ. Бір порция сатып ал.');return;}
+ commit({kind:'feed',id,at},result.state);closeDialog();reactPet('feed',1550);feedback('light');renderPhone();
 }
-function sleepCompanion(){model=toggleSleep(model);save();reactPet(model.petCare.sleeping?'sleep':'wake',900);feedback('light');renderPhone();}
+function sleepCompanion(){commit({kind:'sleep',value:!model.petCare.sleeping,at:Date.now()});reactPet(model.petCare.sleeping?'sleep':'wake',900);feedback('light');renderPhone();}
 function petSettings(){
  const l=info();openDialog('Миудың кейпі',`<form class="pet-name-row" id="pet-name-form"><label>Мысықтың аты<input id="pet-name" maxlength="18" autocomplete="off" value="${esc(model.petName)}"></label><button aria-label="Атын сақтау">${icon('check')}</button></form><h3 class="wardrobe-heading">Кейіптері</h3><div class="pet-looks">${[['plain','Бала мысық',1],['scarf','Шарф',3],['explorer','Зерттеуші',6],['scholar','Білімпаз',10]].map(([look,label,level])=>`<button class="pet-look ${model.petLook===look?'selected':''} ${l.level<level?'locked':''}" data-companion-action="pet-look" data-look="${look}" data-level="${level}">${catSVG({look,small:true})}<b>${label}</b><small>${level}-деңгей</small></button>`).join('')}</div>`,btn('Дайын','close-dialog','secondary'));
 }
@@ -210,7 +233,7 @@ function streakView(){
  else if(action==='pet-touch')touchPet();
  else if(action==='food')foodDialog();
  else if(action==='pet-feed')feedCompanion(target.dataset.id);
- else if(action==='food-buy'){const r=buyFood(model,target.dataset.id);if(r.ok){model=r.state;save();renderPhone();foodDialog('Бір порция қосылды.');}else toast('Койн жеткіліксіз.');}
+ else if(action==='food-buy'){const id=target.dataset.id,r=buyFood(model,id);if(r.ok){commit({kind:'buy-food',id,at:Date.now()},r.state);renderPhone();foodDialog('Бір порция қосылды.');}else toast('Койн жеткіліксіз.');}
  else if(action==='pet-sleep')sleepCompanion();
  else if(action==='dialog-wake'){closeDialog();sleepCompanion();}
  else if(action==='pet-settings')petSettings();
@@ -218,19 +241,20 @@ function streakView(){
  else if(action==='theme-offer')offerTheme(target.dataset.id);
  else if(action==='theme-buy')purchaseTheme(target.dataset.id);
  else if(action==='preview-close'){themeOverride=null;page=previewReturnPage;renderStudio();}
- else if(action==='motion'){model.motion=!model.motion;save();renderPhone();}
- else if(action==='pet-look'){const level=Number(target.dataset.level);if(info().level<level){openDialog('Жаңа кейіп',`<div class="result-cat">${catSVG({look:target.dataset.look})}</div><p>Бұл кейіп ${level}-деңгейде ашылады. Тағы ${levelTarget(level)-model.xp} XP қажет.</p>`);}else{model.petLook=target.dataset.look;save();renderPhone();if(dialog.open)petSettings();}}
+ else if(action==='motion'){commit({kind:'motion',value:!model.motion,at:Date.now()});renderPhone();}
+ else if(action==='pet-look'){const level=Number(target.dataset.level);if(info().level<level){openDialog('Жаңа кейіп',`<div class="result-cat">${catSVG({look:target.dataset.look})}</div><p>Бұл кейіп ${level}-деңгейде ашылады. Тағы ${levelTarget(level)-model.xp} XP қажет.</p>`);}else{commit({kind:'look',id:target.dataset.look,at:Date.now()});renderPhone();if(dialog.open)petSettings();}}
  else if(action==='level')showLevel(Number(target.dataset.level));
  else if(action==='exit-game')leaveGame();
  else if(action==='confirm-exit'){closeDialog();activeGame=null;if(target.dataset.next?.startsWith('host:'))host.go(target.dataset.next.slice(5));else{page=target.dataset.next||'games';renderPhone(false);}}
  else if(action==='close-dialog')closeDialog();
  else if(action==='dialog-games'){closeDialog();go('games');}
- else if(action==='classic-theme'){model=applyOwnedTheme(model,'classic').state;themeOverride=null;save();renderStudio();}
+ else if(action==='classic-theme'){commit({kind:'theme',id:'classic',at:Date.now()});themeOverride=null;renderStudio();}
+ else if(action==='sync-miu'){syncStatus='saving';sync?.request(true);renderPhone();}
  else if(action==='quiz'){host.openQuiz();}
  else if(action==='history'){openDialog('Ойын нәтижелері',model.history.length?`<div class="result-history">${model.history.slice(0,8).map(r=>`<div class="history-item">${icon(r.kind==='sprint'?'bolt':r.kind==='memory'?'layers':'grid')}<span>${r.kind==='sprint'?'Сандар спринті':r.kind==='memory'?'Жұбын тап':'Мысық лабиринті'}</span><b>+${r.xp} XP</b></div>`).join('')}</div>`:'<p>Алғашқы ойынды аяқта. Нәтижең осы жерде көрінеді.</p>');}
 return true;
 }
- function submitName(event){if(event.target.id!=='pet-name-form')return;event.preventDefault();const name=document.querySelector('#pet-name').value.trim().slice(0,18);if(!name){toast('Мысықтың атын енгіз.');return;}model.petName=name;save();renderPhone();if(dialog.open)petSettings();toast('Аты сақталды.');}
+ function submitName(event){if(event.target.id!=='pet-name-form')return;event.preventDefault();syncOwner();const name=document.querySelector('#pet-name').value.trim().slice(0,18);if(!name){toast('Мысықтың атын енгіз.');return;}commit({kind:'name',value:name,at:Date.now()});renderPhone();if(dialog.open)petSettings();toast('Аты сақталды.');}
  setInterval(()=>{const g=activeGame;if(!host.active()||page!=='game'||!g||g.kind!=='sprint'||g.answered)return;const left=Math.max(0,Math.ceil((g.endsAt-Date.now())/1000)),clock=document.querySelector('#round-clock');if(clock)clock.innerHTML=left+'<small> с</small>';if(left===0)sprintAnswer(null);},250);
  setInterval(()=>{if(host.active()&&page==='pet'&&!dialog.open)renderPhone();},30000);
  document.addEventListener('keydown',event=>{if(!host.active()||event.target.matches('input'))return;if(page==='game'&&activeGame?.kind==='maze'&&!dialog.open){const keys={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};if(keys[event.key]){event.preventDefault();mazeMove(...keys[event.key]);}}});
@@ -243,7 +267,12 @@ return true;
   const navigation='<nav class="companion-tabs" aria-label="Миу бөлімдері">'+tabs.map(([id,label])=>'<button class="'+(id===page?'active':'')+'" data-companion-action="'+id+'" '+(id===page?'aria-current="page"':'')+'>'+label+'</button>').join('')+'</nav>';
   return '<section class="companion '+(motionAllowed(env,model.motion)?'':'no-motion')+'" data-companion-page="'+page+'" style="--on:'+t.on+';--tint:'+t.tint+';--soft:'+t.soft+';--softInk:'+t.softInk+';--gold:'+t.gold+'">'+(themeOverride?themePreviewBar():'')+
    '<div class="companion-toolbar">'+lead+'<span class="grow"></span>'+(page==='streak'?'':'<button data-companion-action="themes">'+coinIcon()+' '+model.coins+' <small>Миу койны</small></button>')+motionSwitch()+(page==='pet'?'<button data-companion-action="pet-settings" aria-label="Мысықтың атын және кейпін өзгерту">'+careIcon('settings')+'</button>':'')+'</div>'+
-   (page==='streak'?'':navigation)+'<div class="companion-content">'+content+'</div>'+(page==='streak'?'':'<p class="companion-note">Миудың прогресі осы құрылғыда сақталады.</p>')+'</section>';
+   (page==='streak'?'':navigation)+'<div class="companion-content">'+content+'</div>'+(page==='streak'?'':syncNote())+'</section>';
+ }
+ function syncNote(){
+  if(!host.account?.())return '<p class="companion-note">Миудың прогресі осы құрылғыда сақталады.</p>';
+  if(syncStatus==='retry')return '<p class="companion-note">Өзгерістер құрылғыда сақталды. <button class="text-link" data-companion-action="sync-miu">Қайта қосылу</button></p>';
+  return '<p class="companion-note">'+(syncStatus==='saved'?'Миу прогресі Telegram аккаунтыңда сақталды.':'Миу прогресі синхрондалып жатыр…')+'</p>';
  }
 
  return {view,act,submitName,syncOwner,study,back,hasActiveGame:()=>page==='game'&&!!activeGame,get state(){return model},get game(){return activeGame},get page(){return page},title:()=>({pet:esc(model.petName),games:'Қысқа ойындар',themes:'Тақырыптар',streak:'Күн сериясы',roadmap:'Деңгейлер жолы',game:'Ойын',result:'Ойын нәтижесі'}[page]||'Миу'),section:()=>({games:'training',game:'training',result:'training',roadmap:'stats',themes:'coins'}[page]||'profile'),open(next='pet'){syncOwner();page=next;host.go('companion');},canLeave:leave,entry(){syncOwner();return '<button class="classic-companion-entry '+(motionAllowed(env,model.motion)?'miu-entry-alive':'')+'" data-action="companion-open" data-view="pet"><span class="entry-copy"><small>Кішкентай серігің</small><strong>'+esc(model.petName)+'</strong><span>'+info().level+'-деңгей</span><b>Мысығымды көру '+icon('arrow')+'</b></span><span class="entry-cat">'+pet({small:true})+'</span><span class="entry-streak">'+flameIcon()+' '+streakInfo(model.streak).count+'</span></button>';},shortcut(next,label,sub=''){return '<button class="classic-companion-link" data-action="companion-open" data-view="'+next+'">'+icon(next==='themes'?'grid':next==='roadmap'?'flag':'spark')+'<span class="grow"><strong>'+label+'</strong>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+icon('chevron')+'</button>';}};

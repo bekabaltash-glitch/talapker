@@ -53,6 +53,12 @@ function applyProfile(state,owner){
 }
 const companion=createCompanionUI({
  env:window,icons,modal,owner:()=>walletState?.uid,active:()=>page==='companion',
+ account:()=>walletState?.telegram===true?walletState.uid:null,
+ exchange:async(uid,pending)=>{
+  const [connection,module]=await Promise.all([cloud(),import('./companion/cloud.js')]);
+  return module.exchangeCompanion(connection,uid,pending);
+ },
+ syncPaint:()=>{if(page==='home'&&!modal.open)render();},
  render:()=>render(),go:next=>go(next),openModal:html=>openModal(html),toast:text=>showToast(text),
  openQuiz:()=>openQuiz()
 });
