@@ -30,9 +30,25 @@ credential. Service-account keys and bot tokens must never be placed here.
   while prepaid credits are retained for after the subscription.
 
 - Dashboard prioritizes full, daily, short, subject and mistake-review tests.
-- The interface uses white surfaces, compact rows, system typography and a single
-  blue accent. Test entry stays first; referral links and credits appear before
+- The default interface uses charcoal surfaces, a lime accent and system typography.
+  Test entry stays first; referral links and credits appear before
   the explanation on the invitation screen. Decorative hero artwork is removed.
+- Cat care, three mini games, the level roadmap and theme selection open inside the
+  existing application shell. The five main navigation sections and existing test,
+  lesson, quiz, Telegram, payment and token-service flows remain in place.
+  Companion progress is stored on this device under an account-specific key. Its
+  game coins buy cat food and visual themes; they do not credit the server token
+  ledger or redeem full tests and physical prizes. Four additional themes are free,
+  nine have game-coin prices, and the original charcoal/lime design is the default.
+- Companion motion includes breathing, blinking, ear/tail movements, petting and
+  feeding reactions, a flickering streak flame, and an earned level-up reveal.
+  The roadmap draws between measured node positions. A shared pause control and
+  reduced-motion preference stop the animations; optional Telegram haptics run
+  only after explicit care actions or a completed round, never on idle loops.
+- The companion uses an open character stage and one grouped care panel. The
+  streak has its own screen with a large flame, actual consecutive-day count and
+  Monday-to-Sunday calendar in Asia/Qyzylorda. Opening it grants no rewards.
+  Home keeps Test and Quiz first, with the Miu entry above the practice list.
 - Full-test packages are 1 for 200 KZT, 5 for 800 KZT (20% off), 10 for
   1,400 KZT (30% off), and 20 for 2,400 KZT (40% off).
 - Manual bank-transfer requests have a unique TP code, an immutable price quote,
@@ -347,3 +363,26 @@ labels remain server-side, while the older full/practice bank still contains
 client answer keys. Previous-day quiz submissions cannot earn a current-day award;
 a start can be submitted within six minutes including delivery allowance. Scaling
 to 15,000 daily users has not been load-tested and needs a separate quota/cost plan.
+
+## First-visit interface — 2026-12-04
+
+The home screen starts with two direct actions: «Тест тапсыру» and «Квиз ойнау».
+Free practice formats use compact icon-and-label buttons; lessons use one compact
+row. Progress, missions, tokens, offers and question inventory are grouped under
+«Прогресс және бонустар», initially closed. Its open state survives background
+refreshes and in-app navigation during the current visit.
+
+The navigation label «Ойын» is now «Квиз». Personal and live quizzes lead that
+section as full-row buttons. Test setup shows subject selection, question count,
+duration, access and the start action; longer explanations open under «Тест туралы».
+Existing scoring, timers, saved answers, quotas and payment actions are retained.
+
+The 70% first-use task-success rate is a target, not a measured result. Validate
+with new users asked to start a test and a quiz without help, tracking completion,
+time to first action and wrong turns separately from automated regression tests.
+
+Local verification: 157 Node tests passed, plus eight browser scenarios with 60
+checks covering visible entry actions, test start/next/resume, quiz progression,
+and the compact setup at 320px. Visual checks covered 320–1440px. The marketing
+landing-page checker still reports 26 structural requirements that conflict with
+this compact application brief; its two actionable keyboard-focus findings were fixed.

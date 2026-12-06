@@ -1,3 +1,4 @@
+import {createCompanionUI} from '../companion/ui.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -19,7 +20,8 @@ import {validLiveCode} from '../live-quiz-model.js';
 // Exercise the shipped event handlers with fake cloud/storage boundaries. The
 // normal app tests cover the real bank and model; these isolate failure recovery.
 const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
- .replace(/^import .*?;\n/,'const {SUBJECTS,COMBINATIONS,TOPICS,topicName,isMulti,shuffle,buildFullExam,buildPractice,isCorrect,questionScore,scoreSession,motivationDue,subjectCompleted,formatTime}=globalThis.__MODEL;\n')
+ .replace("import {createCompanionUI} from './companion/ui.js?v=1';",'const createCompanionUI=globalThis.__COMPANION_UI;')
+  .replace(/^import .*?;\n/,'const {SUBJECTS,COMBINATIONS,TOPICS,topicName,isMulti,shuffle,buildFullExam,buildPractice,isCorrect,questionScore,scoreSession,motivationDue,subjectCompleted,formatTime}=globalThis.__MODEL;\n')
   .replace("import {telegramLink as telegramUrl,telegramConfig} from './telegram-config.js';",'const {telegramLink:telegramUrl,telegramConfig}=globalThis.__TELEGRAM;')
   .replace("import {liveQuizUI} from './live-quiz-ui.js';",'const liveQuizUI=globalThis.__LIVE_UI;')
   .replace("import {validLiveCode} from './live-quiz-model.js';",'const validLiveCode=globalThis.__LIVE_CODE;')
@@ -51,7 +53,8 @@ async function harness({seed={},raw={},legacy={},user=null,reserve=async()=>{},d
  w.__MODEL={...model,buildFullExam:()=>[question()],buildPractice:()=>[question()]};
  w.__GAME_MODEL=gameModel;w.__GAME={gameStatus:async()=>({progress:{days:0,lastDay:-1}})};w.__COINS={coinState:async()=>({wallet:{balance:0,earned:0,spent:0},prizes:[],events:[],orders:[]})};w.__GROWTH_MODEL=growthModel;w.__PAYMENT=paymentModel;w.__ADMIN_METRICS_MODEL=adminMetricsModel;w.__ADMIN_METRICS_VIEW=adminMetricsView;w.__ADMIN_METRICS_CLOUD={recordMetric:async()=>{}};w.__SUBSCRIPTION=subscription;w.__PRIZE_MODEL=prizeModel;w.__PRO_PROGRESS=proProgress;w.__GAME_LIMITS=gameLimits;w.__TELEGRAM={telegramLink,telegramConfig};w.__LIVE_UI=liveQuizUI;w.__LIVE_CODE=validLiveCode;w.__NOW=now;
  w.__CLOUD={ready:Promise.resolve(),currentUser:()=>user,wallet:async()=>user,claimReferral:async()=>{},reserveTest:reserve,paymentState:async()=>({settings:{enabled:false},orders:[],queue:[],admin:false}),errorMessage:error=>error.message};
- w.scrollTo=()=>{};w.setInterval=()=>1;
+ w.__COMPANION_UI=options=>createCompanionUI({...options,env:w});
+  w.scrollTo=()=>{};w.setInterval=()=>1;
  const pendingBanks=[];
  w.fetch=async url=>{
   const path=String(url).split('?')[0];
