@@ -17,6 +17,7 @@ import {REFERRAL_PLUS_FRIENDS,REFERRAL_PLUS_DAYS} from './subscription.js';
 import {BUILTIN_PRIZES,PRIZE_SLOTS,STARTER_PRIZE_PRICES,STARTER_PRIZE_DAYS,PRIZE_MIN_DAYS,PRIZE_BASE_TOKENS,prizeMinimumDays,prizeReady,prizeShelf,safePrizeUrl,deliveryAddress} from './prize-model.js?v=36';
 import {trainingDay,trainingLink,incomingTraining,selectTraining,personalPlan,weeklyLeaders} from './growth-model.js?v=36';
 import {playerLevel,prizeProgress,quizPosition,validQuiz} from './game-model.js?v=12';
+import {createCompanionUI} from './companion/ui.js';
 
 const $=selector=>document.querySelector(selector),root=$('#app'),modal=$('#modal');
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -28,7 +29,7 @@ function read(key,fallback){try{const raw=localStorage.getItem(`talapker_${key}`
 function legacy(key){try{let data=JSON.parse(localStorage.getItem(`flutter.${key}`)||'null');if(typeof data==='string'){try{return JSON.parse(data);}catch{return data;}}return data;}catch{return null;}}
 function write(key,value){localStorage.setItem(`talapker_${key}`,JSON.stringify(value));}
 const oldCombo=legacy('profile_combination'),defaultProfiles=COMBINATIONS.find(c=>`${c[0]}_${c[1]}`===oldCombo)||COMBINATIONS[0];
-let reviewVerified=false;
+let reviewVerified=false,homeMoreOpen=false;
 const arenaPass=ARENA_PASS, arenaLength=9;
 const arenaReasons={unclear:'Сұрақ түсініксіз',wrong_key:'Жауап қате'};
 const sentArenaFeedback=new Set();
@@ -50,6 +51,12 @@ function applyProfile(state,owner){
  profileState=state;
  profileOwner=owner;
 }
+const companion=createCompanionUI({
+ env:window,icons,modal,owner:()=>walletState?.uid,active:()=>page==='companion',
+ render:()=>render(),go:next=>go(next),openModal:html=>openModal(html),toast:text=>showToast(text),
+ openQuiz:()=>openQuiz()
+});
+
 if(!history){const oldHistory=legacy('attempt_history_v1');history=(Array.isArray(oldHistory)?oldHistory:[]).filter(a=>a&&a.bySubject&&a.subjectMaximums).map(a=>({id:a.id,mode:a.mode,completedAt:Date.parse(a.completedAt),score:a.score,maximum:a.maxScore,correct:a.correct,incorrect:a.incorrect,unanswered:a.unanswered,seconds:a.durationSeconds,subjects:Object.entries(a.subjectMaximums||{}).map(([subject,maximum])=>({subject,maximum,score:a.bySubject[subject]||0,percent:Math.round((a.bySubject[subject]||0)/maximum*100)})),topics:[],questions:[],answers:{}}));}
 if(!session){const old=legacy('active_exam_v1');if(old?.questions?.length){session={...old,startedAt:Date.parse(old.startedAt),endsAt:Date.parse(old.endsAt),index:old.currentIndex||0,motivatedHour:Math.floor((Date.now()-Date.parse(old.startedAt))/3600000),motivatedSubjects:[]};}}
 if(!Array.isArray(history))history=[];
@@ -115,7 +122,7 @@ const live=liveQuizUI({
  remember:(uid,code)=>{try{write('lastLiveRoom_'+uid,code);}catch{}},
  lastRoom:uid=>read('lastLiveRoom_'+uid,''),observe:observeMetric
 });
-const requestedTab=incoming.searchParams.get('tab');if(['invite','profile','stats','payments','admin','admin-metrics','coins','training','quiz','live','competitions'].includes(requestedTab))page=requestedTab;
+const requestedTab=incoming.searchParams.get('tab');if(['invite','profile','stats','payments','admin','admin-metrics','coins','training','quiz','live','competitions','companion'].includes(requestedTab))page=requestedTab;
 const trainingIncoming=incomingTraining(location.href,window.Telegram?.WebApp);if(trainingIncoming){page='training';if(trainingIncoming.kind==='duel')trainingRoomId=trainingIncoming.id;else trainingGroupId=trainingIncoming.id;}
 const liveInvite=String(window.Telegram?.WebApp?.initDataUnsafe?.start_param||incoming.searchParams.get('tgWebAppStartParam')||'');
 if(liveInvite.startsWith('live_')&&validLiveCode(liveInvite.slice(5))){live.prepare(liveInvite.slice(5));page='live';}
@@ -139,7 +146,7 @@ async function refreshWallet(){
   const c=await cloud(),state=await c.wallet();
   if(version!==walletReadVersion)return;
   if(state?.uid&&c.currentUser()?.uid!==state.uid)throw new Error('Аккаунт өзгерді. Қайта кіріңіз.');
-  walletState=state;cloudError='';reviewVerified=true;
+  walletState=state;companion.syncOwner();cloudError='';reviewVerified=true;
   if(!state?.telegram){applyProfile(guestProfile(),'guest');referralClaimedFor='';return;}
   c.profileSelection(guestProfile().id).then(selection=>{
    if(version===walletReadVersion&&c.currentUser()?.uid===state.uid){
@@ -154,7 +161,7 @@ async function refreshWallet(){
   }
  }catch(error){
   if(version!==walletReadVersion)return;
-  if(walletState?.uid!==cloudModule?.currentUser()?.uid)walletState=null;
+  if(walletState?.uid!==cloudModule?.currentUser()?.uid){walletState=null;companion.syncOwner();}
   cloudError=cloudModule?.errorMessage?.(error)||'Аккаунт жүктелмеді. Интернетті тексеріп, қайта қосылыңыз.';
  }
 }
@@ -193,14 +200,14 @@ async function recoverPendingStart(){
  finally{startBusy=false;startOperation=null;}
 }
 function showToast(title,text='',motivation=false){const el=$('#toast');el.className=`toast ${motivation?'motivational':''}`;el.innerHTML=`${title?`<strong>${esc(title)}</strong>`:''}${esc(text)}<button data-action="dismiss-toast" aria-label="Жабу">${icon('close')}</button>`;el.hidden=false;clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.hidden=true,motivation?12000:6500);}
-function openModal(html){modal.innerHTML=html;if(!modal.open)modal.showModal();}
+function openModal(html){modal.classList.remove('companion-dialog');modal.innerHTML=html;if(!modal.open)modal.showModal();}
 function closeModal(){cancelLoadingStart();modal.close();}
-function go(next){cancelLoadingStart();if(page==='live'&&next!=='live')live.stop();page=next;if(next!=='result')result=null;render();window.scrollTo({top:0,behavior:'instant'});$('#main-heading')?.focus({preventScroll:true});}
+function go(next){if(page==='companion'&&next!=='companion'&&!companion.canLeave(next))return false;cancelLoadingStart();if(page==='live'&&next!=='live')live.stop();page=next;if(next!=='result')result=null;render();window.scrollTo({top:0,behavior:'instant'});$('#main-heading')?.focus({preventScroll:true});return true;}
 const modeName=mode=>({full:'Толық ҰБТ тесті',quick:'Жылдам тест',daily:'Күнделікті тест',subject:'Пәндік тест',topic:'Тақырыптық тест',personal:'Күнделікті 5 сұрақ',duel:'Достық дуэль',assignment:'Топтық тест',mistakes:'Қателермен жұмыс',focus:'Жеке жаттығу'}[mode]||'Тест');
 const dateLabel=stamp=>{const parts=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'numeric',timeZone:'Asia/Almaty'}).formatToParts(new Date(stamp)),part=type=>Number(parts.find(p=>p.type===type)?.value);return `${part('day')} ${['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'][part('month')-1]}`;};
 function nav(active){
   const sections=[
-    ['home','home','Басты'],['stats','chart','Нәтижелер'],['training','flame','Ойын'],
+    ['home','home','Басты'],['training','bolt','Квиз'],['stats','chart','Нәтижелер'],
     ['coins','gift','Сыйлықтар'],['profile','user','Профиль']
   ];
   return sections.map(([key,name,label])=>{
@@ -209,14 +216,17 @@ function nav(active){
   }).join('');
 }
 function shell(content,title='Білім жолы',eyebrow='TALAPKER'){
-  const section=({
+  const section=page==='companion'?companion.section():({
     materials:'home',result:'stats','quiz-result':'training',live:'training',competitions:'training',
     invite:'profile',payments:'profile',admin:'profile','admin-metrics':'profile'
   })[page]||page;
   const menu=nav(section);
   return `<aside class="sidebar"><a href="/" class="brand"><span class="brandmark">т</span>TALAPKER</a><nav aria-label="Негізгі мәзір">${menu}</nav></aside><main class="main page-${page}"><header class="topbar"><div><p class="eyebrow">${eyebrow}</p><h1 id="main-heading" tabindex="-1">${title}</h1></div><div class="top-actions"><button class="avatar" data-action="nav" data-page="profile" aria-label="Профиль">${esc((walletState?.displayName||'Т').slice(0,1).toUpperCase())}</button></div></header>${['payments','admin','materials'].includes(page)?`<button class="text-link back-link" data-action="nav" data-page="${page==='materials'?'home':'profile'}">${icon('back')} ${page==='materials'?'Тесттерге қайту':'Профильге қайту'}</button>`:''}${content}</main><nav class="mobile-nav" aria-label="Төменгі мәзір">${menu}</nav>`;
 }
-function render(studyChange){document.body.classList.toggle('exam-active',page==='exam');document.body.classList.toggle('quiz-active',page==='quiz');root.innerHTML=page==='competitions'?competitionsView():page==='live'?shell(live.view(),'Тікелей квиз'):page==='quiz'?quizView():page==='quiz-result'?quizResultView():page==='exam'?examView():page==='result'?resultView():page==='stats'?statsView():page==='invite'?inviteView():page==='profile'?profileView():page==='training'?trainingView():page==='coins'?coinsView():page==='payments'?paymentsView():page==='admin'?adminView():page==='admin-metrics'?adminMetricsView():page==='materials'?materialsView(studyChange):homeView();if(page==='exam')updateClock();
+function render(studyChange){
+  const more=root.querySelector('.page-home .home-more');
+  if(more)homeMoreOpen=more.open;
+  document.body.classList.toggle('exam-active',page==='exam');document.body.classList.toggle('quiz-active',page==='quiz');root.innerHTML=page==='companion'?shell(companion.view(),companion.title()):page==='competitions'?competitionsView():page==='live'?shell(live.view(),'Тікелей квиз'):page==='quiz'?quizView():page==='quiz-result'?quizResultView():page==='exam'?examView():page==='result'?resultView():page==='stats'?statsView():page==='invite'?inviteView():page==='profile'?profileView():page==='training'?trainingView():page==='coins'?coinsView():page==='payments'?paymentsView():page==='admin'?adminView():page==='admin-metrics'?adminMetricsView():page==='materials'?materialsView(studyChange):homeView();if(page==='exam')updateClock();
   const stage=root.querySelector('[data-round-scene]');
   const scene=page+'-'+(stage?.dataset.roundScene||'');
   if(root.dataset.scene!==scene){
@@ -228,9 +238,53 @@ function render(studyChange){document.body.classList.toggle('exam-active',page==
 function homeView(){
   const full=history.filter(a=>a.mode==='full'),average=full.length?Math.round(full.reduce((n,a)=>n+a.score,0)/full.length):null;
   const last=history[0],resume=session&&!history.some(a=>a.id===session.id),answered=resume?session.questions.filter(q=>session.answers[q.id]?.length).length:0;
-  return shell(`${studyHomeCard()}${gameHeader()}${gameQuests()}${resume?`<section class="resume-card" aria-label="Аяқталмаған тест"><div class="grow"><span class="eyebrow">ЖАУАПТАРЫҢ САҚТАЛҒАН</span><h2>${modeName(session.mode)}</h2><p>${answered}/${session.questions.length} сұраққа жауап бердің · ${session.index+1}-сұрақтан жалғастыр</p></div>${button(`${session.activation==='pending'?'Бастауды аяқтау':'Жалғастыру'} ${icon('arrow')}`,session.activation==='pending'?'activate-pending':'resume')}</section>`:''}${quizSession?`<section class="quiz-resume-banner"><span>${icon('bolt')} Аяқталмаған квизің бар · уақыт жүріп жатыр</span>${button('Жалғастыру','quiz-open','secondary small')}</section>`:''}<section class="test-hero" aria-label="Тест тапсыру"><div class="hero-label"><span>${icon('test')} Күшейтілген дайындық</span><span class="hero-access">${walletState?fullTestAccess():read('guestUsed',false)?'Telegram-нан кір':'Алғашқы тест тегін'}</span></div><div class="test-copy"><h2>Толық ҰБТ тесті</h2><p class="test-description">Біліміңді тексер. Әлсіз тақырыптарыңды біл.</p><p class="difficulty-note">10% жеңіл · 40% орташа · 50% күрделі</p></div><div class="test-meta"><span>${icon('layers')} 120 сұрақ</span><span>${icon('book')} 5 пән</span><span>${icon('clock')} 240 минут</span></div><button class="profile-selector" data-action="profiles" aria-label="Бейіндік пәндер"><span><small>Бейіндік пәндер</small><strong>${profiles.map(s=>esc(SUBJECTS[s])).join(' + ')}</strong></span><span class="profile-edit">${profileActionLabel()} ${icon('chevron')}</span></button>${button(`Тестті бастау ${icon('arrow')}`,'setup-full','wide')}<button class="text-link package-link" data-action="nav" data-page="payments">Plus, Pro және тест пакеттері ${icon('chevron')}</button></section>${quizLaunchCard()}${competitionCard()}${liveQuizCard()}${goalView()}${bankSummary?`<button class="text-link bank-summary" data-action="question-catalog">${String(bankSummary.total).replace(/\B(?=(\d{3})+(?!\d))/g,' ')} сұрақ · ${Object.keys(bankSummary.subjects).length} пән ${icon('chevron')}</button>`:''}<div class="section-title"><h2>Күн сайын жаттық</h2><span class="chip">Тегін</span></div><section class="practice-list" aria-label="Қысқа тесттер">${formatCard('target','Күннің 10 сұрағы','Күнделікті жаңа тапсырмалар','setup-daily','daily-card')}${formatCard('bolt','Жылдам тест','10 сұрақ · 20 минут','setup-quick')}${formatCard('layers','Пән бойынша','Өзіңе қажет пәнді таңда','setup-subject')}${formatCard('refresh','Қателермен жұмыс','Қате жауаптарды қайтала','setup-mistakes')}</section><section class="stat-row" aria-label="Сенің көрсеткіштерің"><div class="mini-stat"><strong>${history.length}</strong><small>аяқталған тест</small></div><div class="mini-stat"><strong>${average??'—'}</strong><small>орташа ҰБТ балы</small></div><div class="mini-stat"><strong>${last?Math.round(last.score/last.maximum*100)+'%':'—'}</strong><small>соңғы нәтиже</small></div></section><section class="bottom-grid"><button class="invite-banner" data-action="nav" data-page="invite"><span class="row-icon">${icon('gift')}</span><span class="grow"><small>Эксклюзивті ұсыныс</small><strong>${walletState?.referralPlus?.grantedAt?'Plus бонусың қосылды':`${REFERRAL_PLUS_FRIENDS} досқа — ${REFERRAL_PLUS_DAYS} күндік Plus`}</strong></span>${icon('chevron')}</button><button class="resources" data-action="nav" data-page="materials"><span>${icon('book')} Оқу материалдары</span>${icon('chevron')}</button></section><p class="notice">Жаттығу сұрақтары. Ресми ҰБТ базасы емес.</p>`);
+  const access=walletState?fullTestAccess():read('guestUsed',false)?'Telegram-нан кіру керек':'Алғашқы тест тегін';
+  return shell(`
+    ${resume?`<section class="resume-card" aria-label="Аяқталмаған тест"><div class="grow"><h2>${modeName(session.mode)}</h2><p>${answered}/${session.questions.length} сұраққа жауап бердің · ${session.index+1}-сұрақтан жалғастыр</p></div>${button(`${session.activation==='pending'?'Бастауды аяқтау':'Жалғастыру'} ${icon('arrow')}`,session.activation==='pending'?'activate-pending':'resume')}</section>`:''}
+    ${quizSession?`<section class="quiz-resume-banner"><span>${icon('bolt')} Аяқталмаған квиз · уақыт жүріп жатыр</span>${button('Жалғастыру','quiz-open','secondary small')}</section>`:''}
+    <section class="test-hero start-actions" aria-label="Негізгі әрекеттер">
+      <button class="start-action start-action-test" data-action="setup-full">
+        <span class="start-action-top">${icon('test')}${icon('arrow')}</span>
+        <strong>Тест тапсыру</strong><span class="start-action-meta">Толық ҰБТ · 120 сұрақ</span>
+        <small class="hero-access">${access}</small>
+      </button>
+      <button class="start-action start-action-quiz" data-action="quiz-open">
+        <span class="start-action-top">${icon('bolt')}${icon('arrow')}</span>
+        <strong>Квиз ойнау</strong><span class="start-action-meta">10 сұрақ · 5 минут</span>
+        <small>${walletState?'Квиз жолы · 16 пән':'Жеке жаттығу'}</small>
+      </button>
+    </section>
+    ${companion.entry()}
+    <section class="home-practice" aria-labelledby="practice-heading">
+      <div class="section-title"><h2 id="practice-heading">Қысқа тесттер</h2><span class="practice-free">Тегін</span></div>
+      <div class="practice-list" role="group" aria-label="Қысқа тест түрлері">
+        ${formatCard('bolt','Жылдам тест','','setup-quick')}
+        ${formatCard('layers','Пән бойынша','','setup-subject')}
+        ${formatCard('target','Күндік тест','','setup-daily','daily-card')}
+        ${formatCard('refresh','Қателерім','','setup-mistakes')}
+      </div>
+    </section>
+    ${studyHomeCard()}
+    <section class="home-events" aria-label="Квиз жарыстары">${competitionCard()}${liveQuizCard()}</section>
+    <details class="home-more" ${homeMoreOpen?'open':''}><summary>${icon('grid')}<span>Прогресс және бонустар</span>${icon('chevron')}</summary>
+      <div class="home-more-body">
+        ${gameHeader()}${gameQuests()}${goalView()}${companion.shortcut('games','Қысқа ойындар')}${companion.shortcut('roadmap','Деңгейлер жолы')}${companion.shortcut('themes','Тақырыптар дүкені')}
+        <section class="stat-row" aria-label="Сенің көрсеткіштерің"><div class="mini-stat"><strong>${history.length}</strong><small>аяқталған тест</small></div><div class="mini-stat"><strong>${average??'—'}</strong><small>орташа ҰБТ балы</small></div><div class="mini-stat"><strong>${last?Math.round(last.score/last.maximum*100)+'%':'—'}</strong><small>соңғы нәтиже</small></div></section>
+        <button class="profile-selector" data-action="profiles" aria-label="Бейіндік пәндер"><span><small>Бейіндік пәндер</small><strong>${profiles.map(s=>esc(SUBJECTS[s])).join(' + ')}</strong></span><span class="profile-edit">${profileActionLabel()} ${icon('chevron')}</span></button>
+        <div class="home-more-links">
+          <button class="resources" data-action="nav" data-page="coins"><span>${icon('gift')} Токендер мен сыйлықтар</span>${icon('chevron')}</button>
+          <button class="resources invite-banner" data-action="nav" data-page="invite">
+            <span>${icon('share')}<span><small>Эксклюзивті ұсыныс</small><strong>${walletState?.referralPlus?.grantedAt?'Plus бонусың қосылды':`${REFERRAL_PLUS_FRIENDS} досқа — ${REFERRAL_PLUS_DAYS} күндік Plus`}</strong></span></span>${icon('chevron')}
+          </button>
+          <button class="resources" data-action="nav" data-page="payments"><span>${icon('layers')} Жазылым және тесттер</span>${icon('chevron')}</button>
+          <button class="resources" data-action="nav" data-page="materials"><span>${icon('book')} Барлық сабақтар</span>${icon('chevron')}</button>
+          ${bankSummary?`<button class="resources bank-summary" data-action="question-catalog"><span>${icon('test')} Сұрақтар қоры</span>${icon('chevron')}</button>`:''}
+        </div>
+      </div>
+    </details>
+    <p class="notice">Жаттығу сұрақтары. Ресми ҰБТ базасы емес.</p>`,'Неден бастаймыз?');
 }
-function formatCard(name,title,description,action,variant=''){return `<button class="${variant||'format-card'} practice-row" data-action="${action}"><span class="row-icon">${icon(name)}</span><span class="format-copy"><span class="row-title">${title}</span><span class="row-detail">${description}</span></span><span class="arrow">${icon('chevron')}</span></button>`;}
+function formatCard(name,title,description,action,variant=''){return `<button class="${variant||'format-card'} practice-row" data-action="${action}"><span class="row-icon">${icon(name)}</span><span class="format-copy"><span class="row-title">${title}</span>${description?`<span class="row-detail">${description}</span>`:''}</span><span class="arrow">${icon('chevron')}</span></button>`;}
 
 const profileLabel=pair=>pair.map(s=>esc(SUBJECTS[s])).join(' + ');
 const profileActionLabel=()=>profileLocked(profileState.changedAt)?'Көру':'Өзгерту';
@@ -475,6 +529,7 @@ async function finishTest(auto=false){
   const scored=rewardGrade?{...rewardGrade,questions:[],answers:{}}:{...scoreSession(session),
    ...(session.trainingId?{trainingId:session.trainingId,trainingOwner:session.trainingOwner,focus:session.focus,trainingVerified:false}:{})};
   const saved=saveHistory([scored,...history.filter(a=>a.id!==scored.id)]);
+  if(scored.correct+scored.incorrect>0)companion.study(session.trainingOwner??session.activationOwner);
   history=saved;result=scored;if(matchMode(scored.mode))matchCue('finish');session=null;try{localStorage.removeItem('talapker_active');}catch{}finishErrorShown=false;
   closeModal();page='result';reviewVerified=false;render();refreshWallet().then(()=>{if(page==='result'&&result?.id===scored.id){render();if(hasReview()&&!startedAsGuest)observeMetric('review_open',scored.id);}});window.scrollTo(0,0);if(scored.trainingId)syncTrainingResult(scored);else if(!startedAsGuest)observeTestResult(scored);if(scored.earnedCoins)observeMetric('coins_exam',scored.id,scored.earnedCoins);if(auto)showToast('Тест уақыты аяқталды','Жауаптарың сақталып, нәтиже есептелді.');
  }catch(error){finishErrorShown=true;showToast('Нәтижені сақтау мүмкін болмады',session?.reward?error.message:'Тест пен жауаптарың сақталған. Бос орын ашып, «Аяқтау» батырмасын қайта басыңыз.');}
@@ -510,7 +565,7 @@ function inviteView(){
   const share=walletState?telegramUrl(walletState.uid):'';
   return shell(`${referralPlusOffer()}<section class="profile-grid"><div class="stack">${walletState?`<div class="card"><div class="row between"><h2>Пакеттегі тесттер</h2>${button('Жаңарту','refresh-wallet','secondary small')}</div><div class="balance">${walletState.credits.length}<small>толық тест</small></div><p class="muted detail">${walletState.rewards.length} дос тіркелді</p></div><div class="card"><h2>Шақыру сілтемең</h2><div class="copy-box"><input class="input" id="share-link" value="${esc(share)}" readonly aria-label="Жеке шақыру сілтемесі"><div class="copy-actions">${button(`${icon('copy')} Көшіру`,'copy-link','secondary')}${button(`${icon('share')} Бөлісу`,'share-link')}</div></div></div>`:`<div class="card">${accountForm()}</div>`}${cloudError?`<p class="error">${esc(cloudError)}</p>${button('Қайта қосылу','refresh-wallet','secondary small')}`:''}</div><div class="stack"><div class="card"><h2>1 дос = 20 токен</h2><p class="profile-note">Сыйлық досың Telegram арқылы алғаш тіркелгенде қосылады. Тест аяқтау міндетті емес.</p><ol class="steps"><li>Сілтемеңді досыңа жібер.</li><li>Досың Mini App-ты Telegram-нан ашады.</li><li>Саған +20 токен қосылады.</li></ol></div>${button('Токендер мен сыйлықтар','nav','secondary','data-page="coins"')}${walletState?`<div class="card"><h3>Сыйлықтар тарихы</h3>${walletState.rewards.length?walletState.rewards.map((r,i)=>`<div class="reward-item"><span>${i+1}-дос тіркелді</span><span class="chip">${r.coinOnly?'+20 токен':'+1 тест · бұрынғы сыйлық'}</span></div>`).join(''):'<p class="profile-note">Әзірге шақырылған дос жоқ.</p>'}</div>`:''}</div></section>`,'Дос шақыру');
 }
-function profileView(){return shell(`<section class="profile-grid"><div class="card"><h2>Telegram аккаунты</h2>${walletState?`<p class="account-name">${esc(walletState.displayName)}</p>${walletState.username?`<p class="profile-note">@${esc(walletState.username)}</p>`:''}<div class="pill-line"><span class="chip">Telegram арқылы кірген</span><span class="chip purple">${activePlan()?fullTestAccess():walletState.credits.length+' толық тест'}</span></div><div class="account-actions">${button('Жазылым және тесттер','nav','','data-page="payments"')}${button('Дос шақыру','nav','secondary','data-page="invite"')}${walletState.isAdmin?button('Әкімші статистикасы','nav','secondary','data-page="admin-metrics"')+button('Төлемдерді растау','nav','secondary','data-page="admin"'):''}</div><p class="profile-note">Нәтижелер осы құрылғыда, сыйлықтар Telegram аккаунтыңда сақталады.</p>`:accountForm()}${cloudError?`<p role="alert" class="error">${esc(cloudError)}</p>${button('Қайта қосылу','refresh-wallet','secondary small')}`:''}</div><div class="stack"><div class="card review-offer"><h2>${activePlan()?'TALAPKER '+planName(currentTier()):'TALAPKER Plus және Pro'}</h2><p class="profile-note">${activePlan()?fullTestAccess():'Күніне 5 немесе 10 толық тест және қателерді талдау.'}</p>${button(icon('layers')+' Жазылымдарды көру','nav','secondary','data-page="payments"')}${hasPro()?button('Pro прогресі','nav','secondary','data-page="stats"'):''}</div><div class="card"><h2>Баптаулар</h2>${profileSetting()}<label class="settings-item"><span>Тест кезіндегі мотивация</span><input class="switch" type="checkbox" id="motivation-setting" ${read('motivations',true)?'checked':''}></label><p class="profile-note">Әр сағаттан және аяқталған пәннен кейін шығады. Таймер тоқтамайды.</p></div><div class="resources"><div><h3>Оқу материалдары</h3></div><button class="icon-btn" data-action="nav" data-page="materials" aria-label="Материалдарды ашу">${icon('chevron')}</button></div></div></section><div class="page-actions">${button(icon('book')+' Көмек және қолдау','help','secondary')}<a class="btn secondary" href="privacy.html" target="_blank" rel="noopener">Деректер туралы</a></div>`,'Профиль');}
+function profileView(){return shell(`${companion.shortcut('pet','Менің мысығым')}${companion.shortcut('themes','Тақырыптар дүкені')}<section class="profile-grid"><div class="card"><h2>Telegram аккаунты</h2>${walletState?`<p class="account-name">${esc(walletState.displayName)}</p>${walletState.username?`<p class="profile-note">@${esc(walletState.username)}</p>`:''}<div class="pill-line"><span class="chip">Telegram арқылы кірген</span><span class="chip purple">${activePlan()?fullTestAccess():walletState.credits.length+' толық тест'}</span></div><div class="account-actions">${button('Жазылым және тесттер','nav','','data-page="payments"')}${button('Дос шақыру','nav','secondary','data-page="invite"')}${walletState.isAdmin?button('Әкімші статистикасы','nav','secondary','data-page="admin-metrics"')+button('Төлемдерді растау','nav','secondary','data-page="admin"'):''}</div><p class="profile-note">Нәтижелер осы құрылғыда, сыйлықтар Telegram аккаунтыңда сақталады.</p>`:accountForm()}${cloudError?`<p role="alert" class="error">${esc(cloudError)}</p>${button('Қайта қосылу','refresh-wallet','secondary small')}`:''}</div><div class="stack"><div class="card review-offer"><h2>${activePlan()?'TALAPKER '+planName(currentTier()):'TALAPKER Plus және Pro'}</h2><p class="profile-note">${activePlan()?fullTestAccess():'Күніне 5 немесе 10 толық тест және қателерді талдау.'}</p>${button(icon('layers')+' Жазылымдарды көру','nav','secondary','data-page="payments"')}${hasPro()?button('Pro прогресі','nav','secondary','data-page="stats"'):''}</div><div class="card"><h2>Баптаулар</h2>${profileSetting()}<label class="settings-item"><span>Тест кезіндегі мотивация</span><input class="switch" type="checkbox" id="motivation-setting" ${read('motivations',true)?'checked':''}></label><p class="profile-note">Әр сағаттан және аяқталған пәннен кейін шығады. Таймер тоқтамайды.</p></div><div class="resources"><div><h3>Оқу материалдары</h3></div><button class="icon-btn" data-action="nav" data-page="materials" aria-label="Материалдарды ашу">${icon('chevron')}</button></div></div></section><div class="page-actions">${button(icon('book')+' Көмек және қолдау','help','secondary')}<a class="btn secondary" href="privacy.html" target="_blank" rel="noopener">Деректер туралы</a></div>`,'Профиль');}
 
 async function loadPayments(){
  paymentError='';try{const c=await cloud();paymentData=await c.paymentState();}catch(error){paymentError=cloudModule?.errorMessage(error)||error.message;}
@@ -686,20 +741,15 @@ function studyMeter(completed,total,previous){
 
 function studyHomeCard(){
   const {completed,last,next,total}=studyProgress();
-  const heading=next?(last?'Оқуды жалғастыру':'Оқу жолы'):total?'Оқу жолын аяқтадың':'Оқу жолы';
-  const action=next?(last?'Жалғастыру':'Сабақты бастау'):total?'Сабақтарды қайталау':'Материалдарды ашу';
-  return `<section class="study-hero" aria-labelledby="study-hero-heading">
-    <div class="study-hero-copy">
-      <h2 id="study-hero-heading">${heading}</h2>
-      ${next?`<p class="study-hero-lesson">${esc(next.title)}</p>`:''}
-      ${last&&last.id!==next?.id?`<p class="study-last">Соңғы сабақ · ${esc(last.title)}</p>`:''}
-      ${total?studyMeter(completed.length,total):''}
-      ${button(`${action} ${icon('arrow')}`,'study-continue','study-primary')}
-    </div>
-    <div class="study-art" aria-hidden="true">
-      <span class="study-sun"></span><span class="study-peaks"></span>
-      <span class="study-foothills"></span><span class="study-river"></span><span class="study-flag"></span>
-    </div>
+  const title=next?(last?'Оқуды жалғастыру':'Сабақ оқу'):total?'Сабақтарды қайталау':'Сабақ оқу';
+  const progress=total?Math.round(completed.length/total*100):0;
+  return `<section class="study-hero study-shortcut" aria-label="Оқу материалдары">
+    <button class="study-shortcut-button" data-action="study-continue">
+      <span class="study-shortcut-icon">${icon('book')}</span>
+      <span class="grow"><strong>${title}</strong><span class="study-hero-lesson">${next?esc(next.title):'ҰБТ пәндері бойынша сабақтар'}</span></span>
+      ${total?`<span class="study-shortcut-count">${completed.length}/${total}</span>`:''}${icon('chevron')}
+    </button>
+    ${total?`<div class="study-shortcut-meter" role="progressbar" aria-label="Аяқталған сабақтар" aria-valuenow="${completed.length}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${progress}%"></span></div>`:''}
   </section>`;
 }
 
@@ -802,12 +852,17 @@ function completeStudyLesson(id){
   const {completed}=studyProgress();
   if(completed.includes(id)||!materialCache?.some(lesson=>lesson.id===id))return;
   saveStudyProgress(id,[...completed,id]);
+  companion.study(walletState?.uid||'guest');
   render({id,previous:completed.length});
   const lesson=document.getElementById('study-'+id);
   (lesson.querySelector('[data-action="study-continue"]')||lesson.querySelector('summary')).focus({preventScroll:true});
 }
 
 document.addEventListener('click',async event=>{
+  if(event.target.closest('[data-companion-action],[data-companion-theme]')){
+   if(!startBusy||startOperation?.phase!=='activating')companion.act(event);
+   return;
+  }
   const target=event.target.closest('[data-action]');if(!target||target.disabled)return;event.preventDefault();const action=target.dataset.action;
   try{
     if(startBusy&&startOperation?.phase==='activating')return;
@@ -834,10 +889,11 @@ document.addEventListener('click',async event=>{
      return;
     }
     if(action.startsWith('quiz-')||action.startsWith('competition-')||action.startsWith('live-')||action.startsWith('training-')||matchMode(session?.mode))primeMatchAudio();
+    if(action==='companion-open'){companion.open(target.dataset.view||'pet');return;}
     if(action==='nav'){
      const destination=target.dataset.page;
      if(target.dataset.coinTab==='admin')coinTab='admin';
-     go(destination);
+     if(!go(destination))return;
      if(destination==='materials')await loadMaterials();
      else if(['invite','profile','stats','payments','admin','admin-metrics','home','training','coins','competitions'].includes(destination)){
       await refreshWallet();
@@ -1042,6 +1098,7 @@ document.addEventListener('input',event=>{
  if(page==='live')live.edit(event.target.id,event.target.value);
 });
 document.addEventListener('submit',event=>{
+ if(event.target.id==='pet-name-form'){companion.submitName(event);return;}
  if(page!=='live'||event.target.id!=='live-join-form')return;
  event.preventDefault();
  primeMatchAudio();
@@ -1073,11 +1130,12 @@ document.addEventListener('toggle',event=>{const el=event.target;if(page==='exam
 function helpModal(){openModal(`<h2 id="modal-title">Көмек және қолдау</h2><p><b>Қателерді талдау:</b> Plus 30 күнге ${formatKzt(SUBSCRIPTION_PLANS[0].amountKzt)}, күніне 5 толық тест. Pro 30 күнге 4 900 ₸, күніне 10 тест, апталық салыстыру және жеке жаттығу. Екі жазылымда да дұрыс жауаптар мен түсіндірмелер ашылады. Лимит Алматы уақытымен 00:00-де жаңарады, автоматты ақша алынбайды.</p><p><b>Толық тест</b> — 120 сұрақ, 240 минут. Қысқа тесттер тегін, толық тестке 1 қолжетімділік жұмсалады. Тест жалғасып тұрғанда таймер тоқтамайды.</p><p><b>Дос шақыру:</b> досың жеке сілтемеңмен алғаш Telegram арқылы тіркелгенде +20 токен беріледі.</p><p><b>Нәтиже:</b> жауаптар мен статистика осы құрылғыда сақталады. Браузер деректерін тазартсаң, жергілікті тарих өшеді. Сатып алған тесттер мен бонустар Telegram аккаунтыңда қалады.</p><p><b>Аударым:</b> «Төледім» басқаннан кейін өтінімді әкімші тексереді. Ақша түскені расталғанда ғана тесттер қосылады.</p><p>Сұрақтағы қатені хабарлағанда пәнін, сұрақ мәтінін және қажет болса скриншотын жібер. Карта деректерін немесе SMS кодты жіберме.</p><div class="dialog-actions"><a class="btn secondary" href="https://t.me/ltls777" data-action="open-telegram">@ltls777 · қолдау</a>${button('Түсінікті','close-modal')}</div>`);}
 function syncTelegramNavigation(){
  const app=window.Telegram?.WebApp;if(!app||app.platform==='unknown')return;
- try{if(app.isVersionAtLeast?.('6.1')){if(page==='home')app.BackButton?.hide();else app.BackButton?.show();}if(app.isVersionAtLeast?.('6.2')){if(page==='exam'&&session||page==='quiz'&&quizSession)app.enableClosingConfirmation?.();else app.disableClosingConfirmation?.();}}catch{}
+ try{if(app.isVersionAtLeast?.('6.1')){if(page==='home')app.BackButton?.hide();else app.BackButton?.show();}if(app.isVersionAtLeast?.('6.2')){if(page==='exam'&&session||page==='quiz'&&quizSession||page==='companion'&&companion.hasActiveGame())app.enableClosingConfirmation?.();else app.disableClosingConfirmation?.();}}catch{}
 }
 window.Telegram?.WebApp?.onEvent?.('backButtonClicked',()=>{
  if(startOperation?.phase==='activating')return;
  if(modal.open){closeModal();return;}
+ if(page==='companion'){companion.back();return;}
  if(page==='quiz'){const leave=$('[data-action="quiz-leave"]');if(leave)leave.click();else go('home');return;}if(page==='exam'){$('[data-action="leave-exam"]')?.click();return;}if(page==='live'){go('training');return;}
  go(['payments','admin'].includes(page)?'profile':'home');
 });
@@ -1196,7 +1254,7 @@ function coinsView(){
  const bonuses=`<div class="section-title"><h2>Платформа бонустары</h2></div><section class="coin-prize-grid bonus-shelf">${BUILTIN_PRIZES.map(card).join('')}</section>`;
  const physicalShelf=`<div class="section-title"><h2>Алғашқы сыйлықтар</h2><small>${STARTER_PRIZE_DAYS} күннен бастап</small></div>${prizeUnlockView(data?.prizeProgress)}<section class="coin-prize-grid">${starters.map(card).join('')}</section><div class="section-title"><h2>Қалған заттай сыйлықтар</h2></div>${shelf.some(p=>p.placeholder)?'<p class="profile-note catalog-note">Kaspi бағасы анықтама үшін берілген. Ол қала мен сатушыға қарай өзгеруі мүмкін.</p>':''}<section class="coin-prize-grid${shelf.every(prize=>prize.placeholder)?' prize-shelf-preview':''}">${shelf.map(card).join('')}</section>`;
  const content=activeTab==='shop'?`${selectedGoal(data?.prizes||[])?goalView(data.prizes):''}${bonuses}${physicalShelf}${studyRewardsView()}<section class="coin-earn card"><h2>Токенді қалай жинаймын?</h2><div class="coin-earn-grid"><div><b>${tokenMark}+5</b><h3>Күндік 5 сұрақ</h3><p>Барлық сұраққа жауап беріп, нәтижені раста. Күніне бір рет.</p>${button('Күндік миссия','nav','secondary small','data-page="training"')}</div><div><b>${tokenMark}+1–3</b><h3>Күндік квиз бонусы</h3><p>10 есептің 6–7-сіне дұрыс жауап берсең +1, 8-іне +2, 9–10-ына +3 токен аласың.</p>${button('Бонустық квиз','quiz-bonus-open','secondary small')}</div><div><b>${tokenMark}+20</b><h3>Досың тіркелсе</h3><p>Жеке сілтемеңмен алғаш кірген әр дос үшін бір рет.</p>${button('Дос шақыру','nav','secondary small','data-page="invite"')}</div></div></section><section class="card training-coin-banner"><div><h3>Марафоннан +30 токен</h3><p class="profile-note">Күнделікті бес сұрақты 7 күн аяқта. Үзіліс прогресті өшірмейді.</p></div>${button('Марафонға өту','nav','secondary','data-page="training"')}</section>`:activeTab==='orders'?`<section class="stack">${orders(data?.orders||[])}</section>`:activeTab==='history'?`<section class="card">${data?.events.length?data.events.map(e=>`<div class="coin-event"><div><h3>${labels[e.kind]||'Операция'}</h3><small>${moneyDate(e.createdAt)}</small></div><strong class="${e.delta>0?'coin-positive':''}">${e.delta>0?'+':''}${coinNumber(e.delta)}</strong></div>`).join(''):'<div class="empty"><h3>Алғашқы токеніңді жина</h3><p>Дос шақыр, күндік тапсырманы орында немесе Квиз Arena ойна.</p></div>'}</section>`:`<div class="row between"><h2>Сыйлықтар</h2>${button('Сыйлық қосу','coin-edit-prize','','data-id=""')}</div><p class="profile-note">Орынды ашып, тауар сілтемесін енгізіңіз. Деректерді жүктеген соң токен бағасы мен қолдағы санын қойып, сақтаңыз.</p><section class="stack">${prizeShelf(data?.prizes||[],{admin:true}).map(p=>`<div class="card row between"><div><h3>${esc(p.title)}</h3><p class="profile-note">${PRIZE_SLOTS.includes(p.id)?PRIZE_SLOTS.indexOf(p.id)+1+'-орын · ':''}${p.placeholder?'Баға мен қорды енгіз':`${coinNumber(p.cost)} токен · ${coinNumber(p.stock)} дана · ${p.active?'Сөреде':'Жасырылған'}`}</p></div>${button(p.placeholder?'Баптау':'Өзгерту','coin-edit-prize','secondary small','data-id="'+esc(p.id)+'"')}</div>`).join('')}</section><div class="section-title"><h2>Беруді күтетін сыйлықтар</h2><small>${data?.queue.length||0} өтінім</small></div><section class="stack">${orders(data?.queue||[],true)}</section>`;
- return shell(`<section class="coin-hero"><div class="coin-wallet"><small>Сенің балансың</small><strong>${data?coinNumber(data.wallet.balance):'—'} <span>токен</span></strong>${walletState?button(icon('refresh')+' Жаңарту','coin-refresh','secondary small'):`<a class="btn secondary small" href="${telegramUrl(read('pendingInvite',''))}" data-action="open-telegram">Telegram арқылы кіру</a>`}</div><div class="wallet-art" aria-hidden="true">${tokenMark}${tokenMark}${tokenMark}</div></section>${walletState&&!data&&!coinError?'<p role="status" class="profile-note">Балансың мен сыйлықтар жүктелуде…</p>':''}${coinError?`<div class="card"><p role="alert" class="error">${esc(coinError)}</p>${button('Қайта жүктеу','coin-refresh','secondary small')}</div>`:''}<div class="coin-tabs section-actions" role="group" aria-label="Токендер мен сыйлықтар бөлімдері">${tabs.map(([id,label,symbol])=>button(icon(symbol)+'<span>'+label+'</span>','coin-tab',activeTab===id?'':'secondary','data-tab="'+id+'" aria-pressed="'+(activeTab===id)+'"')).join('')}</div>${content}<p class="notice">Токен — TALAPKER ішінде сыйлықтарға айырбастауға болатын бонус.</p>`,'Токендер мен сыйлықтар');
+ return shell(`${companion.shortcut('themes','Тақырыптар дүкені','Миу койндарымен')}<section class="coin-hero"><div class="coin-wallet"><small>Сенің балансың</small><strong>${data?coinNumber(data.wallet.balance):'—'} <span>токен</span></strong>${walletState?button(icon('refresh')+' Жаңарту','coin-refresh','secondary small'):`<a class="btn secondary small" href="${telegramUrl(read('pendingInvite',''))}" data-action="open-telegram">Telegram арқылы кіру</a>`}</div><div class="wallet-art" aria-hidden="true">${tokenMark}${tokenMark}${tokenMark}</div></section>${walletState&&!data&&!coinError?'<p role="status" class="profile-note">Балансың мен сыйлықтар жүктелуде…</p>':''}${coinError?`<div class="card"><p role="alert" class="error">${esc(coinError)}</p>${button('Қайта жүктеу','coin-refresh','secondary small')}</div>`:''}<div class="coin-tabs section-actions" role="group" aria-label="Токендер мен сыйлықтар бөлімдері">${tabs.map(([id,label,symbol])=>button(icon(symbol)+'<span>'+label+'</span>','coin-tab',activeTab===id?'':'secondary','data-tab="'+id+'" aria-pressed="'+(activeTab===id)+'"')).join('')}</div>${content}<p class="notice">Токен — TALAPKER ішінде сыйлықтарға айырбастауға болатын бонус.</p>`,'Токендер мен сыйлықтар');
 }
 function coinResult(attempt){
  if(!attempt.reward)return '';
@@ -1258,7 +1316,7 @@ function trainingView(){
  else content=`<section class="training-hero card"><span class="chip purple">КҮН САЙЫН 5 СҰРАҚ</span><h2>Өзіңнің кешегі нәтижеңнен оз</h2><p>Әлсіз тақырыбыңа 5 сұрақ. Үш күннен кейін қайта тексеріп, өзгерісті көр.</p>${button(done?'Бүгінгі қадам аяқталды ✓':'Бүгінгі 5 сұрақты бастау','training-personal','',done?'disabled':'')}<small>Тегін · 10 минут · +5 токен, күніне бір рет</small></section><section class="card marathon-card"><div class="row between"><div><p class="eyebrow">7 КҮНДІК МАРАФОН</p><h2>${step||completedCycle?completedCycle?'Тағы бір белес аяқталды!':`${step} / 7 күн`:'Бүгіннен баста'}</h2></div><span class="chip purple">+30 токен</span></div><div class="marathon-days" aria-label="${step} күн орындалған">${Array.from({length:7},(_,i)=>`<span class="${i<step||completedCycle?'done':''}">${i<step||completedCycle?'✓':i+1}</span>`).join('')}</div><p class="profile-note">Күнделікті бес сұраққа түгел жауап беріп, нәтижені раста. Әр 7 аяқталған күнге 30 токен қосылады. Үзіліс прогресті өшірмейді.${progress.days?` Барлығы: ${progress.days} күн.`:''}</p></section><div class="section-title"><h2>Бірге дайындал</h2>${button('Билет алу','duel-ticket-shop','secondary small')}</div><section class="training-grid"><button class="card training-tile" data-action="training-new-duel"><span class="tiny-icon">${icon('bolt')}</span><h3>Досыңды дуэльге шақыр</h3><p>Бірдей 10 сұрақ. Әрқайсыңа 10 минут. ${duelQuotaNote()}</p><span class="text-link">Дуэль ашу ${icon('arrow')}</span></button><button class="card training-tile" data-action="training-new-group"><span class="tiny-icon">${icon('user')}</span><h3>Сыныбыңмен бірге</h3><p>Бір тапсырма, ортақ рейтинг және аптадағы ең үлкен өсім.</p><span class="text-link">Топ құру ${icon('arrow')}</span></button></section>${trainingData?.rooms.length?`<div class="section-title"><h2>Дуэльдерің</h2></div><section class="card">${trainingData.rooms.sort((a,b)=>stampTraining(b.createdAt)-stampTraining(a.createdAt)).slice(0,20).map(r=>`<button class="training-list-row" data-action="training-open-room" data-id="${esc(r.id)}"><span><strong>${esc(SUBJECTS[r.subject]||r.title)}</strong><small>${r.doneUids.length===2?'Аяқталды':stampTraining(r.expiresAt)<Date.now()?'Мерзімі өтті':r.guestUid?'Досың қосылды':'Досыңды күтуде'}</small></span>${icon('chevron')}</button>`).join('')}</section>`:''}${trainingData?.groups.length?`<div class="section-title"><h2>Топтарың</h2></div><section class="card">${trainingData.groups.map(g=>`<button class="training-list-row" data-action="training-open-group" data-id="${esc(g.id)}"><span><strong>${esc(g.title)}</strong><small>${g.ownerUid===trainingData.uid?'Сен топ иесісің':'Оқу тобы'}</small></span>${icon('chevron')}</button>`).join('')}</section>`:''}`;
  const inMatch=Boolean(trainingRoomId||trainingGroupId);
  const matchNav=`<div class="match-nav">${button(icon('back')+' Жарыстар','training-home','secondary small')}${matchSoundButton()}</div>`;
- return shell(`${inMatch?matchNav:competitionCard()+liveQuizCard()+quizLaunchCard()+actions}${!walletState?`<section class="card">${accountForm()}</section>`:''}${trainingError?`<div class="card"><p role="alert" class="error">${esc(trainingError)}</p>${button('Қайта жүктеу','training-refresh','secondary')}</div>`:walletState&&!trainingData?'<p class="profile-note" role="status">Прогресс жүктелуде…</p>':''}${content}`,'Бірге дайындал');
+ return shell(`${inMatch?'':companion.shortcut('games','Қысқа ойындар','Миумен бірге')}${inMatch?matchNav:competitionCard()+liveQuizCard()+quizLaunchCard()+actions}${!walletState?`<section class="card">${accountForm()}</section>`:''}${trainingError?`<div class="card"><p role="alert" class="error">${esc(trainingError)}</p>${button('Қайта жүктеу','training-refresh','secondary')}</div>`:walletState&&!trainingData?'<p class="profile-note" role="status">Прогресс жүктелуде…</p>':''}${content}`,'Бірге дайындал');
 }
 function stampTraining(t){return t?.toMillis?.()||t?.seconds*1000||0;}
 function duelLineup(room,uid){
@@ -1335,13 +1393,16 @@ function gameApi(){return import('./game.js?v=46');}
 async function loadGameHub(){try{const c=await cloud(),u=c.currentUser();if(!u){gameHub=null;gameError='';return;}const [status,coins]=await Promise.all([(await gameApi()).gameStatus(currentTier()),(await coinApi()).coinState({summary:true})]);if(c.currentUser()?.uid!==u.uid)return;gameHub={...status,wallet:coins.wallet,prizes:coins.prizes};gameError='';}catch(e){gameHub=null;gameError=e.message;}if(['home','training'].includes(page))render();}
 function gameHeader(){const level=playerLevel(gameHub?.wallet.earned||0),points=gameHub?.wallet.balance;return `<section class="player-banner" aria-label="Ойыншы прогресі"><div class="player-emblem" aria-hidden="true">${icon('spark')}</div><div class="grow"><span class="player-greeting">${walletState?esc(walletState.displayName||'Талапкер'):'TALAPKER-ге қош келдің'}</span><h2>${level.level}-деңгей <span>· ${walletState?'Білім жолы':'Қонақ жаттығуы'}</span></h2><div class="level-track" role="progressbar" aria-label="Келесі деңгейге прогресс" aria-valuenow="${level.progress}" aria-valuemin="0" aria-valuemax="100"><i style="width:${level.progress}%"></i></div><small>${walletState?`Келесі деңгейге ${coinNumber(level.remaining)} токен`:'Квизді байқап көр. Токен жинау Telegram-да қосылады.'}</small></div><button class="points-pill" data-action="nav" data-page="coins">${tokenMark} <strong>${points===undefined?'—':coinNumber(points)}</strong><span>токен</span></button></section>`;}
 function gameQuests(){const dailyDone=!!gameHub?.daily,quizDone=!!gameHub?.bonus,cycle=(gameHub?.progress.days||0)%7;return `<section class="quests-panel"><div class="row between"><h2>Бүгінгі миссиялар</h2><span class="quest-count">${Number(dailyDone)+Number(quizDone)} / 2</span></div><div class="quest-grid"><button class="quest-card ${dailyDone?'quest-done':''}" data-action="nav" data-page="training"><span class="quest-badge mint">${icon(dailyDone?'check':'target')}</span><span class="grow"><strong>Күндік 5 сұрақ</strong><small>${dailyDone?'Орындалды · жарайсың!':'Әлсіз тақырыбыңды бекіт'}</small></span><b>${tokenMark}+5</b></button><button class="quest-card ${quizDone?'quest-done':''}" data-action="${walletState?'quiz-bonus-open':'quiz-open'}"><span class="quest-badge purple">${icon(quizDone?'check':'bolt')}</span><span class="grow"><strong>${walletState?'Күндік квиз бонусы':'Квиз Arena'}</strong><small>${!walletState?'Математикалық сауаттылық':quizDone?'Бүгін аяқталды':quizSession?.bonus?'Квизді жалғастыру':'10 есеп · баллға қарай токен'}</small></span>${walletState?`<b>${!quizDone||gameHub.bonus.coins?tokenMark:''}${quizDone?(gameHub.bonus.coins?'+'+gameHub.bonus.coins:'✓'):'+1–3'}</b>`:''}</button></div><div class="quest-cycle"><span>${icon('flame')} Марафон · ${cycle} / 7 күн</span><strong>Бонус +30 токен</strong></div>${gameError?`<p class="profile-note">Прогресс жүктелмеді. ${esc(gameError)}</p>${button('Жаңарту','game-refresh','secondary small')}`:''}</section>`;}
+function quizEntry(symbol,title,caption,action,extra='',variant=''){
+ return `<section class="quiz-launch quiz-entry ${variant}"><button class="quiz-entry-button" data-action="${action}" ${extra}>
+  <span class="quiz-entry-icon">${icon(symbol)}</span><span class="grow"><strong>${title}</strong><small>${caption}</small></span>${icon('chevron')}
+ </button></section>`;
+}
 function liveQuizCard(){
- return `<section class="quiz-launch live-launch"><div class="quiz-orbit" aria-hidden="true">${icon('user')}</div><div class="grow"><h2>Тікелей квиз</h2><p>Бөлме аш немесе кодпен қосыл. Бірге жауап беріп, рейтингтен орныңды көр.</p></div>${button('Бөлме ашу / қосылу','nav','','data-page="live"')}</section>`;
+ return quizEntry('user','Тікелей квиз','Бөлме аш немесе кодпен қосыл','nav','data-page="live" aria-label="Бөлме ашу / қосылу"','live-launch');
 }
 function competitionCard(){
- return `<section class="quiz-launch competition-card"><div class="quiz-orbit" aria-hidden="true">${icon('target')}</div>
- <div class="grow"><h2>Жарыстар</h2><p>Апталық және айлық рейтинг · жеңімпазға токен</p></div>
- ${button('Жарыстарды ашу','nav','','data-page="competitions"')}</section>`;
+ return quizEntry('target','Жарыстар','Апталық және айлық рейтинг · жеңімпазға токен','nav','data-page="competitions" aria-label="Жарыстарды ашу"','competition-card');
 }
 async function loadCompetitions(){
  const version=++competitionLoad,owner=walletState?.uid;
@@ -1386,12 +1447,17 @@ function competitionsView(){
  </section>`}`,'Жарыстар');
 }
 function quizLaunchCard(){
+ let summary, label;
  if(walletState){
   const {passed,next,subject}=journeyPath();
-  return `<section class="quiz-launch"><div class="quiz-orbit" aria-hidden="true">${icon('bolt')}</div><div class="grow"><h2>Жеке квиз</h2><p>${passed} / ${ARENA_QUIZZES} квиз · ${subject?esc(SUBJECTS[subject]):'Жол аяқталды'}</p></div>${button(quizSession?'Жалғастыру':subject?next+'-квизді ашу':'Квиз жолы','quiz-open')}</section>`;
+  summary=`${passed} / ${ARENA_QUIZZES} квиз · ${subject?esc(SUBJECTS[subject]):'Жол аяқталды'}`;
+  label=quizSession?'Жалғастыру':subject?next+'-квизді ашу':'Квиз жолы';
+ }else{
+  const path=arenaPath();
+  summary=path.passed+' / 9 квиз аяқталды';
+  label=quizSession?'Жалғастыру':path.passed===arenaLength?'Квиз жолы':path.current+'-квизге өту';
  }
- const path=arenaPath();
- return `<section class="quiz-launch"><div class="quiz-orbit" aria-hidden="true">${icon('bolt')}</div><div class="grow"><span class="eyebrow">QUIZ ARENA</span><h2>Жеке квиз</h2><p>${path.passed} / 9 квиз аяқталды</p></div>${button(quizSession?'Жалғастыру':path.passed===arenaLength?'Квиз жолы':path.current+'-квизге өту','quiz-open')}</section>`;
+ return quizEntry('bolt','Жеке квиз',summary,'quiz-open','aria-label="'+label+'"');
 }
 function selectedGoal(prizes=gameHub?.prizes||coinData?.prizes||[]){const uid=walletState?.uid;if(!uid)return null;const id=read('prizeGoal_'+uid,'');return prizes.find(p=>p.id===id&&p.active&&p.stock>0)||null;}
 function goalView(prizes=gameHub?.prizes||coinData?.prizes||[]){const goal=selectedGoal(prizes);if(!goal)return `<section class="goal-prompt"><span class="quest-badge gold">${icon('gift')}</span><div class="grow"><h3>Өзіңе мақсат таңда</h3><p>Сөреге сыйлық қосылғанда, оны мақсат етіп белгілеп, жиналған токендеріңді бақылай аласың.</p></div>${button('Сыйлық сөресі','nav','secondary','data-page="coins"')}</section>`;const balance=(page==='coins'?coinData?.wallet.balance:gameHub?.wallet.balance)??0,p=prizeProgress(balance,goal);return `<section class="goal-card"><div class="row between"><span class="eyebrow">МЕНІҢ МАҚСАТЫМ</span><button class="text-link" data-action="goal-clear">Өзгерту</button></div><div class="row"><span class="goal-emoji" aria-hidden="true">${esc(goal.emoji||'🎁')}</span><div class="grow"><h3>${esc(goal.title)}</h3><p>${coinNumber(balance)} / ${coinNumber(goal.cost)} токен</p></div><b>${p.percent}%</b></div><div class="goal-track"><i style="width:${p.percent}%"></i></div><p class="profile-note">${p.ready?'Токендерің жеткілікті. Сыйлық сөресінен өтінім бере аласың.':`Тағы ${coinNumber(p.remaining)} токен қажет.`} Мақсатты белгілеу сыйлықты брондамайды.</p>${button(p.ready?'Сыйлыққа өтінім беру':'Токен жинауды жалғастыру','nav','secondary','data-page="'+(p.ready?'coins':'training')+'"')}</section>`;}
@@ -1683,6 +1749,7 @@ async function finishQuizGame(){if(!quizSession||quizBusy)return;quizBusy=true;t
   if(verdicts[index]||!q.explanation)return [];
   return [{index,text:q.text,context:q.context,correct:q.options.find(option=>option.id===quizSession.correct[index])?.text,explanation:q.explanation}];
  }):data.review;
+ if(quizSession.answers.some(Boolean))companion.study(quizSession.owner);
  const reportQuestions=!quizSession.guest&&quizSession.journeyStep&&quizSession.questions.every(q=>q.key)
   ?quizSession.questions.map(q=>({key:q.key,text:q.text})):null;
  const saved={score,maximum,coins,seconds,verdicts,topic,review,reportQuestions,competition:quizSession.competition,bonus:quizSession.bonus,level:quizSession.level,step:quizStep(quizSession),journeyStep:data.journeyStep||quizSession.journeyStep,journeyNext:data.journeyNext,reviewSubject:quizSession.reviewSubject,answered:quizSession.answers.map(Boolean),slot:quizSession.slot??1,owner:quizSession.owner,day:quizSession.day,guest:!!quizSession.guest};if(!saved.journeyStep&&!saved.reviewSubject)saveArenaProgress(saved);if(!saved.reviewSubject&&!saved.competition&&!saved.bonus)write('quizLast',saved);quizResult=saved;quizSession=null;try{localStorage.removeItem('talapker_quizActive');}catch{}if(page==='quiz'){matchCue('finish');page='quiz-result';window.scrollTo(0,0);}render();if(!saved.guest&&!saved.competition){if(!saved.bonus)observeMetric('quiz_finish',saved.day+'_'+saved.slot,Math.round(saved.score*100/saved.maximum),saved.owner);if(saved.coins)observeMetric('coins_quiz',String(saved.day),saved.coins,saved.owner);await loadGameHub();}

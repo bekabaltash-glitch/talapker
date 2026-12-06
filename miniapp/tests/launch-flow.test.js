@@ -24,6 +24,7 @@ import {validLiveCode} from '../live-quiz-model.js';
 // Exercise the shipped event handlers with fake cloud/storage boundaries. The
 // normal app tests cover the real bank and model; these isolate failure recovery.
 import * as studyRewards from '../study-rewards.js';
+import {createCompanionUI} from '../companion/ui.js';
 
 const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
  .replace(/^import .*?;\n/,'const {SUBJECTS,COMBINATIONS,TOPICS,UNT_SPECIFICATION,topicName,isMulti,shuffle,buildFullExam,buildPractice,isCorrect,questionScore,scoreSession,motivationDue,subjectCompleted,formatTime}=globalThis.__MODEL;\n')
@@ -39,6 +40,7 @@ const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
  .replace("import {adminMetricsContent,adminMetricsCSV} from './admin-metrics-view.js';",'const {adminMetricsContent,adminMetricsCSV}=globalThis.__ADMIN_METRICS_VIEW;')
  .replace("import('./admin-metrics-cloud.js')",'Promise.resolve(globalThis.__ADMIN_METRICS_CLOUD)')
  .replace("import {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,studyRewardDaysFor} from './study-rewards.js';",'const {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,studyRewardDaysFor}=globalThis.__STUDY_REWARDS;')
+ .replace("import {createCompanionUI} from './companion/ui.js';",'const createCompanionUI=globalThis.__COMPANION_UI;')
  .replace("import {gameLimits} from './game-limits.js';",'const gameLimits=globalThis.__GAME_LIMITS;')
  .replace("import {trainingDay,trainingLink,incomingTraining,selectTraining,personalPlan,weeklyLeaders} from './growth-model.js?v=36';",'const {trainingDay,trainingLink,incomingTraining,selectTraining,personalPlan,weeklyLeaders}=globalThis.__GROWTH_MODEL;')
   .replace("import('./growth.js?v=20')",'Promise.resolve(globalThis.__GROWTH)')
@@ -64,7 +66,8 @@ async function harness({seed={},raw={},legacy={},user=null,reserve=async()=>{},d
  w.__MODEL={...model,buildFullExam:()=>[question()],buildPractice:()=>[question()]};
  w.__GAME_MODEL=gameModel;w.__GAME={gameStatus:async()=>({progress:{days:0,lastDay:-1}})};w.__COINS={coinState:async()=>({wallet:{balance:0,earned:0,spent:0},prizes:[],events:[],orders:[]})};w.__GROWTH_MODEL=growthModel;w.__PAYMENT=paymentModel;w.__ADMIN_METRICS_MODEL=adminMetricsModel;w.__ADMIN_METRICS_VIEW=adminMetricsView;w.__ADMIN_METRICS_CLOUD={recordMetric:async()=>{}};w.__SUBSCRIPTION=subscription;w.__PRIZE_MODEL=prizeModel;w.__PRO_PROGRESS=proProgress;w.__GAME_LIMITS=gameLimits;w.__STUDY_REWARDS=studyRewards;w.__ARENA_JOURNEY=arenaJourney;w.__ARENA_TOPICS=arenaTopics;w.__ARENA_STUDY_NOTES=ARENA_STUDY_NOTES;w.__COMPETITIONS=competitionModel;w.__PROFILE_COMBINATIONS=profileCombinations;w.__TELEGRAM={telegramLink,telegramConfig};w.__LIVE_UI=liveQuizUI;w.__LIVE_CODE=validLiveCode;w.__NOW=now;
  w.__CLOUD={ready:Promise.resolve(),currentUser:()=>user,wallet:async()=>user,claimReferral:async()=>{},profileSelection:async id=>({id,changedAt:null}),reserveTest:reserve,paymentState:async()=>({settings:{enabled:false},orders:[],queue:[],admin:false}),errorMessage:error=>error.message};
- w.scrollTo=()=>{};w.setInterval=()=>1;
+ w.__COMPANION_UI=createCompanionUI;
+  w.scrollTo=()=>{};w.setInterval=()=>1;
  const pendingBanks=[];
  w.fetch=async url=>{
   const path=String(url).split('?')[0];

@@ -104,6 +104,18 @@ closing confirmation. The first-launch Terms were accepted with explicit user
 approval; end-to-end signed login was verified in the native Telegram app.
 The bot profile's separate Main Mini App slot is not used by this named app.
 
+## Home and Miu
+
+The home screen opens with Test and Quiz. Study, live rooms and competitions
+remain one tap away. Expand «Прогресс және бонустар» for missions, account
+progress, subject choices and referral offers.
+
+Miu keeps its care, XP, coins and owned themes in this browser under the
+current account. Games grant companion XP and coins. Completed lessons,
+answered tests, quizzes and companion games mark the local weekly streak in
+Asia/Almaty. The companion shop uses the local coins. The TALAPKER token
+wallet continues to use the existing Firebase ledger.
+
 ## Verification limits
 
 Forty local Mini App tests exercise the UI, scoring, motivation and manual
