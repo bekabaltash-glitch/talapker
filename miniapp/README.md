@@ -30,9 +30,21 @@ credential. Service-account keys and bot tokens must never be placed here.
   while prepaid credits are retained for after the subscription.
 
 - Dashboard prioritizes full, daily, short, subject and mistake-review tests.
-- The interface uses white surfaces, compact rows, system typography and a single
-  blue accent. Test entry stays first; referral links and credits appear before
+- The default interface uses charcoal surfaces, a lime accent and system typography.
+  Test entry stays first; referral links and credits appear before
   the explanation on the invitation screen. Decorative hero artwork is removed.
+- Cat care, three mini games, the level roadmap and theme selection open inside the
+  existing application shell. The five main navigation sections and existing test,
+  lesson, quiz, Telegram, payment and token-service flows remain in place.
+  Companion progress is stored on this device under an account-specific key. Its
+  game coins buy cat food and visual themes; they do not credit the server token
+  ledger or redeem full tests and physical prizes. Four additional themes are free,
+  nine have game-coin prices, and the original charcoal/lime design is the default.
+- Companion motion includes breathing, blinking, ear/tail movements, petting and
+  feeding reactions, a flickering streak flame, and an earned level-up reveal.
+  The roadmap draws between measured node positions. A shared pause control and
+  reduced-motion preference stop the animations; optional Telegram haptics run
+  only after explicit care actions or a completed round, never on idle loops.
 - Full-test packages are 1 for 200 KZT, 5 for 800 KZT (20% off), 10 for
   1,400 KZT (30% off), and 20 for 2,400 KZT (40% off).
 - Manual bank-transfer requests have a unique TP code, an immutable price quote,
