@@ -1,0 +1,2741 @@
+[
+  {
+    "label": "Live quiz: free room is paired with last available slot",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "create",
+      "time": "2026-11-23T09:00:00Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "lobby",
+          "index": -1,
+          "players": 0,
+          "createdAt": "2026-11-23T09:00:00Z",
+          "capacity": 5
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastCode": "ABCD2345",
+              "updatedAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: free slot is paired with a room",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/host/liveRoomDays/20780",
+      "method": "create",
+      "time": "2026-11-23T09:00:00Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 1,
+          "lastCode": "ABCD2345",
+          "updatedAt": "2026-11-23T09:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "lobby",
+              "index": -1,
+              "players": 0,
+              "createdAt": "2026-11-23T09:00:00Z",
+              "capacity": 5
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: free next room is denied after the daily cap",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "create",
+      "time": "2026-11-23T09:00:00Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "lobby",
+          "index": -1,
+          "players": 0,
+          "createdAt": "2026-11-23T09:00:00Z",
+          "capacity": 5
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastCode": "ABCD2345",
+              "updatedAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 2,
+              "lastCode": "ABCD2345",
+              "updatedAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: free cap applies to any joining player",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "update",
+      "time": "2026-11-23T09:00:10Z",
+      "auth": {
+        "uid": "student",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "lobby",
+          "index": -1,
+          "players": 6,
+          "createdAt": "2026-11-23T09:00:00Z",
+          "capacity": 5
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/players/student"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "name": "Student",
+              "joinedAt": "2026-11-23T09:00:10Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "hostUid": "host",
+        "phase": "lobby",
+        "index": -1,
+        "players": 5,
+        "createdAt": "2026-11-23T09:00:00Z",
+        "capacity": 5
+      }
+    }
+  },
+  {
+    "label": "Live quiz: plus room is paired with last available slot",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "create",
+      "time": "2026-11-23T09:00:00Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true,
+          "plan_tier": "plus",
+          "plan_until": 1795431600000,
+          "plan_day": 20780,
+          "plan_limit": 5
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "lobby",
+          "index": -1,
+          "players": 0,
+          "createdAt": "2026-11-23T09:00:00Z",
+          "capacity": 15
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 2
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 3,
+              "lastCode": "ABCD2345",
+              "updatedAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: plus slot is paired with a room",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/host/liveRoomDays/20780",
+      "method": "update",
+      "time": "2026-11-23T09:00:00Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true,
+          "plan_tier": "plus",
+          "plan_until": 1795431600000,
+          "plan_day": 20780,
+          "plan_limit": 5
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 3,
+          "lastCode": "ABCD2345",
+          "updatedAt": "2026-11-23T09:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 2
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "lobby",
+              "index": -1,
+              "players": 0,
+              "createdAt": "2026-11-23T09:00:00Z",
+              "capacity": 15
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "used": 2
+      }
+    }
+  },
+  {
+    "label": "Live quiz: plus next room is denied after the daily cap",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "create",
+      "time": "2026-11-23T09:00:00Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true,
+          "plan_tier": "plus",
+          "plan_until": 1795431600000,
+          "plan_day": 20780,
+          "plan_limit": 5
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "lobby",
+          "index": -1,
+          "players": 0,
+          "createdAt": "2026-11-23T09:00:00Z",
+          "capacity": 15
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 3,
+              "lastCode": "ABCD2345",
+              "updatedAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 4,
+              "lastCode": "ABCD2345",
+              "updatedAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: plus cap applies to any joining player",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "update",
+      "time": "2026-11-23T09:00:10Z",
+      "auth": {
+        "uid": "student",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "lobby",
+          "index": -1,
+          "players": 16,
+          "createdAt": "2026-11-23T09:00:00Z",
+          "capacity": 15
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/players/student"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "name": "Student",
+              "joinedAt": "2026-11-23T09:00:10Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "hostUid": "host",
+        "phase": "lobby",
+        "index": -1,
+        "players": 15,
+        "createdAt": "2026-11-23T09:00:00Z",
+        "capacity": 15
+      }
+    }
+  },
+  {
+    "label": "Live quiz: pro room is paired with last available slot",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "create",
+      "time": "2026-11-23T09:00:00Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true,
+          "plan_tier": "pro",
+          "plan_until": 1795431600000,
+          "plan_day": 20780,
+          "plan_limit": 10
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "lobby",
+          "index": -1,
+          "players": 0,
+          "createdAt": "2026-11-23T09:00:00Z",
+          "capacity": 30
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 7
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 8,
+              "lastCode": "ABCD2345",
+              "updatedAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: pro slot is paired with a room",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/host/liveRoomDays/20780",
+      "method": "update",
+      "time": "2026-11-23T09:00:00Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true,
+          "plan_tier": "pro",
+          "plan_until": 1795431600000,
+          "plan_day": 20780,
+          "plan_limit": 10
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 8,
+          "lastCode": "ABCD2345",
+          "updatedAt": "2026-11-23T09:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 7
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "lobby",
+              "index": -1,
+              "players": 0,
+              "createdAt": "2026-11-23T09:00:00Z",
+              "capacity": 30
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "used": 7
+      }
+    }
+  },
+  {
+    "label": "Live quiz: pro next room is denied after the daily cap",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "create",
+      "time": "2026-11-23T09:00:00Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true,
+          "plan_tier": "pro",
+          "plan_until": 1795431600000,
+          "plan_day": 20780,
+          "plan_limit": 10
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "lobby",
+          "index": -1,
+          "players": 0,
+          "createdAt": "2026-11-23T09:00:00Z",
+          "capacity": 30
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 8,
+              "lastCode": "ABCD2345",
+              "updatedAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 9,
+              "lastCode": "ABCD2345",
+              "updatedAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: pro cap applies to any joining player",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "update",
+      "time": "2026-11-23T09:00:10Z",
+      "auth": {
+        "uid": "student",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "lobby",
+          "index": -1,
+          "players": 31,
+          "createdAt": "2026-11-23T09:00:00Z",
+          "capacity": 30
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/players/student"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "name": "Student",
+              "joinedAt": "2026-11-23T09:00:10Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "hostUid": "host",
+        "phase": "lobby",
+        "index": -1,
+        "players": 30,
+        "createdAt": "2026-11-23T09:00:00Z",
+        "capacity": 30
+      }
+    }
+  },
+  {
+    "label": "Live quiz: room capacity cannot be inflated",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "create",
+      "time": "2026-11-23T09:00:00Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "lobby",
+          "index": -1,
+          "players": 0,
+          "createdAt": "2026-11-23T09:00:00Z",
+          "capacity": 30
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/host/liveRoomDays/20780"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastCode": "ABCD2345",
+              "updatedAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: room creation requires a current-day counter",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "create",
+      "time": "2026-11-23T09:00:00Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "lobby",
+          "index": -1,
+          "players": 0,
+          "createdAt": "2026-11-23T09:00:00Z",
+          "capacity": 5
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: visitor cannot enumerate rooms",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "list",
+      "time": "2026-11-23T09:00:10Z",
+      "auth": {
+        "uid": "student",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: paired join increments room count",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "update",
+      "time": "2026-11-23T09:00:10Z",
+      "auth": {
+        "uid": "student",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "lobby",
+          "index": -1,
+          "players": 1,
+          "createdAt": "2026-11-23T09:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/players/student"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "name": "Student",
+              "joinedAt": "2026-11-23T09:00:10Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "hostUid": "host",
+        "phase": "lobby",
+        "index": -1,
+        "players": 0,
+        "createdAt": "2026-11-23T09:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Live quiz: join creates own display name",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345/players/student",
+      "method": "create",
+      "time": "2026-11-23T09:00:10Z",
+      "auth": {
+        "uid": "student",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "name": "Student",
+          "joinedAt": "2026-11-23T09:00:10Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "lobby",
+              "index": -1,
+              "players": 0,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "lobby",
+              "index": -1,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: lobby limit is enforced",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "update",
+      "time": "2026-11-23T09:00:10Z",
+      "auth": {
+        "uid": "student",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "lobby",
+          "index": -1,
+          "players": 31,
+          "createdAt": "2026-11-23T09:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/players/student"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "name": "Student",
+              "joinedAt": "2026-11-23T09:00:10Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "hostUid": "host",
+        "phase": "lobby",
+        "index": -1,
+        "players": 30,
+        "createdAt": "2026-11-23T09:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Live quiz: opening requires a paired question write",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "update",
+      "time": "2026-11-23T09:00:10Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "question",
+          "index": 0,
+          "players": 1,
+          "createdAt": "2026-11-23T09:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "text": "2 + 2?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "seal": "opaque",
+              "openedAt": "2026-11-23T09:00:10Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "hostUid": "host",
+        "phase": "lobby",
+        "index": -1,
+        "players": 1,
+        "createdAt": "2026-11-23T09:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Live quiz: signed question can be opened",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0",
+      "method": "create",
+      "time": "2026-11-23T09:00:10Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true,
+          "live_code": "ABCD2345",
+          "live_index": 0,
+          "live_action": "open",
+          "live_text": "2 + 2?",
+          "live_options": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "live_seal": "opaque"
+        }
+      },
+      "resource": {
+        "data": {
+          "text": "2 + 2?",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "seal": "opaque",
+          "openedAt": "2026-11-23T09:00:10Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "lobby",
+              "index": -1,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "question",
+              "index": 0,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: round contents must match server",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0",
+      "method": "create",
+      "time": "2026-11-23T09:00:10Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true,
+          "live_code": "ABCD2345",
+          "live_index": 0,
+          "live_action": "open",
+          "live_text": "2 + 2?",
+          "live_options": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "live_seal": "opaque"
+        }
+      },
+      "resource": {
+        "data": {
+          "text": "Changed",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "seal": "opaque",
+          "openedAt": "2026-11-23T09:00:10Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "lobby",
+              "index": -1,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "question",
+              "index": 0,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: outsider cannot read round",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0",
+      "method": "get",
+      "time": "2026-11-23T09:00:10Z",
+      "auth": {
+        "uid": "outsider",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "question",
+              "index": 0,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: member can read round",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0",
+      "method": "get",
+      "time": "2026-11-23T09:00:10Z",
+      "auth": {
+        "uid": "student",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "question",
+              "index": 0,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/players/student"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "name": "Student",
+              "joinedAt": "2026-11-23T09:00:10Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/players/student"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: host cannot read answers during active round",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0/answers/student",
+      "method": "list",
+      "time": "2026-11-23T09:00:10Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "question",
+              "index": 0,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "text": "2 + 2?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "seal": "opaque",
+              "openedAt": "2026-11-23T09:00:10Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: on-time answers are allowed",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0/answers/student",
+      "method": "create",
+      "time": "2026-11-23T09:00:20Z",
+      "auth": {
+        "uid": "student",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "choice": "A",
+          "answeredAt": "2026-11-23T09:00:20Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "question",
+              "index": 0,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "text": "2 + 2?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "seal": "opaque",
+              "openedAt": "2026-11-23T09:00:10Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/players/student"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "name": "Student",
+              "joinedAt": "2026-11-23T09:00:10Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/players/student"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: answers are immutable",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0/answers/student",
+      "method": "update",
+      "time": "2026-11-23T09:00:20Z",
+      "auth": {
+        "uid": "student",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "choice": "B",
+          "answeredAt": "2026-11-23T09:00:20Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "question",
+              "index": 0,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "text": "2 + 2?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "seal": "opaque",
+              "openedAt": "2026-11-23T09:00:10Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/players/student"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "name": "Student",
+              "joinedAt": "2026-11-23T09:00:10Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/players/student"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: answer deadline uses server time",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0/answers/student",
+      "method": "create",
+      "time": "2026-11-23T09:00:40Z",
+      "auth": {
+        "uid": "student",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "choice": "A",
+          "answeredAt": "2026-11-23T09:00:40Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "question",
+              "index": 0,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "text": "2 + 2?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "seal": "opaque",
+              "openedAt": "2026-11-23T09:00:10Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/players/student"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "name": "Student",
+              "joinedAt": "2026-11-23T09:00:10Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/players/student"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: signed reveal is allowed at deadline",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0",
+      "method": "update",
+      "time": "2026-11-23T09:00:40Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true,
+          "live_code": "ABCD2345",
+          "live_index": 0,
+          "live_action": "reveal",
+          "live_correct": "A",
+          "live_seal": "opaque"
+        }
+      },
+      "resource": {
+        "data": {
+          "text": "2 + 2?",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "seal": "opaque",
+          "openedAt": "2026-11-23T09:00:10Z",
+          "correct": "A",
+          "revealedAt": "2026-11-23T09:00:40Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "question",
+              "index": 0,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "reveal",
+              "index": 0,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "text": "2 + 2?",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "seal": "opaque",
+        "openedAt": "2026-11-23T09:00:10Z"
+      }
+    }
+  },
+  {
+    "label": "Live quiz: reveal must wait until deadline",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0",
+      "method": "update",
+      "time": "2026-11-23T09:00:39Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true,
+          "live_code": "ABCD2345",
+          "live_index": 0,
+          "live_action": "reveal",
+          "live_correct": "A",
+          "live_seal": "opaque"
+        }
+      },
+      "resource": {
+        "data": {
+          "text": "2 + 2?",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "seal": "opaque",
+          "openedAt": "2026-11-23T09:00:10Z",
+          "correct": "A",
+          "revealedAt": "2026-11-23T09:00:39Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "question",
+              "index": 0,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "reveal",
+              "index": 0,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "text": "2 + 2?",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "seal": "opaque",
+        "openedAt": "2026-11-23T09:00:10Z"
+      }
+    }
+  },
+  {
+    "label": "Live quiz: room advances together with reveal",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "update",
+      "time": "2026-11-23T09:00:40Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "reveal",
+          "index": 0,
+          "players": 1,
+          "createdAt": "2026-11-23T09:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "text": "2 + 2?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "seal": "opaque",
+              "openedAt": "2026-11-23T09:00:10Z",
+              "correct": "A",
+              "revealedAt": "2026-11-23T09:00:40Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "hostUid": "host",
+        "phase": "question",
+        "index": 0,
+        "players": 1,
+        "createdAt": "2026-11-23T09:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Live quiz: participants can read answers after reveal",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0/answers/student",
+      "method": "list",
+      "time": "2026-11-23T09:00:40Z",
+      "auth": {
+        "uid": "student",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "reveal",
+              "index": 0,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/players/student"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "name": "Student",
+              "joinedAt": "2026-11-23T09:00:10Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "text": "2 + 2?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "seal": "opaque",
+              "openedAt": "2026-11-23T09:00:10Z",
+              "correct": "A",
+              "revealedAt": "2026-11-23T09:00:40Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/players/student"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: outsiders cannot read revealed answers",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0/answers/student",
+      "method": "list",
+      "time": "2026-11-23T09:00:40Z",
+      "auth": {
+        "uid": "outsider",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "hostUid": "host",
+              "phase": "reveal",
+              "index": 0,
+              "players": 1,
+              "createdAt": "2026-11-23T09:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "text": "2 + 2?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "seal": "opaque",
+              "openedAt": "2026-11-23T09:00:10Z",
+              "correct": "A",
+              "revealedAt": "2026-11-23T09:00:40Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Live quiz: room cannot accept writes after expiration",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "update",
+      "time": "2026-11-23T11:00:00Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "question",
+          "index": 0,
+          "players": 1,
+          "createdAt": "2026-11-23T09:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/liveRooms/ABCD2345/rounds/0"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "text": "2 + 2?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "seal": "opaque",
+              "openedAt": "2026-11-23T11:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "hostUid": "host",
+        "phase": "lobby",
+        "index": -1,
+        "players": 1,
+        "createdAt": "2026-11-23T09:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Live quiz: last reveal can finish",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/liveRooms/ABCD2345",
+      "method": "update",
+      "time": "2026-11-23T09:07:30Z",
+      "auth": {
+        "uid": "host",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "hostUid": "host",
+          "phase": "finished",
+          "index": 9,
+          "players": 1,
+          "createdAt": "2026-11-23T09:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "hostUid": "host",
+        "phase": "reveal",
+        "index": 9,
+        "players": 1,
+        "createdAt": "2026-11-23T09:00:00Z"
+      }
+    }
+  }
+]

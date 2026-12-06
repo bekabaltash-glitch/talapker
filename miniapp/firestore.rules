@@ -2,14 +2,261 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function telegramUser() { return signedIn() && request.auth.token.telegram == true; }
+    function telegramUser() { return signedIn() && request.auth.token.get('telegram',false) == true; }
     function owner(uid) { return signedIn() && request.auth.uid == uid; }
-    function paymentAdmin() { return telegramUser() && request.auth.uid == 'tg_b8bb23e5933312e135d9748161988d02'; }
+    function profileMonth(at) {
+      let almaty=at+duration.value(5,'h');
+      return almaty.year()*12+almaty.month();
+    }
+    function validProfileChoice(data) {
+      return data.keys().hasOnly(['id','changedAt']) && data.id in [
+        'mathematics_informatics','mathematics_physics','mathematics_geography',
+        'biology_chemistry','biology_geography','foreignLanguage_worldHistory',
+        'geography_foreignLanguage','worldHistory_law','worldHistory_geography',
+        'kazakhLanguage_kazakhLiterature','russianLanguage_russianLiterature','chemistry_physics'
+      ];
+    }
+    match /members/{uid}/preferences/combination {
+      allow get: if owner(uid) && telegramUser();
+      allow create: if owner(uid) && telegramUser() && validProfileChoice(request.resource.data)
+        && (request.resource.data.changedAt==null || request.resource.data.changedAt==request.time);
+      allow update: if owner(uid) && telegramUser() && validProfileChoice(request.resource.data)
+        && request.resource.data.id!=resource.data.id && request.resource.data.changedAt==request.time
+        && (resource.data.changedAt==null || profileMonth(resource.data.changedAt)<profileMonth(request.time));
+    }
+    function consoleAdmin() {
+      return signedIn() && request.auth.uid in ['admin_bekasyl','admin_admin2']
+        && request.auth.token.get('console_admin',false) == true
+        && ((request.auth.token.firebase.sign_in_provider == 'password'
+          && (request.auth.token.auth_time + 14400) * 1000 > request.time.toMillis())
+          || request.auth.token.get('console_until',0) * 1000 > request.time.toMillis());
+    }
+    function paymentAdmin() {
+      return (telegramUser() && request.auth.uid == 'tg_b8bb23e5933312e135d9748161988d02') || consoleAdmin();
+    }
+    function metricActor(uid) { return telegramUser() && owner(uid) && uid.matches('tg_[a-f0-9]{32}'); }
+    function metricEvent(uid,day,id) {
+      return getAfter(/databases/$(database)/documents/analyticsUsers/$(uid)/days/$(day)/events/$(id)).data;
+    }
+    function metricBefore(uid,day,id) {
+      return exists(/databases/$(database)/documents/analyticsUsers/$(uid)/days/$(day)/events/$(id));
+    }
+    function metricCohortKey(uid,id) {
+      let m=get(/databases/$(database)/documents/members/$(uid)).data;
+      let age=dayNow()-int((m.createdAt.toMillis()+18000000) / 86400000);
+      return id+'_'+(age in [0,1,7]?string(age):'x')+'_'+(m.invitedBy==''?'o':'r');
+    }
+    function metricCoin(uid,eventId,value) {
+      let coin=get(/databases/$(database)/documents/members/$(uid)/coinEvents/$(eventId)).data;
+      return coin.delta==value
+        && int((coin.createdAt.toMillis()+18000000) / 86400000)==dayNow();
+    }
+    function metricBonus(uid) {
+      let bonus=get(/databases/$(database)/documents/members/$(uid)/subscriptionBonuses/referralPlus).data;
+      return int((bonus.createdAt.toMillis()+18000000) / 86400000)==dayNow();
+    }
+    function validMetric(uid,day,id,d) {
+      return d.keys().hasOnly(['key','value','source','createdAt','bucket']) && d.createdAt==request.time
+        && d.value is int && d.value>=0 && d.value<=100 && d.key is string && d.source is string
+        && d.bucket.matches('[a-f0-9]') && uid.matches('tg_'+d.bucket+'[a-f0-9]{31}')
+        && id.matches('[a-z0-9_-]{1,112}')
+        && (id in ['visit','learner']
+          ? d.key==metricCohortKey(uid,id) && d.value==0 && d.source==''
+          : id==d.key+'_'+d.source && (
+            (d.key.matches('test_(start|finish)_(full|quick|daily|subject|topic|mistakes|focus|personal|duel|assignment)')
+              && (d.key.matches('test_finish_.*')||d.value==0))
+            || (d.key in ['quiz_start','quiz_finish','live_create','live_join','live_finish','duel_create','duel_join','group_create','group_join','assignment_create','review_open']
+              && (d.key=='quiz_finish'||d.value==0))
+            || (d.key=='coins_referral' && d.value==20 && metricCoin(uid,'ref_'+d.source,d.value))
+            || (d.key=='coins_daily' && d.source==day && d.value in [5,35] && metricCoin(uid,'daily_'+day,d.value))
+            || (d.key=='coins_quiz' && d.source==day && d.value in [1,2,3,5] && metricCoin(uid,'quiz_'+day,d.value))
+            || (d.key=='coins_exam' && d.source.matches('[-a-f0-9]{36}') && d.value>=1 && d.value<=12 && metricCoin(uid,'exam_'+d.source,d.value))
+            || (d.key=='plus_referral' && d.source==day && d.value==0 && metricBonus(uid))));
+    }
+    function pairedMetric(uid,day,bucket,id) {
+      let rollup=getAfter(/databases/$(database)/documents/analyticsDaily/$(day+'_'+bucket)).data;
+      let journal=getAfter(/databases/$(database)/documents/analyticsUsers/$(uid)/days/$(day)).data;
+      return journal.lastEvent==id && journal.updatedAt==request.time && rollup.lastEvent==id && rollup.updatedAt==request.time;
+    }
+    function metricJournalWrite(uid,day,oldTotal,d) {
+      return metricActor(uid) && day==string(dayNow())
+        && d.keys().hasOnly(['lastEvent','updatedAt','total']) && d.total==oldTotal+1 && d.total<=120
+        && d.updatedAt==request.time && d.lastEvent.matches('[a-z0-9_-]{1,112}')
+        && !metricBefore(uid,day,d.lastEvent) && metricEvent(uid,day,d.lastEvent).createdAt==request.time;
+    }
+    function metricRollupWrite(id,oldCounts,oldValues,d) {
+      let uid=request.auth.uid;
+      let day=string(d.day);
+      let event=metricEvent(uid,day,d.lastEvent);
+      return metricActor(uid) && d.day is int && d.day==dayNow() && d.bucket.matches('[a-f0-9]')
+        && id==day+'_'+d.bucket && uid.matches('tg_'+d.bucket+'[a-f0-9]{31}')
+        && d.keys().hasOnly(['day','bucket','lastEvent','updatedAt','counts','values'])
+        && d.updatedAt==request.time && d.lastEvent.matches('[a-z0-9_-]{1,112}')
+        && !metricBefore(uid,day,d.lastEvent) && event.createdAt==request.time
+        && d.counts.diff(oldCounts).affectedKeys().hasOnly([event.key])
+        && d.values.diff(oldValues).affectedKeys().hasOnly([event.key])
+        && d.counts.get(event.key,0)==oldCounts.get(event.key,0)+1
+        && d.values.get(event.key,0)==oldValues.get(event.key,0)+event.value;
+    }
+    match /analyticsTestTopics/{id} {
+      allow get,list: if paymentAdmin();
+      allow create: if signedIn() && metricActor(request.auth.uid)
+        && request.resource.data.keys().hasOnly(['day','eventId','items','createdAt'])
+        && request.resource.data.keys().hasAll(['day','eventId','items','createdAt'])
+        && request.resource.data.day == dayNow() && request.resource.data.createdAt == request.time
+        && request.resource.data.eventId.matches('test_finish_(full|quick|daily|subject|topic|mistakes|focus|personal|duel|assignment)_[a-z0-9_-]{1,96}')
+        && id == request.auth.uid+'_'+string(dayNow())+'_'+request.resource.data.eventId
+        && request.resource.data.items is map
+        && request.resource.data.items.size() > 0 && request.resource.data.items.size() <= 136
+        && !metricBefore(request.auth.uid,string(dayNow()),request.resource.data.eventId)
+        && metricEvent(request.auth.uid,string(dayNow()),request.resource.data.eventId).createdAt == request.time;
+      allow update,delete: if false;
+    }
+    match /analyticsDaily/{id} {
+      allow get,list: if paymentAdmin();
+      allow create: if signedIn() && metricRollupWrite(id,{},{},request.resource.data);
+      allow update: if signedIn() && metricRollupWrite(id,resource.data.counts,resource.data.values,request.resource.data);
+      allow delete: if false;
+    }
+    match /analyticsUsers/{uid}/days/{day} {
+      allow get: if metricActor(uid);
+      allow create: if metricJournalWrite(uid,day,0,request.resource.data);
+      allow update: if metricJournalWrite(uid,day,resource.data.total,request.resource.data);
+      allow list,delete: if false;
+      match /events/{id} {
+        allow get: if metricActor(uid);
+        allow create: if metricActor(uid) && day==string(dayNow()) && validMetric(uid,day,id,request.resource.data)
+          && pairedMetric(uid,day,request.resource.data.bucket,id);
+        allow list,update,delete: if false;
+      }
+    }
+    function liveRoom(code) { return get(/databases/$(database)/documents/liveRooms/$(code)).data; }
+    function liveRoomAfter(code) { return getAfter(/databases/$(database)/documents/liveRooms/$(code)).data; }
+    function liveRound(code, index) { return get(/databases/$(database)/documents/liveRooms/$(code)/rounds/$(index)).data; }
+    function gameTier() {
+      return activeSubscription() ? request.auth.token.get('plan_tier','free') : 'free';
+    }
+    function liveCapacity() { return gameTier()=='pro'?30:gameTier()=='plus'?15:5; }
+    function liveDailyLimit() { return gameTier()=='pro'?8:gameTier()=='plus'?3:1; }
+    function liveDay(uid, day) {
+      return exists(/databases/$(database)/documents/members/$(uid)/liveRoomDays/$(day))
+        ? get(/databases/$(database)/documents/members/$(uid)/liveRoomDays/$(day)).data.used : 0;
+    }
+    function liveCreatedWithSlot(code) {
+      let day=string(dayNow());
+      let uid=request.auth.uid;
+      let slot=getAfter(/databases/$(database)/documents/members/$(uid)/liveRoomDays/$(day)).data;
+      return slot.lastCode==code && slot.updatedAt==request.time
+        && slot.used==liveDay(uid,day)+1 && slot.used<=liveDailyLimit();
+    }
+    match /members/{uid}/liveRoomDays/{day} {
+      allow get: if telegramUser()&&owner(uid);
+      allow create,update: if telegramUser()&&owner(uid)&&day==string(dayNow())
+        && request.resource.data.keys().hasOnly(['used','lastCode','updatedAt'])
+        && request.resource.data.updatedAt==request.time
+        && request.resource.data.used==liveDay(uid,day)+1 && request.resource.data.used<=liveDailyLimit()
+        && request.resource.data.lastCode.matches('[A-HJ-NP-Z2-9]{8}')
+        && !exists(/databases/$(database)/documents/liveRooms/$(request.resource.data.lastCode))
+        && liveRoomAfter(request.resource.data.lastCode).hostUid==uid
+        && liveRoomAfter(request.resource.data.lastCode).createdAt==request.time;
+      allow list,delete: if false;
+    }
+    function liveFresh(room) { return request.time < room.createdAt + duration.value(2,'h'); }
+    function liveMember(code) {
+      let room=liveRoom(code);
+      return telegramUser() && liveFresh(room) && (owner(room.hostUid)
+        || exists(/databases/$(database)/documents/liveRooms/$(code)/players/$(request.auth.uid)));
+    }
+    function liveClaim(code, index, action) {
+      return request.auth.token.live_code==code && request.auth.token.live_index==index
+        && request.auth.token.live_action==action;
+    }
+    function liveJoin(code) {
+      let before=resource.data;
+      let next=request.resource.data;
+      let uid=request.auth.uid;
+      return before.phase=='lobby' && uid!=before.hostUid && before.players<before.get('capacity',30)
+        && next.diff(before).affectedKeys().hasOnly(['players']) && next.players==before.players+1
+        && !exists(/databases/$(database)/documents/liveRooms/$(code)/players/$(uid))
+        && getAfter(/databases/$(database)/documents/liveRooms/$(code)/players/$(uid)).data.joinedAt==request.time;
+    }
+    function liveHostAdvance(code) {
+      let before=resource.data;
+      let next=request.resource.data;
+      return owner(before.hostUid) && next.diff(before).affectedKeys().hasOnly(['phase','index'])
+        && ((before.phase in ['lobby','reveal'] && next.phase=='question' && before.players>0
+          && next.index==before.index+1 && next.index<=9
+          && getAfter(/databases/$(database)/documents/liveRooms/$(code)/rounds/$(string(next.index))).data.openedAt==request.time)
+        || (before.phase=='question' && next.phase=='reveal' && next.index==before.index
+          && getAfter(/databases/$(database)/documents/liveRooms/$(code)/rounds/$(string(next.index))).data.revealedAt==request.time)
+        || (before.phase=='reveal' && before.index==9 && next.phase=='finished' && next.index==9));
+    }
+    match /liveRooms/{code} {
+      allow get: if telegramUser();
+      allow list,delete: if false;
+      allow create: if telegramUser() && code.matches('[A-HJ-NP-Z2-9]{8}')
+        && request.resource.data.keys().hasOnly(['hostUid','phase','index','players','capacity','createdAt'])
+        && owner(request.resource.data.hostUid) && request.resource.data.phase=='lobby'
+        && request.resource.data.index==-1 && request.resource.data.players==0
+        && request.resource.data.createdAt==request.time
+        && request.resource.data.capacity==liveCapacity() && liveCreatedWithSlot(code);
+      allow update: if telegramUser() && liveFresh(resource.data) && (liveJoin(code)||liveHostAdvance(code));
+      match /players/{uid} {
+        allow get: if (telegramUser()&&owner(uid))||liveMember(code);
+        allow list: if liveMember(code);
+        allow create: if telegramUser() && owner(uid) && liveFresh(liveRoom(code))
+          && liveRoom(code).phase=='lobby' && !owner(liveRoom(code).hostUid)
+          && liveRoomAfter(code).players==liveRoom(code).players+1
+          && request.resource.data.keys().hasOnly(['name','joinedAt'])
+          && validName(request.resource.data.name) && request.resource.data.joinedAt==request.time;
+        allow update,delete: if false;
+      }
+      match /rounds/{id} {
+        allow read: if liveMember(code);
+        allow create: if liveMember(code) && owner(liveRoom(code).hostUid)
+          && liveRoom(code).phase in ['lobby','reveal'] && liveRoom(code).players>0
+          && liveRoomAfter(code).phase=='question' && string(liveRoomAfter(code).index)==id
+          && liveRoomAfter(code).index==liveRoom(code).index+1 && liveRoomAfter(code).index<=9
+          && liveClaim(code,liveRoomAfter(code).index,'open')
+          && request.resource.data.keys().hasOnly(['text','options','seal','openedAt'])
+          && request.resource.data.openedAt==request.time
+          && request.resource.data.text==request.auth.token.live_text
+          && request.resource.data.options==request.auth.token.live_options
+          && request.resource.data.seal==request.auth.token.live_seal;
+        allow update: if liveMember(code) && owner(liveRoom(code).hostUid)
+          && liveRoom(code).phase=='question' && string(liveRoom(code).index)==id
+          && liveRoomAfter(code).phase=='reveal' && liveClaim(code,liveRoom(code).index,'reveal')
+          && request.time>=resource.data.openedAt+duration.value(30,'s')
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['correct','revealedAt'])
+          && request.resource.data.revealedAt==request.time
+          && request.auth.token.live_seal==resource.data.seal
+          && request.resource.data.correct in ['A','B','C','D']
+          && request.resource.data.correct==request.auth.token.live_correct;
+        allow delete: if false;
+        match /answers/{uid} {
+          allow get: if liveMember(code) && (owner(uid)||liveRound(code,id).keys().hasAll(['revealedAt']));
+          allow list: if liveMember(code) && liveRound(code,id).keys().hasAll(['revealedAt']);
+          allow create: if telegramUser() && owner(uid) && liveFresh(liveRoom(code))
+            && exists(/databases/$(database)/documents/liveRooms/$(code)/players/$(uid))
+            && liveRoom(code).phase=='question' && string(liveRoom(code).index)==id
+            && request.time<liveRound(code,id).openedAt+duration.value(30,'s')
+            && request.resource.data.keys().hasOnly(['choice','answeredAt'])
+            && request.resource.data.choice in ['A','B','C','D'] && request.resource.data.answeredAt==request.time;
+          allow update,delete: if false;
+        }
+      }
+    }
+    function duelPackSize(id) { return id=='duel1'?1:id=='duel5'?5:id=='duel10'?10:id=='duel20'?20:0; }
+    function duelPackPrice(id) { return id=='duel1'?50:id=='duel5'?200:id=='duel10'?350:id=='duel20'?600:0; }
+    function duelPurchasePackage(id) { return duelPackSize(id)>0?id:''; }
     function offer(d) {
       return (d.packageId == 'single' && d.quantity == 1 && d.amountKzt == 200)
         || (d.packageId == 'five' && d.quantity == 5 && d.amountKzt == 800)
         || (d.packageId == 'ten' && d.quantity == 10 && d.amountKzt == 1400)
-        || (d.packageId == 'twenty' && d.quantity == 20 && d.amountKzt == 2400);
+        || (d.packageId == 'twenty' && d.quantity == 20 && d.amountKzt == 2400)
+        || (duelPackSize(d.packageId)>0 && d.quantity==0 && d.amountKzt==duelPackPrice(d.packageId))
+        || (d.packageId == 'review30' && d.quantity == 0 && d.amountKzt == 2990)
+        || (d.packageId == 'pro30' && d.quantity == 0 && d.amountKzt == 4900);
     }
     function paidCredit(uid, creditId) {
       return creditId.matches('TP-[A-HJ-NP-Z2-9]{8}_[0-9]{1,2}')
@@ -30,6 +277,7 @@ service cloud.firestore {
         && transfer.paymentCode == code && transfer.uid == d.uid && transfer.amountKzt == d.amountKzt
         && transfer.quantity == d.quantity && transfer.approvedBy == request.auth.uid && transfer.approvedAt == request.time
         && purchase.paymentCode == code && purchase.amountKzt == d.amountKzt && purchase.quantity == d.quantity
+        && purchase.get('packageId','') == duelPurchasePackage(d.packageId)
         && purchase.bankReference == d.bankReference && purchase.approvedBy == request.auth.uid && purchase.createdAt == request.time;
     }
     match /settings/manualPayments {
@@ -46,7 +294,7 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/settings/manualPayments).data.enabled == true
         && exists(/databases/$(database)/documents/members/$(request.auth.uid))
         && getAfter(/databases/$(database)/documents/members/$(request.auth.uid)/checkout/current).data.code == code;
-      allow update: if approvePayment(code) || (
+      allow update: if (paymentAdmin() && request.resource.data.status == 'approved' && approvePayment(code)) || (
         owner(resource.data.uid) && telegramUser() && resource.data.status == 'pending'
         && ((request.resource.data.status == 'submitted'
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'submittedAt'])
@@ -105,13 +353,22 @@ service cloud.firestore {
         allow list: if owner(uid);
         allow create: if owner(friendUid) && uid != friendUid
           && telegramUser()
-          && request.resource.data.keys().hasOnly(['friendUid', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['friendUid', 'coinOnly', 'createdAt'])
+          && request.resource.data.coinOnly==true
           && request.resource.data.friendUid == friendUid
           && request.resource.data.createdAt == request.time
           && get(/databases/$(database)/documents/members/$(friendUid)).data.invitedBy == uid
           && exists(/databases/$(database)/documents/members/$(uid));
         // One document per verified friend. Replays cannot mint more credits.
         allow update, delete: if false;
+      }
+      match /subscriptionBonuses/{bonus} {
+        allow get: if owner(uid) && telegramUser() && bonus=='referralPlus';
+        allow list, update, delete: if false;
+        allow create: if owner(uid) && telegramUser() && bonus=='referralPlus'
+          && request.resource.data.keys().hasOnly(['friendUids','createdAt'])
+          && request.resource.data.createdAt==request.time
+          && qualifiesForReferralPlus(uid,request.resource.data.friendUids);
       }
       match /checkout/{key} {
         allow read: if owner(uid);
@@ -128,7 +385,7 @@ service cloud.firestore {
       match /purchases/{code} {
         allow read: if owner(uid) || paymentAdmin();
         allow create: if paymentAdmin()
-          && request.resource.data.keys().hasOnly(['paymentCode', 'quantity', 'amountKzt', 'bankReference', 'createdAt', 'approvedBy'])
+          && request.resource.data.keys().hasOnly(['paymentCode', 'packageId', 'quantity', 'amountKzt', 'bankReference', 'createdAt', 'approvedBy'])
           && request.resource.data.paymentCode == code && request.resource.data.createdAt == request.time
           && request.resource.data.approvedBy == request.auth.uid
           && get(/databases/$(database)/documents/payments/$(code)).data.status in ['pending', 'submitted']
@@ -136,6 +393,7 @@ service cloud.firestore {
           && getAfter(/databases/$(database)/documents/payments/$(code)).data.uid == uid
           && getAfter(/databases/$(database)/documents/payments/$(code)).data.quantity == request.resource.data.quantity
           && getAfter(/databases/$(database)/documents/payments/$(code)).data.amountKzt == request.resource.data.amountKzt
+          && request.resource.data.get('packageId','') == duelPurchasePackage(getAfter(/databases/$(database)/documents/payments/$(code)).data.packageId)
           && getAfter(/databases/$(database)/documents/payments/$(code)).data.bankReference == request.resource.data.bankReference;
         allow update, delete: if false;
       }
@@ -167,11 +425,771 @@ service cloud.firestore {
             || !exists(/databases/$(database)/documents/members/$(uid)/testStarts/$(request.resource.data.sessionId))
             || get(/databases/$(database)/documents/members/$(uid)/testStarts/$(request.resource.data.sessionId)).data.creditId == creditId)
           && exists(/databases/$(database)/documents/members/$(uid))
-          && (creditId == 'welcome' || exists(/databases/$(database)/documents/members/$(uid)/rewards/$(creditId)) || paidCredit(uid, creditId));
+          && (creditId == 'welcome' || (exists(/databases/$(database)/documents/members/$(uid)/rewards/$(creditId)) && get(/databases/$(database)/documents/members/$(uid)/rewards/$(creditId)).data.get('coinOnly',false)!=true) || paidCredit(uid, creditId) || coinCredit(uid,creditId) || subscriptionCredit(uid,creditId));
         // A credit is redeemed exactly once, including across devices and tabs.
         allow update, delete: if false;
       }
     }
+    function subscriptionOld(uid,day) {
+      return exists(/databases/$(database)/documents/members/$(uid)/subscriptionDays/$(day))
+        ? get(/databases/$(database)/documents/members/$(uid)/subscriptionDays/$(day)).data.used : 0;
+    }
+    function activeSubscription() {
+      return telegramUser() && request.auth.token.get('plan_until',0) is int
+        && request.auth.token.get('plan_until',0)>request.time.toMillis() && request.auth.token.get('plan_day',0)==dayNow()
+        && request.auth.token.get('plan_limit',5) in [5,10,20];
+    }
+    function subscriptionLimit() {
+      // Older signed claims do not distinguish Plus from Pro.
+      return request.auth.token.get('plan_tier','plus')=='pro' && request.auth.token.get('plan_limit',5)==10?10:5;
+    }
+    function subscriptionCredit(uid,id) {
+      let day=string(dayNow());
+      let c=getAfter(/databases/$(database)/documents/members/$(uid)/subscriptionDays/$(day)).data;
+      let session=request.resource.data.sessionId;
+      return activeSubscription() && id.matches('sub_[0-9]{5}_([1-9]|10)')
+        && id=='sub_'+day+'_'+string(c.used) && c.used==subscriptionOld(uid,day)+1
+        && c.used<=subscriptionLimit()
+        && c.lastSessionId==session && c.updatedAt==request.time
+        && !exists(/databases/$(database)/documents/members/$(uid)/testStarts/$(session))
+        && getAfter(/databases/$(database)/documents/members/$(uid)/testStarts/$(session)).data.creditId==id;
+    }
+    match /members/{uid}/subscriptionDays/{day} {
+      allow read: if telegramUser() && owner(uid);
+      allow create,update: if owner(uid) && activeSubscription() && day==string(dayNow())
+        && request.resource.data.keys().hasOnly(['used','lastSessionId','updatedAt'])
+        && request.resource.data.used is int && request.resource.data.used==subscriptionOld(uid,day)+1
+        && request.resource.data.used>=1 && request.resource.data.used<=subscriptionLimit()
+        && request.resource.data.updatedAt==request.time
+        && request.resource.data.lastSessionId.matches('[A-Za-z0-9_-]{16,100}')
+        && !exists(/databases/$(database)/documents/members/$(uid)/testStarts/$(request.resource.data.lastSessionId))
+        && !exists(/databases/$(database)/documents/members/$(uid)/redemptions/$('sub_'+day+'_'+string(request.resource.data.used)))
+        && getAfter(/databases/$(database)/documents/members/$(uid)/testStarts/$(request.resource.data.lastSessionId)).data.creditId=='sub_'+day+'_'+string(request.resource.data.used)
+        && getAfter(/databases/$(database)/documents/members/$(uid)/redemptions/$('sub_'+day+'_'+string(request.resource.data.used))).data.sessionId==request.resource.data.lastSessionId;
+      allow delete: if false;
+    }
+    function coinOld(uid) {
+      return exists(/databases/$(database)/documents/members/$(uid)/coins/wallet)
+        ? get(/databases/$(database)/documents/members/$(uid)/coins/wallet).data
+        : {'balance':0,'earned':0,'spent':0};
+    }
+    function coinWalletWrite(uid) {
+      let d=request.resource.data;
+      let e=getAfter(/databases/$(database)/documents/members/$(uid)/coinEvents/$(d.lastEventId)).data;
+      let old=coinOld(uid);
+      return ((telegramUser() && owner(uid))||paymentAdmin()||(competitionScheduler() && e.kind=='competition'))
+        && d.keys().hasOnly(['balance','earned','spent','lastEventId','updatedAt'])
+        && d.balance is int && d.balance>=0 && d.balance<=1000000000
+        && d.earned is int && d.spent is int && d.spent>=0
+        && d.updatedAt==request.time
+        && !exists(/databases/$(database)/documents/members/$(uid)/coinEvents/$(d.lastEventId))
+        && d.balance==old.balance+e.delta
+        && d.earned==old.earned+(e.kind in ['referral','exam','marathon','daily','quiz','competition']?e.delta:0)
+        && d.spent==old.spent+(e.kind=='spend'?-e.delta:e.kind=='refund'?-e.delta:0);
+    }
+    function coinReferral(uid,id,e) {
+      let src=e.sourceId;
+      return owner(uid) && e.kind=='referral' && e.delta==20 && id=='ref_'+src
+        && exists(/databases/$(database)/documents/members/$(uid)/rewards/$(src));
+    }
+    function coinSpend(uid,id,e) {
+      let src=e.sourceId;
+      return owner(uid) && e.kind=='spend' && id=='spend_'+src
+        && !exists(/databases/$(database)/documents/coinExchanges/$(src))
+        && getAfter(/databases/$(database)/documents/coinExchanges/$(src)).data.uid==uid
+        && getAfter(/databases/$(database)/documents/coinExchanges/$(src)).data.cost==-e.delta;
+    }
+    function coinRefund(uid,id,e) {
+      let src=e.sourceId;
+      return paymentAdmin() && e.kind=='refund' && id=='refund_'+src
+        && get(/databases/$(database)/documents/coinExchanges/$(src)).data.uid==uid
+        && get(/databases/$(database)/documents/coinExchanges/$(src)).data.status=='requested'
+        && get(/databases/$(database)/documents/coinExchanges/$(src)).data.cost==e.delta
+        && getAfter(/databases/$(database)/documents/coinExchanges/$(src)).data.status=='rejected';
+    }
+    function coinMarathon(uid,id,e) {
+      let p=getAfter(/databases/$(database)/documents/members/$(uid)/growth/progress).data;
+      let old=exists(/databases/$(database)/documents/members/$(uid)/growth/progress)
+        ? get(/databases/$(database)/documents/members/$(uid)/growth/progress).data.days : 0;
+      return owner(uid) && e.kind=='marathon' && e.delta==30 && id=='marathon_'+e.sourceId
+        && e.sourceId==string(p.lastDay) && p.days==old+1 && p.days%7==0
+        && getAfter(/databases/$(database)/documents/members/$(uid)/dailyResults/$(e.sourceId)).data.finishedAt==request.time;
+    }
+    function coinDaily(uid,id,e) {
+      let day=string(dayNow());
+      let result=getAfter(/databases/$(database)/documents/members/$(uid)/dailyResults/$(day)).data;
+      let p=getAfter(/databases/$(database)/documents/members/$(uid)/growth/progress).data;
+      return owner(uid) && e.kind=='daily' && e.sourceId==day && id=='daily_'+day
+        && result.day==dayNow() && result.finishedAt<=request.time
+        && (e.delta==5 || (e.delta==35 && p.days==growthOld(uid).days+1 && p.days%7==0
+          && p.updatedAt==request.time && result.finishedAt==request.time));
+    }
+    function coinQuiz(uid,id,e) {
+      let day=string(dayNow());
+      let attempt=request.auth.token.get('quiz_attempt',day);
+      let result=getAfter(/databases/$(database)/documents/members/$(uid)/quizResults/$(attempt)).data;
+      return owner(uid) && e.kind=='quiz' && id=='quiz_'+day && e.sourceId==day
+        && attempt in [day,day+'_bonus'] && e.delta>0
+        && !exists(/databases/$(database)/documents/members/$(uid)/quizResults/$(attempt))
+        && result.coins==e.delta && result.createdAt==request.time;
+    }
+    function coinEvent(uid,id) {
+      let e=request.resource.data;
+      let w=getAfter(/databases/$(database)/documents/members/$(uid)/coins/wallet).data;
+      return (telegramUser() || (consoleAdmin() && e.kind=='refund')) && e.keys().hasOnly(['kind','delta','sourceId','createdAt'])
+        && e.delta is int && e.createdAt==request.time && w.lastEventId==id
+        && w.balance==coinOld(uid).balance+e.delta
+        && ((e.kind=='referral' && coinReferral(uid,id,e)) || (e.kind=='spend' && coinSpend(uid,id,e)) || (e.kind=='refund' && coinRefund(uid,id,e)) || (e.kind=='marathon' && coinMarathon(uid,id,e)) || (e.kind=='daily' && coinDaily(uid,id,e)) || (e.kind=='quiz' && coinQuiz(uid,id,e)) || (e.kind=='exam' && examCoinEvent(uid,id,e)));
+    }
+    match /members/{uid}/coins/{key} {
+      allow read: if ((telegramUser() && owner(uid))||paymentAdmin());
+      allow get: if key=='wallet' && competitionScheduler();
+      allow create,update: if key=='wallet'&&coinWalletWrite(uid);
+      allow delete: if false;
+    }
+    match /members/{uid}/coinEvents/{id} {
+      allow read: if ((telegramUser() && owner(uid))||paymentAdmin());
+      allow get: if competitionScheduler() && id.matches('competition_(mix|sprint)_(week|month)_[0-9]{5}');
+      allow create: if coinEvent(uid,id) || competitionCoinAward(uid,id);
+      allow update,delete: if false;
+    }
+    match /members/{uid}/coinExamStarts/{id} {
+      allow read: if telegramUser()&&owner(uid);
+      allow create: if telegramUser()&&owner(uid)
+        && request.resource.data.keys().hasOnly(['questionIds','createdAt'])
+        && request.resource.data.createdAt==request.time
+        && request.resource.data.questionIds is list && request.resource.data.questionIds.size()==120
+        && request.resource.data.questionIds.toSet().size()==120
+        && exists(/databases/$(database)/documents/members/$(uid)/testStarts/$(id));
+      allow update,delete: if false;
+    }
+    match /members/{uid}/coinExamClaims/{id} {
+      allow read: if telegramUser()&&owner(uid);
+      // Published answer keys make legacy exam attestations ineligible for points.
+      allow write: if false;
+    }
+    function rewardStart(uid,id) {
+      return get(/databases/$(database)/documents/members/$(uid)/rewardExamStarts/$(id)).data;
+    }
+    function rewardProfileMatches(uid,selection) {
+      let subjects=selection.split(',');
+      return subjects.size()==2 && get(/databases/$(database)/documents/members/$(uid)/preferences/combination).data.id
+        ==subjects[0]+'_'+subjects[1];
+    }
+    function validRewardStart(uid,id,d) {
+      let time=request.time.toMillis();
+      return id.matches('[-a-f0-9]{36}') && request.auth.token.get('assessment_start','')==id
+        && d.keys().hasOnly(['mode','selection','version','issuedAt','createdAt'])
+        && d.createdAt==request.time && d.mode in ['full','subject'] && d.mode==request.auth.token.assessment_mode
+        && d.selection==request.auth.token.assessment_selection && d.version==request.auth.token.assessment_version
+        && d.issuedAt==request.auth.token.assessment_issued && d.issuedAt<=time && time-d.issuedAt<=240000
+        && (d.mode=='subject' || (rewardProfileMatches(uid,d.selection)
+          && get(/databases/$(database)/documents/members/$(uid)/testStarts/$(id)).data.createdAt>=request.time-duration.value(10,'m')));
+    }
+    function rewardWithinTime(start) {
+      let elapsed=request.time.toMillis()-start.issuedAt;
+      return start.mode=='full' ? elapsed>=120000 && elapsed<=14460000 : elapsed>=25000 && elapsed<=1260000;
+    }
+    function rewardDayTotal(uid,day) {
+      let path=/databases/$(database)/documents/members/$(uid)/studyRewardDays/$(day);
+      return exists(path)?get(path).data.total:0;
+    }
+    function examDailyCap(tier) { return tier=='pro'?23:tier=='plus'?16:8; }
+    function examBasePoints(score,maximum,mode) {
+      let band=score*100>=90*maximum?6:score*100>=75*maximum?4:score*100>=60*maximum?2:0;
+      return mode=='full'?band*2:band;
+    }
+    function cappedExamAward(uid,d,mode) {
+      let points=examBasePoints(d.score,d.maximum,mode);
+      let remaining=examDailyCap(d.tier)-rewardDayTotal(uid,string(d.day));
+      return remaining<=0?0:points<remaining?points:remaining;
+    }
+    function matchingExamWallet(uid,id,d) {
+      let eventId='exam_'+id;
+      let evt=getAfter(/databases/$(database)/documents/members/$(uid)/coinEvents/$(eventId)).data;
+      let day=string(d.day);
+      let counter=getAfter(/databases/$(database)/documents/members/$(uid)/studyRewardDays/$(day)).data;
+      return evt.delta==d.coins && evt.kind=='exam' && evt.createdAt==request.time
+        && counter.lastAttempt==id && counter.updatedAt==request.time
+        && getAfter(/databases/$(database)/documents/members/$(uid)/coins/wallet).data.lastEventId==eventId;
+    }
+    function examCoinEvent(uid,id,e) {
+      let assessment=getAfter(/databases/$(database)/documents/members/$(uid)/rewardExamResults/$(e.sourceId)).data;
+      return owner(uid) && e.sourceId==request.auth.token.get('assessment_result','') && id=='exam_'+e.sourceId
+        && e.delta>0 && e.delta==assessment.coins && assessment.createdAt==request.time;
+    }
+    function validExamSettlement(uid,id,d) {
+      let start=rewardStart(uid,id);
+      return request.auth.token.get('assessment_result','')==id && request.auth.token.assessment_day==dayNow()
+        && d.keys().hasOnly(['score','maximum','coins','tier','day','createdAt']) && d.createdAt==request.time
+        && d.day==dayNow() && d.tier==request.auth.token.assessment_tier && d.tier in ['free','plus','pro']
+        && d.maximum==(start.mode=='full'?140:10) && d.maximum==request.auth.token.assessment_max
+        && d.score is int && d.score>=0 && d.score<=d.maximum && d.score==request.auth.token.assessment_score
+        && d.coins is int && d.coins==cappedExamAward(uid,d,start.mode)
+        && exists(/databases/$(database)/documents/members/$(uid)/rewardExamAnswers/$(id))
+        && (d.coins==0 || matchingExamWallet(uid,id,d));
+    }
+    match /members/{uid}/rewardExamStarts/{id} {
+      allow get: if owner(uid)&&telegramUser();
+      allow create: if owner(uid)&&telegramUser()&&validRewardStart(uid,id,request.resource.data);
+    }
+    match /members/{uid}/rewardExamAnswers/{id} {
+      allow get: if owner(uid)&&telegramUser();
+      allow create: if owner(uid)&&telegramUser() && rewardWithinTime(rewardStart(uid,id))
+        && request.resource.data.keys().hasOnly(['answers','createdAt']) && request.resource.data.createdAt==request.time
+        && request.resource.data.answers is list && request.resource.data.answers.size()==(rewardStart(uid,id).mode=='full'?120:10);
+    }
+    match /members/{uid}/rewardExamResults/{id} {
+      allow get: if owner(uid)&&telegramUser();
+      allow create: if owner(uid)&&telegramUser()&&validExamSettlement(uid,id,request.resource.data);
+    }
+    function examCounterWrite(uid,day,d) {
+      let result=getAfter(/databases/$(database)/documents/members/$(uid)/rewardExamResults/$(d.lastAttempt)).data;
+      return day==string(dayNow()) && d.keys().hasOnly(['total','lastAttempt','updatedAt']) && d.updatedAt==request.time
+        && d.lastAttempt==request.auth.token.get('assessment_result','') && result.createdAt==request.time
+        && result.coins>0 && d.total==rewardDayTotal(uid,day)+result.coins
+        && d.total<=examDailyCap(result.tier);
+    }
+    match /members/{uid}/studyRewardDays/{day} {
+      allow get: if owner(uid)&&telegramUser();
+      allow create,update: if owner(uid)&&telegramUser()&&examCounterWrite(uid,day,request.resource.data);
+    }
+    function coinCredit(uid,id) {
+      return id.matches('coin_[a-f0-9-]{36}')
+        && get(/databases/$(database)/documents/coinExchanges/$(id.split('_')[1])).data.uid==uid
+        && get(/databases/$(database)/documents/coinExchanges/$(id.split('_')[1])).data.kind=='test'
+        && get(/databases/$(database)/documents/coinExchanges/$(id.split('_')[1])).data.status=='fulfilled';
+    }
+    function optionalPrizeUrl(url) {
+      return url is string && url.size()<=1600 && (url==''||url.matches('https://[^/]+/.*'));
+    }
+    function prizeData(d) {
+      return d.keys().hasOnly(['title','description','emoji','cost','stock','active','lastOrderId','updatedAt','productUrl','imageUrl','productRevision'])
+        && d.title is string && d.title.size()>0 && d.title.size()<=80
+        && d.description is string && d.description.size()<=400
+        && d.emoji is string && d.emoji.size()<=12
+        && d.cost is int && d.cost>=0 && d.cost<=1000000 && (d.cost>0 || d.active==false)
+        && d.stock is int && d.stock>=0 && d.stock<=100000
+        && d.active is bool && d.lastOrderId is string && d.updatedAt==request.time
+        && optionalPrizeUrl(d.get('productUrl','')) && optionalPrizeUrl(d.get('imageUrl',''))
+        && (!d.keys().hasAny(['productRevision']) || d.productRevision.matches('[a-f0-9-]{36}'));
+    }
+    match /coinPrizes/{id} {
+      allow read: if paymentAdmin() || (telegramUser()&&resource.data.active==true);
+      allow create: if paymentAdmin()&&prizeData(request.resource.data);
+      allow update: if (paymentAdmin()&&prizeData(request.resource.data)) || (paymentAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock'])
+        && request.resource.data.stock==resource.data.stock+1)
+        || (telegramUser()&&resource.data.active==true&&resource.data.stock>0
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock','lastOrderId'])
+          && request.resource.data.stock==resource.data.stock-1
+          && !exists(/databases/$(database)/documents/coinExchanges/$(request.resource.data.lastOrderId))
+          && getAfter(/databases/$(database)/documents/coinExchanges/$(request.resource.data.lastOrderId)).data.uid==request.auth.uid
+          && getAfter(/databases/$(database)/documents/coinExchanges/$(request.resource.data.lastOrderId)).data.prizeId==id
+          && getAfter(/databases/$(database)/documents/coinExchanges/$(request.resource.data.lastOrderId)).data.kind=='physical'
+          && getAfter(/databases/$(database)/documents/coinExchanges/$(request.resource.data.lastOrderId)).data.cost==resource.data.cost);
+      allow delete: if false;
+    }
+    function referredFriend(uid,friend) {
+      return friend is string && friend.matches('tg_[a-f0-9]{32}')
+        && exists(/databases/$(database)/documents/members/$(uid)/rewards/$(friend));
+    }
+    function qualifiesForReferralPlus(uid,friends) {
+      return friends is list && friends.size()==10 && friends.toSet().size()==10 && !(uid in friends)
+        && referredFriend(uid,friends[0]) && referredFriend(uid,friends[1])
+        && referredFriend(uid,friends[2]) && referredFriend(uid,friends[3])
+        && referredFriend(uid,friends[4]) && referredFriend(uid,friends[5])
+        && referredFriend(uid,friends[6]) && referredFriend(uid,friends[7])
+        && referredFriend(uid,friends[8]) && referredFriend(uid,friends[9]);
+    }
+    function validPrizeSubscription(uid,code) {
+      let receipt=get(/databases/$(database)/documents/members/$(uid)/purchases/$(code)).data;
+      return receipt.paymentCode==code && receipt.quantity==0
+        && ((receipt.amountKzt in [2990,3000] && receipt.get('packageId','review30')=='review30')
+          || (receipt.amountKzt==4900 && receipt.get('packageId','pro30')=='pro30'));
+    }
+    function completedPrizeProgress(uid,prizeId) {
+      let joined=get(/databases/$(database)/documents/members/$(uid)).data.createdAt;
+      let progress=get(/databases/$(database)/documents/members/$(uid)/growth/progress).data;
+      let days=prizeId in ['casio-fx-82ms-2','logitech-m185','redmi-power-bank-10000','lenovo-b210','jbl-tune-510bt','xiaomi-smart-band-9']?14:60;
+      return joined is timestamp && request.time>=joined+duration.value(days,'d')
+        && progress.days is int && progress.days>=days;
+    }
+    function validDelivery(d) {
+      return d is map
+        && d.keys().hasAll(['recipient','phone','locality','address','postalCode'])
+        && d.keys().hasOnly(['recipient','phone','locality','address','postalCode'])
+        && d.recipient is string && d.recipient.size()>=2 && d.recipient.size()<=80 && d.recipient.matches('.*[^ ].*')
+        && d.phone is string && d.phone.matches('[+]7[0-9]{10}')
+        && d.locality is string && d.locality.size()>=2 && d.locality.size()<=100 && d.locality.matches('.*[^ ].*')
+        && d.address is string && d.address.size()>=5 && d.address.size()<=200 && d.address.matches('.*[^ ].*')
+        && d.postalCode is string && d.postalCode.matches('([0-9]{6}|[A-Z][0-9]{2}[A-Z][0-9][A-Z][0-9])');
+    }
+    function physicalPrizeOrder(id,d) {
+      let prize=get(/databases/$(database)/documents/coinPrizes/$(d.prizeId)).data;
+      let next=getAfter(/databases/$(database)/documents/coinPrizes/$(d.prizeId)).data;
+      return d.status=='requested' && validDelivery(d.delivery) && d.subscriptionPurchaseId.matches('TP-[A-HJ-NP-Z2-9]{8}')
+        && validPrizeSubscription(d.uid,d.subscriptionPurchaseId) && completedPrizeProgress(d.uid,d.prizeId)
+        && prize.active==true && prize.stock>0 && prize.cost==d.cost && prize.title==d.title
+        && d.get('productRevision','')==prize.get('productRevision','')
+        && next.get('productRevision','')==prize.get('productRevision','')
+        && next.stock==prize.stock-1 && next.lastOrderId==id;
+    }
+    function coinOrder(id) {
+      let d=request.resource.data;
+      let event=getAfter(/databases/$(database)/documents/members/$(d.uid)/coinEvents/$('spend_'+id)).data;
+      return owner(d.uid)&&telegramUser()&&id.matches('[a-f0-9-]{36}')
+        && d.keys().hasOnly(['uid','prizeId','title','cost','kind','status','createdAt','subscriptionPurchaseId','productRevision','delivery'])
+        && (d.kind=='physical'||!d.keys().hasAny(['subscriptionPurchaseId','productRevision','delivery']))
+        && d.createdAt==request.time && d.cost is int && d.cost>0
+        && !exists(/databases/$(database)/documents/members/$(d.uid)/coinEvents/$('spend_'+id))
+        && event.kind=='spend' && event.sourceId==id && event.delta==-d.cost
+        && getAfter(/databases/$(database)/documents/members/$(d.uid)/coins/wallet).data.lastEventId=='spend_'+id
+        && ((d.kind=='test'&&d.prizeId=='test'&&d.cost==50&&d.title=='1 толық тест'&&d.status=='fulfilled')
+          || (d.kind=='review7'&&d.prizeId=='review7'&&d.cost==210&&d.title=='7 күндік жазылым'&&d.status=='fulfilled')
+          || (d.kind=='physical'&&physicalPrizeOrder(id,d)));
+    }
+    match /coinExchanges/{id} {
+      allow get: if paymentAdmin() || telegramUser()&&(!exists(/databases/$(database)/documents/coinExchanges/$(id))
+        || owner(resource.data.uid));
+      allow list: if ((telegramUser()&&owner(resource.data.uid))||paymentAdmin());
+      allow create: if coinOrder(id);
+      allow update: if paymentAdmin()&&resource.data.status=='requested'&&resource.data.kind=='physical'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','note','resolvedAt','resolvedBy'])
+        && request.resource.data.note is string && request.resource.data.note.size()>0 && request.resource.data.note.size()<=200
+        && request.resource.data.resolvedBy==request.auth.uid && request.resource.data.resolvedAt==request.time
+        && (request.resource.data.status=='fulfilled' || (request.resource.data.status=='rejected'
+          && !exists(/databases/$(database)/documents/members/$(resource.data.uid)/coinEvents/$('refund_'+id))
+          && getAfter(/databases/$(database)/documents/members/$(resource.data.uid)/coinEvents/$('refund_'+id)).data.delta==resource.data.cost
+          && getAfter(/databases/$(database)/documents/members/$(resource.data.uid)/coinEvents/$('refund_'+id)).data.kind=='refund'));
+      allow delete: if false;
+    }
+
     match /{document=**} { allow read, write: if false; }
+
+    // Shared tests contain question IDs and score summaries, never submitted answers.
+    function groupMember(gid) { return telegramUser() && exists(/databases/$(database)/documents/studyGroups/$(gid)/members/$(request.auth.uid)); }
+    function groupOwner(gid) { return telegramUser() && get(/databases/$(database)/documents/studyGroups/$(gid)).data.ownerUid==request.auth.uid; }
+    function roomMember(r) { return telegramUser() && (r.kind=='duel' ? request.auth.uid in [r.hostUid,r.guestUid] : groupMember(r.groupId)); }
+    function roomData(id) { return get(/databases/$(database)/documents/challenges/$(id)).data; }
+    function validName(name) { return name is string && name.size()>=2 && name.size()<=30; }
+    function dayNow() { return int((request.time.toMillis()+18000000) / 86400000); }
+    function duelLimit() { return gameTier()=='pro'?10:gameTier()=='plus'?5:1; }
+    function duelUsed(uid,day) {
+      return exists(/databases/$(database)/documents/members/$(uid)/duelDays/$(day))
+        ? get(/databases/$(database)/documents/members/$(uid)/duelDays/$(day)).data.used : 0;
+    }
+    function duelStartHasSlot(uid,id) {
+      let day=string(dayNow());
+      let slot=getAfter(/databases/$(database)/documents/members/$(uid)/duelDays/$(day)).data;
+      return slot.lastDuelId==id && slot.updatedAt==request.time
+        && slot.used==duelUsed(uid,day)+1 && slot.used<=duelLimit();
+    }
+    function validDuelTicket(uid,ticketId) {
+      let code=ticketId.split('_')[0];
+      let index=int(ticketId.split('_')[1]);
+      let purchase=get(/databases/$(database)/documents/members/$(uid)/purchases/$(code)).data;
+      let packageId=purchase.get('packageId','');
+      return purchase.quantity==0 && purchase.amountKzt==duelPackPrice(packageId)
+        && index<duelPackSize(packageId);
+    }
+    function duelStartHasTicket(uid,id,ticketId) {
+      return ticketId is string && ticketId.matches('TP-[A-HJ-NP-Z2-9]{8}_([0-9]|1[0-9])')
+        && !exists(/databases/$(database)/documents/members/$(uid)/duelTicketUses/$(ticketId))
+        && getAfter(/databases/$(database)/documents/members/$(uid)/duelTicketUses/$(ticketId)).data.duelId==id
+        && getAfter(/databases/$(database)/documents/members/$(uid)/duelTicketUses/$(ticketId)).data.usedAt==request.time;
+    }
+    match /members/{uid}/duelTicketUses/{ticketId} {
+      allow get,list: if owner(uid)&&telegramUser();
+      allow create: if owner(uid)&&telegramUser() && ticketId.matches('TP-[A-HJ-NP-Z2-9]{8}_([0-9]|1[0-9])')
+        && request.resource.data.keys().hasOnly(['duelId','usedAt'])
+        && request.resource.data.usedAt==request.time && request.resource.data.duelId.matches('[a-f0-9-]{36}')
+        && validDuelTicket(uid,ticketId) && duelUsed(uid,string(dayNow()))>=duelLimit()
+        && roomData(request.resource.data.duelId).kind=='duel'
+        && !exists(/databases/$(database)/documents/challenges/$(request.resource.data.duelId)/starts/$(uid))
+        && getAfter(/databases/$(database)/documents/challenges/$(request.resource.data.duelId)/starts/$(uid)).data.ticketId==ticketId
+        && getAfter(/databases/$(database)/documents/challenges/$(request.resource.data.duelId)/starts/$(uid)).data.startedAt==request.time;
+      allow update,delete: if false;
+    }
+    match /members/{uid}/duelDays/{day} {
+      allow get: if owner(uid)&&telegramUser();
+      allow create,update: if owner(uid)&&telegramUser() && day==string(dayNow())
+        && request.resource.data.keys().hasOnly(['used','lastDuelId','updatedAt'])
+        && request.resource.data.used is int && request.resource.data.updatedAt==request.time
+        && request.resource.data.used==duelUsed(uid,day)+1 && request.resource.data.used<=duelLimit()
+        && request.resource.data.lastDuelId.matches('[a-f0-9-]{36}')
+        && roomData(request.resource.data.lastDuelId).kind=='duel'
+        && roomMember(roomData(request.resource.data.lastDuelId))
+        && !exists(/databases/$(database)/documents/challenges/$(request.resource.data.lastDuelId)/starts/$(uid))
+        && getAfter(/databases/$(database)/documents/challenges/$(request.resource.data.lastDuelId)/starts/$(uid)).data.startedAt==request.time
+        && !getAfter(/databases/$(database)/documents/challenges/$(request.resource.data.lastDuelId)/starts/$(uid)).data.keys().hasAny(['ticketId']);
+      allow list,delete: if false;
+    }
+    function verifiedTraining(id,kind,d) {
+      return telegramUser() && request.auth.token.training_committed==true && request.auth.token.training_id==id && request.auth.token.training_kind==kind
+        && request.auth.token.training_score==d.score && request.auth.token.training_max==d.maximum
+        && request.auth.token.training_seconds==d.seconds && request.auth.token.training_day==d.day
+        && d.day==dayNow() && d.finishedAt==request.time
+        && d.score is int && d.score>=0 && d.score<=d.maximum && d.maximum is int && d.maximum>0 && d.maximum<=20
+        && d.seconds is int && d.seconds>=10;
+    }
+    function validTrainingSubmission(size) {
+      let d=request.resource.data;
+      return d.keys().hasOnly(['answers','createdAt'])
+        && d.createdAt==request.time && d.answers is list && d.answers.size()==size;
+    }
+    match /challenges/{id} {
+      allow get: if telegramUser();
+      allow list: if false;
+      allow create: if telegramUser() && id.matches('[a-f0-9-]{36}')
+        && request.resource.data.keys().hasOnly(['kind','title','subject','questionIds','hostUid','guestUid','groupId','doneUids','createdAt','expiresAt'])
+        && request.resource.data.hostUid==request.auth.uid && request.resource.data.guestUid=='' && request.resource.data.doneUids==[]
+        && request.resource.data.title is string && request.resource.data.title.size()>=2 && request.resource.data.title.size()<=60
+        && request.resource.data.subject is string && request.resource.data.subject.size()<=30
+        && request.resource.data.questionIds is list && request.resource.data.questionIds.size()==10 && request.resource.data.questionIds.toSet().size()==10
+        && request.resource.data.createdAt==request.time && request.resource.data.expiresAt>request.time
+        && request.resource.data.expiresAt<=request.time+duration.value(7,'d')
+        && ((request.resource.data.kind=='duel' && request.resource.data.groupId==''
+          && getAfter(/databases/$(database)/documents/challenges/$(id)/players/$(request.auth.uid)).data.joinedAt==request.time)
+        || (request.resource.data.kind=='assignment' && groupOwner(request.resource.data.groupId)
+          && getAfter(/databases/$(database)/documents/studyGroups/$(request.resource.data.groupId)/assignments/$(id)).data.createdAt==request.time));
+      allow update: if telegramUser() && resource.data.kind=='duel' && request.time<resource.data.expiresAt
+        && ((resource.data.guestUid=='' && resource.data.hostUid!=request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['guestUid'])
+          && request.resource.data.guestUid==request.auth.uid
+          && getAfter(/databases/$(database)/documents/challenges/$(id)/players/$(request.auth.uid)).data.joinedAt==request.time)
+        || (roomMember(resource.data) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['doneUids'])
+          && !(request.auth.uid in resource.data.doneUids) && request.resource.data.doneUids.toSet()==resource.data.doneUids.toSet().union([request.auth.uid].toSet())
+          && request.resource.data.doneUids.size()==resource.data.doneUids.size()+1
+          && getAfter(/databases/$(database)/documents/challenges/$(id)/results/$(request.auth.uid)).data.finishedAt==request.time));
+      allow delete: if false;
+      match /players/{uid} {
+        allow read: if roomMember(roomData(id));
+        allow create: if owner(uid) && telegramUser() && getAfter(/databases/$(database)/documents/challenges/$(id)).data.kind=='duel'
+          && uid in [getAfter(/databases/$(database)/documents/challenges/$(id)).data.hostUid,getAfter(/databases/$(database)/documents/challenges/$(id)).data.guestUid]
+          && request.resource.data.keys().hasOnly(['nickname','joinedAt']) && validName(request.resource.data.nickname) && request.resource.data.joinedAt==request.time;
+        allow update,delete: if false;
+      }
+      match /starts/{uid} {
+        allow get: if telegramUser() && owner(uid) && roomMember(roomData(id));
+        allow list: if false;
+        allow create: if telegramUser() && owner(uid) && roomMember(roomData(id)) && request.time<roomData(id).expiresAt
+          && !exists(/databases/$(database)/documents/challenges/$(id)/results/$(uid))
+          && (request.resource.data.keys().hasAny(['ticketId'])
+            ? roomData(id).kind=='duel' && duelStartHasTicket(uid,id,request.resource.data.ticketId)
+            : roomData(id).kind=='assignment'||duelStartHasSlot(uid,id))
+          && request.resource.data.keys().hasOnly(['nickname','startedAt','ticketId']) && validName(request.resource.data.nickname) && request.resource.data.startedAt==request.time;
+        allow update,delete: if false;
+      }
+      match /answers/{uid} {
+        allow get: if telegramUser() && owner(uid) && roomMember(roomData(id));
+        allow create: if telegramUser() && owner(uid) && roomMember(roomData(id))
+          && validTrainingSubmission(10) && request.time<roomData(id).expiresAt
+          && request.time<=get(/databases/$(database)/documents/challenges/$(id)/starts/$(uid)).data.startedAt+duration.value(roomData(id).kind=='duel'?660:1260,'s')
+          && !exists(/databases/$(database)/documents/challenges/$(id)/results/$(uid));
+        allow list,update,delete: if false;
+      }
+      match /results/{uid} {
+        allow get: if telegramUser() && owner(uid) && roomMember(roomData(id)) || resultsOpen(id);
+        allow list: if resultsOpen(id);
+        allow create: if telegramUser() && owner(uid) && roomMember(roomData(id))
+          && request.resource.data.keys().hasOnly(['score','maximum','seconds','day','finishedAt','nickname'])
+          && verifiedTraining(id,'challenge',request.resource.data)
+          && exists(/databases/$(database)/documents/challenges/$(id)/answers/$(uid))
+          && request.resource.data.nickname==request.auth.token.training_name
+          && request.resource.data.nickname==get(/databases/$(database)/documents/challenges/$(id)/starts/$(uid)).data.nickname
+          && request.time<=get(/databases/$(database)/documents/challenges/$(id)/starts/$(uid)).data.startedAt+duration.value(roomData(id).kind=='duel'?660:1260,'s')
+          && request.time<roomData(id).expiresAt
+          && (roomData(id).kind!='duel' || uid in getAfter(/databases/$(database)/documents/challenges/$(id)).data.doneUids);
+        allow update,delete: if false;
+      }
+    }
+    function resultsOpen(id) {
+      let r=roomData(id);
+      return roomMember(r) && (r.kind=='assignment' || (r.guestUid!=''
+        && exists(/databases/$(database)/documents/challenges/$(id)/results/$(r.hostUid))
+        && exists(/databases/$(database)/documents/challenges/$(id)/results/$(r.guestUid))));
+    }
+    match /studyGroups/{gid} {
+      allow get: if telegramUser();
+      allow list: if false;
+      allow create: if telegramUser() && gid.matches('[a-f0-9-]{36}')
+        && request.resource.data.keys().hasOnly(['title','ownerUid','joinOpen','createdAt'])
+        && request.resource.data.title is string && request.resource.data.title.size()>=2 && request.resource.data.title.size()<=60
+        && owner(request.resource.data.ownerUid) && request.resource.data.joinOpen==true && request.resource.data.createdAt==request.time;
+      allow update: if groupOwner(gid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['joinOpen']) && request.resource.data.joinOpen is bool;
+      allow delete: if false;
+      match /members/{uid} {
+        allow get: if telegramUser() && (owner(uid)||groupMember(gid));
+        allow list: if groupMember(gid);
+        allow create: if owner(uid) && telegramUser() && getAfter(/databases/$(database)/documents/studyGroups/$(gid)).data.joinOpen==true
+          && request.resource.data.keys().hasOnly(['nickname','joinedAt']) && validName(request.resource.data.nickname) && request.resource.data.joinedAt==request.time;
+        allow delete: if telegramUser() && owner(uid) && !groupOwner(gid);
+        allow update: if false;
+      }
+      match /assignments/{id} {
+        allow read: if groupMember(gid);
+        allow create: if groupOwner(gid) && request.resource.data.keys().hasOnly(['createdAt']) && request.resource.data.createdAt==request.time
+          && getAfter(/databases/$(database)/documents/challenges/$(id)).data.groupId==gid && getAfter(/databases/$(database)/documents/challenges/$(id)).data.kind=='assignment';
+        allow update,delete: if false;
+      }
+    }
+    match /members/{uid}/growthGroups/{id} {
+      allow read: if owner(uid)&&telegramUser();
+      allow create: if owner(uid)&&telegramUser() && request.resource.data.keys().hasOnly(['createdAt']) && request.resource.data.createdAt==request.time
+        && getAfter(/databases/$(database)/documents/studyGroups/$(id)/members/$(uid)).data.joinedAt==request.time;
+      allow delete: if telegramUser() && owner(uid) && !groupOwner(id);
+      allow update: if false;
+    }
+    match /members/{uid}/growthRooms/{id} {
+      allow read: if owner(uid)&&telegramUser();
+      allow create: if owner(uid)&&telegramUser() && request.resource.data.keys().hasOnly(['createdAt']) && request.resource.data.createdAt==request.time
+        && getAfter(/databases/$(database)/documents/challenges/$(id)/players/$(uid)).data.joinedAt==request.time;
+      allow update,delete: if false;
+    }
+    match /members/{uid}/dailyStarts/{day} {
+      allow read: if owner(uid)&&telegramUser();
+      allow create: if owner(uid)&&telegramUser() && day==string(dayNow())
+        && request.resource.data.keys().hasOnly(['questionIds','createdAt']) && request.resource.data.createdAt==request.time
+        && request.resource.data.questionIds is list && request.resource.data.questionIds.size()==5 && request.resource.data.questionIds.toSet().size()==5;
+      allow update,delete: if false;
+    }
+    match /members/{uid}/dailyAnswers/{day} {
+      allow get: if owner(uid)&&telegramUser();
+      allow create: if owner(uid)&&telegramUser() && day==string(dayNow())
+        && validTrainingSubmission(5)
+        && request.time<=get(/databases/$(database)/documents/members/$(uid)/dailyStarts/$(day)).data.createdAt+duration.value(660,'s')
+        && !exists(/databases/$(database)/documents/members/$(uid)/dailyResults/$(day));
+      allow list,update,delete: if false;
+    }
+    match /members/{uid}/dailyResults/{day} {
+      allow read: if owner(uid)&&telegramUser();
+      allow create: if owner(uid)&&telegramUser() && request.resource.data.keys().hasOnly(['score','maximum','seconds','day','finishedAt'])
+        && day==string(dayNow()) && verifiedTraining(day,'daily',request.resource.data)
+        && exists(/databases/$(database)/documents/members/$(uid)/dailyAnswers/$(day))
+        && exists(/databases/$(database)/documents/members/$(uid)/dailyStarts/$(day))
+        && request.time<=get(/databases/$(database)/documents/members/$(uid)/dailyStarts/$(day)).data.createdAt+duration.value(660,'s')
+        && getAfter(/databases/$(database)/documents/members/$(uid)/growth/progress).data.lastDay==dayNow()
+        && getAfter(/databases/$(database)/documents/members/$(uid)/growth/progress).data.updatedAt==request.time;
+      allow update,delete: if false;
+    }
+    function marathonBonus(uid) {
+      let day=string(dayNow());
+      let id=getAfter(/databases/$(database)/documents/members/$(uid)/coins/wallet).data.lastEventId;
+      return (id=='daily_'+day && getAfter(/databases/$(database)/documents/members/$(uid)/coinEvents/$(id)).data.delta==35)
+        || (id=='marathon_'+day && getAfter(/databases/$(database)/documents/members/$(uid)/coinEvents/$(id)).data.delta==30);
+    }
+    function growthOld(uid) { return exists(/databases/$(database)/documents/members/$(uid)/growth/progress) ? get(/databases/$(database)/documents/members/$(uid)/growth/progress).data : {'days':0,'lastDay':-1}; }
+    match /members/{uid}/growth/{id} {
+      allow read: if owner(uid)&&telegramUser();
+      allow create,update: if id=='progress' && owner(uid)&&telegramUser()
+        && request.resource.data.keys().hasOnly(['days','lastDay','updatedAt'])
+        && request.resource.data.updatedAt==request.time && request.resource.data.lastDay==dayNow()
+        && request.resource.data.days is int && request.resource.data.days==(growthOld(uid).days+1)
+        && (request.resource.data.lastDay>growthOld(uid).lastDay)
+        && !exists(/databases/$(database)/documents/members/$(uid)/dailyResults/$(string(dayNow())))
+        && getAfter(/databases/$(database)/documents/members/$(uid)/dailyResults/$(string(dayNow()))).data.finishedAt==request.time
+        && (request.resource.data.days%7!=0 || marathonBonus(uid));
+      allow delete: if false;
+    }
+    function quizToday(id) {
+      let today=string(dayNow());
+      return id==today || id in [today+'_2',today+'_3',today+'_4',today+'_5'] || competitionToday(id) || quizBonusToday(id);
+    }
+    function quizBonusToday(id) { return id==string(dayNow())+'_bonus'; }
+    function quizPoints(id, result) {
+      return quizBonusToday(id) || (id==string(dayNow()) && !('journeyStep' in result))
+        ? (result.score>=9?3:result.score>=8?2:result.score>=6?1:0)
+        : 0;
+    }
+    function linkedQuizCoin(uid, result) {
+      let id='quiz_'+string(dayNow());
+      let event=getAfter(/databases/$(database)/documents/members/$(uid)/coinEvents/$(id)).data;
+      return event.delta==result.coins && event.createdAt==request.time
+        && getAfter(/databases/$(database)/documents/members/$(uid)/coins/wallet).data.lastEventId==id;
+    }
+    function competitionToday(id) {
+      let today=string(dayNow());
+      return id in [today+'_mix',today+'_sprint'];
+    }
+    function quizClaim(id) { return request.auth.token.get('quiz_attempt',string(dayNow()))==id; }
+    function linkedRank(uid,board,attempt) {
+      let data=getAfter(/databases/$(database)/documents/arenaRankings/$(board)/rankEntries/$(uid)).data;
+      return data.lastAttempt==attempt && data.updatedAt==request.time;
+    }
+    function competitionResult(uid,id,result) {
+      let kind=request.auth.token.get('quiz_competition','');
+      return kind in ['mix','sprint'] && id==string(dayNow())+'_'+kind && result.competition==kind
+        && linkedRank(uid,request.auth.token.rank_week,id) && linkedRank(uid,request.auth.token.rank_month,id);
+    }
+    function rankingTotals(uid,attempt) {
+      let next=request.resource.data;
+      let old=resource==null?{'score':0,'seconds':0,'played':0}:resource.data;
+      let result=getAfter(/databases/$(database)/documents/members/$(uid)/quizResults/$(attempt)).data;
+      return result.competition==request.auth.token.quiz_competition && result.createdAt==request.time
+        && next.keys().hasOnly(['score','seconds','played','rank','lastAttempt','updatedAt'])
+        && next.lastAttempt==attempt && next.updatedAt==request.time
+        && next.score==old.score+result.score && next.seconds==old.seconds+result.seconds
+        && next.played==old.played+1 && next.rank==next.score*10000-next.seconds;
+    }
+    function competitionScheduler() {
+      return signedIn() && request.auth.uid=='talapker_competition_scheduler'
+        && request.auth.token.get('competition_scheduler',false)==true
+        && request.auth.token.get('competition_scheduler_until',0)>request.time.toMillis();
+    }
+    function closedCompetitionBoard(board) {
+      let parts=board.split('_');
+      let start=int(parts[2]);
+      let today=request.time+duration.value(5,'h');
+      return parts[1]=='week' ? (start+3)%7==0 && start+7<=dayNow()
+        : start<dayNow()-today.day()+1;
+    }
+    function canSettleBoard(board) {
+      return competitionScheduler() && board.matches('(mix|sprint)_(week|month)_[0-9]{5}') && closedCompetitionBoard(board);
+    }
+    function competitionCoinAward(uid,id) {
+      let event=request.resource.data;
+      let board=event.sourceId;
+      return event.kind=='competition' && id=='competition_'+board && canSettleBoard(board)
+        && event.keys().hasOnly(['kind','delta','sourceId','createdAt']) && event.createdAt==request.time
+        && getAfter(/databases/$(database)/documents/arenaRankings/$(board)).data.winner==uid
+        && getAfter(/databases/$(database)/documents/arenaRankings/$(board)).data.points==event.delta
+        && getAfter(/databases/$(database)/documents/arenaRankings/$(board)).data.settledAt==request.time
+        && getAfter(/databases/$(database)/documents/members/$(uid)/coins/wallet).data.lastEventId==id
+        && getAfter(/databases/$(database)/documents/members/$(uid)/coins/wallet).data.updatedAt==request.time;
+    }
+    function boardSettlement(board) {
+      let award=request.resource.data;
+      let winner=award.winner;
+      let rank=get(/databases/$(database)/documents/arenaRankings/$(board)/rankEntries/$(winner)).data;
+      let eventId='competition_'+board;
+      let event=getAfter(/databases/$(database)/documents/members/$(winner)/coinEvents/$(eventId)).data;
+      return award.keys().hasOnly(['winner','score','seconds','points','settledAt']) && award.settledAt==request.time
+        && award.score is int && award.score>0 && award.score==rank.score && award.seconds==rank.seconds
+        && award.points==(board.split('_')[1]=='week'?30:100)
+        && event.kind=='competition' && event.delta==award.points && event.createdAt==request.time;
+    }
+    match /arenaRankings/{board} {
+      allow get: if telegramUser() || canSettleBoard(board);
+      allow create: if canSettleBoard(board) && boardSettlement(board);
+      match /rankEntries/{uid} {
+        allow get: if owner(uid)&&telegramUser();
+        allow list: if (telegramUser() && request.query.limit<=25) || (canSettleBoard(board) && request.query.limit==1);
+        allow create,update: if owner(uid)&&telegramUser()
+          && request.auth.token.quiz_competition in ['mix','sprint'] && request.auth.token.quiz_day==dayNow()
+          && board in [request.auth.token.rank_week,request.auth.token.rank_month]
+          && competitionToday(request.auth.token.quiz_attempt)
+          && rankingTotals(uid,request.auth.token.quiz_attempt);
+      }
+    }
+    function arenaNext(uid) {
+      let path=/databases/$(database)/documents/members/$(uid)/arenaJourney/progress;
+      return exists(path)?get(path).data.next:1;
+    }
+    function arenaResultMatches(uid, result) {
+      let step=request.auth.token.get('arena_step',0);
+      let next=arenaNext(uid);
+      return step is int && step>=1 && step<=450 && step<=next
+        && result.journeyStep==step
+        && (result.score<6 || step<next
+          || getAfter(/databases/$(database)/documents/members/$(uid)/arenaJourney/progress).data.next==next+1);
+    }
+    function arenaAdvance(uid, attempt) {
+      let next=arenaNext(uid);
+      let result=getAfter(/databases/$(database)/documents/members/$(uid)/quizResults/$(attempt)).data;
+      return next<=450 && request.auth.token.arena_step==next
+        && request.auth.token.quiz_day==dayNow() && quizToday(attempt)
+        && result.journeyStep==next && result.score>=6 && result.createdAt==request.time
+        && request.resource.data.keys().hasOnly(['next','updatedAt'])
+        && request.resource.data.next is int && request.resource.data.next==next+1
+        && request.resource.data.updatedAt==request.time;
+    }
+    match /members/{uid}/arenaJourney/progress {
+      allow get: if owner(uid)&&telegramUser();
+      allow create,update: if owner(uid)&&telegramUser()
+        && arenaAdvance(uid,request.auth.token.quiz_attempt);
+    }
+    match /members/{uid}/quizStarts/{day} {
+      allow read: if owner(uid)&&telegramUser();
+      allow create: if owner(uid)&&telegramUser() && quizToday(day) && quizClaim(day)
+        && (day==string(dayNow()) || competitionToday(day) || quizBonusToday(day) || request.auth.token.quiz_access_until>request.time.toMillis())
+        && request.resource.data.keys().hasOnly(['questions','payload','issuedAt','startedAt'])
+        && request.resource.data.startedAt==request.time && request.resource.data.questions is list && request.resource.data.questions.size()==10
+        && request.auth.token.quiz_day==dayNow() && request.auth.token.quiz_payload==request.resource.data.payload
+        && request.auth.token.quiz_issued==request.resource.data.issuedAt
+        && request.resource.data.issuedAt is int && request.resource.data.issuedAt<=request.time.toMillis()
+        && request.time.toMillis()-request.resource.data.issuedAt<=60000
+        && !exists(/databases/$(database)/documents/members/$(uid)/quizResults/$(day));
+      allow update,delete: if false;
+    }
+    match /members/{uid}/quizAnswers/{day} {
+      allow read: if owner(uid)&&telegramUser();
+      allow create: if owner(uid)&&telegramUser() && quizToday(day)
+        && request.resource.data.keys().hasOnly(['answers','createdAt']) && request.resource.data.createdAt==request.time
+        && request.resource.data.answers is list && request.resource.data.answers.size()==10
+        && request.resource.data.answers.toSet().hasOnly(['A','B','C','D',null])
+        && request.time.toMillis()-get(/databases/$(database)/documents/members/$(uid)/quizStarts/$(day)).data.issuedAt<=360000
+        && !exists(/databases/$(database)/documents/members/$(uid)/quizResults/$(day));
+      allow update,delete: if false;
+    }
+    match /members/{uid}/quizResults/{day} {
+      allow read: if owner(uid)&&telegramUser();
+      allow create: if owner(uid)&&telegramUser() && quizToday(day) && quizClaim(day)
+        && request.resource.data.keys().hasOnly(['score','maximum','coins','seconds','createdAt','journeyStep','competition'])
+        && (competitionToday(day)?competitionResult(uid,day,request.resource.data):!('competition' in request.resource.data))
+        && (request.auth.token.get('arena_step',0)==0
+          ? !('journeyStep' in request.resource.data)
+          : arenaResultMatches(uid,request.resource.data))
+        && request.auth.token.quiz_day==dayNow() && request.auth.token.quiz_score==request.resource.data.score
+        && request.auth.token.quiz_coins==request.resource.data.coins && request.auth.token.quiz_seconds==request.resource.data.seconds
+        && request.resource.data.maximum==10 && request.resource.data.score is int && request.resource.data.score>=0 && request.resource.data.score<=10
+        && (request.resource.data.coins==quizPoints(day,request.resource.data)
+          || (day==string(dayNow()) && !('journeyStep' in request.resource.data)
+            && request.resource.data.score>=6 && request.resource.data.coins==5)
+          || ((quizBonusToday(day)||day==string(dayNow())) && request.resource.data.coins==0
+            && exists(/databases/$(database)/documents/members/$(uid)/coinEvents/$('quiz_'+string(dayNow())))))
+        && request.resource.data.seconds is int && request.resource.data.seconds>=10 && request.resource.data.seconds<=300
+        && request.resource.data.createdAt==request.time
+        && exists(/databases/$(database)/documents/members/$(uid)/quizAnswers/$(day))
+        && request.time.toMillis()-get(/databases/$(database)/documents/members/$(uid)/quizStarts/$(day)).data.issuedAt<=360000
+        && (request.resource.data.coins==0 || linkedQuizCoin(uid,request.resource.data));
+      allow update,delete: if false;
+    }
+    function verifiedArenaOutcome(id,d) {
+      let uid=request.auth.uid;
+      let result=get(/databases/$(database)/documents/members/$(uid)/quizResults/$(d.attempt)).data;
+      return metricActor(uid) && d.attempt is string && id==uid+'_'+d.attempt
+        && d.keys().hasOnly(['day','attempt','keys','marks','createdAt'])
+        && quizToday(d.attempt) && quizClaim(d.attempt) && d.day==dayNow()
+        && request.auth.token.quiz_day==dayNow() && request.auth.token.arena_step==result.journeyStep
+        && request.auth.token.quiz_score==result.score
+        && d.keys is list && d.keys.size()==10 && d.keys==request.auth.token.arena_keys
+        && d.marks is string && d.marks.matches('[cws]{10}') && d.marks==request.auth.token.arena_marks
+        && d.createdAt==request.time;
+    }
+    match /arenaQualityResults/{id} {
+      allow get: if paymentAdmin() || (telegramUser() && id.matches(request.auth.uid+'_[0-9]{5}(_[2-5])?'));
+      allow list: if paymentAdmin();
+      allow create: if signedIn() && verifiedArenaOutcome(id,request.resource.data);
+    }
+    function arenaReportOwner(id) {
+      return telegramUser() && id.matches(request.auth.uid+'_aq_[a-f0-9]{20}_(unclear|wrong_key)');
+    }
+    function playedArenaQuestion(uid,d) {
+      let result=get(/databases/$(database)/documents/members/$(uid)/quizResults/$(d.attempt)).data;
+      let start=get(/databases/$(database)/documents/members/$(uid)/quizStarts/$(d.attempt)).data;
+      return result.journeyStep is int && result.journeyStep>=1 && start.questions[d.index].key==d.question;
+    }
+    match /arenaQuestionReports/{id} {
+      allow get: if paymentAdmin() || arenaReportOwner(id);
+      allow list: if paymentAdmin();
+      allow create: if arenaReportOwner(id)
+        && request.resource.data.keys().hasOnly(['question','attempt','index','reason','day','createdAt'])
+        && id==request.auth.uid+'_'+request.resource.data.question+'_'+request.resource.data.reason
+        && request.resource.data.attempt is string && request.resource.data.attempt.matches('[0-9]{5}(_[2-5])?')
+        && request.resource.data.index is int && request.resource.data.index>=0 && request.resource.data.index<10
+        && request.resource.data.day==dayNow() && request.resource.data.createdAt==request.time
+        && playedArenaQuestion(request.auth.uid,request.resource.data);
+    }
   }
 }

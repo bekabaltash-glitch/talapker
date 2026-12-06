@@ -1,0 +1,7706 @@
+[
+  {
+    "label": "Daily subscription: subscription slot requires attested term and paired counter",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: cached or fabricated plan without signature denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: expired plan cannot start another test",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1,
+          "plan_day": 20774
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: yesterday claim cannot be reused",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20773
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: cannot reserve another account slot",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: cannot claim quota without session pointer",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: cannot reuse an existing session pointer",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: first daily counter writes with paired start and redemption",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 1,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: counter cannot jump straight to ten",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 10,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 10,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: counter cannot decrement or reset",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 1,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 9,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: counter cannot be deleted",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "delete",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 1,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: counter cannot update without redemption",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 1,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: counter cannot attach someone else session",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 1,
+          "lastSessionId": "another-session-00001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "another-session-00001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: counter only stores known fields",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 1,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z",
+          "limit": 999
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z",
+              "limit": 999
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: new day starts at one regardless yesterday usage",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 1,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20773"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20773"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 10,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: future day cannot be reserved",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20775",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 1,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: own daily usage can be read",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "get",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "used": 1,
+        "lastSessionId": "subscription-session-0001",
+        "updatedAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Daily subscription: other users daily usage is private",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "get",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "bob",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "used": 1,
+        "lastSessionId": "subscription-session-0001",
+        "updatedAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Daily subscription: subscription start can be read after expiry",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001",
+      "method": "get",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "creditId": "sub_20774_1",
+        "createdAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Daily subscription: subscription start cannot be rewritten for another slot",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001",
+      "method": "update",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774
+        }
+      },
+      "resource": {
+        "data": {
+          "creditId": "sub_20774_2",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "creditId": "sub_20774_1",
+        "createdAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Daily subscription: Plus counter at 5",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "update",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 5,
+          "plan_tier": "plus"
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 5,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 4,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_5",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_5"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "used": 4,
+        "lastSessionId": "subscription-session-0001",
+        "updatedAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Daily subscription: Plus redemption at 5",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_5",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 5,
+          "plan_tier": "plus"
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 4,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 5,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_5",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: Plus counter at 6",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "update",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 5,
+          "plan_tier": "plus"
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 6,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 5,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_6",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_6"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "used": 5,
+        "lastSessionId": "subscription-session-0001",
+        "updatedAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Daily subscription: Plus redemption at 6",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_6",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 5,
+          "plan_tier": "plus"
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 5,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 6,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_6",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: Pro counter at 6",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "update",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 10,
+          "plan_tier": "pro"
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 6,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 5,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_6",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_6"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "used": 5,
+        "lastSessionId": "subscription-session-0001",
+        "updatedAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Daily subscription: Pro redemption at 6",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_6",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 10,
+          "plan_tier": "pro"
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 5,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 6,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_6",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: Pro counter at 10",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "update",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 10,
+          "plan_tier": "pro"
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 10,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 9,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_10",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_10"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "used": 9,
+        "lastSessionId": "subscription-session-0001",
+        "updatedAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Daily subscription: Pro redemption at 10",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_10",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 10,
+          "plan_tier": "pro"
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 9,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 10,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_10",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: Pro counter at 11",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "update",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 10,
+          "plan_tier": "pro"
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 11,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 10,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_11",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_11"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "used": 10,
+        "lastSessionId": "subscription-session-0001",
+        "updatedAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Daily subscription: Pro redemption at 11",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_11",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 10,
+          "plan_tier": "pro"
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 10,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 11,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_11",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: legacy Plus counter at 5",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "update",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 10
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 5,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 4,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_5",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_5"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "used": 4,
+        "lastSessionId": "subscription-session-0001",
+        "updatedAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Daily subscription: legacy Plus redemption at 5",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_5",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 10
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 4,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 5,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_5",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: legacy Plus counter at 6",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "update",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 10
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 6,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 5,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_6",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_6"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "used": 5,
+        "lastSessionId": "subscription-session-0001",
+        "updatedAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Daily subscription: legacy Plus redemption at 6",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_6",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 10
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 5,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 6,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_6",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: legacy Pro counter at 5",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "update",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 20
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 5,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 4,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_5",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_5"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "used": 4,
+        "lastSessionId": "subscription-session-0001",
+        "updatedAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Daily subscription: legacy Pro redemption at 5",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_5",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 20
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 4,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 5,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_5",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: legacy Pro counter at 6",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "update",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 20
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 6,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 5,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_6",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_6"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "used": 5,
+        "lastSessionId": "subscription-session-0001",
+        "updatedAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Daily subscription: legacy Pro redemption at 6",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/redemptions/sub_20774_6",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 20
+        }
+      },
+      "resource": {
+        "data": {
+          "sessionId": "subscription-session-0001",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 5,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 6,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_6",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: invalid signed limit is refused",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/subscriptionDays/20774",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true,
+          "plan_until": 1797501600000,
+          "plan_day": 20774,
+          "plan_limit": 99
+        }
+      },
+      "resource": {
+        "data": {
+          "used": 1,
+          "lastSessionId": "subscription-session-0001",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/subscriptionDays/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "used": 1,
+              "lastSessionId": "subscription-session-0001",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/testStarts/subscription-session-0001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "creditId": "sub_20774_1",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/redemptions/sub_20774_1"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "sessionId": "subscription-session-0001",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: Pro is quoted at the listed amount",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "pro30",
+          "quantity": 0,
+          "amountKzt": 4900,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: cannot quote Pro at the Plus price",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "pro30",
+          "quantity": 0,
+          "amountKzt": 2990,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: 1 duel tickets are quoted at 50",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "duel1",
+          "quantity": 0,
+          "amountKzt": 50,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: 5 duel tickets are quoted at 200",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "duel5",
+          "quantity": 0,
+          "amountKzt": 200,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: 10 duel tickets are quoted at 350",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "duel10",
+          "quantity": 0,
+          "amountKzt": 350,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: 20 duel tickets are quoted at 600",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "duel20",
+          "quantity": 0,
+          "amountKzt": 600,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: cannot quote twenty duel tickets for the price of one",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "duel20",
+          "quantity": 0,
+          "amountKzt": 50,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: cannot quote a duel pack as full-test credits",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "duel20",
+          "quantity": 20,
+          "amountKzt": 600,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: approved purchase records the correct duel package",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "paymentCode": "TP-ABCDEFGH",
+          "quantity": 0,
+          "amountKzt": 200,
+          "bankReference": "BANK123456",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+          "packageId": "duel5"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "duel5",
+              "quantity": 0,
+              "amountKzt": 200,
+              "status": "pending",
+              "createdAt": "2026-10-29T13:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "duel5",
+              "quantity": 0,
+              "amountKzt": 200,
+              "status": "approved",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "bankReference": "BANK123456"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: cannot attach a larger package to the approved purchase",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "paymentCode": "TP-ABCDEFGH",
+          "quantity": 0,
+          "amountKzt": 200,
+          "bankReference": "BANK123456",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+          "packageId": "duel20"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "duel5",
+              "quantity": 0,
+              "amountKzt": 200,
+              "status": "pending",
+              "createdAt": "2026-10-29T13:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "duel5",
+              "quantity": 0,
+              "amountKzt": 200,
+              "status": "approved",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "bankReference": "BANK123456"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Payment: duel ticket approval pairs the bank transfer and correct purchase",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "duel5",
+          "quantity": 0,
+          "amountKzt": 200,
+          "status": "approved",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+          "bankReference": "BANK123456"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "packageId": "duel5",
+        "quantity": 0,
+        "amountKzt": 200,
+        "status": "pending",
+        "createdAt": "2026-10-29T13:00:00Z"
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/bankTransfers/BANK123456"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "uid": "alice",
+              "quantity": 0,
+              "amountKzt": 200,
+              "reference": "BANK123456",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 200,
+              "bankReference": "BANK123456",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "packageId": "duel5"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: ten verified friends grant one Plus bonus",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/subscriptionBonuses/referralPlus",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "friendUids": [
+            "tg_00000000000000000000000000000000",
+            "tg_00000000000000000000000000000001",
+            "tg_00000000000000000000000000000002",
+            "tg_00000000000000000000000000000003",
+            "tg_00000000000000000000000000000004",
+            "tg_00000000000000000000000000000005",
+            "tg_00000000000000000000000000000006",
+            "tg_00000000000000000000000000000007",
+            "tg_00000000000000000000000000000008",
+            "tg_00000000000000000000000000000009"
+          ],
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000000"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000000"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000000",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000001"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000001",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000002"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000002"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000002",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000003"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000003"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000003",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000004"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000004"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000004",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000005"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000005"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000005",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000006"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000006"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000006",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000007"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000007"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000007",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000008"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000008"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000008",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000009"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000009"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000009",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: nine referrals cannot qualify",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/subscriptionBonuses/referralPlus",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "friendUids": [
+            "tg_00000000000000000000000000000000",
+            "tg_00000000000000000000000000000001",
+            "tg_00000000000000000000000000000002",
+            "tg_00000000000000000000000000000003",
+            "tg_00000000000000000000000000000004",
+            "tg_00000000000000000000000000000005",
+            "tg_00000000000000000000000000000006",
+            "tg_00000000000000000000000000000007",
+            "tg_00000000000000000000000000000008",
+            "tg_00000000000000000000000000000009"
+          ],
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000000"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000000"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000000",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000001"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000001",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000002"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000002"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000002",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000003"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000003"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000003",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000004"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000004"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000004",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000005"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000005"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000005",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000006"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000006"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000006",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000007"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000007"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000007",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000008"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000008"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000008",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: a duplicate friend cannot be counted as ten",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/subscriptionBonuses/referralPlus",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "friendUids": [
+            "tg_00000000000000000000000000000000",
+            "tg_00000000000000000000000000000001",
+            "tg_00000000000000000000000000000002",
+            "tg_00000000000000000000000000000003",
+            "tg_00000000000000000000000000000004",
+            "tg_00000000000000000000000000000005",
+            "tg_00000000000000000000000000000006",
+            "tg_00000000000000000000000000000007",
+            "tg_00000000000000000000000000000008",
+            "tg_00000000000000000000000000000000"
+          ],
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000000"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000000"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000000",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000001"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000001",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000002"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000002"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000002",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000003"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000003"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000003",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000004"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000004"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000004",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000005"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000005"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000005",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000006"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000006"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000006",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000007"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000007"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000007",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000008"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000008"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000008",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000009"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000009"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000009",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: another inviter cannot claim the same grant",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/subscriptionBonuses/referralPlus",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_00000000000000000000000000000000",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "friendUids": [
+            "tg_00000000000000000000000000000000",
+            "tg_00000000000000000000000000000001",
+            "tg_00000000000000000000000000000002",
+            "tg_00000000000000000000000000000003",
+            "tg_00000000000000000000000000000004",
+            "tg_00000000000000000000000000000005",
+            "tg_00000000000000000000000000000006",
+            "tg_00000000000000000000000000000007",
+            "tg_00000000000000000000000000000008",
+            "tg_00000000000000000000000000000009"
+          ],
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000000"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000000"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000000",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000001"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000001",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000002"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000002"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000002",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000003"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000003"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000003",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000004"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000004"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000004",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000005"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000005"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000005",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000006"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000006"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000006",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000007"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000007"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000007",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000008"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000008"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000008",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000009"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000009"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000009",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: bonus start time cannot be chosen by the client",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/subscriptionBonuses/referralPlus",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "friendUids": [
+            "tg_00000000000000000000000000000000",
+            "tg_00000000000000000000000000000001",
+            "tg_00000000000000000000000000000002",
+            "tg_00000000000000000000000000000003",
+            "tg_00000000000000000000000000000004",
+            "tg_00000000000000000000000000000005",
+            "tg_00000000000000000000000000000006",
+            "tg_00000000000000000000000000000007",
+            "tg_00000000000000000000000000000008",
+            "tg_00000000000000000000000000000009"
+          ],
+          "createdAt": "2026-12-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000000"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000000"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000000",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000001"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000001",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000002"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000002"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000002",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000003"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000003"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000003",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000004"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000004"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000004",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000005"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000005"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000005",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000006"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000006"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000006",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000007"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000007"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000007",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000008"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000008"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000008",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000009"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000009"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000009",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: extra bonus ID cannot grant another month",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/subscriptionBonuses/referralPlus2",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "friendUids": [
+            "tg_00000000000000000000000000000000",
+            "tg_00000000000000000000000000000001",
+            "tg_00000000000000000000000000000002",
+            "tg_00000000000000000000000000000003",
+            "tg_00000000000000000000000000000004",
+            "tg_00000000000000000000000000000005",
+            "tg_00000000000000000000000000000006",
+            "tg_00000000000000000000000000000007",
+            "tg_00000000000000000000000000000008",
+            "tg_00000000000000000000000000000009"
+          ],
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000000"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000000"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000000",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000001"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000001",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000002"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000002"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000002",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000003"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000003"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000003",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000004"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000004"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000004",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000005"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000005"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000005",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000006"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000006"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000006",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000007"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000007"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000007",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000008"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000008"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000008",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000009"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000009"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000009",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: claimed bonus cannot be renewed by overwriting",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/subscriptionBonuses/referralPlus",
+      "method": "update",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "friendUids": [
+            "tg_00000000000000000000000000000000",
+            "tg_00000000000000000000000000000001",
+            "tg_00000000000000000000000000000002",
+            "tg_00000000000000000000000000000003",
+            "tg_00000000000000000000000000000004",
+            "tg_00000000000000000000000000000005",
+            "tg_00000000000000000000000000000006",
+            "tg_00000000000000000000000000000007",
+            "tg_00000000000000000000000000000008",
+            "tg_00000000000000000000000000000009"
+          ],
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000000"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000000"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000000",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000001"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000001"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000001",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000002"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000002"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000002",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000003"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000003"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000003",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000004"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000004"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000004",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000005"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000005"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000005",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000006"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000006"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000006",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000007"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000007"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000007",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000008"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000008"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000008",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000009"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/rewards/tg_00000000000000000000000000000009"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUid": "tg_00000000000000000000000000000009",
+              "coinOnly": true,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/subscriptionBonuses/referralPlus"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/subscriptionBonuses/referralPlus"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUids": [
+                "tg_00000000000000000000000000000000",
+                "tg_00000000000000000000000000000001",
+                "tg_00000000000000000000000000000002",
+                "tg_00000000000000000000000000000003",
+                "tg_00000000000000000000000000000004",
+                "tg_00000000000000000000000000000005",
+                "tg_00000000000000000000000000000006",
+                "tg_00000000000000000000000000000007",
+                "tg_00000000000000000000000000000008",
+                "tg_00000000000000000000000000000009"
+              ],
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "friendUids": [
+          "tg_00000000000000000000000000000000",
+          "tg_00000000000000000000000000000001",
+          "tg_00000000000000000000000000000002",
+          "tg_00000000000000000000000000000003",
+          "tg_00000000000000000000000000000004",
+          "tg_00000000000000000000000000000005",
+          "tg_00000000000000000000000000000006",
+          "tg_00000000000000000000000000000007",
+          "tg_00000000000000000000000000000008",
+          "tg_00000000000000000000000000000009"
+        ],
+        "createdAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Daily subscription: owner can fetch their bonus status",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/subscriptionBonuses/referralPlus",
+      "method": "get",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Daily subscription: another user cannot read private bonus proof",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/subscriptionBonuses/referralPlus",
+      "method": "get",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_00000000000000000000000000000000",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/subscriptionBonuses/referralPlus"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/subscriptionBonuses/referralPlus"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "friendUids": [
+                "tg_00000000000000000000000000000000",
+                "tg_00000000000000000000000000000001",
+                "tg_00000000000000000000000000000002",
+                "tg_00000000000000000000000000000003",
+                "tg_00000000000000000000000000000004",
+                "tg_00000000000000000000000000000005",
+                "tg_00000000000000000000000000000006",
+                "tg_00000000000000000000000000000007",
+                "tg_00000000000000000000000000000008",
+                "tg_00000000000000000000000000000009"
+              ],
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "friendUids": [
+          "tg_00000000000000000000000000000000",
+          "tg_00000000000000000000000000000001",
+          "tg_00000000000000000000000000000002",
+          "tg_00000000000000000000000000000003",
+          "tg_00000000000000000000000000000004",
+          "tg_00000000000000000000000000000005",
+          "tg_00000000000000000000000000000006",
+          "tg_00000000000000000000000000000007",
+          "tg_00000000000000000000000000000008",
+          "tg_00000000000000000000000000000009"
+        ],
+        "createdAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  }
+]

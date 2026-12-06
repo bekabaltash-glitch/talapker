@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "talapker-telegram-api",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-05",
+  "workers_dev": true,
+  "preview_urls": false,
+  "triggers": { "crons": ["10 19 * * *"] },
+  "vars": {
+    "TELEGRAM_BOT_ID": "9166719804"
+  }
+}

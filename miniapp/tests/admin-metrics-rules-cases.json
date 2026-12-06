@@ -1,0 +1,2091 @@
+[
+  {
+    "label": "Metrics: owner writes one visit with quota and aggregate",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "key": "visit_0_o",
+          "value": 0,
+          "source": "",
+          "bucket": "a",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "key": "visit_0_o",
+              "value": 0,
+              "source": "",
+              "bucket": "a",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "total": 1,
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsDaily/20774_a"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20774,
+              "bucket": "a",
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z",
+              "counts": {
+                "visit_0_o": 1
+              },
+              "values": {
+                "visit_0_o": 0
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: owner creates the quota for its paired visit",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "total": 1,
+          "lastEvent": "visit",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "key": "visit_0_o",
+              "value": 0,
+              "source": "",
+              "bucket": "a",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "total": 1,
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsDaily/20774_a"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20774,
+              "bucket": "a",
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z",
+              "counts": {
+                "visit_0_o": 1
+              },
+              "values": {
+                "visit_0_o": 0
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: owner increments their bucket with an immutable event",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsDaily/20774_a",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "day": 20774,
+          "bucket": "a",
+          "lastEvent": "visit",
+          "updatedAt": "2026-11-17T10:00:00Z",
+          "counts": {
+            "visit_0_o": 1
+          },
+          "values": {
+            "visit_0_o": 0
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "key": "visit_0_o",
+              "value": 0,
+              "source": "",
+              "bucket": "a",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "total": 1,
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsDaily/20774_a"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20774,
+              "bucket": "a",
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z",
+              "counts": {
+                "visit_0_o": 1
+              },
+              "values": {
+                "visit_0_o": 0
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: admin can read aggregates",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsDaily/20774_a",
+      "method": "get",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: admin can list aggregates",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsDaily/20774_a",
+      "method": "list",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: student cannot read analytics aggregates",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsDaily/20774_a",
+      "method": "get",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: student cannot list analytics aggregates",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsDaily/20774_a",
+      "method": "list",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: another user cannot read an event",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit",
+      "method": "get",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_cccccccccccccccccccccccccccccccc",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: admin report role cannot read the user event",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit",
+      "method": "get",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: owner can read a journal day",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774",
+      "method": "get",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: no event without its quota and aggregate",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "key": "visit_0_o",
+          "value": 0,
+          "source": "",
+          "bucket": "a",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: a client cannot reuse another account events",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_cccccccccccccccccccccccccccccccc",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "key": "visit_0_o",
+          "value": 0,
+          "source": "",
+          "bucket": "a",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "key": "visit_0_o",
+              "value": 0,
+              "source": "",
+              "bucket": "a",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "total": 1,
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsDaily/20774_a"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20774,
+              "bucket": "a",
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z",
+              "counts": {
+                "visit_0_o": 1
+              },
+              "values": {
+                "visit_0_o": 0
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: a client cannot forge referral attribution",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "key": "visit_0_r",
+          "value": 0,
+          "source": "",
+          "bucket": "a",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "key": "visit_0_o",
+              "value": 0,
+              "source": "",
+              "bucket": "a",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "total": 1,
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsDaily/20774_a"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20774,
+              "bucket": "a",
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z",
+              "counts": {
+                "visit_0_o": 1
+              },
+              "values": {
+                "visit_0_o": 0
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: client cannot increment a rollup without event",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsDaily/20774_a",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "day": 20774,
+          "bucket": "a",
+          "lastEvent": "visit",
+          "updatedAt": "2026-11-17T10:00:00Z",
+          "counts": {
+            "visit_0_o": 1
+          },
+          "values": {
+            "visit_0_o": 0
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: client cannot write a different rollup bucket",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsDaily/20774_c",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "day": 20774,
+          "bucket": "c",
+          "lastEvent": "visit",
+          "updatedAt": "2026-11-17T10:00:00Z",
+          "counts": {
+            "visit_0_o": 1
+          },
+          "values": {
+            "visit_0_o": 0
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "key": "visit_0_o",
+              "value": 0,
+              "source": "",
+              "bucket": "a",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "total": 1,
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsDaily/20774_a"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20774,
+              "bucket": "a",
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z",
+              "counts": {
+                "visit_0_o": 1
+              },
+              "values": {
+                "visit_0_o": 0
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: client cannot increase count beyond one",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsDaily/20774_a",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "day": 20774,
+          "bucket": "a",
+          "lastEvent": "visit",
+          "updatedAt": "2026-11-17T10:00:00Z",
+          "counts": {
+            "visit_0_o": 2
+          },
+          "values": {
+            "visit_0_o": 0
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "key": "visit_0_o",
+              "value": 0,
+              "source": "",
+              "bucket": "a",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "total": 1,
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsDaily/20774_a"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20774,
+              "bucket": "a",
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z",
+              "counts": {
+                "visit_0_o": 1
+              },
+              "values": {
+                "visit_0_o": 0
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: client cannot insert unrelated counters",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsDaily/20774_a",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "day": 20774,
+          "bucket": "a",
+          "lastEvent": "visit",
+          "updatedAt": "2026-11-17T10:00:00Z",
+          "counts": {
+            "visit_0_o": 1,
+            "quiz_finish": 1
+          },
+          "values": {
+            "visit_0_o": 0
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "key": "visit_0_o",
+              "value": 0,
+              "source": "",
+              "bucket": "a",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "total": 1,
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsDaily/20774_a"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20774,
+              "bucket": "a",
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z",
+              "counts": {
+                "visit_0_o": 1
+              },
+              "values": {
+                "visit_0_o": 0
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: client cannot overwrite issued event",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit",
+      "method": "update",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "key": "visit_0_o",
+          "value": 0,
+          "source": "",
+          "bucket": "a",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "key": "visit_0_o",
+              "value": 0,
+              "source": "",
+              "bucket": "a",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "key": "visit_0_o",
+              "value": 0,
+              "source": "",
+              "bucket": "a",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "total": 1,
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsDaily/20774_a"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20774,
+              "bucket": "a",
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z",
+              "counts": {
+                "visit_0_o": 1
+              },
+              "values": {
+                "visit_0_o": 0
+              }
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "key": "visit_0_o",
+        "value": 0,
+        "source": "",
+        "bucket": "a",
+        "createdAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Metrics: client cannot replay prior event against the bucket",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsDaily/20774_a",
+      "method": "update",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "day": 20774,
+          "bucket": "a",
+          "lastEvent": "visit",
+          "updatedAt": "2026-11-17T10:00:00Z",
+          "counts": {
+            "visit_0_o": 2
+          },
+          "values": {
+            "visit_0_o": 0
+          }
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "key": "visit_0_o",
+              "value": 0,
+              "source": "",
+              "bucket": "a",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsDaily/20774_a"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsDaily/20774_a"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20774,
+              "bucket": "a",
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z",
+              "counts": {
+                "visit_0_o": 1
+              },
+              "values": {
+                "visit_0_o": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "key": "visit_0_o",
+              "value": 0,
+              "source": "",
+              "bucket": "a",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "total": 1,
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsDaily/20774_a"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20774,
+              "bucket": "a",
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z",
+              "counts": {
+                "visit_0_o": 1
+              },
+              "values": {
+                "visit_0_o": 0
+              }
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "day": 20774,
+        "bucket": "a",
+        "lastEvent": "visit",
+        "updatedAt": "2026-11-17T10:00:00Z",
+        "counts": {
+          "visit_0_o": 1
+        },
+        "values": {
+          "visit_0_o": 0
+        }
+      }
+    }
+  },
+  {
+    "label": "Metrics: daily journal is bounded at 120 events",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774",
+      "method": "update",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "total": 121,
+          "lastEvent": "visit",
+          "updatedAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "invitedBy": "",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "total": 120,
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/visit"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "key": "visit_0_o",
+              "value": 0,
+              "source": "",
+              "bucket": "a",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "total": 1,
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsDaily/20774_a"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20774,
+              "bucket": "a",
+              "lastEvent": "visit",
+              "updatedAt": "2026-11-17T10:00:00Z",
+              "counts": {
+                "visit_0_o": 1
+              },
+              "values": {
+                "visit_0_o": 0
+              }
+            }
+          }
+        }
+      }
+    ],
+    "resource": {
+      "data": {
+        "total": 120,
+        "lastEvent": "visit",
+        "updatedAt": "2026-11-17T10:00:00Z"
+      }
+    }
+  },
+  {
+    "label": "Metrics: recording issuance requires the actual coin ledger",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/coins_quiz_20774",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "key": "coins_quiz",
+          "value": 5,
+          "source": "20774",
+          "bucket": "a",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/coinEvents/quiz_20774"
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/coinEvents/quiz_20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "delta": 5,
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "total": 1,
+              "lastEvent": "coins_quiz_20774",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsDaily/20774_a"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20774,
+              "bucket": "a",
+              "lastEvent": "coins_quiz_20774",
+              "updatedAt": "2026-11-17T10:00:00Z",
+              "counts": {
+                "visit_0_o": 1
+              },
+              "values": {
+                "visit_0_o": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/coins_quiz_20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "key": "coins_quiz",
+              "value": 5,
+              "source": "20774",
+              "bucket": "a",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Metrics: client cannot claim fictitious token issuance",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/coins_quiz_20774",
+      "method": "create",
+      "time": "2026-11-17T10:00:00Z",
+      "auth": {
+        "uid": "tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "key": "coins_quiz",
+          "value": 5,
+          "source": "20774",
+          "bucket": "a",
+          "createdAt": "2026-11-17T10:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "total": 1,
+              "lastEvent": "coins_quiz_20774",
+              "updatedAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsDaily/20774_a"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "day": 20774,
+              "bucket": "a",
+              "lastEvent": "coins_quiz_20774",
+              "updatedAt": "2026-11-17T10:00:00Z",
+              "counts": {
+                "visit_0_o": 1
+              },
+              "values": {
+                "visit_0_o": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/analyticsUsers/tg_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/days/20774/events/coins_quiz_20774"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "key": "coins_quiz",
+              "value": 5,
+              "source": "20774",
+              "bucket": "a",
+              "createdAt": "2026-11-17T10:00:00Z"
+            }
+          }
+        }
+      }
+    ]
+  }
+]

@@ -23,3 +23,12 @@ nor the presence of a URL establishes that a particular question is covered by
 that document. They are not item-level citations or proof of curricular
 completeness. The launch review documents actual coverage and unchecked areas
 in `reports/launch-content-2026-11-02.md`.
+
+The 2026 specification index uses the official numbered rows in
+`spec_2026/sources.json`. Anchor drills are in the subject files and
+supplemental skills in `additional.txt`. Keep the ordered anchor rows in place
+when adding supplemental questions so existing IDs stay stable. The generated
+`miniapp/specification-2026.js` links each row to gradeable practice IDs.
+The report in `reports/unt-specification-2026-coverage.md` explains the scope
+and distinguishes numbered-row coverage from exhaustive coverage of material
+named inside a row.

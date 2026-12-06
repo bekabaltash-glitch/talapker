@@ -1,0 +1,225 @@
+import {accuracy,summarizeBreakdown} from './shared/topic-metrics.js';
+import {topicCatalog} from './topic-catalog.js';
+import {UNT_SPECIFICATION} from './shared/specification-2026.js';
+import {connectLive} from './data.js';
+import {hosted} from './runtime.js';
+import {demo,demoReport} from './demo.js';
+import {metricDayStart} from './shared/admin-metrics-model.js';
+import {adminMetricsCSV} from './shared/admin-metrics-view.js';
+import {summarizeArenaQuality,arenaQualityView,demoArenaQuality} from './arena-quality.js';
+import {SUBJECTS} from './shared/model.js';
+import {normalizeBankReference} from './shared/payment-model.js';
+import {prizeShelf,safePrizeUrl} from './shared/prize-model.js';
+
+const app=document.querySelector('#app'),dialog=document.querySelector('#detail');
+const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=value=>value==null?'—':String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const monthNames=['қаң','ақп','нау','сәу','мам','мау','шіл','там','қыр','қаз','қар','жел'];
+function date(value){
+ const parts=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'numeric',timeZone:'Asia/Almaty'}).formatToParts(value);
+ const part=type=>Number(parts.find(item=>item.type===type).value);
+ return part('day')+' '+monthNames[part('month')-1];
+}
+const names={overview:'Шолу',tests:'Тесттер',quality:'Квиз сапасы',payments:'Төлемдер',orders:'Жеткізу',prizes:'Сыйлықтар'};
+const icons={overview:'▦',tests:'▤',quality:'⚑',payments:'₸',orders:'⇄',prizes:'◇'};
+const subtitles={overview:'Оқушылардың белсенділігі және өңделетін өтінімдер.',tests:'Тест форматтары және әр пән бойынша жауаптар.',quality:'Оқушы белгілері мен сұрақтардың нәтижелері.',payments:'Kaspi аударымдары мен тексеруді күткен өтінімдер.',orders:'Сыйлықтарды жеткізу және өтінімдердің орындалуы.',prizes:'Сөредегі тауарлар, токен бағасы және қоймадағы қалдық.'};
+const labels={submitted:'Тексеру керек',pending:'Төлем күтілуде',requested:'Жеткізу керек'};
+let operator='',mode='gate',view='overview',days=7,live=null,data=null,error='',busy=false,search='',filter='all',saving=false;
+let subjectId='',qualitySubject='',qualityLimit=50;
+const demoMode=()=>mode==='demo';
+function notify(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),3200);}
+function bars(report){
+ const rows=report.timeline,max=Math.max(1,...rows.map(r=>r.visits),...rows.map(r=>r.finishes));
+ if(!rows.length)return '<p>Осы кезеңге дерек жоқ.</p>';
+ return `<div class="chart" role="img" aria-label="Күндер бойынша кірген оқушылар және аяқталған тесттер">${rows.map(r=>`<div title="${date(metricDayStart(r.day))} · ${r.visits} оқушы · ${r.finishes} тест"><i style="height:${100*r.visits/max}%"></i><i style="height:${100*r.finishes/max}%"></i></div>`).join('')}</div><div class="axis"><span>${date(metricDayStart(rows[0].day))}</span><span>${date(metricDayStart(rows.at(-1).day))}</span></div>`;
+}
+function overview(){
+ const {report,payments,orders,prizes}=data;
+ const stats=[['Күндік белсенді оқушы',fmt(report.stats.dailyActive)],['Аяқталған тест',fmt(report.stats.finishes)],['Расталған түсім',fmt(report.stats.revenue)+' ₸'],['Жаңа оқушы',fmt(report.stats.newUsers)]];
+ return `<section class="kpis">${stats.map(([label,value],i)=>`<article><span>${label}</span><strong>${value}</strong><small>${i===0?'Кезеңдегі орташа мән':'Таңдалған кезеңде'}</small></article>`).join('')}</section>
+ <div class="overview-grid"><section class="panel"><header><h2>Оқу белсенділігі</h2><span class="muted">${days} күн</span></header><div class="legend"><span>Кірген оқушы</span><span>Аяқталған тест</span></div>${bars(report)}</section>
+ <section class="panel"><header><h2>Жұмыс кезегі</h2></header>${[['payments','Төлем өтінімдері',payments.length],['orders','Жеткізуге дайын',orders.length],['prizes','Белсенді сыйлықтар',prizes.filter(p=>p.active).length]].map(([key,title,n])=>`<button class="queue" data-view="${key}"><b class="symbol">${icons[key]}</b><span>${title}</span><strong>${fmt(n)}</strong> ›</button>`).join('')}</section></div>
+ <section class="panel"><header><h2>Соңғы төлем өтінімдері</h2><button class="link" data-view="payments">Барлығы →</button></header>${table('payments',sorted(payments).slice(0,5))}</section>`;
+}
+const sorted=rows=>[...rows].sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+const packageNames={review30:'Plus · 30 күн',pro30:'Pro · 30 күн',five:'5 тест',ten:'10 тест',twenty:'20 тест',single:'1 тест'};
+function table(type,rows){
+ const heads=type==='prizes'?['Сыйлық','Токен','Қалдық','Күйі']:type==='orders'?['Тапсырыс','Сыйлық','Күні','Күйі']:['Өтінім','Сома','Күні','Күйі'];
+ if(!rows.length)return '<div class="empty">Бұл тізімде жазба жоқ.</div>';
+ return `<div class="table-wrap"><table><thead><tr>${heads.map(t=>'<th>'+t+'</th>').join('')}<th aria-label="Әрекет"></th></tr></thead><tbody>${rows.map(r=>{
+ const first=type==='prizes'?r.title:r.id,secondary=type==='payments'?(packageNames[r.packageId]||r.packageId):'';
+ const value=type==='prizes'?fmt(r.cost||null):type==='payments'?fmt(r.amountKzt)+' ₸':r.title;
+ const third=type==='prizes'?fmt(r.stock):r.createdAt?date(r.createdAt.seconds*1000):'—';
+ const status=type==='prizes'?(r.placeholder?'Қор енгізілмеді':r.active?(r.stock?'Белсенді':'Таусылды'):'Қаралама'):labels[r.status];
+ const photo=type==='prizes'?prizePhoto(r):'';
+ const actions=type==='prizes'
+  ?`<button data-stock="${escape(r.id)}" aria-label="${escape(first)} қор саны">Қор саны</button><button data-detail="${escape(r.id)}" data-type="prizes" aria-label="${escape(first)} өңдеу">Өңдеу</button>`
+  :`<button data-detail="${escape(r.id)}" data-type="${type}" aria-label="${escape(first)} ашу">Ашу ↗</button>`;
+ return `<tr><td><div class="${photo?'prize-row-title':''}">${photo}<div><b>${escape(first)}</b><small>${escape(secondary)}</small></div></div></td><td>${escape(value)}</td><td>${third}</td><td><span class="pill ${r.status==='pending'||type==='prizes'&&!r.active?'quiet':''}">${escape(status)}</span></td><td><div class="row-actions">${actions}</div></td></tr>`;
+ }).join('')}</tbody></table></div>`;
+}
+function prizePhoto(prize){
+ const url=safePrizeUrl(prize.imageUrl)||prize.catalogPhoto;
+ return url?`<img class="prize-thumbnail" src="${escape(url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'';
+}
+function viewRows(){
+ return view==='prizes'?prizeShelf(data.prizes,{admin:true}):data[view];
+}
+function filtered(){
+ return sorted(viewRows()).filter(r=>(filter==='all'||r.status===filter||String(Boolean(r.active))===filter)&&[r.id,r.title,r.packageId].some(v=>String(v||'').toLowerCase().includes(search.toLowerCase())));
+}
+function list(){
+ const options=view==='payments'?[['submitted','Тексеру керек'],['pending','Төлем күтілуде']]:view==='prizes'?[['true','Белсенді'],['false','Тапсырыс жабық']]:[];
+ return `<section class="panel"><header><h2>${names[view]} <small>${viewRows().length}</small></h2>${view==='prizes'?'<button class="primary" data-action="new">+ Сыйлық қосу</button>':''}</header><div class="filters"><input id="search" type="search" aria-label="Іздеу" placeholder="Атауы немесе коды бойынша іздеу" value="${escape(search)}">${options.length?`<select id="filter" aria-label="Күйі"><option value="all">Барлық күй</option>${options.map(([v,t])=>`<option value="${v}" ${v===filter?'selected':''}>${t}</option>`).join('')}</select>`:''}</div><div id="rows">${table(view,filtered())}</div></section>`;
+}
+const pct=value=>value==null?'—':fmtPercent(value)+'%';
+const fmtPercent=value=>String(value).replace('.',',');
+function tests(){
+ const selected=data.subjects.find(row=>row.id===subjectId)||data.subjects.find(row=>row.attempts)||data.subjects[0];
+ const specification=UNT_SPECIFICATION[selected.id];
+ const summary=selected.attempts?`<section class="kpis topic-kpis">${[
+  ['Тест саны',selected.attempts],['Жауап берілгені',selected.answered],['Дұрыс жауап',selected.correct],['Жауапсыз',selected.total-selected.answered]
+ ].map(([label,value])=>`<article><span>${label}</span><strong>${fmt(value)}</strong></article>`).join('')}</section>`:'';
+ return `<section class="panel"><header><h2>Пәндер</h2><span class="muted">Соңғы ${days} күн</span></header>
+ <div class="subject-grid">${data.subjects.map(row=>`<button data-subject="${row.id}" aria-pressed="${row.id===selected.id}"><span>${escape(row.label)}</span><b>${pct(accuracy(row))}</b><small>${UNT_SPECIFICATION[row.id].topics.length} ҰБТ тақырыбы · ${row.attempts?fmt(row.answered)+' жауап':'дерек жоқ'}</small></button>`).join('')}</div>
+ </section><section class="panel topic-panel"><header><h2>${escape(selected.label)}</h2><a class="muted" href="${escape(specification.source)}" target="_blank" rel="noopener noreferrer">ҰТО спецификациясы ↗</a></header>
+ ${data.topicsLimited?'<p class="info-note">Кезеңде 5 000-нан көп тест бар. Кестеде соңғы 5 000 нәтиже көрсетілді.</p>':''}
+ ${selected.attempts?summary:'<p class="info-note no-data">Бұл пән бойынша осы кезеңде нәтиже жиналмаған.</p>'}
+ ${selected.topics.length?`<div class="table-wrap" tabindex="0" aria-label="Тақырыптар кестесі"><table><thead><tr><th>Тақырып</th><th>Жауап</th><th>Дұрыс</th><th>Қате</th><th>Жауапсыз</th><th>Дұрыс жауап үлесі</th></tr></thead><tbody>${selected.topics.map(t=>`<tr><td><b>${escape(t.label)}</b></td><td>${fmt(t.attempts?t.answered:null)}</td><td>${fmt(t.attempts?t.correct:null)}</td><td>${fmt(t.attempts?t.answered-t.correct:null)}</td><td>${fmt(t.attempts?t.total-t.answered:null)}</td><td><span class="topic-rate">${pct(accuracy(t))}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Осы кезеңде тақырыптар бойынша дерек жиналмаған.</p>'}
+ <p class="info-note">Дұрыс жауап үлесі берілген жауаптардан есептеледі. Пән мен тақырып статистикасы жаңа тесттерден жиналады.</p>
+ </section><section class="panel topic-panel"><header><h2>Тест форматтары</h2></header>
+ <div class="table-wrap" tabindex="0" aria-label="Тест форматтарының кестесі"><table><thead><tr><th>Формат</th><th>Басталды</th><th>Аяқталды</th><th>Орташа балл</th></tr></thead><tbody>
+ ${(data.report.modeRows||[]).map(row=>`<tr><td><b>${escape(row.label)}</b></td><td>${fmt(row.started)}</td><td>${fmt(row.finished)}</td><td>${pct(row.average)}</td></tr>`).join('')}
+ </tbody></table></div></section>`;
+}
+function render(){
+
+ app.innerHTML=`<div class="layout"><aside><div class="brand"><b>T</b>TALAPKER</div><div class="side-label">БАСҚАРУ ОРТАЛЫҒЫ</div><nav>${Object.keys(names).map(k=>`<button data-view="${k}" aria-current="${view===k?'page':'false'}"><span>${icons[k]}</span>${names[k]}</button>`).join('')}</nav><div class="operator"><b>Т</b><div>${escape(operator)}<small>${demoMode()?'Үлгі деректері':'Әкімші'}</small></div></div></aside>
+ <main class="work"><div class="top"><span>TALAPKER &nbsp; / &nbsp; ${names[view]} ${demoMode()?'<small class="demo-label">Демо</small>':''}</span><button data-action="exit">Шығу ↗</button></div><div class="heading"><div><h1>${view==='overview'?'Басқару орталығы':names[view]}</h1><p>${subtitles[view]}</p></div><div class="tools">${['overview','tests','quality'].includes(view)?`<select id="days" aria-label="Есеп кезеңі">${[7,30,90].map(d=>`<option value="${d}" ${d===days?'selected':''}>Соңғы ${d} күн</option>`).join('')}</select>${view==='overview'?`<button data-action="csv" ${!data||busy?'disabled':''}>CSV ↓</button>`:''}`:''}<button data-action="refresh" aria-label="Жаңарту" ${busy?'disabled':''}>↻</button></div></div>
+ ${error?`<p class="error" role="alert">${escape(error)}</p>`:''}${busy?'<p role="status">Деректер жүктелуде…</p>':''}${data?.report?.limited?'<p>Кейбір көрсеткіштер сұраудың шегіне жетті.</p>':''}${data?(view==='overview'?overview():view==='tests'?tests():view==='quality'?arenaQualityView(data,{days,filter,subject:qualitySubject,limit:qualityLimit,subjects:SUBJECTS,escape,fmt,pct}):list()):''}</main></div>`;
+}
+let request=0;
+async function load(){
+ const id=++request;busy=true;error='';data=null;render();
+ try{
+  if(view==='quality'){
+   const [{arenaCatalog},quality]=await Promise.all([import('./arena-catalog.js'),demoMode()?null:live.quality(days)]);
+   const report=quality||demoArenaQuality(arenaCatalog);
+   if(id===request)data={quality:summarizeArenaQuality(report.results,report.reports,arenaCatalog),qualityLimited:report.limited};
+   return;
+  }
+  const [result,topics]=await Promise.all([
+   demoMode()?{...demo,report:demoReport(days)}:live.load(days),
+   view==='tests'?(demoMode()?{rows:demo.topicRows}:live.topics(days)):null
+  ]);
+  if(id===request)data={...result,...(topics?{subjects:summarizeBreakdown(topics.rows,topicCatalog),topicsLimited:topics.limited}:{})};
+ }
+ catch(e){if(id===request)error=e.message;}
+ finally{if(id===request){busy=false;render();}}
+}
+function field(name,label,value='',attrs=''){return `<label>${label}<input name="${name}" value="${escape(value)}" ${attrs}></label>`;}
+let selection;
+function show(type,id,stockOnly=false){
+ const previous=id==null?null:data[type].find(item=>item.id===id)||null;
+ const r=type==='prizes'&&id!=null?prizeShelf(data.prizes,{admin:true}).find(item=>item.id===id):previous;
+ if(id!=null&&!r)return;
+ selection={type,id,r,previous,stockOnly};
+ let body='',actions='';
+ if(stockOnly){
+  body=`<div class="prize-row-title">${prizePhoto(r)}<b>${escape(r.title)}</b></div>`+
+   field('stock','Қоймадағы саны',r.stock,'required type="number" min="0" max="100000" step="1"');
+  actions='<button class="primary">Санын сақтау</button>';
+ }else if(type==='prizes'){
+  body=field('title','Сыйлық атауы',r?.title,'required maxlength="80"')+field('description','Сипаттамасы',r?.description,'maxlength="400"')+field('cost','Токен бағасы',r?.cost||'','type="number" min="1" max="1000000"')+field('stock','Қоймадағы саны',r?.stock??0,'required type="number" min="0" max="100000"')+field('productUrl','Тауар сілтемесі',r?.placeholder?r.kaspiUrl||r.productUrl:r?.productUrl,'type="url"')+field('imageUrl','Сурет сілтемесі',r?.imageUrl,'type="url"')+`<label class="check"><input name="active" type="checkbox" ${r?.active?'checked':''}>Тапсырысқа ашу</label><p class="muted">Тапсырыс ашу үшін токен бағасын енгізіңіз.</p>`;
+  actions='<button class="primary" value="save">Сақтау</button>';
+ }else if(type==='payments'){
+  body=`<p>${escape(r.id)} · <b>${fmt(r.amountKzt)} ₸</b></p><label>Шешім<select name="decision"><option value="approve">Төлемді растау</option><option value="reject">Бас тарту</option></select></label><div id="decision-fields"></div>`;
+  actions='<button class="primary">Шешімді сақтау</button>';
+ }else{
+  const d=r.delivery||{};
+  body=`<p><b>${escape(r.title)}</b> · ${fmt(r.cost)} токен</p><div class="address">${[d.recipient,d.phone,d.locality,d.address,d.postalCode].filter(Boolean).map(escape).join('<br>')||'Мекенжай көрсетілмеген'}</div><label>Шешім<select name="decision"><option value="fulfilled">Жеткізілді</option><option value="rejected">Бас тарту және токенді қайтару</option></select></label>${field('note','Орындалуы немесе себебі','','required maxlength="200"')}`;
+  actions='<button class="primary">Шешімді сақтау</button>';
+ }
+ dialog.innerHTML=`<form><header><h2 id="dialog-title">${stockOnly?'Қор санын өзгерту':id==null?'Сыйлық қосу':names[type]}</h2><button type="button" data-action="close" aria-label="Жабу">×</button></header>${body}<p id="msg" role="alert"></p>${actions}</form>`;
+ if(type==='payments')decisionFields();
+ dialog.showModal();
+}
+function decisionFields(){dialog.querySelector('#decision-fields').innerHTML=dialog.querySelector('[name=decision]').value==='approve'?field('reference','Kaspi операциясының нөмірі','','required maxlength="50"')+'<label class="check"><input type="checkbox" required>Kaspi-де соманы және төлем кодын тексердім.</label>':field('note','Бас тарту себебі','','required maxlength="200"');}
+dialog.onchange=e=>{if(e.target.name==='decision'&&selection.type==='payments')decisionFields();};
+dialog.oncancel=e=>{if(saving)e.preventDefault();};
+dialog.onsubmit=async e=>{
+ e.preventDefault();if(saving)return;saving=true;
+ const form=e.target,values=Object.fromEntries(new FormData(form)),{type,id,r,previous,stockOnly}=selection;
+ const buttons=form.querySelectorAll('button');buttons.forEach(b=>b.disabled=true);
+ try{
+  if(type==='prizes'){
+   const item=stockOnly?{title:r.title,description:r.description,emoji:r.emoji,cost:r.cost??0,stock:Number(values.stock),active:r.active===true,
+    productUrl:r.placeholder?r.kaspiUrl||r.productUrl:r.productUrl,imageUrl:r.imageUrl}
+    :{...values,active:values.active==='on',cost:Number(values.cost),stock:Number(values.stock),emoji:r?.emoji||'🎁'};
+   if(item.active&&item.cost===0)throw new Error('Тапсырысты ашу үшін токен бағасын енгізіңіз.');
+   const key=id||crypto.randomUUID();
+   if(demoMode()){if(previous)Object.assign(previous,item);else demo.prizes.push({id:key,...item});}
+   else await live.save(key,item,previous);
+  }else{
+   if(type==='payments'&&values.decision==='approve')normalizeBankReference(values.reference);
+   if(demoMode())demo[type].splice(demo[type].findIndex(x=>x.id===id),1);
+   else if(type==='orders')await live.resolve(id,values.decision,values.note);
+   else if(values.decision==='approve')await live.approve(id,values.reference);
+   else await live.reject(id,values.note);
+  }
+  dialog.close();notify('Сақталды');await load();
+ }catch(err){dialog.querySelector('#msg').textContent=err.message;}
+ finally{buttons.forEach(b=>b.disabled=false);saving=false;}
+};
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const {action,view:next,detail,type}=b.dataset;
+ if(next){
+  view=next;search='';filter='all';qualityLimit=50;
+  if(busy||!data||(view==='quality'?!data.quality:!data.report||(view==='tests'&&!data.subjects)))await load();
+  else render();
+  return;
+ }
+ if(action==='quality-more'){qualityLimit+=50;render();return;}
+ if(b.dataset.subject){
+  subjectId=b.dataset.subject;
+  render();
+  document.querySelector('[data-subject="'+subjectId+'"]')?.focus({preventScroll:true});
+  return;
+ }
+ if(b.dataset.stock){show('prizes',b.dataset.stock,true);return;}
+ if(detail){show(type,detail);return;}
+ if(action==='exit'){
+  b.disabled=true;
+  try{
+   if(!hosted){
+    const response=await fetch('/auth/logout',{method:'POST'});
+    if(!response.ok)throw Error();
+   }
+   request++;await live?.logout();location.replace('/');
+  }catch{notify('Шығу орындалмады. Қайта көріңіз.');b.disabled=false;}
+ }
+ if(action==='new')show('prizes',null);
+ if(action==='close'&&!saving)dialog.close();
+ if(action==='refresh')await load();
+ if(action==='csv'&&data?.report){
+  const csv=adminMetricsCSV(data.report,'overview'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='talapker-'+(demoMode()?'demo-':'')+days+'d.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }
+});
+app.oninput=e=>{if(e.target.id==='search'){search=e.target.value;document.querySelector('#rows').innerHTML=table(view,filtered());}};
+app.onchange=e=>{
+ if(['quality-subject','quality-filter'].includes(e.target.id)){
+  const {id,value}=e.target;
+  if(id==='quality-subject')qualitySubject=value;else filter=value;
+  qualityLimit=50;render();
+  document.getElementById(id)?.focus({preventScroll:true});
+  return;
+ }
+ if(e.target.id==='days'){days=Number(e.target.value);load();}if(e.target.id==='filter'){filter=e.target.value;render();}};
+export async function start(session){
+ operator=session.login;
+ if(session.live){live=session.connection||await connectLive();mode='live';}
+ else mode='demo';
+ await load();
+}

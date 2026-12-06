@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildFullExam,scoreSession} from '../../miniapp/model.js';
+import {gradeCoinExam} from './coin-exam.js';
+import {QUESTION_KEYS} from './question-keys.js';
+const subjects=['history','reading','mathLiteracy','mathematics','informatics'];
+const bank=subjects.flatMap(s=>JSON.parse(readFileSync(new URL('../../miniapp/data/'+s+'.json',import.meta.url),'utf8')));
+const questions=buildFullExam(bank,['mathematics','informatics']),ids=questions.map(q=>q.id),answers=Object.fromEntries(questions.map(q=>[q.id,q.correctAnswers]));
+test('server canonical grading matches the shipped partial-credit scorer',()=>{for(const fraction of [0,.5,.8,.9,1]){const a=Object.fromEntries(questions.map((q,i)=>[q.id,i<questions.length*fraction?q.correctAnswers:[]]));const local=scoreSession({id:'fixture',questions,answers:a,startedAt:0,endsAt:1,scoringVersion:2});assert.equal(gradeCoinExam(ids,a,QUESTION_KEYS).score,local.score);}assert.equal(gradeCoinExam(ids,answers,QUESTION_KEYS).coins,30);});
+test('client score or question points never affect rewards; invalid option IDs and exams fail',()=>{assert.equal(gradeCoinExam(ids,{},QUESTION_KEYS).coins,0);assert.throws(()=>gradeCoinExam([...ids.slice(1),ids[1]],answers,QUESTION_KEYS));assert.throws(()=>gradeCoinExam(ids,{[ids[0]]:['AB']},QUESTION_KEYS));assert.throws(()=>gradeCoinExam(ids,{[ids[0]]:['A','A']},QUESTION_KEYS));assert.throws(()=>gradeCoinExam(ids,{invented:['A']},QUESTION_KEYS));assert.throws(()=>gradeCoinExam(ids.slice(1),answers,QUESTION_KEYS));});

@@ -1,16 +1,22 @@
 {
-  "checked": 3329,
+  "checked": 3331,
   "bySubject": {
     "informatics": 1091,
     "chemistry": 90,
     "geography": 200,
     "biology": 85,
     "physics": 200,
-    "mathematics": 896,
-    "mathLiteracy": 767
+    "mathematics": 897,
+    "mathLiteracy": 768
   },
   "mismatches": [],
-  "parseErrors": [],
+  "parseErrors": [
+    {
+      "id": "mathLiteracy_v3_01870",
+      "family": "authored_unt26_mathliteracy_05_3",
+      "error": "list index out of range"
+    }
+  ],
   "checkedIds": [
     "informatics_v3_00001",
     "informatics_v3_00002",
@@ -2447,6 +2453,7 @@
     "mathematics_v3_01548",
     "mathematics_v3_01549",
     "mathematics_v3_01550",
+    "mathematics_v3_01561",
     "mathematics_v3_01565",
     "mathematics_v3_01566",
     "mathematics_v3_01568",
@@ -2650,6 +2657,7 @@
     "mathLiteracy_v3_00078",
     "mathLiteracy_v3_00079",
     "mathLiteracy_v3_00080",
+    "mathLiteracy_v3_00081",
     "mathLiteracy_v3_00101",
     "mathLiteracy_v3_00102",
     "mathLiteracy_v3_00103",

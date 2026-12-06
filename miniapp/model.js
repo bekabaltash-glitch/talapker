@@ -1,3 +1,8 @@
+import {UNT_SPECIFICATION} from './specification-2026.js';
+import {COMBINATIONS} from './profile-combinations.js';
+export {UNT_SPECIFICATION};
+export {COMBINATIONS};
+
 export const SUBJECTS = {
   history: 'Қазақстан тарихы', reading: 'Оқу сауаттылығы', mathLiteracy: 'Математикалық сауаттылық',
   mathematics: 'Математика', informatics: 'Информатика', physics: 'Физика', chemistry: 'Химия',
@@ -5,12 +10,6 @@ export const SUBJECTS = {
   foreignLanguage: 'Шетел тілі', law: 'Құқық негіздері', kazakhLanguage: 'Қазақ тілі',
   russianLanguage: 'Орыс тілі', kazakhLiterature: 'Қазақ әдебиеті', russianLiterature: 'Орыс әдебиеті',
 };
-export const COMBINATIONS = [
-  ['mathematics', 'informatics'], ['mathematics', 'physics'], ['mathematics', 'geography'],
-  ['biology', 'chemistry'], ['biology', 'geography'], ['foreignLanguage', 'worldHistory'],
-  ['geography', 'foreignLanguage'], ['worldHistory', 'law'], ['worldHistory', 'geography'],
-  ['kazakhLanguage', 'kazakhLiterature'], ['russianLanguage', 'russianLiterature'], ['chemistry', 'physics'],
-];
 export const TOPICS = {
   equations:'Теңдеулер', equation_systems:'Теңдеулер жүйесі', inequalities:'Теңсіздіктер', numbers:'Сандар мен өрнектер',
   calculus:'Математикалық талдау', combinatorics:'Комбинаторика', modelling_analysis:'Модельдеу және талдау',
@@ -24,6 +23,7 @@ export const TOPICS = {
   civil_law:'Азаматтық құқық', constitutional_law:'Конституциялық құқық', criminal_law:'Қылмыстық құқық', state_law:'Мемлекет және құқық',
   abai_studies:'Абайтану', folklore:'Фольклор', literary_history:'Әдебиет тарихы', poetry:'Поэзия', twentieth_century:'XX ғасыр әдебиеті',
   atomic_structure:'Атом құрылысы', chemical_bonding:'Химиялық байланыс', quantitative_chemistry:'Сандық химия', reaction_rates:'Реакция жылдамдығы', redox:'Тотығу-тотықсыздану', solutions:'Ерітінділер',
+  population_geography:'Халық географиясы', ecology:'Экология',
   atmosphere:'Атмосфера', cartography:'Картография', earth_science:'Жер туралы ғылым', geoinformatics:'Геоинформатика', kazakhstan_geography:'Қазақстан географиясы', physical_geography:'Физикалық география',
   drama:'Драматургия', epic_prose:'Эпикалық проза', poetry_and_novel:'Поэзия және роман', psychological_novel:'Психологиялық роман',
   cell_biology:'Жасуша биологиясы', evolution:'Эволюция', genetics:'Генетика', human_biology:'Адам биологиясы', plant_biology:'Өсімдік биологиясы',
@@ -32,6 +32,9 @@ export const TOPICS = {
   ancient_history:'Ежелгі дүние', culture:'Мәдениет', international_relations:'Халықаралық қатынастар', medieval_history:'Орта ғасырлар', modern_history:'Жаңа заман', revolutions:'Революциялар',
   language_use:'Тілді қолдану', verb_forms:'Етістік формалары', atomic_physics:'Атом және ядро физикасы', organic_chemistry:'Органикалық химия',
 };
+for (const subject of Object.values(UNT_SPECIFICATION)) {
+  for (const topic of subject.topics) TOPICS[topic.id] = topic.label;
+}
 export const topicName = q => TOPICS[q.topic] || q.curriculumObjective || q.topic;
 export const isMulti = q => ['multipleChoice','contextMultiple','matching'].includes(q.type);
 export function shuffle(items, random = Math.random) {
@@ -43,6 +46,7 @@ export const CONTENT_VERSION=3;
 export const DIFFICULTY_BLUEPRINT=Object.freeze({easy:10,medium:40,hard:50});
 const LEVELS=['easy','medium','hard'];
 const signature=q=>JSON.stringify([q.text,q.context||'',q.code||'']);
+export const isAuthored=q=>typeof q.family==='string'&&q.family.startsWith('authored_');
 function groupsFor(pool,size){
   const groups=new Map();
   for(const q of pool){if(q.contextId&&q.contextSize===size){if(!groups.has(q.contextId))groups.set(q.contextId,[]);groups.get(q.contextId).push(q);}}
@@ -52,18 +56,25 @@ function selectQuestions(pool,quotas,random,recent,used=new Set()){
   const result=[],families=new Map(),topics=new Map();
   for(const level of LEVELS){
     const candidates=shuffle(pool.filter(q=>q.difficulty===level),random);
+    let preferAuthored=level!=='easy';
     for(let i=0;i<(quotas[level]||0);i++){
       const available=candidates.filter(q=>!used.has(q.id)&&!used.has('stem:'+signature(q))&&!result.some(p=>p.id===q.id));
-      available.sort((a,b)=>Number(recent.has(a.id))-Number(recent.has(b.id))||(families.get(a.family||a.subtopic)||0)-(families.get(b.family||b.subtopic)||0)||(topics.get(a.topic)||0)-(topics.get(b.topic)||0));
+      available.sort((a,b)=>Number(recent.has(a.id))-Number(recent.has(b.id))
+        || (preferAuthored?Number(isAuthored(b))-Number(isAuthored(a)):0)
+        || (families.get(a.family||a.subtopic)||0)-(families.get(b.family||b.subtopic)||0)
+        || (topics.get(a.topic)||0)-(topics.get(b.topic)||0));
       const selected=available[0];if(!selected)throw new Error('Осы деңгейде сұрақ жеткіліксіз. Базаны жаңартып көріңіз.');
+      if(isAuthored(selected))preferAuthored=false;
       result.push(selected);used.add(selected.id);used.add('stem:'+signature(selected));families.set(selected.family||selected.subtopic,(families.get(selected.family||selected.subtopic)||0)+1);topics.set(selected.topic,(topics.get(selected.topic)||0)+1);
     }
   }
   return shuffle(result,random);
 }
-function selectContext(pool,size,random,recent){
+function selectContext(pool,size,random,recent,preferAuthored){
   const groups=shuffle(groupsFor(pool,size),random);
-  groups.sort((a,b)=>a.filter(q=>recent.has(q.id)).length-b.filter(q=>recent.has(q.id)).length);
+  const editorialOrder=preferAuthored===undefined?0:preferAuthored?1:-1;
+  groups.sort((a,b)=>a.filter(q=>recent.has(q.id)).length-b.filter(q=>recent.has(q.id)).length
+    || editorialOrder*(Number(b.every(isAuthored))-Number(a.every(isAuthored))));
   if(!groups.length)throw new Error('Толық мәтіндік блок табылмады. Базаны жаңартыңыз.');
   return groups[0];
 }
@@ -73,7 +84,12 @@ export function buildFullExam(bank, profiles, random = Math.random, options={}) 
   for (const subject of ['history','reading','mathLiteracy',...profiles]) {
     const pool=bank.filter(q=>q.subject===subject);
     if(subject==='reading'){
-      for(const size of [2,3,5])result.push(...selectContext(pool,size,random,recent));
+      let preferAuthored=true;
+      for(const size of [2,3,5]){
+        const block=selectContext(pool,size,random,recent,preferAuthored);
+        result.push(...block);
+        if(block.every(isAuthored))preferAuthored=false;
+      }
     }else if(profiles.includes(subject)){
       const used=new Set();
       for(const [type,quotas] of [['singleChoice',{easy:4,medium:9,hard:12}],['multipleChoice',{medium:2,hard:3}],['matching',{medium:3,hard:2}]]){
@@ -111,10 +127,14 @@ export function scoreSession(session, now = Date.now()) {
   for (const q of session.questions) {
     const selected=session.answers[q.id] || [], good=isCorrect(q,selected);
     const earned=questionScore(q,selected,session.scoringVersion||2);maximum+=q.points;score+=earned;if(earned>0&&!good)partial++;if(good){correct++;}else if(selected.length)incorrect++;else unanswered++;
-    subjects[q.subject] ||= {subject:q.subject, score:0, maximum:0, total:0, correct:0};
+    const subject=subjects[q.subject] ||= {subject:q.subject,score:0,maximum:0,total:0,correct:0};
+    subject.maximum+=q.points;subject.total++;subject.score+=earned;
+    if(good)subject.correct++;
+    if(q.mixedTopics)continue;
     const key=`${q.subject}:${q.topic}`;
-    topics[key] ||= {subject:q.subject,topic:q.topic,label:topicName(q),score:0,maximum:0,total:0,correct:0};
-    for (const row of [subjects[q.subject],topics[key]]) { row.maximum+=q.points;row.total++;row.score+=earned;if(good){row.correct++;} }
+    const topic=topics[key] ||= {subject:q.subject,topic:q.topic,label:topicName(q),score:0,maximum:0,total:0,correct:0};
+    topic.maximum+=q.points;topic.total++;topic.score+=earned;
+    if(good)topic.correct++;
   }
   const withPercent = row => ({...row,percent:Math.round(row.score/row.maximum*100)});
   return {id:session.id,mode:session.mode,scoringVersion:session.scoringVersion||2,contentVersion:session.contentVersion||1,difficultyProfile:session.difficultyProfile||'legacy',completedAt:now,score,maximum,correct,incorrect,unanswered,partial,

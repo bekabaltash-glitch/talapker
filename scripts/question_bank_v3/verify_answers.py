@@ -10,7 +10,7 @@ def oracle(q):
  if q.get('contextId') and s in ['mathematics','physics','chemistry','biology','geography','informatics']:
   j=q['contextPosition']
   if s=='mathematics':
-   L,W=map(F,re.search(r'ұзындығы ([0-9]+) м, ені ([0-9]+) м',c).groups());path=F(*map(int,re.search(r'ені ([0-9]+)/([0-9]+) м біркелкі',c).groups()));density=F(re.search(r'м² үшін ([0-9]+) көшет',c)[1]);price=F(re.search(r'көшет ([0-9]+) теңге',c)[1]);fence=F(re.search(r'метрі ([0-9]+) теңге',c)[1]);budget=F(re.search(r'Бюджет ([0-9]+)',c)[1]);inside=(L-2*path)*(W-2*path);per=2*(L+W);cost=inside*density*price+per*fence
+   L,W=map(F,re.search(r'ұзындығы ([0-9]+) м, ені ([0-9]+) м',c).groups());path=F(*map(int,re.search(r'ені ([0-9]+)/([0-9]+) м біркелкі',c).groups()));price=F(re.search(r'м² үшін ([0-9]+) теңге',c)[1]);fence=F(re.search(r'метрі ([0-9]+) теңге',c)[1]);budget=F(re.search(r'Бюджет ([0-9]+)',c)[1]);inside=(L-2*path)*(W-2*path);per=2*(L+W);cost=inside*price+per*fence
    return [per*fence,inside,L*W-inside,cost,budget-cost][j]
   if s=='physics':
    mass=F(re.search(r'массасы ([0-9]+) кг',c)[1]);time=F(re.search(r'Алғашқы ([0-9]+) секундта',c)[1]);force=F(re.search(r'тұрақты ([0-9]+) Н',c)[1]);free=F(re.search(r'тағы ([0-9]+) секунд',c)[1]);brake=F(re.search(r'модулі ([0-9]+) м/с',c)[1]);acc=force/mass;v=acc*time
@@ -112,7 +112,7 @@ def oracle(q):
   if f=='graph_shortest':
    weights=list(map(int,re.findall(r'=([0-9]+)',t)));ab,bd,ac,cd,bc=weights;return min(ab+bd,ac+cd,ab+bc+cd,ac+bc+bd)
   if f=='nested_triangle_sum':N=int(re.search(r'range\(1,([0-9]+)\)',t)[1]);return sum(sum(range(1,i+1)) for i in range(1,N))
-  if f=='stable_sort_inversions':v=ast.literal_eval(re.search(r'Тізім (\[[^\]]+\])',t)[1]);return sum(v[i]>v[j] for i in range(len(v)) for j in range(i+1,len(v)))
+  if f=='stable_sort_inversions':v=ast.literal_eval(re.search(r'тізім:? (\[[^\]]+\])',t,re.IGNORECASE)[1]);return sum(v[i]>v[j] for i in range(len(v)) for j in range(i+1,len(v)))
   if f=='sql_join_cardinality':return n[0]*n[1]*n[2]
   if f=='compressed_transmission':return n[0]*F(40,100)*8/(n[2]*F(80,100))
   if f=='prefix_sum_update':v=ast.literal_eval(re.search(r'A=(\[[^\]]+\])',t)[1]);inc=int(re.search(r'A\[1\]-ге ([0-9]+)',t)[1]);v[1]+=inc;return sum(v[1:4])
@@ -137,4 +137,6 @@ def run():
  (ROOT/'reports/content-v3-independent-check.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
  print(json.dumps({k:v for k,v in result.items() if k!='checkedIds'},ensure_ascii=False,indent=2))
  return result
-if __name__=='__main__':run()
+if __name__=='__main__':
+ result=run()
+ raise SystemExit(bool(result['mismatches'] or result['parseErrors']))

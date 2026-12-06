@@ -6149,6 +6149,10 @@
       "2 — 52"
     ]
   },
+  "mathematics_v3_01561": {
+    "kind": "scalar",
+    "value": "6"
+  },
   "mathematics_v3_01565": {
     "kind": "scalar",
     "value": "168"
@@ -56612,6 +56616,10 @@
     "kind": "scalar",
     "value": "180"
   },
+  "mathLiteracy_v3_00081": {
+    "kind": "scalar",
+    "value": "140"
+  },
   "mathLiteracy_v3_00101": {
     "kind": "scalar",
     "value": "6480"
@@ -59375,5 +59383,529 @@
   "mathLiteracy_v3_01845": {
     "kind": "scalar",
     "value": "19"
+  },
+  "history_v3_01851": {
+    "kind": "editorial",
+    "value": "Жылқының қоныс тұрғындары өмірінде елеулі орын алғанын"
+  },
+  "history_v3_01852": {
+    "kind": "editorial",
+    "value": "Жерленген адамдардың әлеуметтік мәртебесі әртүрлі болуы мүмкін"
+  },
+  "history_v3_01853": {
+    "kind": "editorial",
+    "value": "Қалада саудаға қоса қолөнер мен жолаушыға қызмет көрсету дамыған"
+  },
+  "history_v3_01854": {
+    "kind": "editorial",
+    "value": "Бөлінген топтар дербес саяси орталық құруға мүмкіндік алды"
+  },
+  "history_v3_01855": {
+    "kind": "editorial",
+    "value": "Алғашқысы егемендік негіздерін жариялады, кейінгісі тәуелсіз мемлекетті құқықтық тұрғыдан бекітті"
+  },
+  "history_v3_01856": {
+    "kind": "editorial",
+    "value": "Мал санының кемуіне мемлекеттік шаралар мен шаруашылықтардың көшуі қатар әсер етуі ықтимал"
+  },
+  "history_v3_01857": {
+    "kind": "editorial",
+    "value": "Жел жағдайы ұқсас, бірақ жырту үлесі әртүрлі аудандардың бірнеше жылдық дерегі"
+  },
+  "history_v3_01858": {
+    "kind": "editorial",
+    "value": "Малға су мен шөпті маусымға сай тауып, жайылымға түсетін қысымды бөлу"
+  },
+  "worldHistory_v3_01601": {
+    "kind": "editorial",
+    "value": "Шаруашылық есебін жүргізу"
+  },
+  "worldHistory_v3_01602": {
+    "kind": "editorial",
+    "value": "Егісті маусым бойы күтіп, өнімді кейін пайдалану қажет болды"
+  },
+  "worldHistory_v3_01603": {
+    "kind": "editorial",
+    "value": "Кәсіпті үйрету тәртібін және өндіріс стандартын сақтау"
+  },
+  "worldHistory_v3_01604": {
+    "kind": "editorial",
+    "value": "Көшірме көбейіп, бірдей мәтін кеңірек оқырманға жетті"
+  },
+  "worldHistory_v3_01605": {
+    "kind": "editorial",
+    "value": "Сословие шекарасынан тыс бүкіл ұлт атынан өкілдік ету"
+  },
+  "worldHistory_v3_01606": {
+    "kind": "editorial",
+    "value": "Еңбек бір жерде шоғырланып, жұмыс ауысым мен машина ырғағына бағынды"
+  },
+  "worldHistory_v3_01607": {
+    "kind": "editorial",
+    "value": "Ұжымдық шараның күші мүше мемлекеттердің оны орындауына тәуелді болды"
+  },
+  "worldHistory_v3_01608": {
+    "kind": "editorial",
+    "value": "Саяси тәуелсіздік экономикалық тәуелділікті бірден жоймауы мүмкін"
+  },
+  "mathLiteracy_v3_01851": {
+    "kind": "editorial",
+    "value": "B дүкенінде 40 ₸-ге"
+  },
+  "mathLiteracy_v3_01852": {
+    "kind": "editorial",
+    "value": "4%-ға төмен"
+  },
+  "mathLiteracy_v3_01853": {
+    "kind": "editorial",
+    "value": "96"
+  },
+  "mathLiteracy_v3_01854": {
+    "kind": "editorial",
+    "value": "Жоқ: 6 қосылса, 6 мен 7 бірдей екі рет кездеседі"
+  },
+  "mathLiteracy_v3_01855": {
+    "kind": "editorial",
+    "value": "13 ГБ"
+  },
+  "mathLiteracy_v3_01856": {
+    "kind": "editorial",
+    "value": "30 га"
+  },
+  "mathLiteracy_v3_01857": {
+    "kind": "editorial",
+    "value": "66%"
+  },
+  "mathLiteracy_v3_01858": {
+    "kind": "editorial",
+    "value": "360 ₸"
+  },
+  "mathematics_v3_01921": {
+    "kind": "editorial",
+    "value": "−24/25"
+  },
+  "mathematics_v3_01922": {
+    "kind": "editorial",
+    "value": "√39"
+  },
+  "mathematics_v3_01923": {
+    "kind": "editorial",
+    "value": "3"
+  },
+  "mathematics_v3_01924": {
+    "kind": "editorial",
+    "value": "12"
+  },
+  "mathematics_v3_01925": {
+    "kind": "editorial",
+    "value": "330"
+  },
+  "mathematics_v3_01926": {
+    "kind": "editorial",
+    "value": "y = 2x − 11"
+  },
+  "mathematics_v3_01927": {
+    "kind": "editorial",
+    "value": "4"
+  },
+  "mathematics_v3_01928": {
+    "kind": "editorial",
+    "value": "9√3/2"
+  },
+  "informatics_v3_01921": {
+    "kind": "editorial",
+    "value": "255"
+  },
+  "informatics_v3_01922": {
+    "kind": "editorial",
+    "value": "[2, 4, 6]"
+  },
+  "informatics_v3_01923": {
+    "kind": "editorial",
+    "value": "9, 6, 3"
+  },
+  "informatics_v3_01924": {
+    "kind": "editorial",
+    "value": "3 және 4"
+  },
+  "informatics_v3_01925": {
+    "kind": "editorial",
+    "value": "7"
+  },
+  "informatics_v3_01926": {
+    "kind": "editorial",
+    "value": "m−1"
+  },
+  "informatics_v3_01927": {
+    "kind": "editorial",
+    "value": "150 КиБ"
+  },
+  "informatics_v3_01928": {
+    "kind": "editorial",
+    "value": "10"
+  },
+  "physics_v3_01601": {
+    "kind": "editorial",
+    "value": "Жылдамдық векторының бағыты"
+  },
+  "physics_v3_01602": {
+    "kind": "editorial",
+    "value": "60 Дж"
+  },
+  "physics_v3_01603": {
+    "kind": "editorial",
+    "value": "6 А"
+  },
+  "physics_v3_01604": {
+    "kind": "editorial",
+    "value": "Нормальдан алыстайды"
+  },
+  "physics_v3_01605": {
+    "kind": "editorial",
+    "value": "3 Дж"
+  },
+  "physics_v3_01606": {
+    "kind": "editorial",
+    "value": "4800 Дж"
+  },
+  "physics_v3_01607": {
+    "kind": "editorial",
+    "value": "0,75"
+  },
+  "physics_v3_01608": {
+    "kind": "editorial",
+    "value": "20 см, нақты және төңкерілген"
+  },
+  "chemistry_v3_01601": {
+    "kind": "editorial",
+    "value": "11 протон, 12 нейтрон, 10 электрон"
+  },
+  "chemistry_v3_01602": {
+    "kind": "editorial",
+    "value": "Балқығанда иондар қозғала алады"
+  },
+  "chemistry_v3_01603": {
+    "kind": "editorial",
+    "value": "Қышқылмен жанасу бетінің ауданы"
+  },
+  "chemistry_v3_01604": {
+    "kind": "editorial",
+    "value": "Көміртек атомдары арасындағы қос байланыс"
+  },
+  "chemistry_v3_01605": {
+    "kind": "editorial",
+    "value": "12%"
+  },
+  "chemistry_v3_01606": {
+    "kind": "editorial",
+    "value": "Zn электрон береді және тотықсыздандырғыш болады"
+  },
+  "chemistry_v3_01607": {
+    "kind": "editorial",
+    "value": "4 моль H₂O, 2 моль H₂ қалады"
+  },
+  "chemistry_v3_01608": {
+    "kind": "editorial",
+    "value": "0,080 моль/л"
+  },
+  "biology_v3_01601": {
+    "kind": "editorial",
+    "value": "Жасуша қабырғасы"
+  },
+  "biology_v3_01602": {
+    "kind": "editorial",
+    "value": "Екеуі де азаяды"
+  },
+  "biology_v3_01603": {
+    "kind": "editorial",
+    "value": "Оттекке сұраныс пен CO₂ түзілуі артады"
+  },
+  "biology_v3_01604": {
+    "kind": "editorial",
+    "value": "Aa"
+  },
+  "biology_v3_01605": {
+    "kind": "editorial",
+    "value": "Судың қайта сіңуі артып, зәр көлемі азаяды"
+  },
+  "biology_v3_01606": {
+    "kind": "editorial",
+    "value": "1/8"
+  },
+  "biology_v3_01607": {
+    "kind": "editorial",
+    "value": "Ірі тұмсыққа байланысты тұқымқуалайтын нұсқалардың жиілігі артуы мүмкін"
+  },
+  "biology_v3_01608": {
+    "kind": "editorial",
+    "value": "Фотосинтез әлсірейді, тыныс алу жалғасып, CO₂ бөлінеді"
+  },
+  "geography_v3_01601": {
+    "kind": "editorial",
+    "value": "9 км"
+  },
+  "geography_v3_01602": {
+    "kind": "editorial",
+    "value": "Зайсан"
+  },
+  "geography_v3_01603": {
+    "kind": "editorial",
+    "value": "Ауа көтеріліп салқындайды да, су буы конденсацияланады"
+  },
+  "geography_v3_01604": {
+    "kind": "editorial",
+    "value": "Терең мұхит науасы мен жанартаулар тізбегі"
+  },
+  "geography_v3_01605": {
+    "kind": "editorial",
+    "value": "Мектептерге 500 м буфер жасап, оның ішінен су басу аймағын алып тастау"
+  },
+  "geography_v3_01606": {
+    "kind": "editorial",
+    "value": "B бассейнінде 100 мм-ге көп"
+  },
+  "geography_v3_01607": {
+    "kind": "editorial",
+    "value": "100 500"
+  },
+  "geography_v3_01608": {
+    "kind": "editorial",
+    "value": "Төрт есе кішірейеді"
+  },
+  "foreignLanguage_v3_01601": {
+    "kind": "editorial",
+    "value": "goes"
+  },
+  "foreignLanguage_v3_01602": {
+    "kind": "editorial",
+    "value": "I have lived here since 2022."
+  },
+  "foreignLanguage_v3_01603": {
+    "kind": "editorial",
+    "value": "The student whose project saved water won the prize."
+  },
+  "foreignLanguage_v3_01604": {
+    "kind": "editorial",
+    "value": "do not have to"
+  },
+  "foreignLanguage_v3_01605": {
+    "kind": "editorial",
+    "value": "would not have lost"
+  },
+  "foreignLanguage_v3_01606": {
+    "kind": "editorial",
+    "value": "Only Maya allowed us to use the room."
+  },
+  "foreignLanguage_v3_01607": {
+    "kind": "editorial",
+    "value": "Late applications may be considered when there are still places."
+  },
+  "foreignLanguage_v3_01608": {
+    "kind": "editorial",
+    "value": "Lina said she had finished it an hour earlier."
+  },
+  "law_v3_01601": {
+    "kind": "editorial",
+    "value": "Сенімхат"
+  },
+  "law_v3_01602": {
+    "kind": "editorial",
+    "value": "Меншік иесі немесе одан тиісті өкілеттік алған адам"
+  },
+  "law_v3_01603": {
+    "kind": "editorial",
+    "value": "Ақылы екіжақты шарт"
+  },
+  "law_v3_01604": {
+    "kind": "editorial",
+    "value": "Кінәсіздік презумпциясы"
+  },
+  "law_v3_01605": {
+    "kind": "editorial",
+    "value": "Еңбек шарты, бұзу туралы акт және негізді растайтын материалдар"
+  },
+  "law_v3_01606": {
+    "kind": "editorial",
+    "value": "Өкілдің сату үшін өкілеттігі немесе иесінің кейінгі мақұлдауы бар ма"
+  },
+  "law_v3_01607": {
+    "kind": "editorial",
+    "value": "Шектеуге рұқсат беретін құқықтық негіз бар ма және ол осы жағдайға қолданыла ма"
+  },
+  "law_v3_01608": {
+    "kind": "editorial",
+    "value": "Шығындардың нақты мөлшері және бұзушылықпен себептік байланысы"
+  },
+  "law_v3_01609": {
+    "kind": "editorial",
+    "value": "Бірінші күні референдумда қабылданды, екінші күні жаңа Конституция қолданыла бастады"
+  },
+  "kazakhLanguage_v3_01601": {
+    "kind": "editorial",
+    "value": "−ға"
+  },
+  "kazakhLanguage_v3_01602": {
+    "kind": "editorial",
+    "value": "кітабы"
+  },
+  "kazakhLanguage_v3_01603": {
+    "kind": "editorial",
+    "value": "әнші"
+  },
+  "kazakhLanguage_v3_01604": {
+    "kind": "editorial",
+    "value": "Себеп-салдар"
+  },
+  "kazakhLanguage_v3_01605": {
+    "kind": "editorial",
+    "value": "Күтілген нәтижеге қарсы жағдайды"
+  },
+  "kazakhLanguage_v3_01606": {
+    "kind": "editorial",
+    "value": "Жобаның түпкі негізі мен себептерін"
+  },
+  "kazakhLanguage_v3_01607": {
+    "kind": "editorial",
+    "value": "Есімше, анықтауыш"
+  },
+  "kazakhLanguage_v3_01608": {
+    "kind": "editorial",
+    "value": "Әрине, нәтиже тәжірибеге байланысты өзгереді."
+  },
+  "russianLanguage_v3_01601": {
+    "kind": "editorial",
+    "value": "книгами"
+  },
+  "russianLanguage_v3_01602": {
+    "kind": "editorial",
+    "value": "представить"
+  },
+  "russianLanguage_v3_01603": {
+    "kind": "editorial",
+    "value": "солнце"
+  },
+  "russianLanguage_v3_01604": {
+    "kind": "editorial",
+    "value": "Противительный союз"
+  },
+  "russianLanguage_v3_01605": {
+    "kind": "editorial",
+    "value": "В течение недели шли дожди."
+  },
+  "russianLanguage_v3_01606": {
+    "kind": "editorial",
+    "value": "Прочитав письмо, я встревожился."
+  },
+  "russianLanguage_v3_01607": {
+    "kind": "editorial",
+    "value": "Придаточное времени, главная часть, придаточное цели"
+  },
+  "russianLanguage_v3_01608": {
+    "kind": "editorial",
+    "value": "В переговорах она играла первую скрипку, хотя не возглавляла отдел."
+  },
+  "kazakhLiterature_v3_01601": {
+    "kind": "editorial",
+    "value": "Адам ұмтылатын бес асыл іс"
+  },
+  "kazakhLiterature_v3_01602": {
+    "kind": "editorial",
+    "value": "Сегіз тармақты шумақ құрылымын"
+  },
+  "kazakhLiterature_v3_01603": {
+    "kind": "editorial",
+    "value": "Ортақ мақсатқа сай келісілген әрекет жоқ"
+  },
+  "kazakhLiterature_v3_01604": {
+    "kind": "editorial",
+    "value": "Жабайы табиғат пен адамның оны өзіне бағындыру талпынысын"
+  },
+  "kazakhLiterature_v3_01605": {
+    "kind": "editorial",
+    "value": "Қаланың тыныштығы мен басталып кеткен еңбекті қарама-қарсы көрсетеді"
+  },
+  "kazakhLiterature_v3_01606": {
+    "kind": "editorial",
+    "value": "Кету шешімі мен өткенге байланып тұрған сезімінің қайшылығын"
+  },
+  "kazakhLiterature_v3_01607": {
+    "kind": "editorial",
+    "value": "Қазіргі оқиғаға енгізілген шегініс"
+  },
+  "kazakhLiterature_v3_01608": {
+    "kind": "editorial",
+    "value": "Драмалық ирония: көрермен кейіпкер білмейтін мән-жайды біледі"
+  },
+  "russianLiterature_v3_01601": {
+    "kind": "editorial",
+    "value": "Николай Гоголь"
+  },
+  "russianLiterature_v3_01602": {
+    "kind": "editorial",
+    "value": "Петра Гринёва"
+  },
+  "russianLiterature_v3_01603": {
+    "kind": "editorial",
+    "value": "Разрушает уверенность чиновников, что опасность миновала"
+  },
+  "russianLiterature_v3_01604": {
+    "kind": "editorial",
+    "value": "Зависимость решения от предполагаемого статуса владельца"
+  },
+  "russianLiterature_v3_01605": {
+    "kind": "editorial",
+    "value": "Привычка помогает жить, занимая место недостигнутого счастья"
+  },
+  "russianLiterature_v3_01606": {
+    "kind": "editorial",
+    "value": "Оно сталкивает привлекательный образ полковника с жестокостью его действий"
+  },
+  "russianLiterature_v3_01607": {
+    "kind": "editorial",
+    "value": "Повтор предмета показывает переход от ожидания к решению действовать"
+  },
+  "russianLiterature_v3_01608": {
+    "kind": "editorial",
+    "value": "Противопоставляет словам невербальный признак страха"
+  },
+  "reading_v3_00751": {
+    "kind": "editorial",
+    "value": "Әкелген кітабын қызметкер қабылдаған соң"
+  },
+  "reading_v3_00752": {
+    "kind": "editorial",
+    "value": "Лайық кітап таппаған оқушы белгіні келесі жолы пайдаланады"
+  },
+  "reading_v3_00753": {
+    "kind": "editorial",
+    "value": "Көлеңке мен су мөлшері"
+  },
+  "reading_v3_00754": {
+    "kind": "editorial",
+    "value": "Көлеңке сияқты орын айырмашылығын екі топқа да тарату үшін"
+  },
+  "reading_v3_00755": {
+    "kind": "editorial",
+    "value": "Өсу айырмашылығы байқалды, оның себебін бөлек сынақпен тексеру керек"
+  },
+  "reading_v3_00756": {
+    "kind": "editorial",
+    "value": "Көпірдің ашылған және жөнделген жылдарын"
+  },
+  "reading_v3_00757": {
+    "kind": "editorial",
+    "value": "Фондағы ғимаратты тануға"
+  },
+  "reading_v3_00758": {
+    "kind": "editorial",
+    "value": "Келуші естелік пен құжаттың неге сүйенетінін өзі салыстыра алады"
+  },
+  "reading_v3_00759": {
+    "kind": "editorial",
+    "value": "Ұқсас көпір көрінісі екі суреттің бір сәтте түсірілгенін дәлелдемейді"
+  },
+  "reading_v3_00760": {
+    "kind": "editorial",
+    "value": "Бір фотосуреттің мерзімі қалай анықталады?"
   }
 }

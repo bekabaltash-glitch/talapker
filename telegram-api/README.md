@@ -1,8 +1,12 @@
 # TALAPKER Telegram sign-in API
 
-Production endpoint: https://talapker-telegram-api.wigglybrush128.chatgpt.site/api/telegram
-Sites project: appgprj_6ae305fdf9c08191b09bb8e0a25219ed
+Production endpoint: https://talapker-telegram-api.talapker-kz-443c8d.workers.dev/api/telegram
+Cloudflare Worker: `talapker-telegram-api` (configuration in `wrangler.jsonc`)
 Bot: @talapker_unt_bot (9166719804)
+
+## Previous Sites deployment
+
+Sites project: appgprj_6ae305fdf9c08191b09bb8e0a25219ed
 
 Public API publication and secret storage were approved by the user on 2026-10-29.
 No bot token is stored or used. Publication is verified through the Sites
@@ -39,10 +43,20 @@ by health checks. Store it through Sites secret environment variables, not files
 Tests and package validation:
 
 ```sh
-node --test worker/auth.test.js
 bash scripts/build.sh
+node --test worker/*.test.js
 node scripts/validate-artifact.mjs
 ```
+
+The build provisions `worker/private-assessment-bank.js` on first use. Keep
+that untracked file with the protected deployment inputs. Reuse it when
+deploying the same assessment version so students can finish saved attempts.
+The generator also accepts optional authored biology questions in the local
+`.appdata/private-assessments/biology.json` file.
+For a fresh local checkout, run
+`python3 ../scripts/question_bank_v3/generate_private_assessments.py` before
+using Wrangler directly. The Firebase Hosting bundle contains the public
+practice questions and the assessment client only.
 
 Telegram verification specification:
 https://core.telegram.org/bots/webapps#validating-data-for-third-party-use

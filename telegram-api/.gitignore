@@ -1,7 +1,9 @@
 dist/
 site.tar.gz
+.wrangler/
 
 .env*
 .dev.vars*
 *.pem
 *.key
+worker/private-assessment-bank.js

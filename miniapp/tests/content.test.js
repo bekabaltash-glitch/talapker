@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {SUBJECTS,COMBINATIONS,buildFullExam,buildPractice,questionScore,scoreSession} from '../model.js';
+import {SUBJECTS,COMBINATIONS,buildFullExam,buildPractice,isAuthored,questionScore,scoreSession} from '../model.js';
+import {QUESTION_KEYS} from '../../telegram-api/worker/question-keys.js';
 const banks=Object.fromEntries(Object.keys(SUBJECTS).map(s=>[s,JSON.parse(readFileSync(new URL('../data/'+s+'.json',import.meta.url)))]));
 const bank=Object.values(banks).flat();
 let state=20261031;const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
@@ -28,6 +29,17 @@ test('shared context blocks are complete and reading lengths follow the 2/3/5 bl
   }else assert.deepEqual(countLevels(qs),{easy:0,medium:2,hard:3},q.id);
  }
 });
+test('every published question uses the same answer key in the Mini App and the Worker',()=>{
+ const catalog=JSON.parse(readFileSync(new URL('../data/catalog.json',import.meta.url)));
+ assert.equal(catalog.total,bank.length);
+ for(const [subject,questions] of Object.entries(banks)){
+  assert.equal(catalog.subjects[subject],questions.length);
+  assert.ok(questions.filter(isAuthored).length>=8,subject);
+  for(const q of questions){
+   assert.deepEqual(QUESTION_KEYS[q.id],[subject,q.type,q.points,q.correctAnswers.join(''),q.options.map(o=>o.id).join('')],q.id);
+  }
+ }
+});
 test('all 12 combinations keep the exact intensive quotas, complete blocks and no repeated recent IDs',()=>{
  for(const profiles of COMBINATIONS){let recent=[];for(let round=0;round<3;round++){
   const qs=buildFullExam(bank,profiles,random,{recentIds:recent});assert.deepEqual(countLevels(qs),{easy:12,medium:48,hard:60});assert.equal(qs.length,120);assert.equal(qs.reduce((n,q)=>n+q.points,0),140);
@@ -38,6 +50,22 @@ test('all 12 combinations keep the exact intensive quotas, complete blocks and n
  }}
 });
 test('short practice also contains only 1 easy,4 medium,5 hard questions',()=>{for(const qs of Object.values(banks))assert.deepEqual(countLevels(buildPractice(qs,{random})),{easy:1,medium:4,hard:5});});
+test('full tests surface fresh authored questions without breaking reading blocks',()=>{
+ const seen=[];
+ const first=buildFullExam(bank,COMBINATIONS[0],random);
+ for(const subject of ['history','mathLiteracy',...COMBINATIONS[0]]){
+  assert.ok(first.some(q=>q.subject===subject&&q.difficulty==='hard'&&isAuthored(q)),subject);
+  assert.ok(first.some(q=>q.subject===subject&&q.difficulty==='medium'&&isAuthored(q)),subject);
+ }
+ for(let n=0;n<3;n++){
+  const questions=n===0?first:buildFullExam(bank,COMBINATIONS[0],random,{recentIds:seen});
+  const editorial=questions.filter(q=>q.subject==='reading'&&isAuthored(q));
+  assert.ok(editorial.length>=2);
+  assert.equal(editorial.length,editorial[0].contextSize);
+  assert.ok(editorial.every(q=>q.contextId===editorial[0].contextId&&!seen.includes(q.id)));
+  seen.push(...questions.map(q=>q.id));
+ }
+});
 test('partial-credit scoring follows 1/2/3-key cases and rejects invalid or duplicated option IDs',()=>{
  const options='ABCDEF'.split('').map(id=>({id,text:id}));
  for(const total of [1,2,3]){
@@ -49,4 +77,12 @@ test('partial-credit scoring follows 1/2/3-key cases and rejects invalid or dupl
  }
  const q={id:'partial',subject:'mathematics',topic:'equations',type:'matching',points:2,options,correctAnswers:['A','B']};
  const scored=scoreSession({questions:[q],answers:{partial:['A']},scoringVersion:2,startedAt:0,endsAt:10000},1000);assert.equal(scored.score,1);assert.equal(scored.partial,1);assert.equal(scored.subjects[0].score,1);assert.equal(scored.topics[0].percent,50);
+});
+test('mixed-topic items contribute to subject results without mislabeling a weak topic',()=>{
+ const mixed=bank.find(q=>q.mixedTopics);
+ assert.ok(mixed);
+ const result=scoreSession({questions:[mixed],answers:{[mixed.id]:mixed.correctAnswers},startedAt:0,endsAt:10000},1000);
+ assert.equal(result.score,mixed.points);
+ assert.equal(result.subjects[0].score,mixed.points);
+ assert.deepEqual(result.topics,[]);
 });

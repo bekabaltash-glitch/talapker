@@ -81,7 +81,8 @@
       "resource": {
         "data": {
           "friendUid": "bob",
-          "createdAt": "2026-10-28T16:00:00Z"
+          "createdAt": "2026-10-28T16:00:00Z",
+          "coinOnly": true
         }
       },
       "time": "2026-10-28T16:00:00Z"
@@ -103,7 +104,8 @@
       "resource": {
         "data": {
           "friendUid": "bob",
-          "createdAt": "2026-10-28T16:00:00Z"
+          "createdAt": "2026-10-28T16:00:00Z",
+          "coinOnly": true
         }
       },
       "time": "2026-10-28T16:00:00Z"
@@ -205,7 +207,8 @@
       "resource": {
         "data": {
           "friendUid": "bob",
-          "createdAt": "2026-10-28T16:00:00Z"
+          "createdAt": "2026-10-28T16:00:00Z",
+          "coinOnly": true
         }
       },
       "time": "2026-10-28T16:00:00Z"
@@ -377,7 +380,8 @@
       "resource": {
         "data": {
           "friendUid": "bob",
-          "createdAt": "2026-10-28T16:00:00Z"
+          "createdAt": "2026-10-28T16:00:00Z",
+          "coinOnly": true
         }
       },
       "time": "2026-10-28T16:00:00Z"
@@ -896,24 +900,39 @@
         "function": "getAfter",
         "args": [
           {
-            "anyValue": {}
+            "exactValue": "/databases/(default)/documents/bankTransfers/BANK123456"
           }
         ],
         "result": {
           "value": {
             "data": {
+              "paymentCode": "TP-ABCDEFGH",
               "uid": "alice",
-              "packageId": "five",
               "quantity": 5,
               "amountKzt": 800,
-              "status": "approved",
-              "createdAt": "2026-10-29T13:00:00Z",
-              "approvedAt": "2026-10-29T13:00:00Z",
-              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
-              "bankReference": "BANK123456",
-              "paymentCode": "TP-ABCDEFGH",
               "reference": "BANK123456",
-              "code": "TP-ABCDEFGH"
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 5,
+              "amountKzt": 800,
+              "bankReference": "BANK123456",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02"
             }
           }
         }
@@ -3126,6 +3145,440 @@
         ],
         "result": {
           "value": true
+        }
+      }
+    ]
+  },
+  {
+    "label": "Subscription: 30 days quoted at 2990",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "review30",
+          "quantity": 0,
+          "amountKzt": 2990,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Subscription: old price denied for new requests",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "review30",
+          "quantity": 0,
+          "amountKzt": 3000,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Subscription: cheaper quote denied",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "review30",
+          "quantity": 0,
+          "amountKzt": 200,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Subscription: cannot include test credits",
+    "expectation": "DENY",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "alice",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "review30",
+          "quantity": 20,
+          "amountKzt": 2990,
+          "status": "pending",
+          "createdAt": "2026-10-29T13:00:00Z"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": true
+        }
+      },
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "code": "TP-ABCDEFGH"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Subscription: owner can approve only with matching atomic ledger and purchase",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
+      "method": "update",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "uid": "alice",
+          "packageId": "review30",
+          "quantity": 0,
+          "amountKzt": 3000,
+          "status": "approved",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+          "bankReference": "BANK123456"
+        }
+      }
+    },
+    "resource": {
+      "data": {
+        "uid": "alice",
+        "packageId": "review30",
+        "quantity": 0,
+        "amountKzt": 3000,
+        "status": "pending",
+        "createdAt": "2026-10-29T13:00:00Z"
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "exists",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": false
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/bankTransfers/BANK123456"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "uid": "alice",
+              "quantity": 0,
+              "amountKzt": 3000,
+              "reference": "BANK123456",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "exactValue": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH"
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "paymentCode": "TP-ABCDEFGH",
+              "quantity": 0,
+              "amountKzt": 3000,
+              "bankReference": "BANK123456",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Subscription: matching approved purchase is permitted for owner batch",
+    "expectation": "ALLOW",
+    "request": {
+      "path": "/databases/(default)/documents/members/alice/purchases/TP-ABCDEFGH",
+      "method": "create",
+      "time": "2026-10-29T13:00:00Z",
+      "auth": {
+        "uid": "tg_b8bb23e5933312e135d9748161988d02",
+        "token": {
+          "telegram": true
+        }
+      },
+      "resource": {
+        "data": {
+          "paymentCode": "TP-ABCDEFGH",
+          "quantity": 0,
+          "amountKzt": 3000,
+          "bankReference": "BANK123456",
+          "createdAt": "2026-10-29T13:00:00Z",
+          "approvedBy": "tg_b8bb23e5933312e135d9748161988d02"
+        }
+      }
+    },
+    "functionMocks": [
+      {
+        "function": "get",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "review30",
+              "quantity": 0,
+              "amountKzt": 3000,
+              "status": "pending",
+              "createdAt": "2026-10-29T13:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "function": "getAfter",
+        "args": [
+          {
+            "anyValue": {}
+          }
+        ],
+        "result": {
+          "value": {
+            "data": {
+              "uid": "alice",
+              "packageId": "review30",
+              "quantity": 0,
+              "amountKzt": 3000,
+              "status": "approved",
+              "createdAt": "2026-10-29T13:00:00Z",
+              "approvedAt": "2026-10-29T13:00:00Z",
+              "approvedBy": "tg_b8bb23e5933312e135d9748161988d02",
+              "bankReference": "BANK123456"
+            }
+          }
         }
       }
     ]

@@ -1,6 +1,8 @@
 import { initializeApp } from 'firebase-admin/app';
 import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
+import { onSchedule } from 'firebase-functions/v2/scheduler';
+import { settleCompetitionAwards } from './competition-awards.js';
 
 initializeApp();
 const db = getFirestore();
@@ -55,3 +57,9 @@ export const submitExam = onCall(async (request) => {
   });
   return {score, maximumScore: 140, subjectScores, correct};
 });
+
+export const awardCompetitionWinners = onSchedule({
+  schedule: '10 0 * * *',
+  timeZone: 'Asia/Almaty',
+  retryCount: 3,
+}, () => settleCompetitionAwards(db, FieldValue.serverTimestamp));

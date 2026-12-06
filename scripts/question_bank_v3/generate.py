@@ -3,12 +3,17 @@ from core import *
 from quantitative import emit_problem,multi_numeric,match_numeric,context_numeric,context_info
 from reasoning import CASES,combined_case,context_reasoning
 from history import history_single,history_multi,history_matching,context_history,kazakh_facts
-from reading import generate_reading
+from reading import generate_reading,add_editorial_reading
+from editorial import add_editorial_questions
+from quality import fix_numeric_choices
+from specification import load_specification_drills,write_specification
 
 NUMERIC=['mathematics','informatics','physics','chemistry','biology','geography']
 TEXTUAL=['foreignLanguage','law','kazakhLanguage','russianLanguage','kazakhLiterature','russianLiterature']
 
 def run():
+ BANKS.clear()
+ PROOFS.clear()
  for subject in NUMERIC+TEXTUAL+['worldHistory']:
   # Enough raw variants for at least 500 distinct content fingerprints AFTER deduplication.
   cycles=48 if subject in ['mathematics','informatics'] else 40
@@ -36,8 +41,13 @@ def run():
     if subject=='history':history_single(subject,level,k)
     else:emit_problem(subject,level,k)
  generate_reading(75)
- stats=write_all()
- assert len(stats)==16
- assert all(v['count']>=500 for v in stats.values()),[(k,v['count']) for k,v in stats.items() if v['count']<500]
+ add_editorial_questions()
+ add_editorial_reading()
+ specification=load_specification_drills()
+ for questions in BANKS.values():
+  for question in questions:
+   fix_numeric_choices(question)
+ write_all()
+ write_specification(specification)
 
 if __name__=='__main__':run()

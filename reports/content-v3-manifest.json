@@ -7,237 +7,237 @@
   },
   "subjects": {
     "mathematics": {
-      "count": 1478,
+      "count": 1515,
       "difficulty": {
-        "easy": 147,
-        "medium": 660,
-        "hard": 671
+        "easy": 148,
+        "medium": 680,
+        "hard": 687
       },
       "types": {
-        "singleChoice": 760,
+        "singleChoice": 797,
         "contextSingle": 240,
         "multipleChoice": 239,
         "matching": 239
       },
-      "families": 68
+      "families": 104
     },
     "informatics": {
-      "count": 1571,
+      "count": 1598,
       "difficulty": {
-        "easy": 110,
-        "medium": 652,
-        "hard": 809
+        "easy": 111,
+        "medium": 674,
+        "hard": 813
       },
       "types": {
-        "singleChoice": 851,
+        "singleChoice": 878,
         "contextSingle": 240,
         "multipleChoice": 240,
         "matching": 240
       },
-      "families": 51
+      "families": 78
     },
     "physics": {
-      "count": 1250,
+      "count": 1290,
       "difficulty": {
-        "easy": 110,
-        "medium": 464,
-        "hard": 676
+        "easy": 111,
+        "medium": 498,
+        "hard": 681
       },
       "types": {
-        "singleChoice": 655,
+        "singleChoice": 695,
         "contextSingle": 200,
         "multipleChoice": 199,
         "matching": 196
       },
-      "families": 59
+      "families": 99
     },
     "chemistry": {
-      "count": 910,
+      "count": 940,
       "difficulty": {
-        "easy": 75,
-        "medium": 335,
-        "hard": 500
+        "easy": 76,
+        "medium": 357,
+        "hard": 507
       },
       "types": {
-        "singleChoice": 429,
+        "singleChoice": 459,
         "contextSingle": 90,
         "multipleChoice": 200,
         "matching": 191
       },
-      "families": 64
+      "families": 94
     },
     "biology": {
-      "count": 798,
+      "count": 821,
       "difficulty": {
-        "easy": 24,
-        "medium": 299,
-        "hard": 475
+        "easy": 25,
+        "medium": 317,
+        "hard": 479
       },
       "types": {
-        "singleChoice": 326,
+        "singleChoice": 349,
         "contextSingle": 85,
         "multipleChoice": 200,
         "matching": 187
       },
-      "families": 64
+      "families": 87
     },
     "geography": {
-      "count": 962,
+      "count": 991,
       "difficulty": {
-        "easy": 52,
-        "medium": 409,
-        "hard": 501
+        "easy": 53,
+        "medium": 433,
+        "hard": 505
       },
       "types": {
-        "singleChoice": 369,
+        "singleChoice": 398,
         "contextSingle": 200,
         "multipleChoice": 200,
         "matching": 193
       },
-      "families": 46
+      "families": 75
     },
     "foreignLanguage": {
-      "count": 1325,
+      "count": 1343,
       "difficulty": {
-        "easy": 24,
-        "medium": 524,
-        "hard": 777
+        "easy": 25,
+        "medium": 536,
+        "hard": 782
       },
       "types": {
-        "singleChoice": 765,
+        "singleChoice": 783,
         "contextSingle": 200,
         "multipleChoice": 193,
         "matching": 167
       },
-      "families": 10
+      "families": 28
     },
     "law": {
-      "count": 1330,
+      "count": 1359,
       "difficulty": {
-        "easy": 24,
-        "medium": 531,
-        "hard": 775
+        "easy": 25,
+        "medium": 555,
+        "hard": 779
       },
       "types": {
-        "singleChoice": 762,
+        "singleChoice": 791,
         "contextSingle": 200,
         "multipleChoice": 196,
         "matching": 172
       },
-      "families": 13
+      "families": 42
     },
     "kazakhLanguage": {
-      "count": 1317,
+      "count": 1332,
       "difficulty": {
-        "easy": 24,
-        "medium": 518,
-        "hard": 775
+        "easy": 25,
+        "medium": 528,
+        "hard": 779
       },
       "types": {
-        "singleChoice": 755,
+        "singleChoice": 770,
         "contextSingle": 200,
         "multipleChoice": 194,
         "matching": 168
       },
-      "families": 13
+      "families": 28
     },
     "russianLanguage": {
-      "count": 1294,
+      "count": 1310,
       "difficulty": {
-        "easy": 23,
-        "medium": 498,
-        "hard": 773
+        "easy": 24,
+        "medium": 509,
+        "hard": 777
       },
       "types": {
-        "singleChoice": 741,
+        "singleChoice": 757,
         "contextSingle": 200,
         "multipleChoice": 193,
         "matching": 160
       },
-      "families": 13
+      "families": 29
     },
     "kazakhLiterature": {
-      "count": 1366,
+      "count": 1407,
       "difficulty": {
-        "easy": 30,
-        "medium": 548,
-        "hard": 788
+        "easy": 31,
+        "medium": 584,
+        "hard": 792
       },
       "types": {
-        "singleChoice": 793,
+        "singleChoice": 834,
         "contextSingle": 200,
         "multipleChoice": 197,
         "matching": 176
       },
-      "families": 19
+      "families": 60
     },
     "russianLiterature": {
-      "count": 1373,
+      "count": 1444,
       "difficulty": {
-        "easy": 29,
-        "medium": 554,
-        "hard": 790
+        "easy": 30,
+        "medium": 620,
+        "hard": 794
       },
       "types": {
-        "singleChoice": 792,
+        "singleChoice": 863,
         "contextSingle": 200,
         "multipleChoice": 199,
         "matching": 182
       },
-      "families": 16
+      "families": 87
     },
     "worldHistory": {
-      "count": 1336,
+      "count": 1386,
       "difficulty": {
-        "easy": 30,
-        "medium": 509,
-        "hard": 797
+        "easy": 31,
+        "medium": 554,
+        "hard": 801
       },
       "types": {
-        "singleChoice": 748,
+        "singleChoice": 798,
         "contextSingle": 200,
         "multipleChoice": 200,
         "matching": 188
       },
-      "families": 8
+      "families": 58
     },
     "history": {
-      "count": 1567,
+      "count": 1632,
       "difficulty": {
-        "easy": 33,
-        "medium": 348,
-        "hard": 1186
+        "easy": 34,
+        "medium": 408,
+        "hard": 1190
       },
       "types": {
-        "singleChoice": 1567
+        "singleChoice": 1632
       },
-      "families": 3
+      "families": 68
     },
     "mathLiteracy": {
-      "count": 767,
+      "count": 789,
       "difficulty": {
-        "easy": 76,
-        "medium": 195,
-        "hard": 496
+        "easy": 77,
+        "medium": 211,
+        "hard": 501
       },
       "types": {
-        "singleChoice": 767
+        "singleChoice": 789
       },
-      "families": 21
+      "families": 42
     },
     "reading": {
-      "count": 750,
+      "count": 774,
       "difficulty": {
-        "easy": 75,
-        "medium": 300,
-        "hard": 375
+        "easy": 76,
+        "medium": 318,
+        "hard": 380
       },
       "types": {
-        "singleChoice": 750
+        "singleChoice": 774
       },
-      "families": 10
+      "families": 27
     }
   },
-  "total": 19394,
+  "total": 19931,
   "review": "Agent editorial and computational checks; no claim of teacher review or empirical calibration."
 }
