@@ -126,6 +126,23 @@ test('a future-level preview gives no rewards, while earned XP triggers the real
   await click('.motion-switch');assert.ok(w.document.querySelector('.companion.no-motion'));assert.equal(state().motion,false);assert.equal(state().coins,340);assert.equal(state().xp,490);
  }finally{await close();}
 });
+test('the full streak screen shows real progress without awarding anything on open',async()=>{
+ const {w,click,close}=await harness();
+ try{
+  await click('.classic-companion-entry');
+  const before=JSON.parse(w.localStorage.getItem('talapker_companion_guest'));
+  await click('.streak-trigger');
+  assert.equal(w.document.querySelector('.companion').dataset.companionPage,'streak');
+  assert.equal(w.document.querySelector('.streak-number strong').textContent,'0');
+  assert.equal(w.document.querySelectorAll('.streak-calendar li').length,7);
+  assert.equal(w.document.querySelectorAll('.streak-calendar .studied').length,0);
+  assert.equal(w.document.querySelectorAll('.streak-calendar [aria-current="date"]').length,1);
+  assert.deepEqual(JSON.parse(w.localStorage.getItem('talapker_companion_guest')),before);
+  await click('.streak-continue');
+  assert.ok(w.document.querySelector('[data-companion-action="start-sprint"]'));
+ }finally{await close();}
+});
+
 test('first visit exposes test and quiz before optional details and both have a clear next step',async()=>{
   const {w,click,close}=await harness();
   try{

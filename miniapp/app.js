@@ -225,6 +225,7 @@ function homeView(){
         <small>Жеке жаттығу</small>
       </button>
     </section>
+    ${companion.entry()}
     <section class="home-practice" aria-labelledby="practice-heading">
       <div class="section-title"><h2 id="practice-heading">Қысқа тесттер</h2><span class="practice-free">Тегін</span></div>
       <div class="practice-list" role="group" aria-label="Қысқа тест түрлері">
@@ -235,7 +236,6 @@ function homeView(){
       </div>
     </section>
     ${studyHomeCard()}
-    ${companion.entry()}
     <details class="home-more" ${homeMoreOpen?'open':''}><summary>${icon('grid')}<span>Прогресс және бонустар</span>${icon('chevron')}</summary>
       <div class="home-more-body">
         ${gameHeader()}${gameQuests()}${goalView()}${companion.shortcut('games','Қысқа ойындар')}${companion.shortcut('roadmap','Деңгейлер жолы')}${companion.shortcut('themes','Тақырыптар дүкені')}

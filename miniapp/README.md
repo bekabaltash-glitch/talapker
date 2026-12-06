@@ -45,6 +45,10 @@ credential. Service-account keys and bot tokens must never be placed here.
   The roadmap draws between measured node positions. A shared pause control and
   reduced-motion preference stop the animations; optional Telegram haptics run
   only after explicit care actions or a completed round, never on idle loops.
+- The companion uses an open character stage and one grouped care panel. The
+  streak has its own screen with a large flame, actual consecutive-day count and
+  Monday-to-Sunday calendar in Asia/Qyzylorda. Opening it grants no rewards.
+  Home keeps Test and Quiz first, with the Miu entry above the practice list.
 - Full-test packages are 1 for 200 KZT, 5 for 800 KZT (20% off), 10 for
   1,400 KZT (30% off), and 20 for 2,400 KZT (40% off).
 - Manual bank-transfer requests have a unique TP code, an immutable price quote,
