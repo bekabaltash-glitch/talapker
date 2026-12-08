@@ -1,7 +1,15 @@
 import {streakCalendar} from './streak-calendar.js';
 import {motionAllowed,createFeedback,paintRoadmap,levelMedal,celebrationSparks,affectionParticles} from './motion.js';
-import {THEMES,DEFAULT_THEME,FREE_THEMES,FOODS,themeCost,themeStyle,ownsTheme,restoreState,buyTheme,petStatus,buyFood,feedPet,levelInfo,levelTarget,awardRun,sprintQuestions,memoryDeck,MAZE,GATE,moveMaze,openMazeGate,streakInfo,catSVG} from './model.js';
+import {THEMES,DEFAULT_THEME,FREE_THEMES,FOODS,themeCost,themeStyle,ownsTheme,restoreState,buyTheme,petStatus,buyFood,feedPet,levelInfo,levelTarget,awardRun,sprintQuestions,memoryDeck,MAZE,GATE,moveMaze,openMazeGate,streakInfo,catSVG,PUZZLE_KINDS,PUZZLE_ROUNDS,PUZZLE_COIN_THRESHOLD} from './model.js';
 import {applyCompanionAction,createCompanionSync} from './sync.js';
+import {PUZZLES,puzzleAnswer,puzzleRounds} from './puzzles.js';
+
+const games={
+ sprint:{title:'Сандар спринті',description:'5 есеп · әр есепке 20 секунд',symbol:'bolt',sample:'7 × 8'},
+ memory:{title:'Жұбын тап',description:'Өрнек пен жауабын есте сақта',symbol:'layers',sample:'56 ↔ 7 × 8'},
+ maze:{title:'Мысық лабиринті',description:'Миуды есепті көпірден өткіз',symbol:'grid'},
+ ...PUZZLES
+};
 export function createCompanionUI(host){
  const env=host.env||globalThis,document=env.document,localStorage=env.localStorage,crypto=env.crypto;
  const setTimeout=env.setTimeout.bind(env),clearTimeout=env.clearTimeout.bind(env),setInterval=env.setInterval.bind(env);
@@ -91,11 +99,95 @@ export function createCompanionUI(host){
  function closeDialog(){dialog.close();dialog.classList.remove('companion-dialog');}
  function openDialog(title,body,actions){host.openModal('<div class="companion companion-modal '+(motionAllowed(env,model.motion)?'':'no-motion')+'"><h2 id="modal-title">'+title+'</h2>'+body+'<div class="dialog-actions">'+(actions||btn('Түсінікті','close-dialog'))+'</div></div>');dialog.classList.add('companion-dialog');}
  function applyTheme(){const t=theme(),map={bg:t.bg,surface:t.surface,raised:t.raised,line:t.line,ink:t.ink,muted:t.muted,accent:t.accent,'accent-hover':t.id==='classic'?'#deff99':t.accent,'on-accent':t.on,'accent-tint':t.tint,success:t.softInk,'success-tint':t.soft,warm:t.gold,'warm-tint':t.id==='classic'?'#413a2b':t.tint,danger:t.danger,'danger-tint':t.id==='classic'?'#4b3032':`color-mix(in srgb, ${t.danger} 22%, ${t.surface})`,track:t.id==='classic'?'#45494c':t.raised,depth:t.id==='classic'?'#191b1d':t.bg};for(const[k,v]of Object.entries(map))document.documentElement.style.setProperty('--'+k,v);document.documentElement.style.colorScheme=t.mode;}
- function gamesView(){return `<div class="game-tile"><div class="game-art">${icon('bolt')}7 × 8</div><div class="row"><div class="grow"><h2>Сандар спринті</h2><p>5 есеп · әр есепке 20 секунд</p></div><span class="badge">+20 койн</span></div>${btn('Ойнау '+icon('arrow'),'start-sprint')}</div><div class="game-tile"><div class="game-art memory-art">${icon('layers')}56 ↔ 7 × 8</div><div class="row"><div class="grow"><h2>Жұбын тап</h2><p>Өрнек пен жауабын есте сақта</p></div><span class="badge soft">+20 койн</span></div>${btn('Ойнау '+icon('arrow'),'start-memory')}</div><div class="game-tile"><div class="game-art maze-art">${pet({small:true})}${icon('grid')}</div><div class="row"><div class="grow"><h2>Мысық лабиринті</h2><p>Жолды тап, есепті шеш, мәреге жет</p></div><span class="badge">+20 койн</span></div>${btn('Ойнау '+icon('arrow'),'start-maze')}</div>${phoneRow('bolt','Квиз Arena','Негізгі платформадағы квиз','quiz')}`;}
+ function gamesView(){
+  const tiles=Object.entries(games).map(([kind,game])=>`<article class="game-tile" data-miu-game="${kind}">
+   <div class="game-art game-art-${kind}" aria-hidden="true">${kind==='maze'?pet({small:true}):''}${icon(game.symbol)}<span>${game.sample||''}</span></div>
+   <div class="game-tile-copy"><h2>${game.title}</h2><p>${game.description}</p></div>
+   <small class="game-tile-prize">${coinIcon()} ${PUZZLE_KINDS.includes(kind)?`${PUZZLE_COIN_THRESHOLD}/${PUZZLE_ROUNDS} шешсең +20`:'+20 койн'}</small>
+   ${btn('Ойнау '+icon('arrow'),'start-'+kind,'',`aria-label="${game.title} · ойнау"`)}
+  </article>`);
+  return `<div class="companion-game-grid">${tiles.join('')}</div>${phoneRow('bolt','Квиз Arena','Негізгі платформадағы квиз','quiz')}`;
+ }
 
 function roundHeader(title,sub,tail=''){return `<div class="round-top"><button class="phone-icon-button" data-companion-action="exit-game" aria-label="Ойыннан шығу">${icon('back')}</button><div class="grow"><h1>${title}</h1><small>${sub}</small></div>${tail}</div>`;}
 
-function gameView(){if(!activeGame)return gamesView();return activeGame.kind==='sprint'?sprintView():activeGame.kind==='memory'?memoryView():mazeView();}
+function gameView(){
+ if(!activeGame)return gamesView();
+ if(PUZZLE_KINDS.includes(activeGame.kind))return puzzleView(activeGame);
+ return activeGame.kind==='sprint'?sprintView():activeGame.kind==='memory'?memoryView():mazeView();
+}
+
+function puzzleView(game){
+ const {kind,index,rounds,choice,answerState}=game,round=rounds[index];
+ const complete=answerState==='correct'||answerState==='revealed';
+ const selected=choice.map(pos=>round.tiles[pos]);
+ const isWord=kind==='word',isSum=kind==='sum';
+ const hint=isWord?'Сөздің мағынасын оқы':isSum?'Осы қосындыны үш санмен жина':'Келесі санды тап';
+ let selection='';
+ if(isWord)selection=`<p class="miu-puzzle-selection" aria-label="Құралған сөз">${Array.from({length:round.picks},(_,pos)=>`<span>${selected[pos]||'·'}</span>`).join('')}</p>`;
+ if(isSum)selection=`<p class="miu-puzzle-selection" aria-label="Жиналған қосынды">${selected.length?selected.join(' + ')+' = '+puzzleAnswer(kind,round,choice):'Үш санды таңда'}</p>`;
+ const tiles=round.tiles.map((value,pos)=>{
+  const selected=choice.includes(pos),used=isWord&&selected;
+  return `<button type="button" class="miu-puzzle-tile ${selected?'picked':''}" data-companion-action="puzzle-pick" data-tile="${pos}"
+   ${isWord?'':`aria-pressed="${selected}"`} ${used||complete?'disabled':''}>${value}</button>`;
+ }).join('');
+ const note=complete
+  ?`<p class="game-feedback good" role="status">${answerState==='correct'?'Дұрыс! ':'Шешімі: '}${kind==='pattern'?round.answer+'. ':''}${round.explanation}</p>`
+  :answerState==='incorrect'?'<p class="game-feedback bad" role="status">Әлі дәл келмеді. Таңдауыңды өзгерт.</p>':'';
+ return `${roundHeader(PUZZLES[kind].title,`${index+1} / ${rounds.length} тапсырма`)}
+  <div class="game-progress" aria-hidden="true">${rounds.map((_,i)=>`<i class="${i<index?'done':i===index?'current':''}"></i>`).join('')}</div>
+  <section class="miu-puzzle" data-puzzle="${kind}">
+   <div class="math-prompt miu-puzzle-prompt"><small>${hint}</small><strong>${round.prompt}</strong></div>
+   ${selection}<div class="miu-puzzle-tiles" role="group" aria-label="${isWord?'Әріптер':'Сандар'}">${tiles}</div>
+   ${note}
+   ${complete?btn(index+1===rounds.length?'Нәтижені көру':'Келесі тапсырма '+icon('arrow'),'puzzle-next')
+    :`<div class="miu-puzzle-actions">${btn('Тексеру','puzzle-check','',choice.length===round.picks?'':'disabled')}
+     ${isWord?btn('Соңғы әріпті өшіру','puzzle-undo','secondary',choice.length?'':'disabled'):''}
+     ${btn('Шешімін көру','puzzle-reveal','secondary')}</div>`}
+  </section>`;
+}
+
+function playPuzzle(action,target){
+ const game=activeGame;
+ if(page!=='game'||!PUZZLE_KINDS.includes(game?.kind))return;
+ const round=game.rounds[game.index],complete=game.answerState==='correct'||game.answerState==='revealed';
+ let focus;
+ if(action==='puzzle-next'){
+  if(!complete)return;
+  if(game.index+1===game.rounds.length){finishGame();return;}
+  game.index++;
+  game.choice=[];
+  game.answerState='';
+  focus='puzzle-pick';
+ }else{
+  if(complete)return;
+  if(action==='puzzle-pick'){
+   const pos=Number(target.dataset.tile),from=game.choice.indexOf(pos);
+   if(!Number.isInteger(pos)||!Object.hasOwn(round.tiles,pos))return;
+   if(round.picks===1)game.choice=[pos];
+   else if(from>=0&&game.kind!=='word')game.choice.splice(from,1);
+   else if(from===-1&&game.choice.length<round.picks)game.choice.push(pos);
+   game.answerState='';
+   focus=game.choice.length===round.picks?'puzzle-check':'puzzle-pick';
+  }else if(action==='puzzle-undo'){
+   game.choice.pop();
+   game.answerState='';
+   focus=game.choice.length?'puzzle-undo':'puzzle-pick';
+  }else if(action==='puzzle-check'){
+   if(game.choice.length!==round.picks)return;
+   const correct=puzzleAnswer(game.kind,round,game.choice)===round.answer;
+   game.answerState=correct?'correct':'incorrect';
+   if(correct)game.correct++;
+   feedback(correct?'success':'light');
+   focus=correct?'puzzle-next':'puzzle-pick';
+  }else if(action==='puzzle-reveal'){
+   game.answerState='revealed';
+   focus='puzzle-next';
+  }else return;
+ }
+ renderPhone(action!=='puzzle-next');
+ document.querySelector(`[data-companion-action="${focus}"]:not(:disabled)`)?.focus({preventScroll:true});
+}
 
 function sprintView(){const g=activeGame,q=g.questions[g.index],left=g.answered?g.left:Math.max(0,Math.ceil((g.endsAt-Date.now())/1000));return `${roundHeader('Сандар спринті',`${g.index+1} / 5 есеп`,`<div class="round-timer ${left<=5?'urgent':''}" id="round-clock">${left}<small> с</small></div>`)}<div class="game-progress">${g.questions.map((_,i)=>`<i class="${i<g.index?'done':i===g.index?'current':''}"></i>`).join('')}</div><div class="math-prompt"><small>Дұрыс жауапты тап</small><strong>${q.text}</strong></div><div class="math-options">${q.options.map(v=>`<button class="math-option ${g.answered&&v===q.answer?'correct':g.answered&&g.answer===v?'wrong':''}" data-companion-action="sprint-answer" data-value="${v}" ${g.answered?'disabled':''}>${v}</button>`).join('')}</div><div class="game-feedback ${g.answered?(g.answer===q.answer?'good':'bad'):''}">${g.answered?(g.answer===q.answer?'Дұрыс! +12 XP':`Дұрыс жауап: ${q.answer}`):'Бес есептен кейін нәтижені көресің.'}</div>${g.answered?btn(g.index===4?'Нәтижені көру':'Келесі есеп '+icon('arrow'),'sprint-next'):''}`;}
 
@@ -120,15 +212,29 @@ function roadmapView(){
 }
 function resultView(){
  if(!lastResult)return gamesView();const l=info(),r=lastResult;
+ const puzzle=PUZZLE_KINDS.includes(r.kind);
+ const score=puzzle||r.kind==='sprint'?`${r.score}<small> / ${puzzle?PUZZLE_ROUNDS:5}</small>`:r.kind==='memory'?'6<small> / 6 жұп</small>':'Мәре!';
+ const caption=puzzle
+  ?(r.coins?'Тапсырмаларды шешіп, Миу койнын жинадың.':`20 койн алу үшін кемінде ${PUZZLE_COIN_THRESHOLD} тапсырманы шеш.`)
+  :r.kind==='sprint'?'Дұрыс жауаптар тәжірибе ұпайын қосты.':r.kind==='memory'?r.moves+' әрекетте барлық жұпты таптың.':'Мысық көпірден өтіп, мәреге жетті.';
  const hero=r.levelledUp?`<div class="level-celebration" data-level-up="${r.levelTo}" aria-hidden="true">${celebrationSparks()}${levelMedal(r.levelTo)}<div class="celebration-cat">${pet({happy:true,sleeping:false})}</div></div>`:`<div class="result-cat">${pet({happy:true})}</div>`;
- return `<section class="round-result ${r.levelledUp?'level-up-result':''}">${hero}<h1>${r.levelledUp?r.levelTo+'-деңгей ашылды!':'Жарайсың!'}</h1><div class="big-score">${r.kind==='sprint'?r.score+'<small> / 5</small>':r.kind==='memory'?'6<small> / 6 жұп</small>':'Мәре!'}</div><div class="result-rewards"><span class="reward-pill">+${r.xp} XP</span><span class="reward-pill coin-reward">${coinIcon()} +${r.coins||0}</span></div><p>${r.kind==='sprint'?'Дұрыс жауаптар тәжірибе ұпайын қосты.':r.kind==='memory'?r.moves+' әрекетте барлық жұпты таптың.':'Мысық көпірден өтіп, мәреге жетті.'}</p><section class="phone-card level-progress"><div class="row between"><strong>${l.level}-деңгей</strong><span>${l.xp} / ${l.to} XP</span></div>${bar(l.progress)}<small style="display:block;margin-top:8px">Келесі деңгейге ${l.remaining} XP</small></section>${btn('Тағы ойнау '+icon('refresh'),'start-'+r.kind)}${btn('Деңгейлер жолы','roadmap','secondary')}${btn('Басты бет','home','secondary')}</section>`;
+ return `<section class="round-result ${r.levelledUp?'level-up-result':''}">${hero}<h1>${r.levelledUp?r.levelTo+'-деңгей ашылды!':'Жарайсың!'}</h1><div class="big-score">${score}</div><div class="result-rewards"><span class="reward-pill">+${r.xp} XP</span><span class="reward-pill coin-reward">${coinIcon()} +${r.coins||0}</span></div><p>${caption}</p><section class="phone-card level-progress"><div class="row between"><strong>${l.level}-деңгей</strong><span>${l.xp} / ${l.to} XP</span></div>${bar(l.progress)}<small style="display:block;margin-top:8px">Келесі деңгейге ${l.remaining} XP</small></section>${btn('Тағы ойнау '+icon('refresh'),'start-'+r.kind)}${btn('Деңгейлер жолы','roadmap','secondary')}${btn('Басты бет','home','secondary')}</section>`;
 }
-function startGame(kind){if(!['sprint','memory','maze'].includes(kind))return;activeGame=kind==='sprint'?{id:uid(),kind,questions:sprintQuestions(),index:0,correct:0,answered:false,endsAt:Date.now()+20000,left:20}:kind==='memory'?{id:uid(),kind,deck:memoryDeck(),open:[],matched:[],moves:0,locked:false}:{id:uid(),kind,x:1,y:1,moves:0,gateOpen:false,pending:null,note:''};page='game';renderPhone(false);}
+function startGame(kind){
+ if(!Object.hasOwn(games,kind))return;
+ const run={id:uid(),kind};
+ if(PUZZLE_KINDS.includes(kind))activeGame={...run,rounds:puzzleRounds(kind),index:0,choice:[],answerState:'',correct:0};
+ else if(kind==='sprint')activeGame={...run,questions:sprintQuestions(),index:0,correct:0,answered:false,endsAt:Date.now()+20000,left:20};
+ else if(kind==='memory')activeGame={...run,deck:memoryDeck(),open:[],matched:[],moves:0,locked:false};
+ else activeGame={...run,x:1,y:1,moves:0,gateOpen:false,pending:null,note:''};
+ page='game';renderPhone(false);
+}
 
 function finishGame(){
  const g=activeGame;if(!g||g.finished)return;g.finished=true;
- const before=info(),hadStudyDay=streakInfo(model.streak).today,reward=g.kind==='sprint'?10+g.correct*12:g.kind==='memory'?Math.max(30,80-Math.max(0,g.moves-6)*2):60;
- const at=Date.now(),run={id:g.id,kind:g.kind,score:g.kind==='sprint'?g.correct:g.kind==='memory'?6:g.moves,xp:reward,at};
+ const before=info(),hadStudyDay=streakInfo(model.streak).today,puzzle=PUZZLE_KINDS.includes(g.kind);
+ const reward=puzzle?(g.correct?10+g.correct*12:0):g.kind==='sprint'?10+g.correct*12:g.kind==='memory'?Math.max(30,80-Math.max(0,g.moves-6)*2):60;
+ const at=Date.now(),run={id:g.id,kind:g.kind,score:puzzle||g.kind==='sprint'?g.correct:g.kind==='memory'?6:g.moves,xp:reward,at};
  const awarded=awardRun(model,run);
  commit({kind:'run',at,run},awarded.state);const after=info();
  lastResult={kind:g.kind,score:g.correct,moves:g.moves,xp:awarded.gained,coins:awarded.coinsGained,levelledUp:awarded.levelledUp,levelFrom:before.level,levelTo:after.level,firstStudyDay:!hadStudyDay&&streakInfo(model.streak).today&&awarded.gained>0};
@@ -227,6 +333,7 @@ function streakView(){
  if(action.startsWith('start-')){startGame(action.slice(6));return;}
  if(action==='sprint-answer')sprintAnswer(Number(target.dataset.value));
  else if(action==='sprint-next')sprintNext();
+ else if(action.startsWith('puzzle-'))playPuzzle(action,target);
  else if(action==='memory-card')flipMemory(target.dataset.card);
  else if(action==='maze-move')mazeMove(Number(target.dataset.dx),Number(target.dataset.dy));
  else if(action==='maze-answer')mazeAnswer(Number(target.dataset.value));
@@ -251,7 +358,7 @@ function streakView(){
  else if(action==='classic-theme'){commit({kind:'theme',id:'classic',at:Date.now()});themeOverride=null;renderStudio();}
  else if(action==='sync-miu'){syncStatus='saving';sync?.request(true);renderPhone();}
  else if(action==='quiz'){host.openQuiz();}
- else if(action==='history'){openDialog('Ойын нәтижелері',model.history.length?`<div class="result-history">${model.history.slice(0,8).map(r=>`<div class="history-item">${icon(r.kind==='sprint'?'bolt':r.kind==='memory'?'layers':'grid')}<span>${r.kind==='sprint'?'Сандар спринті':r.kind==='memory'?'Жұбын тап':'Мысық лабиринті'}</span><b>+${r.xp} XP</b></div>`).join('')}</div>`:'<p>Алғашқы ойынды аяқта. Нәтижең осы жерде көрінеді.</p>');}
+ else if(action==='history'){openDialog('Ойын нәтижелері',model.history.length?`<div class="result-history">${model.history.slice(0,8).map(r=>`<div class="history-item">${icon(games[r.kind]?.symbol||'grid')}<span>${games[r.kind]?.title||'Ойын'}</span><b>+${r.xp} XP</b></div>`).join('')}</div>`:'<p>Алғашқы ойынды аяқта. Нәтижең осы жерде көрінеді.</p>');}
 return true;
 }
  function submitName(event){if(event.target.id!=='pet-name-form')return;event.preventDefault();syncOwner();const name=document.querySelector('#pet-name').value.trim().slice(0,18);if(!name){toast('Мысықтың атын енгіз.');return;}commit({kind:'name',value:name,at:Date.now()});renderPhone();if(dialog.open)petSettings();toast('Аты сақталды.');}

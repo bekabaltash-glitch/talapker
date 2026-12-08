@@ -15,3 +15,81 @@
 @media(prefers-reduced-motion:no-preference){.companion:not(.no-motion) .pet-room:not(.sleeping) .cat-tail{transform-origin:211px 219px;animation:miu-tail 3.5s ease-in-out infinite}.companion:not(.no-motion) .pet-room.sleeping .cat-body{transform-box:fill-box;transform-origin:center bottom;animation:miu-sleep 3.8s ease-in-out infinite}.companion button:active{transform:translateY(1px)}}
 @keyframes miu-tail{50%{transform:rotate(-3deg)}}@keyframes miu-sleep{50%{transform:scale(1.012,1.024)}}
 @media(prefers-reduced-motion:reduce){.companion *{animation:none!important;transition:none!important}}
+
+.companion-game-grid {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 12px;
+}
+.companion .companion-game-grid .game-tile {
+ grid-template-rows: auto 1fr auto auto;
+ min-width: 0;
+ margin: 0;
+ padding: 12px;
+ gap: 9px;
+}
+.companion .companion-game-grid .game-art {
+ min-height: 68px;
+ height: 68px;
+ gap: 6px;
+ padding: 6px;
+ font-size: clamp(13px, 3.7vw, 23px);
+ letter-spacing: 0;
+ white-space: nowrap;
+}
+.companion .companion-game-grid .game-art .ic { width: 20px; height: 20px; flex: 0 0 20px; }
+.companion .game-art-maze .pet-cat { width: 54px; height: 60px; }
+.companion .game-art-word, .companion .game-art-memory { background: var(--soft); color: var(--softInk); }
+.companion .game-art-sum { color: var(--gold); }
+.companion .game-tile-copy h2 { font-size: 16px; margin: 0; }
+.companion .game-tile-copy p { font-size: 13px; margin: 4px 0 0; }
+.companion .game-tile-prize { display: flex; align-items: center; gap: 4px; color: var(--gold); }
+.companion .game-tile-prize .coin-icon { flex-shrink: 0; width: 16px; height: 16px; }
+.companion .companion-game-grid .phone-btn { min-height: 42px; padding-inline: 8px; font-size: 14px; }
+.companion .miu-puzzle { display: grid; gap: 12px; margin-top: 14px; }
+.companion .miu-puzzle .miu-puzzle-prompt { min-height: 0; margin: 0; padding: 22px 13px; }
+.companion .miu-puzzle-prompt strong {
+ font-size: clamp(20px, 5.2vw, 36px);
+ line-height: 1.25;
+ overflow-wrap: anywhere;
+}
+.companion .miu-puzzle[data-puzzle="sum"] .miu-puzzle-prompt strong { font-size: clamp(32px, 9vw, 50px); }
+.companion .miu-puzzle-selection {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: center;
+ gap: 5px;
+ margin: 0;
+ color: var(--ink);
+ font-weight: 700;
+}
+.companion .miu-puzzle-selection span {
+ display: grid;
+ place-items: center;
+ min-width: 1.42em;
+ min-height: 1.65em;
+ border-bottom: 2px solid var(--line);
+}
+.companion .miu-puzzle-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.companion .miu-puzzle-tile {
+ min-height: 46px;
+ padding: 4px;
+ border: 1px solid var(--line);
+ border-radius: 12px;
+ background: var(--surface);
+ color: var(--ink);
+ font: inherit;
+ font-size: 19px;
+ font-weight: 750;
+}
+.companion .miu-puzzle-tile.picked { border-color: var(--accent); background: var(--tint); }
+.companion [data-puzzle="word"] .miu-puzzle-tile.picked:disabled { opacity: .45; }
+.companion .miu-puzzle .game-feedback { margin: 0; }
+.companion .miu-puzzle-actions { display: grid; gap: 7px; }
+.companion .miu-puzzle-actions .phone-btn { margin: 0; }
+@media (min-width: 720px) { .companion-game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 370px) {
+ .companion .companion-game-grid .game-tile { padding: 8px; }
+ .companion .companion-game-grid .game-art .ic { width: 15px; height: 15px; flex-basis: 15px; }
+ .companion .game-tile-copy h2 { font-size: 14px; }
+}

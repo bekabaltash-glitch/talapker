@@ -44,11 +44,20 @@ export function restoreState(input,at=Date.now()){
   history:Array.isArray(input.history)?input.history.filter(r=>r&&typeof r.id==='string').slice(0,20):[],best:input.best&&typeof input.best==='object'?input.best:{}
  };
 }
+export const PUZZLE_KINDS=Object.freeze(['pattern','word','sum']);
+export const PUZZLE_ROUNDS=5;
+export const PUZZLE_COIN_THRESHOLD=3;
+
 export function awardRun(state,run){
- if(!run||typeof run.id!=='string'||!['sprint','memory','maze'].includes(run.kind)||!Number.isInteger(run.xp)||run.xp<0||run.xp>500)throw new Error('Invalid run reward');
+ const puzzle=PUZZLE_KINDS.includes(run?.kind);
+ if(!run||typeof run.id!=='string'||(!puzzle&&!['sprint','memory','maze'].includes(run.kind))||
+  !Number.isInteger(run.xp)||run.xp<0||run.xp>500||
+  (puzzle&&(!Number.isInteger(run.score)||run.score<0||run.score>PUZZLE_ROUNDS)))throw new Error('Invalid run reward');
  if(state.completed.includes(run.id))return {state,gained:0,coinsGained:0,levelledUp:false};
- const before=levelInfo(state.xp),xp=state.xp+run.xp,at=run.at||Date.now(),coinsGained=20;
- const next={...state,xp,coins:state.coins+coinsGained,streak:recordStudyDay(state.streak,at),completed:[...state.completed,run.id].slice(-100),history:[{id:run.id,kind:run.kind,score:run.score,xp:run.xp,coins:coinsGained,at},...state.history].slice(0,20)};
+ const before=levelInfo(state.xp),xp=state.xp+run.xp,at=run.at||Date.now();
+ const coinsGained=!puzzle||run.score>=PUZZLE_COIN_THRESHOLD?20:0;
+ const streak=!puzzle||run.score>0?recordStudyDay(state.streak,at):state.streak;
+ const next={...state,xp,coins:state.coins+coinsGained,streak,completed:[...state.completed,run.id].slice(-100),history:[{id:run.id,kind:run.kind,score:run.score,xp:run.xp,coins:coinsGained,at},...state.history].slice(0,20)};
  return {state:next,gained:run.xp,coinsGained,levelledUp:levelInfo(xp).level>before.level};
 }
 export function shuffle(items,random=Math.random){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}

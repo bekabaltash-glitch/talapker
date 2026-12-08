@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Window} from 'happy-dom';
 import {createCompanionUI} from '../companion/ui.js';
-import {THEMES,FREE_THEMES,THEME_PRICES,freshState,restoreState,buyTheme,awardRun,feedPet,toggleSleep,petStatus,memoryDeck,moveMaze,openMazeGate} from '../companion/model.js';
+import {THEMES,FREE_THEMES,THEME_PRICES,freshState,restoreState,buyTheme,awardRun,feedPet,toggleSleep,petStatus,memoryDeck,moveMaze,openMazeGate,PUZZLE_KINDS,PUZZLE_ROUNDS} from '../companion/model.js';
+import {puzzleAnswer,puzzleRounds} from '../companion/puzzles.js';
+import {replayCompanionActions} from '../companion/sync.js';
 
 test('restoring the classic design retains existing cat progress, inventory and purchases',()=>{
  const old={...freshState(),classicDesignVersion:0,theme:'emerald',themeChoice:'custom',ownedThemes:['emerald'],coins:128,xp:470,petName:'Мияу',food:{kibble:2,fish:2,treat:1}};
@@ -29,4 +31,93 @@ test('switching Telegram owners loads separate companion state',async()=>{
  w.localStorage.setItem('talapker_companion_first',JSON.stringify({...freshState(),coins:111,petName:'Бірінші'}));w.localStorage.setItem('talapker_companion_second',JSON.stringify({...freshState(),coins:77,petName:'Екінші'}));
  let owner='first';const ui=createCompanionUI({env:w,icons:{},modal:w.document.querySelector('#modal'),owner:()=>owner,active:()=>false,render:()=>{},go:()=>{},openModal:()=>{},toast:()=>{}});
  assert.equal(ui.state.coins,111);owner='second';ui.view();assert.equal(ui.state.coins,77);assert.equal(ui.state.petName,'Екінші');owner='first';ui.view();assert.equal(ui.state.coins,111);assert.equal(ui.state.petName,'Бірінші');await w.happyDOM.abort();
+});
+
+function correctTiles(kind,round){
+ if(kind==='pattern')return [round.tiles.indexOf(round.answer)];
+ if(kind==='word'){
+  const used=new Set();
+  return [...round.answer].map(letter=>{
+   const index=round.tiles.findIndex((tile,index)=>tile===letter&&!used.has(index));
+   used.add(index);
+   return index;
+  });
+ }
+ const indices=round.tiles.map((_,index)=>index);
+ for(const a of indices)for(const b of indices.slice(a+1))for(const c of indices.slice(b+1)){
+  if(round.tiles[a]+round.tiles[b]+round.tiles[c]===round.answer)return [a,b,c];
+ }
+ return [];
+}
+
+test('each new game generates five solvable rounds with distinct selectable positions',()=>{
+ for(let seed=1;seed<=30;seed++){
+  let randomState=seed;
+  const random=()=>((randomState=randomState*16807%2147483647)/2147483647);
+  for(const kind of PUZZLE_KINDS){
+   const rounds=puzzleRounds(kind,random);
+   assert.equal(rounds.length,PUZZLE_ROUNDS);
+   for(const round of rounds){
+    const answer=correctTiles(kind,round);
+    assert.equal(answer.length,round.picks);
+    assert.equal(new Set(answer).size,answer.length);
+    assert.ok(answer.every(index=>Object.hasOwn(round.tiles,index)));
+    assert.equal(puzzleAnswer(kind,round,answer),round.answer);
+   }
+  }
+ }
+});
+
+test('new game actions support correction, reveal and a single shared reward',async()=>{
+ const w=new Window({url:'http://localhost/'});
+ w.setInterval=()=>1;
+ w.document.body.innerHTML='<main></main><dialog id="modal"></dialog>';
+ const root=w.document.querySelector('main');
+ const render=()=>{root.innerHTML=ui.view();};
+ const ui=createCompanionUI({env:w,icons:{},modal:w.document.querySelector('#modal'),
+  owner:()=>null,active:()=>true,render,go:render,openModal:()=>{},toast:()=>{}});
+ const action=(name,selector='')=>{
+  const target=root.querySelector(`[data-companion-action="${name}"]${selector}`);
+  assert.ok(target&&!target.disabled,name);
+  ui.act({target,preventDefault(){}});
+ };
+ try{
+  ui.open('games');
+  assert.equal(root.querySelectorAll('.game-tile').length,6);
+  for(const kind of PUZZLE_KINDS){
+   action('start-'+kind);
+   for(let index=0;index<PUZZLE_ROUNDS;index++){
+    if(index===0){
+     action('puzzle-reveal');
+     action('puzzle-next');
+     continue;
+    }
+    const round=ui.game.rounds[index],tiles=correctTiles(kind,round);
+    if(kind==='word'&&index===1){
+     action('puzzle-pick',`[data-tile="${tiles[0]}"]`);
+     action('puzzle-undo');
+    }
+    if(kind==='pattern'&&index===1){
+     action('puzzle-pick',`[data-tile="${(tiles[0]+1)%round.tiles.length}"]`);
+     action('puzzle-check');
+     assert.match(root.querySelector('.game-feedback').textContent,/Әлі дәл келмеді/);
+    }
+    for(const index of tiles)action('puzzle-pick',`[data-tile="${index}"]`);
+    action('puzzle-check');
+    action('puzzle-next');
+   }
+   assert.equal(ui.state.history[0].kind,kind);
+   assert.equal(ui.state.history[0].score,4);
+   assert.equal(ui.state.history[0].coins,20);
+   ui.open('games');
+  }
+  assert.equal(ui.state.coins,60);
+  const solved=ui.state.history[0],empty={id:'revealed',kind:'sum',score:0,xp:0,at:solved.at};
+  const actions=[empty,solved,solved].map(run=>({kind:'run',at:run.at,run}));
+  const initial=freshState();
+  const fromReveal=replayCompanionActions(initial,actions.slice(0,1));
+  assert.equal(fromReveal.coins,0);
+  assert.equal(fromReveal.streak.count,0);
+  assert.equal(replayCompanionActions(initial,actions).coins,20);
+ }finally{await w.happyDOM.abort();}
 });

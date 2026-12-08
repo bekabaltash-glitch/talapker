@@ -47,7 +47,7 @@ export function replayCompanionActions(state,actions){
   }
   const at=action.kind==='run'?action.run.at:action.at;
   const next=applyCompanionAction(state,action);
-  if(next!==state)state={...next,streak:mergeCompanionStreak(state.streak,recordStudyDay({days:[],lastDay:null,count:0},at))};
+  state=next.streak===state.streak?next:{...next,streak:mergeCompanionStreak(state.streak,recordStudyDay({days:[],lastDay:null,count:0},at))};
  }
  return state;
 }
