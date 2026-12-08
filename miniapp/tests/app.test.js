@@ -226,6 +226,38 @@ test('one combination change locks home, settings and full-test setup after relo
   assert.match(reload.w.document.querySelector('#modal').textContent,/Алматы уақытымен 00:00/);
  }finally{await reload.close();}
 });
+test('a signed-in learner saves a first name before continuing and sees it under the same account',async()=>{
+  const account={uid:'tg_'+'a'.repeat(32),telegram:true,displayName:'Telegram name',profileName:null,credits:[],rewards:[]};
+  const {w,click,close}=await harness({},account);
+  let stored,attempts=0;
+  w.__CLOUD.registerProfileName=async(uid,value)=>{
+    assert.equal(uid,account.uid);
+    if(++attempts===1)throw new Error('Қайта байқап көр.');
+    return stored=value.trim();
+  };
+  try{
+    const prompt=w.document.querySelector('#profile-name-prompt');
+    assert.ok(prompt.open);
+    prompt.querySelector('input').value=' Айсұлу ';
+    const submit=()=>prompt.querySelector('form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+    submit();await settle();
+    assert.match(prompt.querySelector('[role="alert"]').textContent,/Қайта байқап көр/);
+    assert.equal(prompt.querySelector('input').value,' Айсұлу ');
+    assert.ok(prompt.open);
+    submit();await settle();
+    assert.equal(w.document.querySelector('#profile-name-prompt'),null);
+    await click('[data-page="profile"]');
+    assert.equal(w.document.querySelector('.account-name').textContent,'Айсұлу');
+    assert.equal(w.document.querySelector('.profile-account-id code').textContent,account.uid);
+  }finally{await close();}
+  const reopened=await harness({}, {...account,profileName:stored});
+  try{
+    assert.equal(reopened.w.document.querySelector('#profile-name-prompt'),null);
+    await reopened.click('[data-page="profile"]');
+    assert.equal(reopened.w.document.querySelector('.account-name').textContent,'Айсұлу');
+  }finally{await reopened.close();}
+});
+
 test('the profile shows the account ID below the name and copies it in full',async()=>{
   const account={uid:'tg_'+'a'.repeat(32),telegram:true,displayName:'Айша',username:'aisha',credits:[],rewards:[]};
   const {w,click,close}=await harness({},account);

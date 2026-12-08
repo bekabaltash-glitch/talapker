@@ -62,6 +62,21 @@ async function ensureMember(){
  });
  await ensureInviteCode(user.uid);return member;
 }
+export async function registerProfileName(uid,value){
+ const name=typeof value==='string'?value.trim().replace(/\s+/gu,' '):'';
+ if(name.length>40||!/^\p{L}[\p{L}\p{M} .’'-]*$/u.test(name)){
+  throw new Error('Атыңды әріптермен жаз. Ең көбі 40 таңба.');
+ }
+ await ensureReady();
+ if(currentUser()?.uid!==uid||telegramClaims.telegram!==true)throw new Error('Telegram аккаунтыңмен қайта кір.');
+ const ref=memberRef(uid);
+ return runTransaction(db,async tx=>{
+  const existing=(await tx.get(ref)).data()?.profileName;
+  if(existing)return existing;
+  tx.update(ref,{profileName:name});
+  return name;
+ });
+}
 export async function claimReferral(){
  await ensureReady();const user=currentUser();if(!user)return;
  const member=await ensureMember(),inviter=member.invitedBy;if(!inviter||inviter===user.uid)return;
@@ -87,7 +102,7 @@ async function referralPlus(uid,rewards,prior){
 }
 async function walletSnapshot(){
  await ensureReady();const user=currentUser();if(!user)return null;
- await ensureMember();
+ const member=await ensureMember();
  const [rewards,spent,purchases,exchanges,bonus,grants]=await Promise.all([getDocs(collection(db,'members',user.uid,'rewards')),getDocs(collection(db,'members',user.uid,'redemptions')),getDocs(collection(db,'members',user.uid,'purchases')),getDocs(query(collection(db,'coinExchanges'),where('uid','==',user.uid))),getDoc(referralPlusRef(user.uid)),getDocs(collection(db,'members',user.uid,'subscriptionGrants'))]);
  const referral=await referralPlus(user.uid,rewards,bonus);
  const purchaseRows=purchases.docs.map(d=>({id:d.id,...d.data()})),now=Date.now(),subscriptionDay=Math.floor((now+18000000)/86400000);
@@ -98,7 +113,7 @@ async function walletSnapshot(){
  const subscriptionUsed=daily?.data()?.used||0;
  const subscriptionRemaining=daily&&!daily.metadata?.fromCache?Math.max(0,plan.dailyLimit-subscriptionUsed):0;
  const used=new Set(spent.docs.map(d=>d.id)),credits=['welcome',...rewards.docs.filter(d=>d.data().coinOnly!==true).map(d=>d.id),...exchanges.docs.filter(d=>d.data().kind==='test'&&d.data().status==='fulfilled').map(d=>'coin_'+d.id),...purchasedCreditIds(purchases.docs.map(d=>({id:d.id,...d.data()})))].filter(id=>!used.has(id));
- return {state:{uid:user.uid,isAdmin:isPaymentAdmin(),displayName:telegramClaims.telegram_first_name||'Талапкер',username:telegramClaims.telegram_username||'',telegram:true,credits,rewards:rewards.docs.map(d=>({id:d.id,...d.data()})),referralPlus:referral,used:used.size,reviewExpiresAt:plan.expiresAt,subscriptionExpiresAt:plan.expiresAt,subscriptionTier:plan.tier,subscriptionTierExpiresAt:plan.tierExpiresAt,subscriptionDailyLimit:plan.dailyLimit,subscriptionDay,subscriptionUsed,subscriptionRemaining},redemptions:spent.docs.map(d=>({id:d.id,...d.data()}))};
+ return {state:{uid:user.uid,isAdmin:isPaymentAdmin(),displayName:telegramClaims.telegram_first_name||'Талапкер',profileName:telegramClaims.telegram===true?member.profileName??null:undefined,username:telegramClaims.telegram_username||'',telegram:true,credits,rewards:rewards.docs.map(d=>({id:d.id,...d.data()})),referralPlus:referral,used:used.size,reviewExpiresAt:plan.expiresAt,subscriptionExpiresAt:plan.expiresAt,subscriptionTier:plan.tier,subscriptionTierExpiresAt:plan.tierExpiresAt,subscriptionDailyLimit:plan.dailyLimit,subscriptionDay,subscriptionUsed,subscriptionRemaining},redemptions:spent.docs.map(d=>({id:d.id,...d.data()}))};
 }
 export async function wallet(){return (await walletSnapshot())?.state||null;}
 export async function profileSelection(initialId,choice){

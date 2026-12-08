@@ -25,7 +25,14 @@ async function fixture({uid=FRIEND,claims={},initData='',fetchFailures=0,awaitRe
    const reads=new Map(),pending=[];let writing=false;
    const value=await fn({get:async path=>{assert.equal(writing,false,'Transaction read after write');reads.set(path,versions.get(path)||0);return snap(path);},set:(path,data)=>{writing=true;pending.push([path,data]);},update:(path,data)=>{writing=true;assert.ok(records.has(path));pending.push([path,{...records.get(path),...data}]);}});
    if([...reads].some(([path,v])=>(versions.get(path)||0)!==v))continue;
-   for(const [path,data]of pending){if(records.has(path)&&(/^members\/[^/]+$|^inviteCodes\/|\/rewards\/|\/redemptions\/|\/testStarts\/|\/subscriptionBonuses\//).test(path)){const e=new Error('immutable document update');e.code='permission-denied';throw e;}put(path,data);writes.push(path);}
+   for(const [path,data]of pending){
+    const old=records.get(path);
+    const nameSetup=/^members\/[^/]+$/.test(path)&&old?.profileName===undefined&&typeof data.profileName==='string';
+    if(old&&!nameSetup&&(/^members\/[^/]+$|^inviteCodes\/|\/rewards\/|\/redemptions\/|\/testStarts\/|\/subscriptionBonuses\//).test(path)){
+     const error=new Error('immutable document update');error.code='permission-denied';throw error;
+    }
+    put(path,data);writes.push(path);
+   }
    if(failCommitOnce&&pending.some(([path])=>path.includes('/redemptions/'))){failCommitOnce=false;const e=new Error('reply lost');e.code='unavailable';throw e;}
    return value;
   }
@@ -67,6 +74,22 @@ test('transient initial Telegram login can retry through the cached ES module',a
  const f=await fixture({initData:'fixture-not-real',fetchFailures:1,awaitReady:false});await assert.rejects(f.cloud.ready,/қолжетімсіз/);assert.equal(f.cloud.currentUser(),null);
  await Promise.all([f.cloud.ensureReady(),f.cloud.ensureReady()]);assert.equal(f.stats.fetches,2);assert.equal(f.stats.exchanges,1);assert.equal(f.cloud.currentUser().uid,FRIEND);
 });
+test('the learner name is saved once across concurrent launches and preserves account data',async()=>{
+ const f=await fixture(),path='members/'+FRIEND;
+ assert.equal((await f.cloud.wallet()).profileName,null);
+ const member=f.records.get(path);
+ await assert.rejects(f.cloud.registerProfileName(FRIEND,' '),/әріптермен/);
+ await assert.rejects(f.cloud.registerProfileName(FRIEND,'А'.repeat(41)),/40 таңба/);
+ const names=await Promise.all([
+  f.cloud.registerProfileName(FRIEND,'  Айсұлу  Әли  '),
+  f.cloud.registerProfileName(FRIEND,'Айша')
+ ]);
+ assert.equal(names[0],names[1]);
+ assert.equal((await f.cloud.wallet()).profileName,names[0]);
+ assert.deepEqual(f.records.get(path),{...member,profileName:names[0]});
+ assert.equal(await f.cloud.registerProfileName(FRIEND,'Жаңа ат'),names[0]);
+});
+
 test('one session retains its one credit through parallel retries and later rewards',async()=>{
  const f=await fixture(),id='same-session-12345678';await f.cloud.wallet();f.put('members/'+FRIEND+'/rewards/reward0',{friendUid:'reward0'});
  const results=await Promise.all(Array.from({length:12},()=>f.cloud.reserveTest(id)));

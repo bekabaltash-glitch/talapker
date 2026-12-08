@@ -383,8 +383,13 @@ service cloud.firestore {
           && request.auth.token.telegram_referrer == request.resource.data.invitedBy
           && exists(/databases/$(database)/documents/members/$(request.resource.data.invitedBy))
         ));
-      // Attribution is immutable, so an existing member cannot switch inviters.
-      allow update, delete: if false;
+      allow update: if owner(uid) && telegramUser()
+        && !resource.data.keys().hasAny(['profileName'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['profileName'])
+        && request.resource.data.profileName is string
+        && request.resource.data.profileName.size() <= 40
+        && request.resource.data.profileName.matches("[\\p{L}][\\p{L}\\p{M} .’'-]*");
+      allow delete: if false;
       match /subscriptionGrants/{id} {
         allow get, list: if (owner(uid) && telegramUser()) || consoleAdmin();
         allow create: if consoleAdmin() && uid.matches('tg_[a-f0-9]{32}') && id.matches('[a-f0-9-]{36}')
