@@ -1,6 +1,6 @@
 import {LIVE_SECONDS,validLiveCode,liveMillis,liveRanking} from './live-quiz-model.js';
 
-export function liveQuizUI({button,esc,paint,account,limits,link,load,remember,lastRoom,toast,observe=()=>{},cue=()=>{},soundButton=()=>''}){
+export function liveQuizUI({button,esc,paint,account,limits,link,load,remember,lastRoom,toast,observe=()=>{},cue=()=>{},soundButton=()=>'',planOffer=()=>''}){
  let code='',uid='',room=null,round=null,players=[],answer='',error='',busy=false;
  let draftCode='',draftName='',watchRoom,watchRound,watchedIndex=-1,generation=0;
  let revealed=new Map(),pending=new Set(),announcedIndex=-1;
@@ -143,7 +143,7 @@ export function liveQuizUI({button,esc,paint,account,limits,link,load,remember,l
   return `<section class="card live-card arena-board" ${finished?'data-round-scene="finished"':''} aria-label="Рейтинг"><h2>${finished?'Қорытынды рейтинг':'Аралық рейтинг'}</h2>${mine?`<p class="arena-standing">Сенің орның <strong>${mine.rank} / ${rows.length}</strong> · ${mine.score} ұпай</p>`:''}${ready?'':'<p class="profile-note" role="status">Рейтинг жаңаруда…</p>'}${podium}${list.length?`<ol class="live-ranks">${list.map(rankRow).join('')}</ol>`:''}</section>`;
  }
  function view(){
-  if(!code)return `${lobby()}${error?`<p class="error" role="alert">${esc(error)}</p>`:''}`;
+  if(!code)return `${lobby()}${error?`<p class="error" role="alert">${esc(error)}</p>`:''}${planOffer()}`;
   const host=room?.hostUid===uid,waiting=room?.phase==='lobby',phase=room?.phase;
   const header=`<div class="live-room-bar"><div><small>Бөлме коды</small><strong>${esc(code)}</strong></div>${soundButton()}${button('Басқа бөлме','live-switch','secondary small')}</div>`;
   const alert=error?`<p class="error" role="alert">${esc(error)}</p>${phase==='reveal'||phase==='finished'?button('Рейтингті қайта жүктеу','live-ranking-retry','secondary small'):''}`:'';

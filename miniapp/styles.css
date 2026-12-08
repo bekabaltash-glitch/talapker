@@ -1044,3 +1044,35 @@ body.quiz-active::before {
 @media (min-width: 760px) {
   .home-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.plan-callout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.plan-callout-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+.plan-callout-icon .icon, .prize-plan-chip .icon { width: 17px; height: 17px; }
+.plan-callout-copy { min-width: 0; }
+.plan-callout-copy strong { display: block; line-height: 1.35; }
+.plan-callout .plan-callout-copy p { margin: 4px 0 0; color: var(--muted); font-size: .875rem; line-height: 1.45; }
+.plan-callout .btn { min-height: 40px; text-align: center; white-space: normal; }
+.coin-prize .prize-plan-chip { justify-self: start; align-self: start; gap: 5px; white-space: normal; }
+.prize-plan-met { background: var(--success-tint); color: var(--success); }
+@media (max-width: 560px) {
+  .plan-callout { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 10px; }
+  .plan-callout .btn { grid-column: 2; justify-self: start; max-width: 100%; }
+}
