@@ -88,11 +88,12 @@ async function referralPlus(uid,rewards,prior){
 async function walletSnapshot(){
  await ensureReady();const user=currentUser();if(!user)return null;
  await ensureMember();
- const [rewards,spent,purchases,exchanges,bonus]=await Promise.all([getDocs(collection(db,'members',user.uid,'rewards')),getDocs(collection(db,'members',user.uid,'redemptions')),getDocs(collection(db,'members',user.uid,'purchases')),getDocs(query(collection(db,'coinExchanges'),where('uid','==',user.uid))),getDoc(referralPlusRef(user.uid))]);
+ const [rewards,spent,purchases,exchanges,bonus,grants]=await Promise.all([getDocs(collection(db,'members',user.uid,'rewards')),getDocs(collection(db,'members',user.uid,'redemptions')),getDocs(collection(db,'members',user.uid,'purchases')),getDocs(query(collection(db,'coinExchanges'),where('uid','==',user.uid))),getDoc(referralPlusRef(user.uid)),getDocs(collection(db,'members',user.uid,'subscriptionGrants'))]);
  const referral=await referralPlus(user.uid,rewards,bonus);
  const purchaseRows=purchases.docs.map(d=>({id:d.id,...d.data()})),now=Date.now(),subscriptionDay=Math.floor((now+18000000)/86400000);
  const plan=planFromRecords(purchases.metadata?.fromCache?[]:purchaseRows,now,
-  exchanges.metadata?.fromCache||purchases.metadata?.fromCache?[]:exchanges.docs.map(d=>({id:d.id,...d.data()})),referral.grantedAt);
+  exchanges.metadata?.fromCache||purchases.metadata?.fromCache?[]:exchanges.docs.map(d=>({id:d.id,...d.data()})),referral.grantedAt,
+  grants.metadata?.fromCache?[]:grants.docs.map(d=>({id:d.id,...d.data()})));
  const daily=plan.tier?await getDoc(doc(db,'members',user.uid,'subscriptionDays',String(subscriptionDay))):null;
  const subscriptionUsed=daily?.data()?.used||0;
  const subscriptionRemaining=daily&&!daily.metadata?.fromCache?Math.max(0,plan.dailyLimit-subscriptionUsed):0;
@@ -236,9 +237,9 @@ export async function rejectPayment(code,reason){
  });
 }
 
-function planFromRecords(purchases,now,exchanges,referralAt=0){
+function planFromRecords(purchases,now,exchanges,referralAt=0,manualGrants=[]){
  const withMillis=row=>({...row,at:timestampMillis(row.createdAt)});
- return subscriptionEntitlement(purchases.map(withMillis),exchanges.map(withMillis),now,referralAt);
+ return subscriptionEntitlement(purchases.map(withMillis),exchanges.map(withMillis),now,referralAt,manualGrants.map(withMillis));
 }
 export function reviewExpiry(purchases,now=Date.now(),exchanges=[]){
  return planFromRecords(purchases,now,exchanges).expiresAt;

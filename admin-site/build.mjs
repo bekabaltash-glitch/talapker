@@ -8,7 +8,7 @@ for(const file of ['index.html','admin.css','entry.js','admin.js','data.js','dem
 }
 await cp(new URL('../miniapp/prize-photos/',project),new URL('prize-photos/',dist),{recursive:true});
 await writeFile(new URL('runtime.js',dist),'export const hosted = '+hosted+';\n');
-const shared=['model','specification-2026','topic-metrics','cloud','coins','firebase-config','telegram-config','payment-model','subscription','prize-model','admin-metrics-model','admin-metrics-cloud','admin-metrics-view','profile-combinations'];
+const shared=['model','specification-2026','topic-metrics','cloud','coins','firebase-config','telegram-config','payment-model','subscription','support-cloud','prize-model','admin-metrics-model','admin-metrics-cloud','admin-metrics-view','profile-combinations'];
 for(const name of shared){
   const source=new URL('../miniapp/'+name+'.js',project);
   const dest=new URL('shared/'+name+'.js',dist);

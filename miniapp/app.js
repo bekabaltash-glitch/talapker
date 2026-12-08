@@ -574,7 +574,7 @@ function inviteView(){
   const share=walletState?telegramUrl(walletState.uid):'';
   return shell(`${referralPlusOffer()}<section class="profile-grid"><div class="stack">${walletState?`<div class="card"><div class="row between"><h2>Пакеттегі тесттер</h2>${button('Жаңарту','refresh-wallet','secondary small')}</div><div class="balance">${walletState.credits.length}<small>толық тест</small></div><p class="muted detail">${walletState.rewards.length} дос тіркелді</p></div><div class="card"><h2>Шақыру сілтемең</h2><div class="copy-box"><input class="input" id="share-link" value="${esc(share)}" readonly aria-label="Жеке шақыру сілтемесі"><div class="copy-actions">${button(`${icon('copy')} Көшіру`,'copy-link','secondary')}${button(`${icon('share')} Бөлісу`,'share-link')}</div></div></div>`:`<div class="card">${accountForm()}</div>`}${cloudError?`<p class="error">${esc(cloudError)}</p>${button('Қайта қосылу','refresh-wallet','secondary small')}`:''}</div><div class="stack"><div class="card"><h2>1 дос = 20 токен</h2><p class="profile-note">Сыйлық досың Telegram арқылы алғаш тіркелгенде қосылады. Тест аяқтау міндетті емес.</p><ol class="steps"><li>Сілтемеңді досыңа жібер.</li><li>Досың Mini App-ты Telegram-нан ашады.</li><li>Саған +20 токен қосылады.</li></ol></div>${button('Токендер мен сыйлықтар','nav','secondary','data-page="coins"')}${walletState?`<div class="card"><h3>Сыйлықтар тарихы</h3>${walletState.rewards.length?walletState.rewards.map((r,i)=>`<div class="reward-item"><span>${i+1}-дос тіркелді</span><span class="chip">${r.coinOnly?'+20 токен':'+1 тест · бұрынғы сыйлық'}</span></div>`).join(''):'<p class="profile-note">Әзірге шақырылған дос жоқ.</p>'}</div>`:''}</div></section>`,'Дос шақыру');
 }
-function profileView(){return shell(`${companion.shortcut('pet','Менің мысығым')}${companion.shortcut('themes','Тақырыптар дүкені')}<section class="profile-grid"><div class="card"><h2>Telegram аккаунты</h2>${walletState?`<p class="account-name">${esc(walletState.displayName)}</p>${walletState.username?`<p class="profile-note">@${esc(walletState.username)}</p>`:''}<div class="pill-line"><span class="chip">Telegram арқылы кірген</span><span class="chip purple">${activePlan()?fullTestAccess():walletState.credits.length+' толық тест'}</span></div><div class="account-actions">${button('Жазылым және тесттер','nav','','data-page="payments"')}${button('Дос шақыру','nav','secondary','data-page="invite"')}${walletState.isAdmin?button('Әкімші статистикасы','nav','secondary','data-page="admin-metrics"')+button('Төлемдерді растау','nav','secondary','data-page="admin"'):''}</div><p class="profile-note">Нәтижелер осы құрылғыда, сыйлықтар Telegram аккаунтыңда сақталады.</p>`:accountForm()}${cloudError?`<p role="alert" class="error">${esc(cloudError)}</p>${button('Қайта қосылу','refresh-wallet','secondary small')}`:''}</div><div class="stack"><div class="card review-offer"><h2>${activePlan()?'TALAPKER '+planName(currentTier()):'TALAPKER Plus және Pro'}</h2><p class="profile-note">${activePlan()?fullTestAccess():'Күніне 5 немесе 10 толық тест және қателерді талдау.'}</p>${button(icon('layers')+' Жазылымдарды көру','nav','secondary','data-page="payments"')}${hasPro()?button('Pro прогресі','nav','secondary','data-page="stats"'):''}</div><div class="card"><h2>Баптаулар</h2>${profileSetting()}<label class="settings-item"><span>Тест кезіндегі мотивация</span><input class="switch" type="checkbox" id="motivation-setting" ${read('motivations',true)?'checked':''}></label><p class="profile-note">Әр сағаттан және аяқталған пәннен кейін шығады. Таймер тоқтамайды.</p></div><div class="resources"><div><h3>Оқу материалдары</h3></div><button class="icon-btn" data-action="nav" data-page="materials" aria-label="Материалдарды ашу">${icon('chevron')}</button></div></div></section><div class="page-actions">${button(icon('book')+' Көмек және қолдау','help','secondary')}<a class="btn secondary" href="privacy.html" target="_blank" rel="noopener">Деректер туралы</a></div>`,'Профиль');}
+function profileView(){return shell(`${companion.shortcut('pet','Менің мысығым')}${companion.shortcut('themes','Тақырыптар дүкені')}<section class="profile-grid"><div class="card"><h2>Telegram аккаунты</h2>${walletState?`<p class="account-name">${esc(walletState.displayName)}</p>${walletState.username?`<p class="profile-note">@${esc(walletState.username)}</p>`:''}<div class="pill-line"><span class="chip">Telegram арқылы кірген</span><span class="chip purple">${activePlan()?fullTestAccess():walletState.credits.length+' толық тест'}</span></div><div class="account-actions">${button('Жазылым және тесттер','nav','','data-page="payments"')}${button('Дос шақыру','nav','secondary','data-page="invite"')}${walletState.isAdmin?button('Әкімші статистикасы','nav','secondary','data-page="admin-metrics"')+button('Төлемдерді растау','nav','secondary','data-page="admin"'):''}</div><p class="profile-note">Нәтижелер осы құрылғыда, сыйлықтар Telegram аккаунтыңда сақталады.</p>`:accountForm()}${cloudError?`<p role="alert" class="error">${esc(cloudError)}</p>${button('Қайта қосылу','refresh-wallet','secondary small')}`:''}</div><div class="stack"><div class="card review-offer"><h2>${activePlan()?'TALAPKER '+planName(currentTier()):'TALAPKER Plus және Pro'}</h2><p class="profile-note">${activePlan()?fullTestAccess():'Күніне 5 немесе 10 толық тест және қателерді талдау.'}</p>${button(icon('layers')+' Жазылымдарды көру','nav','secondary','data-page="payments"')}${hasPro()?button('Pro прогресі','nav','secondary','data-page="stats"'):''}</div><div class="card"><h2>Баптаулар</h2>${profileSetting()}<label class="settings-item"><span>Тест кезіндегі мотивация</span><input class="switch" type="checkbox" id="motivation-setting" ${read('motivations',true)?'checked':''}></label><p class="profile-note">Әр сағаттан және аяқталған пәннен кейін шығады. Таймер тоқтамайды.</p></div><div class="resources"><div><h3>Оқу материалдары</h3></div><button class="icon-btn" data-action="nav" data-page="materials" aria-label="Материалдарды ашу">${icon('chevron')}</button></div></div></section><div class="page-actions">${button(icon('book')+' Көмек және қолдау','help','secondary')}${walletState?.telegram===true?button('Қолдау кодын көшіру','copy-support-code','secondary')+(donationAvailableFor===walletState.uid?button(icon('gift')+' TALAPKER-ді қолдау','open-donation','secondary'):''):''}<a class="btn secondary" href="privacy.html" target="_blank" rel="noopener">Деректер туралы</a></div>`,'Профиль');}
 
 async function loadPayments(){
  paymentError='';try{const c=await cloud();paymentData=await c.paymentState();}catch(error){paymentError=cloudModule?.errorMessage(error)||error.message;}
@@ -712,6 +712,29 @@ function reviewPayment(code,reject=false){
  openModal(`<h2 id="modal-title">${reject?'Өтінімді растамау':'Аударымды растау'}</h2><p><b>${esc(code)}</b> · ${formatKzt(order.amountKzt)} · ${orderLabel(order)}</p>${reject?'<label class="field">Себебі<input id="rejection-reason" maxlength="200" placeholder="Мысалы, аударым табылмады"></label>':'<label class="field">Kaspi операциясының толық нөмірі<input id="bank-reference" maxlength="50" autocomplete="off" placeholder="Чектегі операция нөмірі"></label><label class="payment-confirm"><input id="bank-confirmed" type="checkbox">Kaspi-де осы кодпен және сомамен ақша түскенін тексердім.</label>'}<p id="payment-action-error" class="error" role="alert"></p><div class="dialog-actions">${button('Қайту','close-modal','secondary')}${button(reject?'Растамау':duelTicketOffer(order.packageId)?'Билеттерді қосу':order.quantity===0?'Жазылымды қосу':'Тесттерді қосу',reject?'confirm-rejection':'confirm-payment','','data-code="'+esc(code)+'"')}</div>`);
 }
 async function copyPayment(value){try{await navigator.clipboard.writeText(value);showToast('Көшірілді');}catch{showToast('Көшіру орындалмады','Браузердің көшіруге рұқсатын тексеріңіз.');}}
+let donationTarget=null,donationAvailableFor=null;
+async function loadDonationAvailability(){
+ const uid=walletState?.telegram===true?walletState.uid:null;
+ if(!uid){donationAvailableFor=null;return;}
+ try{
+  const support=await import('./support-cloud.js');
+  const card=await support.donationDetails();
+  if(walletState?.uid===uid)donationAvailableFor=card?uid:null;
+ }catch{if(walletState?.uid===uid)donationAvailableFor=null;}
+}
+async function openDonation(){
+ const uid=walletState?.uid;
+ if(!uid||walletState.telegram!==true)return;
+ const api=await import('./support-cloud.js');
+ const card=await api.donationDetails();
+ if(walletState?.uid!==uid||page!=='profile')return;
+ donationTarget=card?{uid,card}:null;
+ openModal(`<h2 id="modal-title">TALAPKER-ді қолдау</h2>
+  ${card?`<p>Жобаның дамуына үлес қосқың келсе, ерікті қолдау көрсете аласың.</p>
+  <div class="payment-detail"><span>Алушының картасы</span><strong>•••• •••• •••• ${esc(card.slice(-4))}</strong>
+  ${button('Реквизитті көшіру','copy-donation-card','secondary small')}</div>`:'<p>Ерікті қолдау реквизиті әзірге жарияланбаған.</p>'}
+  <div class="dialog-actions">${button('Жабу','close-modal','secondary')}</div>`);
+}
 
 function validMaterials(value){
   return Array.isArray(value) && value.every(lesson=>lesson && ['id','subject','title','summary'].every(key=>typeof lesson[key]==='string')
@@ -1064,6 +1087,9 @@ document.addEventListener('click',async event=>{
     else if(action==='confirm-cancel'){target.disabled=true;await (await cloud()).changePayment(target.dataset.code,'canceled');closeModal();await loadPayments();render();}
     else if(action==='refresh-payments'){target.disabled=true;await refreshWallet();await loadPayments();render();}
     else if(action==='copy-card'){if(paymentData?.settings?.cardNumber)await copyPayment(paymentData.settings.cardNumber);}
+    else if(action==='copy-support-code'){if(walletState?.telegram===true)await copyPayment(walletState.uid);}
+    else if(action==='open-donation'){target.disabled=true;try{await openDonation();}finally{if(target.isConnected)target.disabled=false;}}
+    else if(action==='copy-donation-card'){if(donationTarget?.uid===walletState?.uid&&donationTarget?.card)await copyPayment(donationTarget.card);}
     else if(action==='copy-payment-code')await copyPayment(target.dataset.code);
     else if(action==='review-payment')reviewPayment(target.dataset.code);
     else if(action==='reject-payment')reviewPayment(target.dataset.code,true);
@@ -1148,6 +1174,7 @@ async function refreshPageData(destination){
  else if(destination==='training')await Promise.all([loadTraining(),loadGameHub()]);
  else if(destination==='admin-metrics')await loadAdminMetrics();
  else if(destination==='coins')await loadCoins();
+ else if(destination==='profile')await loadDonationAvailability();
  else if(destination==='payments'||destination==='admin')await loadPayments();
  if(page===destination&&page!=='exam'&&(page!=='quiz'||!quizSession)&&!modal.open)render();
 }
@@ -1158,7 +1185,7 @@ if(page==='home'||page==='materials')loadMaterials();
 fetch('data/catalog.json?v=36').then(r=>{if(!r.ok)throw new Error('catalog');return r.json();}).then(data=>{bankSummary=data;if(page==='home'&&!modal.open)render();}).catch(()=>{});
 
 modal.addEventListener('cancel',event=>{if(startOperation?.phase==='activating')event.preventDefault();else cancelLoadingStart();});
-modal.addEventListener('close',cancelLoadingStart);
+modal.addEventListener('close',()=>{donationTarget=null;cancelLoadingStart();});
 document.addEventListener('toggle',event=>{const el=event.target;if(page==='exam'&&session&&el.isConnected&&el.matches?.('.shared-context[data-context-key]')){session.contextOpen||={};session.contextOpen[el.dataset.contextKey]=el.open;try{saveSession();}catch(error){showToast('Мәтін күйі сақталмады',error.message);}}},true);
 
 function helpModal(){openModal(`<h2 id="modal-title">Көмек және қолдау</h2><p><b>Қателерді талдау:</b> Plus 30 күнге ${formatKzt(SUBSCRIPTION_PLANS[0].amountKzt)}, күніне 5 толық тест. Pro 30 күнге 4 900 ₸, күніне 10 тест, апталық салыстыру және жеке жаттығу. Екі жазылымда да дұрыс жауаптар мен түсіндірмелер ашылады. Лимит Алматы уақытымен 00:00-де жаңарады, автоматты ақша алынбайды.</p><p><b>Толық тест</b> — 120 сұрақ, 240 минут. Қысқа тесттер тегін, толық тестке 1 қолжетімділік жұмсалады. Тест жалғасып тұрғанда таймер тоқтамайды.</p><p><b>Дос шақыру:</b> досың жеке сілтемеңмен алғаш Telegram арқылы тіркелгенде +20 токен беріледі.</p><p><b>Нәтиже:</b> жауаптар мен статистика осы құрылғыда сақталады. Браузер деректерін тазартсаң, жергілікті тарих өшеді. Сатып алған тесттер мен бонустар Telegram аккаунтыңда қалады.</p><p><b>Аударым:</b> «Төледім» басқаннан кейін өтінімді әкімші тексереді. Ақша түскені расталғанда ғана тесттер қосылады.</p><p>Сұрақтағы қатені хабарлағанда пәнін, сұрақ мәтінін және қажет болса скриншотын жібер. Карта деректерін немесе SMS кодты жіберме.</p><div class="dialog-actions"><a class="btn secondary" href="https://t.me/ltls777" data-action="open-telegram">@ltls777 · қолдау</a>${button('Түсінікті','close-modal')}</div>`);}

@@ -4,7 +4,7 @@ export const REFERRAL_PLUS_DAYS=30;
 
 // Pro time is used first. An upgrade pauses Plus and resumes it after Pro ends.
 // Keep in sync with the server's subscription.js. Purchases have immutable price and quantity.
-export function subscriptionEntitlement(purchases,exchanges,now=Date.now(),referralPlusAt=0){
+export function subscriptionEntitlement(purchases,exchanges,now=Date.now(),referralPlusAt=0,manualGrants=[]){
  const grants=new Map();
  const validTime=at=>Number.isSafeInteger(at)&&at>0&&at<=now;
  for(const {id,quantity,amountKzt,at} of purchases){
@@ -18,6 +18,11 @@ export function subscriptionEntitlement(purchases,exchanges,now=Date.now(),refer
   }
  }
  if(validTime(referralPlusAt))grants.set('referralPlus',{at:referralPlusAt,tier:'plus',days:REFERRAL_PLUS_DAYS});
+ for(const {id,tier,days,at} of manualGrants){
+  if(/^[a-f0-9-]{36}$/.test(id)&&['plus','pro'].includes(tier)&&Number.isInteger(days)&&days>=1&&days<=90&&validTime(at)){
+   grants.set('manual_'+id,{at,tier,days});
+  }
+ }
  const remaining={plus:0,pro:0};
  let cursor=0,expiresAt=0;
  const advance=at=>{

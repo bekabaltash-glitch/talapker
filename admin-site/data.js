@@ -38,10 +38,15 @@ async function liveConnection(cloud,signOut){
  const {collection,getDocsFromServer,query,where}=await import('https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js');
  const {fetchAdminMetrics,fetchTopicMetrics,fetchArenaQuality}=await import('./shared/admin-metrics-cloud.js');
  const coins=await import('./shared/coins.js');
+ const support=await import('./shared/support-cloud.js');
  const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
  return {
   topics:fetchTopicMetrics,
   quality:fetchArenaQuality,
+  donation:support.donationSettings,
+  saveDonation:support.saveDonation,
+  findAccount:support.lookupSubscriptionAccount,
+  grantSubscription:support.grantSubscription,
   async load(days){
    const [report,payments,orders,prizes]=await Promise.all([fetchAdminMetrics(days),
     getDocsFromServer(query(collection(cloud.db,'payments'),where('status','in',['pending','submitted']))),

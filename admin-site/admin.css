@@ -20,3 +20,18 @@
 .prize-row-title{display:flex;align-items:center;gap:10px}
 .prize-thumbnail{width:52px;height:42px;object-fit:contain;flex:none;border:1px solid var(--line);border-radius:7px;background:#fff}
 .row-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+.support-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
+.support-form{display:grid;gap:10px;margin-block:14px}
+.support-form label{display:grid;gap:4px;font-weight:600;font-size:13px;min-width:0}
+.support-form input:not([type=checkbox]),.support-form select{width:100%;min-width:0}
+.support-form .check{display:flex;align-items:center;gap:8px}
+.support-form button{justify-self:start;min-height:42px;max-width:100%}
+.support-status{margin:0;color:#972b29}.support-status:empty{display:none}
+.support-account-code{overflow-wrap:anywhere;color:var(--muted)}
+.support-account-code b{display:block;color:var(--ink);font-size:13px}
+.support-plan-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.support-grants{list-style:none;padding:0;margin:0}
+.support-grants li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.support-grants small{display:block;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:900px){.support-grid{grid-template-columns:1fr}}

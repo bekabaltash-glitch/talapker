@@ -311,6 +311,17 @@ service cloud.firestore {
       allow get: if telegramUser();
       allow list, write: if false;
     }
+    match /settings/donation {
+      allow get: if consoleAdmin() || (telegramUser() && (resource == null || resource.data.enabled == true));
+      allow create, update: if consoleAdmin()
+        && request.resource.data.keys().hasOnly(['enabled','cardNumber','updatedBy','updatedAt'])
+        && request.resource.data.enabled is bool
+        && request.resource.data.cardNumber is string
+        && request.resource.data.cardNumber.matches('([0-9]{16})?')
+        && (!request.resource.data.enabled || request.resource.data.cardNumber.size() == 16)
+        && request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.updatedAt == request.time;
+    }
     match /payments/{code} {
       allow read: if owner(resource.data.uid) || paymentAdmin();
       allow create: if telegramUser() && code.matches('TP-[A-HJ-NP-Z2-9]{8}')
@@ -374,6 +385,16 @@ service cloud.firestore {
         ));
       // Attribution is immutable, so an existing member cannot switch inviters.
       allow update, delete: if false;
+      match /subscriptionGrants/{id} {
+        allow get, list: if (owner(uid) && telegramUser()) || consoleAdmin();
+        allow create: if consoleAdmin() && uid.matches('tg_[a-f0-9]{32}') && id.matches('[a-f0-9-]{36}')
+          && exists(/databases/$(database)/documents/members/$(uid))
+          && request.resource.data.keys().hasOnly(['tier','days','reason','grantedBy','createdAt'])
+          && request.resource.data.tier in ['plus','pro']
+          && request.resource.data.days is int && request.resource.data.days >= 1 && request.resource.data.days <= 90
+          && request.resource.data.reason is string && request.resource.data.reason.size() >= 1 && request.resource.data.reason.size() <= 160
+          && request.resource.data.grantedBy == request.auth.uid && request.resource.data.createdAt == request.time;
+      }
       match /rewards/{friendUid} {
         allow get: if owner(uid) || owner(friendUid);
         allow list: if owner(uid);

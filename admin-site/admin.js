@@ -20,12 +20,14 @@ function date(value){
  const part=type=>Number(parts.find(item=>item.type===type).value);
  return part('day')+' '+monthNames[part('month')-1];
 }
-const names={overview:'Шолу',tests:'Тесттер',quality:'Квиз сапасы',payments:'Төлемдер',orders:'Жеткізу',prizes:'Сыйлықтар'};
-const icons={overview:'▦',tests:'▤',quality:'⚑',payments:'₸',orders:'⇄',prizes:'◇'};
-const subtitles={overview:'Оқушылардың белсенділігі және өңделетін өтінімдер.',tests:'Тест форматтары және әр пән бойынша жауаптар.',quality:'Оқушы белгілері мен сұрақтардың нәтижелері.',payments:'Kaspi аударымдары мен тексеруді күткен өтінімдер.',orders:'Сыйлықтарды жеткізу және өтінімдердің орындалуы.',prizes:'Сөредегі тауарлар, токен бағасы және қоймадағы қалдық.'};
+const names={overview:'Шолу',tests:'Тесттер',quality:'Квиз сапасы',payments:'Төлемдер',orders:'Жеткізу',prizes:'Сыйлықтар',support:'Қолдау және жазылым'};
+const icons={overview:'▦',tests:'▤',quality:'⚑',payments:'₸',orders:'⇄',prizes:'◇',support:'+'};
+const subtitles={overview:'Оқушылардың белсенділігі және өңделетін өтінімдер.',tests:'Тест форматтары және әр пән бойынша жауаптар.',quality:'Оқушы белгілері мен сұрақтардың нәтижелері.',payments:'Kaspi аударымдары мен тексеруді күткен өтінімдер.',orders:'Сыйлықтарды жеткізу және өтінімдердің орындалуы.',prizes:'Сөредегі тауарлар, токен бағасы және қоймадағы қалдық.',support:'Ерікті қолдау реквизиті және оқушыға қолмен берілетін жазылым.'};
 const labels={submitted:'Тексеру керек',pending:'Төлем күтілуде',requested:'Жеткізу керек'};
 let operator='',mode='gate',view='overview',days=7,live=null,data=null,error='',busy=false,search='',filter='all',saving=false;
 let subjectId='',qualitySubject='',qualityLimit=50;
+let supportAccount=null,grantRequest=null;
+const demoDonation={enabled:false,last4:''},demoGrants=new Map();
 const demoMode=()=>mode==='demo';
 function notify(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),3200);}
 function bars(report){
@@ -92,16 +94,53 @@ function tests(){
  ${(data.report.modeRows||[]).map(row=>`<tr><td><b>${escape(row.label)}</b></td><td>${fmt(row.started)}</td><td>${fmt(row.finished)}</td><td>${pct(row.average)}</td></tr>`).join('')}
  </tbody></table></div></section>`;
 }
+function supportView(){
+ const donation=data.donation,account=supportAccount;
+ return `<div class="support-grid">
+  <section class="panel"><header><h2>Ерікті қолдау</h2></header>
+   <p class="muted">Көрсету қосылғанда оқушы реквизитті «Профиль → TALAPKER-ді қолдау» бөлімінен табады.</p>
+   <form id="donation-settings" class="support-form">
+    ${field('cardNumber','Алушының карта нөмірі','','inputmode="numeric" autocomplete="off" maxlength="19" placeholder="'+(donation.last4?'•••• •••• •••• '+donation.last4:'16 сан')+'"')}
+    ${donation.last4?'<small class="muted">Бос қалдырсаңыз, сақталған нөмір қолданылады.</small>':''}
+    <label class="check"><input name="enabled" type="checkbox" ${donation.enabled?'checked':''}>Реквизитті қолдау бөлімінде көрсету</label>
+    <p class="support-status" role="alert"></p><button class="primary">Реквизитті сақтау</button>
+   </form>
+  </section>
+  <section class="panel"><header><h2>Жазылым беру</h2></header>
+   <p class="muted">Оқушы Telegram Mini App профилінен қолдау кодын көшіріп бере алады.</p>
+   <form id="subscription-lookup" class="support-form">
+    ${field('code','Оқушының қолдау коды',account?.uid,'required maxlength="40" autocomplete="off" placeholder="tg_…"')}
+    <p class="support-status" role="alert"></p><button type="submit">Аккаунтты табу</button>
+   </form>
+   ${account?`<div id="subscription-account">
+    <form id="subscription-grant" class="support-form">
+     <p class="support-account-code">Табылған аккаунт <b>${escape(account.uid)}</b></p>
+     <div class="support-plan-fields"><label>Жазылым<select name="tier"><option value="plus">Plus</option><option value="pro">Pro</option></select></label>
+      ${field('days','Мерзімі, күн',7,'type="number" required min="1" max="90" step="1"')}</div>
+     ${field('reason','Беру себебі','','required maxlength="160" placeholder="Мысалы, пилот қатысушысы"')}
+     <p class="support-status" role="alert"></p><button class="primary">Жазылымды беру</button>
+    </form>
+    <h3>Соңғы берілген жазылымдар</h3>
+    ${account.grants.length?`<ul class="support-grants">${account.grants.map(grant=>`<li><div><b>${grant.tier==='pro'?'Pro':'Plus'} · ${fmt(grant.days)} күн</b><small>${escape(grant.reason)}</small></div><small>${grant.createdAt?date(grant.createdAt.seconds*1000):'Қазір'}</small></li>`).join('')}</ul>`:'<p class="muted">Бұл аккаунтқа қолмен жазылым берілмеген.</p>'}
+   </div>`:''}
+  </section>
+ </div>`;
+}
 function render(){
 
  app.innerHTML=`<div class="layout"><aside><div class="brand"><b>T</b>TALAPKER</div><div class="side-label">БАСҚАРУ ОРТАЛЫҒЫ</div><nav>${Object.keys(names).map(k=>`<button data-view="${k}" aria-current="${view===k?'page':'false'}"><span>${icons[k]}</span>${names[k]}</button>`).join('')}</nav><div class="operator"><b>Т</b><div>${escape(operator)}<small>${demoMode()?'Үлгі деректері':'Әкімші'}</small></div></div></aside>
  <main class="work"><div class="top"><span>TALAPKER &nbsp; / &nbsp; ${names[view]} ${demoMode()?'<small class="demo-label">Демо</small>':''}</span><button data-action="exit">Шығу ↗</button></div><div class="heading"><div><h1>${view==='overview'?'Басқару орталығы':names[view]}</h1><p>${subtitles[view]}</p></div><div class="tools">${['overview','tests','quality'].includes(view)?`<select id="days" aria-label="Есеп кезеңі">${[7,30,90].map(d=>`<option value="${d}" ${d===days?'selected':''}>Соңғы ${d} күн</option>`).join('')}</select>${view==='overview'?`<button data-action="csv" ${!data||busy?'disabled':''}>CSV ↓</button>`:''}`:''}<button data-action="refresh" aria-label="Жаңарту" ${busy?'disabled':''}>↻</button></div></div>
- ${error?`<p class="error" role="alert">${escape(error)}</p>`:''}${busy?'<p role="status">Деректер жүктелуде…</p>':''}${data?.report?.limited?'<p>Кейбір көрсеткіштер сұраудың шегіне жетті.</p>':''}${data?(view==='overview'?overview():view==='tests'?tests():view==='quality'?arenaQualityView(data,{days,filter,subject:qualitySubject,limit:qualityLimit,subjects:SUBJECTS,escape,fmt,pct}):list()):''}</main></div>`;
+ ${error?`<p class="error" role="alert">${escape(error)}</p>`:''}${busy?'<p role="status">Деректер жүктелуде…</p>':''}${data?.report?.limited?'<p>Кейбір көрсеткіштер сұраудың шегіне жетті.</p>':''}${data?(view==='overview'?overview():view==='tests'?tests():view==='quality'?arenaQualityView(data,{days,filter,subject:qualitySubject,limit:qualityLimit,subjects:SUBJECTS,escape,fmt,pct}):view==='support'?supportView():list()):''}</main></div>`;
 }
 let request=0;
 async function load(){
  const id=++request;busy=true;error='';data=null;render();
  try{
+  if(view==='support'){
+   const donation=demoMode()?demoDonation:await live.donation();
+   if(id===request)data={donation};
+   return;
+  }
   if(view==='quality'){
    const [{arenaCatalog},quality]=await Promise.all([import('./arena-catalog.js'),demoMode()?null:live.quality(days)]);
    const report=quality||demoArenaQuality(arenaCatalog);
@@ -176,7 +215,7 @@ document.addEventListener('click',async e=>{
  const {action,view:next,detail,type}=b.dataset;
  if(next){
   view=next;search='';filter='all';qualityLimit=50;
-  if(busy||!data||(view==='quality'?!data.quality:!data.report||(view==='tests'&&!data.subjects)))await load();
+  if(busy||!data||(view==='support'?!data.donation:view==='quality'?!data.quality:!data.report||(view==='tests'&&!data.subjects)))await load();
   else render();
   return;
  }
@@ -207,7 +246,63 @@ document.addEventListener('click',async e=>{
   const a=document.createElement('a');a.href=url;a.download='talapker-'+(demoMode()?'demo-':'')+days+'d.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
 });
-app.oninput=e=>{if(e.target.id==='search'){search=e.target.value;document.querySelector('#rows').innerHTML=table(view,filtered());}};
+app.oninput=e=>{
+ if(e.target.id==='search'){search=e.target.value;document.querySelector('#rows').innerHTML=table(view,filtered());}
+ if(e.target.name==='code'&&e.target.form?.id==='subscription-lookup'){
+  supportAccount=null;
+  const account=document.querySelector('#subscription-account');
+  if(account)account.hidden=true;
+ }
+};
+async function findSupportAccount(code){
+ if(!demoMode())return live.findAccount(code);
+ const uid=code.trim().toLowerCase();
+ if(!/^tg_[a-f0-9]{32}$/.test(uid))throw Error('Қолдау коды tg_ таңбаларынан басталуы керек.');
+ return {uid,grants:demoGrants.get(uid)||[]};
+}
+app.onsubmit=async e=>{
+ const form=e.target;
+ if(!['donation-settings','subscription-lookup','subscription-grant'].includes(form.id))return;
+ e.preventDefault();
+ const submit=form.querySelector('button'),status=form.querySelector('.support-status');
+ if(submit.disabled)return;
+ submit.disabled=true;status.textContent='';
+ const fields=new FormData(form),screen=data;
+ try{
+  if(form.id==='donation-settings'){
+   const cardNumber=String(fields.get('cardNumber')||'').replace(/[ -]/g,''),enabled=fields.has('enabled');
+   if(cardNumber&&!/^\d{16}$/.test(cardNumber))throw Error('Картаның 16 санын енгізіңіз.');
+   const last4=cardNumber.slice(-4)||screen.donation.last4;
+   if(enabled&&!last4)throw Error('Қолдау бөлімін ашу үшін карта нөмірін енгізіңіз.');
+   screen.donation=demoMode()?Object.assign(demoDonation,{enabled,last4}):await live.saveDonation({cardNumber,enabled});
+   notify('Қолдау реквизиті сақталды.');
+  }else if(form.id==='subscription-lookup'){
+   const account=await findSupportAccount(String(fields.get('code')||''));
+   if(form.isConnected&&form.elements.code.value.trim().toLowerCase()===account.uid)supportAccount=account;
+   else return;
+  }else{
+   const uid=supportAccount?.uid,tier=String(fields.get('tier')),days=Number(fields.get('days')),reason=String(fields.get('reason')).trim();
+   if(!uid||!reason||!Number.isInteger(days)||days<1||days>90)throw Error('Мерзімі мен себебін толтырыңыз.');
+   const signature=JSON.stringify([uid,tier,days,reason]);
+   if(grantRequest?.signature!==signature)grantRequest={signature,id:crypto.randomUUID()};
+   if(demoMode()){
+    const previous=demoGrants.get(uid)||[];
+    demoGrants.set(uid,[{id:grantRequest.id,tier,days,reason},...previous]);
+   }else await live.grantSubscription({uid,id:grantRequest.id,tier,days,reason});
+   grantRequest=null;
+   notify((tier==='pro'?'Pro':'Plus')+' жазылымы '+days+' күнге берілді.');
+   if(supportAccount?.uid===uid){
+    supportAccount=null;
+    try{
+     const account=await findSupportAccount(uid);
+     if(data===screen&&view==='support')supportAccount=account;
+    }catch{notify('Жазылым берілді. Тарихты көру үшін аккаунтты қайта табыңыз.');}
+   }
+  }
+  if(data===screen&&view==='support')render();
+ }catch(error){status.textContent=error.message;}
+ finally{submit.disabled=false;}
+};
 app.onchange=e=>{
  if(['quality-subject','quality-filter'].includes(e.target.id)){
   const {id,value}=e.target;

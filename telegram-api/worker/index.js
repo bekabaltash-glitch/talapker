@@ -262,9 +262,20 @@ async function subscriptionAccess(request,env,origin){
   if(!lookup.ok)throw new RequestError('INVALID_LOGIN');const users=await lookup.json(),uid=users.users?.[0]?.localId;if(!/^tg_[a-f0-9]{32}$/.test(uid||''))throw new RequestError('INVALID_LOGIN');
   const claims=JSON.parse(new TextDecoder().decode(unbase64(body.idToken.split('.')[1])));if(claims.user_id!==uid||claims.aud!==PROJECT||claims.telegram!==true)throw new RequestError('INVALID_LOGIN');
   const base=`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`,headers={Authorization:'Bearer '+body.idToken,'Content-Type':'application/json'};
-  const purchases=[];let page='';
-  do{const r=await fetch(base+`/members/${uid}/purchases?pageSize=300`+(page?'&pageToken='+encodeURIComponent(page):''),{headers});if(!r.ok)throw new RequestError('SUBSCRIPTION_UNAVAILABLE',503);const data=await r.json();purchases.push(...(data.documents||[]));page=data.nextPageToken||'';}while(page);
-  const [query,bonus]=await Promise.all([
+  async function listSubscriptionRows(path){
+   const rows=[];let page='';
+   do{
+    const r=await fetch(base+`/members/${uid}/${path}?pageSize=300`+(page?'&pageToken='+encodeURIComponent(page):''),{headers});
+    if(!r.ok)throw new RequestError('SUBSCRIPTION_UNAVAILABLE',503);
+    const data=await r.json();
+    rows.push(...(data.documents||[]));
+    page=data.nextPageToken||'';
+   }while(page);
+   return rows;
+  }
+  const [purchases,manualGrants,query,bonus]=await Promise.all([
+   listSubscriptionRows('purchases'),
+   listSubscriptionRows('subscriptionGrants'),
    fetch(base+':runQuery',{method:'POST',headers,body:JSON.stringify({structuredQuery:{from:[{collectionId:'coinExchanges'}],where:{fieldFilter:{field:{fieldPath:'uid'},op:'EQUAL',value:{stringValue:uid}}}}})}),
    fetch(base+`/members/${uid}/subscriptionBonuses/referralPlus`,{headers})
   ]);
@@ -273,7 +284,9 @@ async function subscriptionAccess(request,env,origin){
   const referralAt=bonus.ok?Date.parse((await bonus.json()).fields?.createdAt?.timestampValue):0;
   const convert=d=>{const f=d.fields||{};return {id:d.name?.split('/').at(-1)||'',quantity:Number(f.quantity?.integerValue),amountKzt:Number(f.amountKzt?.integerValue),kind:f.kind?.stringValue,status:f.status?.stringValue,cost:Number(f.cost?.integerValue),at:Date.parse(f.createdAt?.timestampValue)};};
   const now=Date.now();
-  const plan=subscriptionEntitlement(purchases.map(convert),exchanges.map(convert),now,referralAt);
+  const grants=manualGrants.map(d=>({id:d.name?.split('/').at(-1),tier:d.fields?.tier?.stringValue,
+   days:Number(d.fields?.days?.integerValue),at:Date.parse(d.fields?.createdAt?.timestampValue)}));
+  const plan=subscriptionEntitlement(purchases.map(convert),exchanges.map(convert),now,referralAt,grants);
   if(!plan.tier)throw new RequestError('SUBSCRIPTION_INACTIVE',403);
   const day=Math.floor((now+18000000)/86400000),account=JSON.parse(env.FIREBASE_SIGNER_JSON||'null');if(!account)throw new RequestError('AUTH_SERVICE_UNAVAILABLE',503);
   const profile={uid,id:claims.telegram_id,firstName:claims.telegram_first_name,username:claims.telegram_username,inviter:claims.telegram_referrer||''};
