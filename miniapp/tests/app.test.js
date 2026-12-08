@@ -226,9 +226,28 @@ test('one combination change locks home, settings and full-test setup after relo
   assert.match(reload.w.document.querySelector('#modal').textContent,/Алматы уақытымен 00:00/);
  }finally{await reload.close();}
 });
+test('the profile shows the account ID below the name and copies it in full',async()=>{
+  const account={uid:'tg_'+'a'.repeat(32),telegram:true,displayName:'Айша',username:'aisha',credits:[],rewards:[]};
+  const {w,click,close}=await harness({},account);
+  const copied=[];
+  Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async value=>copied.push(value)}});
+  try{
+    await click('[data-page="profile"]');
+    const name=w.document.querySelector('.account-name');
+    const idRow=name.nextElementSibling;
+    assert.equal(name.textContent,account.displayName);
+    assert.equal(idRow.querySelector('code').textContent,account.uid);
+    assert.equal(w.document.querySelectorAll('[data-action="copy-support-code"]').length,1);
+    assert.equal(idRow.querySelector('button').getAttribute('aria-label'),'ID-ді көшіру');
+    await click('.profile-account-id [data-action="copy-support-code"]');
+    assert.deepEqual(copied,[account.uid]);
+    assert.match(w.document.querySelector('#toast').textContent,/Көшірілді/);
+  }finally{await close();}
+});
+
 test('profile uses Telegram entry and never asks for email or password',async()=>{
   const {w,click,close}=await harness();
-  try{await click('[data-page="profile"]');assert.ok(w.document.querySelector('[data-action="open-telegram"]'));assert.equal(w.document.querySelectorAll('input[type="email"],input[type="password"]').length,0);assert.match(w.document.querySelector('[data-action="open-telegram"]').href,/t\.me\/talapker_unt_bot\/test\?startapp/);}finally{await close();}
+  try{await click('[data-page="profile"]');assert.ok(w.document.querySelector('[data-action="open-telegram"]'));assert.equal(w.document.querySelector('.profile-account-id'),null);assert.equal(w.document.querySelectorAll('input[type="email"],input[type="password"]').length,0);assert.match(w.document.querySelector('[data-action="open-telegram"]').href,/t\.me\/talapker_unt_bot\/test\?startapp/);}finally{await close();}
 });
 test('referral links launch the Telegram Mini App with a start parameter',async()=>{
   const account={uid:'tg_'+ 'a'.repeat(32),displayName:'Талапкер',username:'student',telegram:true,credits:['welcome'],rewards:[],used:0};

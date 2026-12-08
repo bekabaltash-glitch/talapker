@@ -107,9 +107,9 @@ function supportView(){
    </form>
   </section>
   <section class="panel"><header><h2>Жазылым беру</h2></header>
-   <p class="muted">Оқушы Telegram Mini App профилінен қолдау кодын көшіріп бере алады.</p>
+   <p class="muted">Оқушы TALAPKER профилінде атының астындағы ID-ді көшіріп бере алады.</p>
    <form id="subscription-lookup" class="support-form">
-    ${field('code','Оқушының қолдау коды',account?.uid,'required maxlength="40" autocomplete="off" placeholder="tg_…"')}
+    ${field('code','Оқушының ID-сі',account?.uid,'required maxlength="40" autocomplete="off" placeholder="tg_…"')}
     <p class="support-status" role="alert"></p><button type="submit">Аккаунтты табу</button>
    </form>
    ${account?`<div id="subscription-account">
