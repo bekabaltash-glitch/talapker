@@ -97,6 +97,23 @@ test('stories lead the dashboard with test and quiz immediately below',async()=>
     assert.ok(w.document.querySelector('.resources[data-page="materials"]'));
   }finally{await close();}
 });
+test('the Rise palette, logo and active navigation stay consistent across the main tabs',async()=>{
+ const {w,click,close}=await harness();
+ try{
+  const doc=w.document,brand=doc.querySelector('.rise-hero h1 svg').outerHTML;
+  for(const page of ['training','stats','coins','profile','home']){
+   await click('.mobile-nav [data-page="'+page+'"]');
+   const header=doc.querySelector('.page-'+page+' .topbar');
+   assert.equal(header.querySelector('svg').outerHTML,brand);
+   assert.ok(header.querySelector('h1#main-heading'));
+   assert.equal(doc.querySelectorAll('#main-heading').length,1);
+   assert.equal(doc.querySelector('.mobile-nav [aria-current="page"]').dataset.page,page);
+   assert.equal(doc.documentElement.dataset.palette,'classic');
+   assert.equal(doc.documentElement.style.getPropertyValue('--accent'),'#ffcf90');
+   assert.equal(doc.documentElement.style.getPropertyValue('--bg'),'#111420');
+  }
+ }finally{await close();}
+});
 test('assessment preparation follows the chosen subjects and topic without starting an attempt',async()=>{
  const {w,click,close}=await harness({profileChoice:{id:'biology_chemistry',changedAt:null}});
  const modal=w.document.querySelector('#modal');
@@ -1014,7 +1031,7 @@ test('classic navigation opens cat care and persists feeding, sleep and names wi
  const {w,click,close}=await harness();
  const state=()=>JSON.parse(w.localStorage.getItem('talapker_companion_guest'));
  try{
-  assert.equal(w.document.documentElement.style.getPropertyValue('--bg'),'#212325');
+  assert.equal(w.document.documentElement.style.getPropertyValue('--bg'),'#111420');
   assert.equal(w.document.querySelectorAll('.mobile-nav .nav-button').length,5);
   await click('.classic-companion-entry');
   assert.equal(w.document.querySelector('.companion').dataset.companionPage,'pet');
@@ -1071,7 +1088,7 @@ test('classic theme is the base while the four free and nine priced companion th
   assert.equal(w.document.querySelectorAll('.theme-product').length,13);
   assert.equal(Array.from(w.document.querySelectorAll('.theme-product-meta>span')).filter(e=>e.textContent==='Тегін').length,4);
   await click('[data-companion-theme="emerald"]');assert.equal(w.document.documentElement.style.getPropertyValue('--bg'),'#0a231e');
-  await click('[data-companion-action="preview-close"]');assert.equal(w.document.documentElement.style.getPropertyValue('--bg'),'#212325');
+  await click('[data-companion-action="preview-close"]');assert.equal(w.document.documentElement.style.getPropertyValue('--bg'),'#111420');
   await click('[data-companion-theme="emerald"]');await click('[data-companion-action="theme-offer"]');await click('[data-companion-action="theme-buy"]');
   let state=JSON.parse(w.localStorage.getItem('talapker_companion_guest'));assert.equal(state.coins,80);assert.deepEqual(state.ownedThemes,['emerald']);
   assert.equal(w.document.querySelector('.companion').dataset.companionPage,'themes');
@@ -1079,7 +1096,7 @@ test('classic theme is the base while the four free and nine priced companion th
   state=JSON.parse(w.localStorage.getItem('talapker_companion_guest'));assert.equal(state.theme,'classic');assert.equal(state.coins,80);
   await click('.palette-back');
   assert.ok(w.document.querySelector('.page-profile .palette-setting'));
-  await click('.mobile-nav [data-page="home"]');assert.equal(w.document.documentElement.style.getPropertyValue('--accent'),'#ceff66');
+  await click('.mobile-nav [data-page="home"]');assert.equal(w.document.documentElement.style.getPropertyValue('--accent'),'#ffcf90');
  }finally{await close();}
 });
 

@@ -102,5 +102,5 @@ function draw(){
   turns[i]=rotate(turns[i]);amount++;draw();
   modal.querySelector('[data-rotate="'+i+'"]').focus({preventScroll:true});
  }
- return {hero,rewards,fees,startGrid,turn};
+ return {logo,hero,rewards,fees,startGrid,turn};
 }

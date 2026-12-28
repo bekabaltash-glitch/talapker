@@ -210,9 +210,9 @@ function cover(item){
 }
 function illustration(art){
  const drawing={
-  paper:'<rect x="28" y="18" width="46" height="64" rx="7"/><path d="M39 32h24M39 42h16"/><circle cx="63" cy="66" r="18" fill="#ceff66"/><path d="m54 66 6 6 12-13"/>',
+  paper:'<rect x="28" y="18" width="46" height="64" rx="7"/><path d="M39 32h24M39 42h16"/><circle cx="63" cy="66" r="18" fill="#ffcf90"/><path d="m54 66 6 6 12-13"/>',
   time:'<circle cx="50" cy="52" r="32"/><path d="M50 32v21l14 8" stroke-width="6"/><path d="m19 31-5-6q-2-6 12-12l6 6zm62 0 5-6q2-6-12-12l-6 6z" fill="#ff977e"/>',
-  code:'<rect x="21" y="25" width="58" height="43" rx="7"/><path d="m21 68-8 7q0 5 7 5h60q7 0 7-5l-8-7z" fill="#ceff66"/><path d="m38 40-8 7 8 7m24-14 8 7-8 7M54 36l-8 22" fill="none"/>',
+  code:'<rect x="21" y="25" width="58" height="43" rx="7"/><path d="m21 68-8 7q0 5 7 5h60q7 0 7-5l-8-7z" fill="#ffcf90"/><path d="m38 40-8 7 8 7m24-14 8 7-8 7M54 36l-8 22" fill="none"/>',
   video:'<rect x="16" y="24" width="68" height="53" rx="13"/><path d="M43 37v28l21-14z" fill="#ff8568"/>',
   book:'<path d="M50 32Q34 20 16 24v48q18-4 34 8 16-12 34-8V24q-18-4-34 8v48z"/><path d="m26 39 13 3m-13 9 13 3m22-12 13-3m-13 15 13-3"/>'
  };

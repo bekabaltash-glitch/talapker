@@ -7,7 +7,7 @@ function block(w,h,x,y,roof,left,right){
  <path fill="${right}" d="M${w} 0 0 ${w/2}v-${h}l${w} -${w/2}Z"/>
  <path fill="${roof}" d="M0 ${-h-w/2} ${w} -${h} 0 ${-h+w/2} -${w} -${h}Z"/></g>`;
 }
-const palette=['#d5ff78','#8be6ff','#ffc189','#c8a9ff','#ffa6bd','#ffd574','#ff9261','#74f6d7','#fff6c7'];
+const palette=['#ffcf90','#8be6ff','#ffc189','#c8a9ff','#ffa6bd','#ffd574','#ff9261','#74f6d7','#fff6c7'];
 function tower(i){
  const c=palette[i],h=[39,23,27,42,17,46,22,30,58][i];
  let body=block(30,5,0,0,c,'#477273','#29445a');
@@ -22,7 +22,7 @@ function tower(i){
  const y=5+Math.ceil((h-5)/8)*8;
  body+=block(23,3,0,-y,'#edf7df',c,'#7ab3b4');
  const cap=y+4;
- if(i===0||i===7)body+=`<path d="M-23 -${cap} 0 -${cap+19} 23 -${cap} 0 -${cap-11}Z" fill="${c}"/><path d="M0 -${cap+19} 23 -${cap} 0 -${cap-11}Z" fill="#478c8c"/><path d="M0 -${cap+15}v-13h10l-3 4 3 3H0" stroke="#e3ff9c" fill="#e3ff9c"/>`;
+ if(i===0||i===7)body+=`<path d="M-23 -${cap} 0 -${cap+19} 23 -${cap} 0 -${cap-11}Z" fill="${c}"/><path d="M0 -${cap+19} 23 -${cap} 0 -${cap-11}Z" fill="#478c8c"/><path d="M0 -${cap+15}v-13h10l-3 4 3 3H0" stroke="#ffe2ab" fill="#ffe2ab"/>`;
  else if(i===3||i===8)body+=`<circle cy="-${cap+5}" r="12" fill="${c}"/><ellipse cy="-${cap+5}" rx="21" ry="5" fill="none" stroke="#fff" transform="rotate(-32 0 -${cap+5})"/>`;
  else if(i===1||i===5)body+=block(15,6,0,-cap,c,'#85c6be','#487087')+block(9,5,0,-cap-6,'#fffbd4',c,'#57819b');
  else body+=`<path d="M-16 -${cap}l16 8 16-8" fill="none" stroke="${c}" stroke-width="8" stroke-dasharray="6 3"/><path d="M0 -${cap}v-14" stroke="#fff" stroke-width="2"/><circle cy="-${cap+14}" r="5" fill="${c}"/>`;
@@ -36,7 +36,7 @@ export function cityMap(level,monument,selected,visit=false){
   const open=i===8?monument:level>=buildings[i].need;
   const id=i===8?'museum':buildings[i].id;
   const chosen=!visit&&selected===id;
-  const tile=block(59,12,0,10,chosen?'#cfff7a':open?'#508996':'#41516a','#304863','#1d2d49')+
+  const tile=block(59,12,0,10,chosen?'#ffcf90':open?'#508996':'#41516a','#304863','#1d2d49')+
    block(50,4,0,6,chosen?'#528571':open?'#2b656b':'#2d3c54','#2b4b60','#192e4c');
   const trees=[-35,35].map(dx=>`<path d="M${dx} 7v-13" stroke="#b69c74" stroke-width="3"/><path d="M${dx-6} 0l6-18 6 18-6 3z" fill="${dx>0?'#71cf9e':'#408b84'}"/>`).join('');
   scene+=`<g transform="translate(${x} ${y})" ${visit?'':`data-action="city-select" data-id="${id}" class="city-lot"`}>${tile}${trees}

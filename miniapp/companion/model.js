@@ -4,7 +4,7 @@ import {FREE_THEMES,THEME_PRICES,DEFAULT_THEME,recordStudyDay,dayKey} from './ne
 export * from './needs-model.js';
 export {catSVG} from './cat-art.js';
 export const THEMES=[
- {id:'classic',name:'Бастапқы дизайн',mode:'dark',bg:'#212325',surface:'#2a2c2e',raised:'#323538',ink:'#f5f7f3',muted:'#bcc1be',line:'#494d50',accent:'#ceff66',on:'#1d2514',tint:'#343e2d',soft:'#263e32',softInk:'#9fe4b4',gold:'#f1d498',danger:'#ffb0ac'},
+ {id:'classic',name:'Бастапқы дизайн',mode:'dark',bg:'#111420',surface:'#1c2030',raised:'#272c40',ink:'#f7f7fe',muted:'#babed1',line:'#ffffff1c',accent:'#ffcf90',on:'#281b1b',tint:'#392e28',soft:'#1e3b39',softInk:'#84edbf',gold:'#f1d498',danger:'#ffb0ac'},
  {id:'sky',name:'Көк аспан',mode:'light',bg:'#f5f8fe',surface:'#ffffff',raised:'#edf2fa',ink:'#182b43',muted:'#5a6c82',line:'#d8e2ef',accent:'#2464cc',on:'#ffffff',tint:'#e5efff',soft:'#dff3ea',softInk:'#27664f',gold:'#95621b',danger:'#b13c52'},
  {id:'apricot',name:'Жылы өрік',mode:'light',bg:'#fff8f1',surface:'#fffefd',raised:'#f8eee3',ink:'#3c2c28',muted:'#78645b',line:'#e9dace',accent:'#ad4f31',on:'#ffffff',tint:'#fde8dc',soft:'#e5eee2',softInk:'#466541',gold:'#94631e',danger:'#ad354a'},
  {id:'sea',name:'Теңіз',mode:'light',bg:'#f1f9f9',surface:'#ffffff',raised:'#e7f2f1',ink:'#193a3d',muted:'#526e70',line:'#cfe2e1',accent:'#087479',on:'#ffffff',tint:'#d9f0ee',soft:'#fff0cf',softInk:'#805c1e',gold:'#8c621b',danger:'#b73f51'},

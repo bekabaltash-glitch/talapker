@@ -19,12 +19,13 @@
 .city-sky.stage-2{background-image:linear-gradient(195deg,#125054bd,#1b224693),url(../companion/world-sky.svg)}
 .city-sky.stage-3{background-image:linear-gradient(190deg,#5e43658a,#1821489e),url(../companion/world-sky.svg)}
 .city-sky strong{font-size:21px;letter-spacing:-.7px}
-.city-sky .city-row span,.city-info small{font-size:13px;font-weight:700;color:#d9ff97}
+.city-sky .city-row span,.city-info small{font-size:13px;font-weight:700;color:#ffcf90}
+.city-info small{color:var(--accent)}
 .city-map{display:block;width:100%;max-width:470px;margin:0 auto;overflow:visible;filter:drop-shadow(0 10px 9px #0c0c2055)}
 .city-lot{cursor:pointer}
 .city-lot:hover{filter:brightness(1.14)}
 .city-stock{background:#10192cd1;border-radius:12px;padding:11px 14px;font-size:14px}
-.city-stock b{color:#cdfd81;margin-left:4px}
+.city-stock b{color:#ffcf90;margin-left:4px}
 .city-stock span+span b{color:#95deff}
 .city-view p,.city-copy{color:var(--muted);font-size:14px;line-height:1.45;margin:12px 0}
 .city-info,.city-list,.city-rank{border:1px solid var(--line);border-radius:18px;margin:12px 0;padding:16px;background:var(--surface);color:var(--ink)}
@@ -54,7 +55,7 @@
 }
 @media(prefers-reduced-motion:no-preference){
  .city-lot{transition:filter .2s}
- .city-lot:hover{filter:brightness(1.18) drop-shadow(0 0 6px #cfff7966)}
+ .city-lot:hover{filter:brightness(1.18) drop-shadow(0 0 6px #ffcf9066)}
  .city-sky .city-map{animation:city-in .35s ease-out}
 }
 @keyframes city-in{from{opacity:.65;transform:translateY(5px)}}

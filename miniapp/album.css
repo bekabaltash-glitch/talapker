@@ -51,7 +51,7 @@
 .album-title p{margin:5px 0}
 .album-title.won p{color:#d8d8e6}
 .album-title b{font-size:13px;color:var(--muted)}
-.album-award{padding:14px 16px;gap:14px;color:#ddfb96;font-size:13px}
+.album-award{padding:14px 16px;gap:14px;color:#ffcf90;font-size:13px}
 .album-award span{flex:1}
 .album-award b{font-size:15px;color:white;margin-top:4px;line-height:1.4}
 .album-card:active,.album-entry:active{transform:scale(.985)}

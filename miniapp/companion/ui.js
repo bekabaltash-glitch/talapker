@@ -114,7 +114,9 @@ export function createCompanionUI(host){
  function renderStudio(){applyTheme();renderPhone();}
  function closeDialog(){dialog.close();dialog.classList.remove('companion-dialog');}
  function openDialog(title,body,actions){host.openModal('<div class="companion companion-modal '+(motionAllowed(env,model.motion)?'':'no-motion')+'"><h2 id="modal-title">'+title+'</h2>'+body+'<div class="dialog-actions">'+(actions||btn('Түсінікті','close-dialog'))+'</div></div>');dialog.classList.add('companion-dialog');}
- function applyTheme(){const t=theme(),map={bg:t.bg,surface:t.surface,raised:t.raised,line:t.line,ink:t.ink,muted:t.muted,accent:t.accent,'accent-hover':t.id==='classic'?'#deff99':t.accent,'on-accent':t.on,'accent-tint':t.tint,success:t.softInk,'success-tint':t.soft,warm:t.gold,'warm-tint':t.id==='classic'?'#413a2b':t.tint,danger:t.danger,'danger-tint':t.id==='classic'?'#4b3032':`color-mix(in srgb, ${t.danger} 22%, ${t.surface})`,track:t.id==='classic'?'#45494c':t.raised,depth:t.id==='classic'?'#191b1d':t.bg};for(const[k,v]of Object.entries(map))document.documentElement.style.setProperty('--'+k,v);document.documentElement.style.colorScheme=t.mode;}
+ function applyTheme(){const t=theme(),map={bg:t.bg,surface:t.surface,raised:t.raised,line:t.line,ink:t.ink,muted:t.muted,accent:t.accent,'accent-hover':t.id==='classic'?'#ffe0b4':t.accent,'on-accent':t.on,'accent-tint':t.tint,success:t.softInk,'success-tint':t.soft,warm:t.gold,'warm-tint':t.id==='classic'?'#3b2e2c':t.tint,danger:t.danger,'danger-tint':t.id==='classic'?'#482937':`color-mix(in srgb, ${t.danger} 22%, ${t.surface})`,track:t.id==='classic'?'#393f56':t.raised,depth:t.id==='classic'?'#0d101d':t.bg};for(const[k,v]of Object.entries(map))document.documentElement.style.setProperty('--'+k,v);document.documentElement.style.colorScheme=t.mode;
+  document.documentElement.dataset.palette=t.id;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',t.bg);}
  let walk=null;
  function travelCard(){
   const j=journey(model);

@@ -18,9 +18,9 @@ const art={
  russianLanguage:['#feb891','M10 36 22 7l12 29M14 26h16M6 36h8m16 0h8'],
  kazakhLiterature:['#d9afff','M5 38 31 12M12 31Q7 12 38 5q0 20-13 22l-4 5zM21 22l1-8m-1 8 9-1'],
  russianLiterature:['#ffadcc','M7 38h30M13 33l-4-9L26 7l11 11-17 17zM13 33l11-11m0 0 1 1M23 10l11 11'],
- strategy:['#cfff77','M6 34h10V22h12V9h10m-6-5 6 5-6 5M6 31v6'],
- analysis:['#cfff77','M7 35V23m10 12V13m10 22V19m10 16V6M6 16l10-9 11 6 9-10'],
- speed:['#cfff77','M26 3 8 26h13l-3 15 19-25H24z'],
+ strategy:['#ffcf90','M6 34h10V22h12V9h10m-6-5 6 5-6 5M6 31v6'],
+ analysis:['#ffcf90','M7 35V23m10 12V13m10 22V19m10 16V6M6 16l10-9 11 6 9-10'],
+ speed:['#ffcf90','M26 3 8 26h13l-3 15 19-25H24z'],
  elite:['#ffda86','M6 33 3 12l11 8 8-14 8 14 11-8-3 21zM8 38h28M22 22v4']
 };
 function emblem(id,level=3){
