@@ -14,7 +14,7 @@ async function fixture(){
  const source=`const {${Object.keys(sdk).join(',')}}=globalThis.__COINS_SDK;const {BUILTIN_PRIZES,paidPrizeSubscription,prizeProgress,prizeMinimumDays,prizeReady,safePrizeUrl,deliveryAddress}=globalThis.__PRIZE_MODEL;const auth=globalThis.__COINS_AUTH,db={},currentUser=()=>auth.currentUser,ensureReady=async()=>{},isPaymentAdmin=()=>auth.currentUser?.uid==='${ADMIN}',telegramConfig={apiOrigin:'https://fixture.invalid'};`+readFileSync(new URL('../coins.js',import.meta.url),'utf8').replace(/^import .*;\n/gm,'')+'\n//'+serial++;
  const coins=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
  const wallet=(balance=100)=>put('members/'+USER+'/coins/wallet',{balance,earned:balance,spent:0,lastEventId:'fixture'});
- const subscription=(amountKzt=2990,owner=USER)=>put('members/'+owner+'/purchases/TP-ABCDEFGH',{paymentCode:'TP-ABCDEFGH',quantity:0,amountKzt,createdAt:{seconds:1600000000}});
+ const subscription=(amountKzt=1000,owner=USER)=>put('members/'+owner+'/purchases/TP-ABCDEFGH',{paymentCode:'TP-ABCDEFGH',quantity:0,amountKzt,createdAt:{seconds:1600000000}});
  const progress=(active=60,elapsed=60)=>{
   put('members/'+USER,{createdAt:{seconds:Math.floor(Date.now()/1000)-elapsed*86400}});
   put('members/'+USER+'/growth/progress',{days:active});
@@ -83,7 +83,7 @@ test('a physical prize requires an actual historical Plus or Pro receipt',async(
  await assert.rejects(f.coins.exchangePrize('book',order1,null,null,null,delivery),/ақылы Plus немесе Pro/);
  assert.equal(f.records.get('coinPrizes/book').stock,1);
  assert.equal(f.records.get('members/'+USER+'/coins/wallet').balance,100);
- f.subscription(4900);f.progress();
+ f.subscription(2000);f.progress();
  assert.equal((await f.coins.coinState()).canRedeemPrizes,true);
  await f.coins.exchangePrize('book',order1,null,null,null,delivery);
  assert.equal(f.records.get('coinExchanges/'+order1).subscriptionPurchaseId,'TP-ABCDEFGH');
@@ -158,4 +158,20 @@ test('starter prize requires fourteen elapsed and active days before debiting to
  await f.coins.exchangePrize(id,order1,450,null,null,delivery);
  assert.equal(f.records.get('coinPrizes/'+id).stock,0);
  assert.equal(f.records.get('members/'+USER+'/coins/wallet').balance,0);
+});
+
+test('City discount applies to eligible stock only, while paying and refunding the actual order amount',async()=>{
+ const f=await fixture(),prizeId='redmi-power-bank-10000';
+ f.wallet(700);f.subscription();f.progress();
+ f.put('coinPrizes/'+prizeId,{title:'Power',cost:700,stock:1,active:true});
+ await assert.rejects(f.coins.exchangePrize(prizeId,order1,665,null,USER,delivery),/бағасы/);
+ f.put('members/'+USER+'/city/state',{level:7});
+ await f.coins.exchangePrize(prizeId,order1,665,null,USER,delivery);
+ assert.equal(f.records.get('coinExchanges/'+order1).cost,665);
+ assert.equal(f.records.get('members/'+USER+'/coins/wallet').balance,35);
+ assert.equal(f.records.get('coinPrizes/'+prizeId).cost,700);
+ f.auth.currentUser={uid:ADMIN};
+ await f.coins.resolveExchange(order1,'rejected','Сынақ');
+ assert.equal(f.records.get('members/'+USER+'/coinEvents/refund_'+order1).delta,665);
+ assert.equal(f.records.get('members/'+USER+'/coins/wallet').balance,700);
 });

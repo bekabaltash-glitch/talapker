@@ -3,7 +3,7 @@ const DAY_MS=86400000,ALMATY_OFFSET=18000000;
 export const metricDay=(time=Date.now())=>Math.floor((time+ALMATY_OFFSET)/DAY_MS);
 export const metricDayStart=day=>day*DAY_MS-ALMATY_OFFSET;
 export const METRIC_MODES=Object.freeze({
- full:'Толық ҰБТ',quick:'Жылдам тест',daily:'Күннің 10 сұрағы',subject:'Пән бойынша',topic:'Тақырып бойынша',
+ full:'Толық ҰБТ',quick:'Жылдам тест',diagnostic:'Диагностика',daily:'Күннің 10 сұрағы',subject:'Пән бойынша',topic:'Тақырып бойынша',
  mistakes:'Қателермен жұмыс',focus:'Pro жеке жаттығу',personal:'Күндік 5 сұрақ',duel:'Дуэль',assignment:'Топтық тест'
 });
 export const METRIC_GAMES=Object.freeze({

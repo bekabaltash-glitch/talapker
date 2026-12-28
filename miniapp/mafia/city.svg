@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#180f1b"/><stop offset=".54" stop-color="#93283a"/><stop offset="1" stop-color="#f28652"/></linearGradient>
+ <linearGradient id="rim"><stop stop-color="#fdab68"/><stop offset=".45" stop-color="#e74637"/><stop offset="1" stop-color="#682431"/></linearGradient>
+ <linearGradient id="shade"><stop stop-color="#130e15"/><stop offset=".5" stop-color="#160e17" stop-opacity=".72"/><stop offset=".84" stop-color="#12111b" stop-opacity="0"/></linearGradient>
+ <pattern id="lit" width="25" height="35" patternUnits="userSpaceOnUse"><rect width="25" height="35" fill="#381422"/><path fill="#da6a42" d="M3 2h4v8H3zM12 21h4v8h-4z"/><path fill="#96333a" d="M12 2h4v8h-4zM3 21h4v8H3z"/></pattern>
+ <pattern id="rain" width="70" height="130" patternUnits="userSpaceOnUse"><path stroke="#ffd5a3" opacity=".18" d="M20 4l-5 14m35 46-14 40m26-67-4 10M8 95l-2 7"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h720v410H0z"/>
+<circle cx="521" cy="165" r="131" fill="#ffcb84" opacity=".09"/>
+<circle cx="521" cy="165" r="115" fill="#fcbe7b"/>
+<path fill="#b43137" opacity=".54" d="M229 103l284 16-222 3zM375 175l328-31v16zM375 141l-122 11h210zM495 77l225-29-35 23Z"/>
+<path fill="#632134" d="M0 295h272v-88h47v-34h20v46h21v-71h22v-43l6-32 5 32v44h12v124h162V170h30v66h21v-70h24v-50l8-28 8 29v48h28v79h34v166H0Z"/>
+<path fill="url(#lit)" d="M0 330h313v-87h49v47h27v-96h35v109h182V195h47v63h19V130h18V96h30v314H0Z"/>
+<path fill="url(#rain)" d="M0 0h720v410H0z"/>
+<path fill="#150e19" d="M245 410v-63h59v-40h32v43h47v-38h269v-26h44v-51h24v175Z"/>
+<path fill="url(#rim)" d="M345 410l34-101 74-39 13-29 15-9-10-20-13-6-2-43-37-2-35-15 70-24 22-74 44 6 41 14 10 74 61 36-39 7-21-1-4 28-14 23 52 3-14 28 75 52 42 92Z"/>
+<path fill="#110f18" d="M353 410l30-98 75-39 11-29 18-6-12-30-13-7-1-38-40-5-29-11 65-19 23-75 39 6 38 13 10 74 58 30-32 5-27-3-3 32-14 29 52 3-15 27 76 50 45 91Z"/>
+<path fill="#521929" d="M451 138l10-16 106 17 10 19zM458 176l11 25 14 8 11 31-9-7-13-22-10-4zM386 313l78-38 12 39-19-20zM487 252l33 57 60-56-25 63-33 61zM466 333l36 47-57-47 25-5zM556 356l59-38-14 30-64 47z"/>
+<path fill="#d89563" d="M486 247l29 70-17-21-13-38zM522 317l25-25 18-24-13 38-21 24z"/>
+<path fill="url(#shade)" d="M0 0h720v410H0z"/>
+</svg>

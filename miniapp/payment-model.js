@@ -19,8 +19,8 @@ export function duelTicketIds(purchases){
  });
 }
 export const SUBSCRIPTION_PLANS=Object.freeze([
-  Object.freeze({id:'review30',tier:'plus',name:'Plus',quantity:0,amountKzt:2990,durationDays:30,dailyTests:5}),
-  Object.freeze({id:'pro30',tier:'pro',name:'Pro',quantity:0,amountKzt:4900,durationDays:30,dailyTests:10})
+  Object.freeze({id:'review30',tier:'plus',name:'Plus',quantity:0,amountKzt:1000,durationDays:30,dailyTests:5}),
+  Object.freeze({id:'pro30',tier:'pro',name:'Pro',quantity:0,amountKzt:2000,durationDays:30,dailyTests:10})
 ]);
 export const PACKAGES=Object.freeze([
   {id:'single',quantity:1,amountKzt:200},
@@ -32,6 +32,18 @@ export const PACKAGES=Object.freeze([
 ].map(p=>p.tickets?p:Object.freeze({...p,unitKzt:p.quantity?p.amountKzt/p.quantity:0,discount:p.quantity?100-p.amountKzt/(200*p.quantity)*100:0})));
 export const paymentStatus=(s,packageId)=>s==='approved'&&duelTicketOffer(packageId)?'Билеттер қосылды':({pending:'Төлем күтілуде',submitted:'Растау күтілуде',approved:'Тесттер қосылды',rejected:'Расталмады',canceled:'Жабылды'}[s]||s);
 export function paymentCode(random=crypto){const bytes=new Uint8Array(8);random.getRandomValues(bytes);return 'TP-'+Array.from(bytes,b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');}
-export function normalizeBankReference(value){const reference=String(value||'').replace(/[\s-]/g,'').toUpperCase();if(!/^[A-Z0-9]{6,40}$/.test(reference))throw new Error('Kaspi чегіндегі операция нөмірін толық енгізіңіз.');return reference;}
+export function normalizeBankReference(value){const reference=String(value||'').replace(/[\s-]/g,'').toUpperCase();if(!/^[A-Z0-9]{6,40}$/.test(reference))throw new Error('Төлем операциясының толық нөмірін енгізіңіз.');return reference;}
 export function purchasedCreditIds(purchases){return purchases.flatMap(p=>Number.isInteger(p.quantity)&&[1,5,10,20].includes(p.quantity)&&/^TP-[A-HJ-NP-Z2-9]{8}$/.test(p.id)?Array.from({length:p.quantity},(_,i)=>`${p.id}_${i}`):[]);}
 export function formatKzt(value){return new Intl.NumberFormat('kk-KZ').format(value)+' ₸';}
+
+export function promoDefinition(input,percent){
+ const code=String(input||'').trim().toUpperCase();
+ if(!/^[A-Z0-9][A-Z0-9_-]{2,31}$/.test(code))throw Error('Кодқа 3–32 таңба енгіз. Латын әріптерін, сандарды, - немесе _ қолдан.');
+ if(!Number.isInteger(percent)||percent<1||percent>99)throw Error('Жеңілдік 1–99 аралығындағы бүтін пайыз болуы керек.');
+ return {code,percent};
+}
+export function promoPrice(offer,promo){
+ const {code,percent}=promoDefinition(promo.code,promo.percent);
+ if(promo.active!==true)throw Error('Промокод жарамсыз немесе өшірілген.');
+ return {promoCode:code,promoPercent:percent,listKzt:offer.amountKzt,amountKzt:Math.floor((offer.amountKzt*(100-percent)+50)/100)};
+}

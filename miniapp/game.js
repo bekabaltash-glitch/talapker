@@ -71,7 +71,7 @@ export async function startQuiz(level,step,journey=false){
   return {exhausted:true,day,limit};
  }
  const {id,slot}=selected;
- const data=await quizRequest('quiz-start',authorized,{slot,level,step,...(journey?{journey}:{})});
+ const data=await quizRequest('quiz-start',authorized,{slot,level,step,...(journey?{journey:true,...(journey==='profile'?{selectedJourney:true}:{})}:{})});
  if(data.day!==day)throw new Error('Квиздің күні ауысты. Қайта ашып көр.');
  if(data.existing)return {...data,owner:user.uid,slot,done:true};
  if(journey&&data.questions&&!arenaJourneyStep(data.questions))throw new Error('Квиз жолы серверге әлі қосылмаған.');
@@ -171,15 +171,15 @@ export async function submitQuiz(quiz){
   const earn=slot===1&&data.coins>0;
   const prior=earn?(await tx.get(wallet)).data()||{balance:0,earned:0,spent:0}:null;
   const stage=data.journeyStep?{journeyStep:data.journeyStep}:{};
-  const advance=data.journeyStep===next&&data.score>=ARENA_PASS;
+  const advance=(data.journeyFrom??data.journeyStep)===next&&data.journeyStep>=next&&data.score>=ARENA_PASS;
   tx.set(ref,{score:data.score,maximum:10,coins:earn?data.coins:0,seconds:data.seconds,createdAt:serverTimestamp(),...stage});
-  if(advance)tx.set(progressRef,{next:next+1,updatedAt:serverTimestamp()});
+  if(advance)tx.set(progressRef,{next:data.journeyStep+1,updatedAt:serverTimestamp()});
   if(earn){
    const event='quiz_'+data.day;
    tx.set(memberDoc(user.uid,'coinEvents',event),{kind:'quiz',delta:data.coins,sourceId:String(data.day),createdAt:serverTimestamp()});
    tx.set(wallet,{balance:prior.balance+data.coins,earned:prior.earned+data.coins,spent:prior.spent,lastEventId:event,updatedAt:serverTimestamp()});
   }
-  return advance?next+1:next;
+  return advance?data.journeyStep+1:next;
  });
  await saveArenaQuality(user.uid,id,data);
  return {...data,journeyNext};

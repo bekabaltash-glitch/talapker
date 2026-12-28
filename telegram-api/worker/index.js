@@ -1,14 +1,21 @@
+import {mafiaEndpoint,MafiaCity} from './mafia.js';
+export {MafiaCity};
+import {untNews} from './unt-news.js';
 import {adminLoginEndpoint} from './admin-login.js';
 import {QUESTION_KEYS} from './question-keys.js';
 import {gradeTraining} from './training-grade.js';
 import {subscriptionEntitlement} from './subscription.js';
 import {makeQuiz,makeJourneyQuiz,makeCompetitionQuiz,journeyReview,quizHash,sealQuiz,openQuiz,scoreQuiz} from './quiz.js';
-import {ARENA_QUIZZES,arenaJourneyStep} from '../../miniapp/arena-journey.js';
+import {ARENA_QUIZZES,arenaJourneyStep,learningArenaSteps} from '../../miniapp/arena-journey.js';
+import {parseFiveInvite} from '../../miniapp/telegram-config.js';
+import {profilePair} from '../../miniapp/profile-combinations.js';
 import {COMPETITIONS,competitionAttempt,competitionBoard} from '../../miniapp/competition-model.js';
 import {quizBonusAttempt} from '../../miniapp/game-limits.js';
+import {runStudyCron} from './reminders.js';
 import {runCompetitionCron} from './competition-cron.js';
 import {assessmentEndpoint} from './assessment.js';
 import {prizeProductUrl,loadPrizeProduct} from './prize-product.js';
+import {supportReplyEndpoint,telegramAccountId} from './support-reply.js';
 const TELEGRAM_PUBLIC_KEY='e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d';
 const PROJECT='talapker-mini-20261028';
 const ALLOWED_ORIGINS=new Set([`https://${PROJECT}.web.app`,`https://${PROJECT}.firebaseapp.com`]);
@@ -33,9 +40,9 @@ export async function verifyTelegram(initData,{botId,now=Math.floor(Date.now()/1
   if(!await crypto.subtle.verify('Ed25519',key,sig,encoder.encode(check)))throw new RequestError('INVALID_SIGNATURE');
   let user;try{user=JSON.parse(params.get('user'));}catch{throw new RequestError('INVALID_USER');}
   if(!user||!Number.isSafeInteger(user.id)||user.id<=0||user.is_bot)throw new RequestError('INVALID_USER');
-  const identityHash=new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(`${botId}:${user.id}`)));
-  const uid='tg_'+Array.from(identityHash,b=>b.toString(16).padStart(2,'0')).join('').slice(0,32),ref=params.get('start_param')||'';
-  const inviter=/^ref_tg_[a-f0-9]{32}$/.test(ref)?ref.slice(4):'';
+  const uid=await telegramAccountId(botId,user.id),ref=params.get('start_param')||'';
+  const today=Math.floor((now+18000)/86400);
+  const inviter=/^ref_tg_[a-f0-9]{32}$/.test(ref)?ref.slice(4):parseFiveInvite(ref,today)?.inviter||'';
   return {uid,id:String(user.id),firstName:String(user.first_name||'Талапкер').slice(0,80),username:String(user.username||'').slice(0,40),inviter:inviter===uid?'':inviter};
 }
 export async function createCustomToken(profile,serviceAccount,now=Math.floor(Date.now()/1000),extras={}){
@@ -67,18 +74,26 @@ async function finishLegacyQuiz(env,origin,path,body,startedAt,maxAge){
 }
 export default{
   scheduled(_event,env,ctx){
-   ctx.waitUntil(runCompetitionCron(env,{project:PROJECT,webKey:FIREBASE_WEB_KEY,sign:createCustomToken}));
+   const services={project:PROJECT,webKey:FIREBASE_WEB_KEY,sign:createCustomToken};
+   if(_event.cron==='* * * * *')ctx.waitUntil(runStudyCron(env,services));
+   else ctx.waitUntil(runCompetitionCron(env,services));
   },
   async fetch(request,env){
     const origin=request.headers.get('origin'),path=new URL(request.url).pathname;
+    if(path==='/api/telegram-support')return supportReplyEndpoint(request,env,{bodyJson,response});
     if(path==='/api/admin-login')return adminLoginEndpoint(request,env,{bodyJson,createCustomToken,adminUid:PRIZE_ADMIN_UID,project:PROJECT});
     if(origin&&!ALLOWED_ORIGINS.has(origin))return response({error:'ORIGIN_NOT_ALLOWED'},403,null);
     if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':origin||`https://${PROJECT}.web.app`,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'600','Vary':'Origin'}});
-    if((path==='/'||path==='/health')&&request.method==='GET')return response({service:'TALAPKER Telegram sign-in',ready:!!env.FIREBASE_SIGNER_JSON,coinRewards:true,examRewards:true,trainingCommit:true,training:true,subscriptionDaily:5,subscriptionProDaily:10,referralPlus:true,quiz:true,quizBonus:true,competitionAwards:true,liveQuiz:true,gameTiers:true,botId:env.TELEGRAM_BOT_ID||'9166719804'},200,origin);
+    if((path==='/'||path==='/health')&&request.method==='GET')return response({service:'TALAPKER Telegram sign-in',ready:!!env.FIREBASE_SIGNER_JSON,studyReminders:!!env.TELEGRAM_BOT_TOKEN,coinRewards:true,examRewards:true,trainingCommit:true,training:true,subscriptionDaily:5,subscriptionProDaily:10,referralPlus:true,quiz:true,quizBonus:true,competitionAwards:true,liveQuiz:true,mafia:!!env.MAFIA,gameTiers:true,botId:env.TELEGRAM_BOT_ID||'9166719804'},200,origin);
+    if(path==='/api/unt-news'&&request.method==='GET'){
+     const items=await untNews();
+     return response({items},items.length?200:503,origin);
+    }
     if(path==='/api/quiz-start'||path==='/api/quiz-finish')return quizEndpoint(request,env,origin,path.endsWith('finish'));
     if(path==='/api/assessment-start'||path==='/api/assessment-finish')return assessmentEndpoint(request,env,origin,path.endsWith('finish'),{
      bodyJson,response,RequestError,login:assessmentLogin,readMember:assessmentMember,createCustomToken
     });
+    if(path==='/api/mafia')return mafiaEndpoint(request,env,origin,{bodyJson,response,login:assessmentLogin,loadSubscription,adminUid:PRIZE_ADMIN_UID});
     if(path==='/api/live-quiz')return liveQuizEndpoint(request,env,origin);
     if(path==='/api/prize-product')return prizeProductEndpoint(request,origin);
     if(path==='/api/subscription-access')return subscriptionAccess(request,env,origin);
@@ -254,14 +269,8 @@ async function trainingResult(request,env,origin){
  }catch(error){return response({error:error instanceof RequestError?error.message:'TRAINING_SERVICE_UNAVAILABLE'},error instanceof RequestError?error.status:503,origin);}
 }
 
-async function subscriptionAccess(request,env,origin){
- if(request.method!=='POST')return response({error:'METHOD_NOT_ALLOWED'},405,origin);
- try{
-  const body=await bodyJson(request);if(typeof body.idToken!=='string'||body.idToken.length>6000)throw new RequestError('INVALID_REQUEST',400);
-  const lookup=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+FIREBASE_WEB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:body.idToken})});
-  if(!lookup.ok)throw new RequestError('INVALID_LOGIN');const users=await lookup.json(),uid=users.users?.[0]?.localId;if(!/^tg_[a-f0-9]{32}$/.test(uid||''))throw new RequestError('INVALID_LOGIN');
-  const claims=JSON.parse(new TextDecoder().decode(unbase64(body.idToken.split('.')[1])));if(claims.user_id!==uid||claims.aud!==PROJECT||claims.telegram!==true)throw new RequestError('INVALID_LOGIN');
-  const base=`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`,headers={Authorization:'Bearer '+body.idToken,'Content-Type':'application/json'};
+async function loadSubscription(uid,idToken){
+  const base=`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`,headers={Authorization:'Bearer '+idToken,'Content-Type':'application/json'};
   async function listSubscriptionRows(path){
    const rows=[];let page='';
    do{
@@ -286,7 +295,17 @@ async function subscriptionAccess(request,env,origin){
   const now=Date.now();
   const grants=manualGrants.map(d=>({id:d.name?.split('/').at(-1),tier:d.fields?.tier?.stringValue,
    days:Number(d.fields?.days?.integerValue),at:Date.parse(d.fields?.createdAt?.timestampValue)}));
-  const plan=subscriptionEntitlement(purchases.map(convert),exchanges.map(convert),now,referralAt,grants);
+  return subscriptionEntitlement(purchases.map(convert),exchanges.map(convert),now,referralAt,grants);
+}
+
+async function subscriptionAccess(request,env,origin){
+ if(request.method!=='POST')return response({error:'METHOD_NOT_ALLOWED'},405,origin);
+ try{
+  const body=await bodyJson(request);if(typeof body.idToken!=='string'||body.idToken.length>6000)throw new RequestError('INVALID_REQUEST',400);
+  const lookup=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+FIREBASE_WEB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:body.idToken})});
+  if(!lookup.ok)throw new RequestError('INVALID_LOGIN');const users=await lookup.json(),uid=users.users?.[0]?.localId;if(!/^tg_[a-f0-9]{32}$/.test(uid||''))throw new RequestError('INVALID_LOGIN');
+  const claims=JSON.parse(new TextDecoder().decode(unbase64(body.idToken.split('.')[1])));if(claims.user_id!==uid||claims.aud!==PROJECT||claims.telegram!==true)throw new RequestError('INVALID_LOGIN');
+  const plan=await loadSubscription(uid,body.idToken),now=Date.now();
   if(!plan.tier)throw new RequestError('SUBSCRIPTION_INACTIVE',403);
   const day=Math.floor((now+18000000)/86400000),account=JSON.parse(env.FIREBASE_SIGNER_JSON||'null');if(!account)throw new RequestError('AUTH_SERVICE_UNAVAILABLE',503);
   const profile={uid,id:claims.telegram_id,firstName:claims.telegram_first_name,username:claims.telegram_username,inviter:claims.telegram_referrer||''};
@@ -325,11 +344,15 @@ async function quizEndpoint(request,env,origin,finish){
    if(slot>limit)throw new RequestError('QUIZ_LIMIT',403);
    if(body.level!==undefined&&![1,2,3].includes(body.level))throw new RequestError('INVALID_REQUEST',400);
    if(body.step!==undefined&&(!Number.isInteger(body.step)||body.step<1||body.step>9||Math.ceil(body.step/3)!==body.level))throw new RequestError('INVALID_REQUEST',400);
-   const progress=body.journey===true?await read('arenaJourney/progress'):null;
-   const journeyStep=body.journey===true?Number(progress?.next.integerValue??1):0;
+   const [progress,selection]=body.journey===true?await Promise.all([
+    read('arenaJourney/progress'),body.selectedJourney===true?read('preferences/combination'):null
+   ]):[null,null];
+   const journeyFrom=body.journey===true?Number(progress?.next.integerValue??1):0;
+   const pair=profilePair(selection?.id?.stringValue);
+   const journeyStep=pair?learningArenaSteps(pair).find(step=>step>=journeyFrom)??ARENA_QUIZZES+1:journeyFrom;
    if(journeyStep>ARENA_QUIZZES)throw new RequestError('QUIZ_JOURNEY_COMPLETE',409);
    const quiz=bonus?makeCompetitionQuiz(day,'bonus'):competition?makeCompetitionQuiz(day,competition):journeyStep?makeJourneyQuiz(journeyStep):makeQuiz(undefined,body.level,body.step);
-   const payload=await sealQuiz(account.private_key,uid,{a:quiz.answers,h:await quizHash(quiz.questions),d:day,t:now,s:slot,j:journeyStep,c:competition,...(bonus?{b:true}:{})});
+   const payload=await sealQuiz(account.private_key,uid,{a:quiz.answers,h:await quizHash(quiz.questions),d:day,t:now,s:slot,j:journeyStep,c:competition,...(journeyStep>journeyFrom?{f:journeyFrom}:{}),...(bonus?{b:true}:{})});
    const grant={quiz_payload:payload,quiz_day:day,quiz_issued:now,quiz_attempt:id};
    if(slot>1)grant.quiz_access_until=claims.plan_until;
    return response({day,slot,competition,bonus,questions:quiz.questions,payload,issuedAt:now,token:await createCustomToken(profile,account,Math.floor(now/1000),grant)},200,origin);
@@ -358,12 +381,12 @@ async function quizEndpoint(request,env,origin,finish){
   if(previous&&(previous.score!==result.score||previous.coins!==result.coins||previous.journeyStep!==sealed.j))return response(previous,200,origin);
   const proof={quiz_day:day,quiz_attempt:id,quiz_score:result.score,quiz_coins:result.coins,quiz_seconds:seconds};
   if(competition)Object.assign(proof,{quiz_competition:competition,rank_week:competitionBoard(competition,'week',day),rank_month:competitionBoard(competition,'month',day)});
-  if(sealed.j)proof.arena_step=sealed.j;
+  if(sealed.j)Object.assign(proof,{arena_step:sealed.j,...(sealed.f?{arena_from:sealed.f}:{})});
   const review=sealed.j?journeyReview(sealed.j,questions,sealed.a,result.verdicts):[];
   const keys=questions.map(q=>q.key);
   const quality=sealed.j&&keys.every(key=>/^aq_[a-f0-9]{20}$/.test(key||''))&&new Set(keys).size===10
    ?{keys,marks:result.verdicts.map((correct,i)=>correct?'c':answers[i]===null?'s':'w').join('')}:null;
   if(quality)Object.assign(proof,{arena_keys:quality.keys,arena_marks:quality.marks});
-  return response({...previous,...result,review,quality,day,slot,competition,bonus,seconds,journeyStep:sealed.j||0,token:await createCustomToken(profile,account,Math.floor(now/1000),proof)},200,origin);
+  return response({...previous,...result,review,quality,day,slot,competition,bonus,seconds,journeyStep:sealed.j||0,journeyFrom:sealed.f||sealed.j||0,token:await createCustomToken(profile,account,Math.floor(now/1000),proof)},200,origin);
  }catch(error){return response({error:error instanceof RequestError?error.message:'QUIZ_UNAVAILABLE'},error instanceof RequestError?error.status:503,origin);}
 }

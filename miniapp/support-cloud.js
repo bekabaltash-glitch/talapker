@@ -13,12 +13,6 @@ async function admin(){
  return user.uid;
 }
 
-export async function donationDetails(){
- await ensureReady();
- const result=(await getDocFromServer(donationRef())).data();
- return result?.enabled===true&&validCard(result.cardNumber)?result.cardNumber:null;
-}
-
 function donationSummary(result){
  return {enabled:result?.enabled===true,last4:validCard(result?.cardNumber)?result.cardNumber.slice(-4):''};
 }
@@ -36,7 +30,7 @@ export async function saveDonation({cardNumber,enabled}){
  return runTransaction(db,async tx=>{
   const snapshot=await tx.get(ref);
   const saved=entered||snapshot.data()?.cardNumber||'';
-  if(enabled&&!validCard(saved))throw Error('Қолдау бөлімін ашу үшін карта нөмірін енгізіңіз.');
+  if(enabled&&!validCard(saved))throw Error('Төлем үшін карта нөмірін енгізіңіз.');
   tx.set(ref,{enabled:enabled===true,cardNumber:saved,updatedAt:serverTimestamp(),updatedBy:uid});
   return donationSummary({enabled,cardNumber:saved});
  });
@@ -45,7 +39,7 @@ export async function saveDonation({cardNumber,enabled}){
 export async function lookupSubscriptionAccount(code){
  await admin();
  const uid=String(code||'').trim().toLowerCase();
- if(!validAccount(uid))throw Error('Оқушының профилінен алынған қолдау кодын енгізіңіз.');
+ if(!validAccount(uid))throw Error('Оқушының профиліндегі TALAPKER ID-сін енгізіңіз.');
  const marker=await getDocFromServer(doc(db,'inviteCodes',uid));
  if(!marker.exists())throw Error('Аккаунт табылмады. Оқушы алдымен Mini App-ты Telegram ішінде ашуы керек.');
  const snapshots=await getDocsFromServer(query(grantCollection(uid),orderBy('createdAt','desc'),limit(15)));

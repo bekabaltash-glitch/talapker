@@ -1,3 +1,5 @@
+import {regions,activities,addProgress,restoreDays,worldPoints,lightDone} from './world.js';
+import {restoreTravel} from './travel.js';
 import {FREE_THEMES,THEME_PRICES,DEFAULT_THEME,recordStudyDay,dayKey} from './needs-model.js';
 export * from './needs-model.js';
 export {catSVG} from './cat-art.js';
@@ -20,7 +22,7 @@ export const THEMES=[
 export function themeStyle(t){return ['bg','surface','raised','ink','muted','line','accent','on','tint','soft','softInk','gold','danger'].map(k=>`--${k}:${t[k]}`).join(';');}
 export function levelInfo(value=0){const xp=Number.isSafeInteger(value)&&value>0?value:0;const level=Math.floor(Math.sqrt(xp/50))+1,from=50*(level-1)**2,to=50*level**2;return {xp,level,from,to,remaining:to-xp,progress:Math.min(100,Math.round((xp-from)/(to-from)*100))};}
 export const levelTarget=n=>50*(n-1)**2;
-export const freshState=(at=Date.now())=>({version:3,xp:0,coins:0,ownedThemes:[],petName:'Миу',petLook:'plain',careCount:0,classicDesignVersion:1,theme:DEFAULT_THEME,themeChoice:'default',defaultThemeRevision:1,motion:true,food:{kibble:3,fish:1,treat:0},petCare:{hunger:62,energy:48,sleeping:false,updatedAt:at},streak:{count:0,lastDay:null,days:[]},completed:[],history:[],best:{}});
+export const freshState=(at=Date.now())=>({version:3,cityXP:0,worldDays:{},travel:{days:[],scene:-1},xp:0,coins:0,ownedThemes:[],petName:'Миу',petLook:'plain',careCount:0,classicDesignVersion:1,theme:DEFAULT_THEME,themeChoice:'default',defaultThemeRevision:1,motion:true,food:{kibble:3,fish:1,treat:0},petCare:{hunger:62,energy:48,sleeping:false,updatedAt:at},streak:{count:0,lastDay:null,days:[]},completed:[],history:[],best:{}});
 export function restoreState(input,at=Date.now()){
  const base=freshState(at);if(!input||![2,3].includes(input.version))return base;
  const int=(v,fallback,max=1000000)=>Number.isSafeInteger(v)&&v>=0&&v<=max?v:fallback;
@@ -33,7 +35,7 @@ export function restoreState(input,at=Date.now()){
  // Restore the classic base once; subsequent explicit choices and existing purchases remain available.
  const customTheme=input.classicDesignVersion===1&&allowedTheme&&(input.themeChoice==='custom'||(!input.themeChoice&&input.theme!=='sky'));
  const selectedTheme=input.classicDesignVersion!==1?DEFAULT_THEME:customTheme?input.theme:input.defaultThemeRevision===1&&allowedTheme?input.theme:DEFAULT_THEME;
- return {...base,version:3,xp,coins:int(input.coins,base.coins),ownedThemes,
+ return {...base,version:3,cityXP:int(input.cityXP,0),worldDays:restoreDays(input.worldDays),travel:restoreTravel(input.travel),xp,coins:int(input.coins,base.coins),ownedThemes,
   petName:typeof input.petName==='string'&&input.petName.trim()?input.petName.trim().slice(0,18):base.petName,
   petLook:looks.includes(input.petLook)&&unlock[input.petLook]<=levelInfo(xp).level?input.petLook:levelInfo(xp).level>=3?'scarf':'plain',
   careCount:int(input.careCount,0),motion:input.motion!==false,
@@ -50,15 +52,26 @@ export const PUZZLE_COIN_THRESHOLD=3;
 
 export function awardRun(state,run){
  const puzzle=PUZZLE_KINDS.includes(run?.kind);
- if(!run||typeof run.id!=='string'||(!puzzle&&!['sprint','memory','maze'].includes(run.kind))||
+ const external=Object.hasOwn(activities,run?.kind),region=Object.hasOwn(regions,run?.kind)?regions[run.kind]:null;
+ if(run?.id&&(state.completed.includes(run.id)||run.kind==='light'&&lightDone(state,run.at)))return {state,gained:0,coinsGained:0,levelledUp:false};
+ if(!run||typeof run.id!=='string'||!run.id||run.id.length>180||
+  (!external&&!region&&!puzzle&&!['sprint','memory','maze'].includes(run.kind))||
   !Number.isInteger(run.xp)||run.xp<0||run.xp>500||
+  (external&&run.xp!==worldPoints(run.kind,run.score))||
+  (region&&(state.xp<region.need||run.xp!==region.xp))||
   (puzzle&&(!Number.isInteger(run.score)||run.score<0||run.score>PUZZLE_ROUNDS)))throw new Error('Invalid run reward');
- if(state.completed.includes(run.id))return {state,gained:0,coinsGained:0,levelledUp:false};
- const before=levelInfo(state.xp),xp=state.xp+run.xp,at=run.at||Date.now();
- const coinsGained=!puzzle||run.score>=PUZZLE_COIN_THRESHOLD?20:0;
- const streak=!puzzle||run.score>0?recordStudyDay(state.streak,at):state.streak;
- const next={...state,xp,coins:state.coins+coinsGained,streak,completed:[...state.completed,run.id].slice(-100),history:[{id:run.id,kind:run.kind,score:run.score,xp:run.xp,coins:coinsGained,at},...state.history].slice(0,20)};
- return {state:next,gained:run.xp,coinsGained,levelledUp:levelInfo(xp).level>before.level};
+ const at=run.at||Date.now(),before=levelInfo(state.xp);
+ const {worldDays,bonus}=addProgress(state,{...run,at});
+ const game=!external||['light','mafia'].includes(run.kind);
+ const extra=game&&run.centre===true?Math.floor(run.xp/10):0;
+ const cityXP=Math.min(1000000,(state.cityXP||0)+(game?run.xp+extra:0));
+ const xp=Math.min(1000000,state.xp+run.xp+bonus+extra),gained=xp-state.xp;
+ const coinsGained=!external&&(!puzzle||run.score>=PUZZLE_COIN_THRESHOLD)?20:0;
+ const streak=!['travel','light'].includes(run.kind)&&(!puzzle||run.score>0)?recordStudyDay(state.streak,at):state.streak;
+ const next={...state,cityXP,xp,worldDays,coins:Math.min(1000000,state.coins+coinsGained),streak,
+  completed:[...state.completed,run.id].slice(-100),
+  history:[{id:run.id,kind:run.kind,score:run.score,xp:gained,bonus,coins:coinsGained,at},...state.history].slice(0,20)};
+ return {state:next,gained,extra,bonus,coinsGained,levelledUp:levelInfo(xp).level>before.level};
 }
 export function shuffle(items,random=Math.random){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 export function sprintQuestions(random=Math.random){return Array.from({length:5},(_,i)=>{const a=3+Math.floor(random()*10),b=2+Math.floor(random()*8),multiply=i%2===0,answer=multiply?a*b:a+b;const values=shuffle([answer,answer+2,answer-1,answer+5],random);return {id:'math-'+i,text:`${a} ${multiply?'×':'+'} ${b} = ?`,answer,options:values};});}

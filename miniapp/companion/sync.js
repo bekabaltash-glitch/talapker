@@ -1,3 +1,5 @@
+import {worldPoints,restoreDays} from './world.js';
+import {travelAction,travelDay} from './travel.js';
 import {applyOwnedTheme,awardRun,buyFood,buyTheme,feedPet,freshState,levelInfo,petStatus,recordStudyDay,restoreState,toggleSleep} from './model.js';
 
 const looks={plain:1,scarf:3,explorer:6,scholar:10};
@@ -5,6 +7,12 @@ const looks={plain:1,scarf:3,explorer:6,scholar:10};
 export function applyCompanionAction(state,action){
  const {kind,id,at,value}=action;
  switch(kind){
+  case 'scene':return travelAction(state,action);
+  case 'travel':{
+   const next=travelAction(state,action);
+   if(next===state)return state;
+   return awardRun(next,{kind,id:'travel:'+travelDay(at),score:1,xp:worldPoints(kind),at}).state;
+  }
   case 'study':{
    const streak=recordStudyDay(state.streak,at);
    return streak===state.streak?state:{...state,streak};
@@ -63,7 +71,10 @@ export function mergeLegacyCompanion(current,legacy){
  ]));
  const appearance=current.themeChoice==='custom'?current:legacy;
  return restoreState({...current,
-  xp:add(current.xp,legacy.xp),coins:add(current.coins,legacy.coins),careCount:add(current.careCount,legacy.careCount),
+  worldDays:restoreDays(Object.fromEntries([...new Set([...Object.keys(current.worldDays||{}),...Object.keys(legacy.worldDays||{})])]
+   .map(day=>[day,(current.worldDays?.[day]||0)|(legacy.worldDays?.[day]||0)]))),
+  travel:{days:[...current.travel.days,...legacy.travel.days],scene:current.travel.scene>=0?current.travel.scene:legacy.travel.scene},
+  cityXP:add(current.cityXP||0,legacy.cityXP||0),xp:add(current.xp,legacy.xp),coins:add(current.coins,legacy.coins),careCount:add(current.careCount,legacy.careCount),
   ownedThemes:[...new Set([...current.ownedThemes,...legacy.ownedThemes])],
   petName:current.petName===defaults.petName?legacy.petName:current.petName,
   petLook:current.petLook===defaults.petLook?legacy.petLook:current.petLook,
@@ -75,7 +86,7 @@ export function mergeLegacyCompanion(current,legacy){
 }
 
 function meaningful(state){
- return state.xp>0||state.coins>0||state.careCount>0||state.ownedThemes.length>0||state.history.length>0
+ return state.travel.days.length>0||state.xp>0||state.coins>0||state.careCount>0||state.ownedThemes.length>0||state.history.length>0
   ||!!state.streak.lastDay||state.themeChoice==='custom'||state.petName!=='Миу'||!state.motion
   ||state.petCare.sleeping||state.food.kibble!==3||state.food.fish!==1||state.food.treat!==0;
 }

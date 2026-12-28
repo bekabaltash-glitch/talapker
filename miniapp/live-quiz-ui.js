@@ -1,15 +1,16 @@
 import {LIVE_SECONDS,validLiveCode,liveMillis,liveRanking} from './live-quiz-model.js';
 
-export function liveQuizUI({button,esc,paint,account,limits,link,load,remember,lastRoom,toast,observe=()=>{},cue=()=>{},soundButton=()=>'',planOffer=()=>''}){
+export function liveQuizUI({onFinish=()=>0,button,esc,paint,account,limits,link,load,remember,lastRoom,toast,observe=()=>{},cue=()=>{},soundButton=()=>'',planOffer=()=>''}){
  let code='',uid='',room=null,round=null,players=[],answer='',error='',busy=false;
  let draftCode='',draftName='',watchRoom,watchRound,watchedIndex=-1,generation=0;
+ let credited=false,worldXP=0;
  let revealed=new Map(),pending=new Set(),announcedIndex=-1;
  const remaining=()=>{
   const at=liveMillis(round?.openedAt);
   return at===null?null:Math.max(0,Math.ceil((at+LIVE_SECONDS*1000-Date.now())/1000));
  };
  function stop(){
-  generation++;
+  generation++;credited=false;worldXP=0;
   watchRoom?.();watchRound?.();watchRoom=watchRound=null;
   code=uid=answer=error='';room=round=null;busy=false;players=[];watchedIndex=-1;
   revealed=new Map();pending=new Set();announcedIndex=-1;
@@ -23,6 +24,13 @@ export function liveQuizUI({button,esc,paint,account,limits,link,load,remember,l
   announcedIndex=room.index;
   cue(mine.choice===result.correct?'correct':'incorrect');
  }
+ function finishWorld(){
+  if(credited||room?.phase!=='finished'||room.hostUid===uid||revealed.size!==room.index+1)return;
+  const mine=liveRanking(players,[...revealed.values()]).find(p=>p.id===uid);
+  if(!mine?.correct)return;
+  credited=true;
+  worldXP=onFinish(uid,code+'-'+(liveMillis(room.createdAt)??''),mine.correct);
+ }
  function syncResults(api,roomCode,index,current){
   for(let i=0;i<=index;i++){
    if(revealed.has(i)||pending.has(i))continue;
@@ -30,7 +38,7 @@ export function liveQuizUI({button,esc,paint,account,limits,link,load,remember,l
    api.readRevealedRound(roomCode,i).then(result=>{
     if(current!==generation)return;
     if(result){
-     revealed.set(i,result);
+     revealed.set(i,result);finishWorld();
      announceVerdict();
     }
     else error='Рейтинг әлі дайын емес. Қайта жүктеп көр.';
@@ -48,9 +56,9 @@ export function liveQuizUI({button,esc,paint,account,limits,link,load,remember,l
   const failed=e=>{if(current===generation){error=e.code==='permission-denied'?'Бөлме жабылды немесе мерзімі аяқталды.':e.message;paint();}};
   watchRoom=api.watchLiveRoom(code,(kind,data)=>{
    if(current!==generation)return;
-   if(kind==='players'){players=data;paint();return;}
+   if(kind==='players'){players=data;finishWorld();paint();return;}
    const previous=room;
-   room=data;
+   room=data;finishWorld();
    if(previous&&(room.phase!==previous.phase||room.index!==previous.index)){
     if(room.phase==='question')cue('start');
     if(room.phase==='reveal'&&room.hostUid===uid)cue('reveal');
@@ -149,7 +157,7 @@ export function liveQuizUI({button,esc,paint,account,limits,link,load,remember,l
   const alert=error?`<p class="error" role="alert">${esc(error)}</p>${phase==='reveal'||phase==='finished'?button('Рейтингті қайта жүктеу','live-ranking-retry','secondary small'):''}`:'';
   if(!room)return `${header}${alert||'<p role="status">Бөлме ашылуда…</p>'}`;
   if(waiting)return `${header}${alert}<div class="live-grid"><section class="card live-card"><h2>${host?'Қатысушыларды күт':'Жүргізушіні күт'}</h2><p>${host?'Достарыңа кодты немесе сілтемені бер. Бәрі жиналғанда ойынды баста.':'Жүргізуші ойынды бастағанда сұрақ осы жерде ашылады.'}</p>${host?`<label>Шақыру сілтемесі<input id="live-link" value="${esc(link(code))}" readonly></label>${button('Сілтемені көшіру','live-copy','secondary')}${button('Ойынды бастау','live-open','',busy||room.players===0?'disabled':'')}`:''}</section><section class="card live-card"><h2>Қатысушылар · ${room.players}/${room.capacity??30}</h2><ol class="live-names">${players.map(p=>`<li>${esc(p.name)}${p.id===uid?' · сен':''}</li>`).join('')}</ol></section></div>`;
-  if(phase==='finished')return `${header}${alert}${board()}`;
+  if(phase==='finished')return `${header}${alert}${worldXP?`<button class="world-receipt" data-action="world-return">+${worldXP} XP <span>Әлем картасы →</span></button>`:''}${board()}`;
   if(!round?.options)return `${header}${alert}<p role="status">Сұрақ жүктелуде…</p>`;
   const reveal=phase==='reveal',seconds=remaining();
   const result=revealed.get(room.index);

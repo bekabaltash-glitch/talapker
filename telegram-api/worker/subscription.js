@@ -9,8 +9,9 @@ export function subscriptionEntitlement(purchases,exchanges,now=Date.now(),refer
  const validTime=at=>Number.isSafeInteger(at)&&at>0&&at<=now;
  for(const {id,quantity,amountKzt,at} of purchases){
   if(quantity!==0||!/^TP-[A-HJ-NP-Z2-9]{8}$/.test(id)||!validTime(at))continue;
-  if(amountKzt===2990||amountKzt===3000)grants.set(id,{at,tier:'plus',days:30});
-  if(amountKzt===4900)grants.set(id,{at,tier:'pro',days:30});
+  // Include historical list prices for existing receipts and renewals.
+  if([1000,2990,3000].includes(amountKzt))grants.set(id,{at,tier:'plus',days:30});
+  if([2000,4900].includes(amountKzt))grants.set(id,{at,tier:'pro',days:30});
  }
  for(const {id,kind,status,cost,at} of exchanges){
   if(kind==='review7'&&status==='fulfilled'&&[210,250].includes(cost)&&/^[a-f0-9-]{36}$/.test(id)&&validTime(at)){

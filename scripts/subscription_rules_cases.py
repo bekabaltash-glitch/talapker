@@ -48,9 +48,9 @@ C.append(t)
 payment_cases=json.loads(pathlib.Path('miniapp/tests/rules-cases.json').read_text())
 new_pro=copy.deepcopy(next(x for x in payment_cases if x['label']=='Payment: valid quoted package can be requested'))
 new_pro['label']='Payment: Pro is quoted at the listed amount'
-new_pro['request']['resource']['data'].update(packageId='pro30',quantity=0,amountKzt=4900)
+new_pro['request']['resource']['data'].update(packageId='pro30',quantity=0,amountKzt=2000)
 C.append(new_pro)
-C.append(mutate(new_pro,'cannot quote Pro at the Plus price',lambda x:x['request']['resource']['data'].update(amountKzt=2990)))
+C.append(mutate(new_pro,'cannot quote Pro at the Plus price',lambda x:x['request']['resource']['data'].update(amountKzt=1000)))
 for count,amount in [(1,50),(5,200),(10,350),(20,600)]:
  ticket_quote=copy.deepcopy(new_pro)
  ticket_quote['label']=f'Payment: {count} duel tickets are quoted at {amount}'

@@ -9,7 +9,8 @@ service cloud.firestore {
       return almaty.year()*12+almaty.month();
     }
     function validProfileChoice(data) {
-      return data.keys().hasOnly(['id','changedAt']) && data.id in [
+      return data.keys().hasOnly(['id','changedAt','confirmed'])
+        && (!data.keys().hasAny(['confirmed']) || data.confirmed==true) && data.id in [
         'mathematics_informatics','mathematics_physics','mathematics_geography',
         'biology_chemistry','biology_geography','foreignLanguage_worldHistory',
         'geography_foreignLanguage','worldHistory_law','worldHistory_geography',
@@ -21,8 +22,42 @@ service cloud.firestore {
       allow create: if owner(uid) && telegramUser() && validProfileChoice(request.resource.data)
         && (request.resource.data.changedAt==null || request.resource.data.changedAt==request.time);
       allow update: if owner(uid) && telegramUser() && validProfileChoice(request.resource.data)
-        && request.resource.data.id!=resource.data.id && request.resource.data.changedAt==request.time
-        && (resource.data.changedAt==null || profileMonth(resource.data.changedAt)<profileMonth(request.time));
+        && ((resource.data.changedAt==null && resource.data.get('confirmed',false)==false
+          && request.resource.data.get('confirmed',false)==true && request.resource.data.changedAt==null)
+        || (request.resource.data.id!=resource.data.id && request.resource.data.changedAt==request.time
+          && (resource.data.changedAt==null || profileMonth(resource.data.changedAt)<profileMonth(request.time))));
+    }
+    match /studyReminders/{uid} {
+      function reminderWorker() {
+        return signedIn() && request.auth.uid=='talapker_study_scheduler'
+          && request.auth.token.get('study_scheduler',false)==true
+          && request.auth.token.get('study_scheduler_until',0)>request.time.toMillis();
+      }
+      function validReminder(d) {
+        return telegramUser() && owner(uid) && uid.matches('tg_[a-f0-9]{32}')
+          && d.keys().hasOnly(['chat','lastDay','minute','until','nextAt'])
+          && d.chat == request.auth.token.telegram_id && d.chat.matches('[1-9][0-9]{0,15}')
+          && d.minute is int && d.minute>=0 && d.minute<1440
+          && d.until is int && d.until>=0 && d.until<50000
+          && (d.nextAt==null || (d.nextAt is int
+            && d.nextAt>=request.time.toMillis()-86400000 && d.nextAt<=request.time.toMillis()+172800000
+            && (d.nextAt+18000000)%86400000==d.minute*60000));
+      }
+      allow get: if telegramUser() && owner(uid);
+      allow list: if reminderWorker() && request.query.limit<=32;
+      allow create: if validReminder(request.resource.data) && request.resource.data.lastDay==0;
+      allow update: if (reminderWorker()
+         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nextAt','lastDay'])
+         && request.resource.data.lastDay>=resource.data.lastDay)
+        || (validReminder(request.resource.data) && request.resource.data.lastDay==resource.data.lastDay);
+    }
+    match /members/{uid}/preferences/studyPlan {
+      allow get: if telegramUser() && owner(uid);
+      allow create, update: if telegramUser() && owner(uid)
+        && request.resource.data.keys().hasOnly(['payload','updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() <= 750000;
     }
     match /members/{uid}/preferences/miu {
       allow get: if owner(uid) && telegramUser();
@@ -57,6 +92,14 @@ service cloud.firestore {
           && (request.auth.token.auth_time + 14400) * 1000 > request.time.toMillis())
           || request.auth.token.get('console_until',0) * 1000 > request.time.toMillis());
     }
+    match /untNews/{channel} {
+      allow get: if channel=='feed'||(channel=='hidden'&&consoleAdmin());
+      allow create,update: if channel in ['feed','hidden'] && consoleAdmin()
+        && request.resource.data.keys().hasOnly(['items','updatedAt'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= (channel=='feed'?50:150)
+        && request.resource.data.updatedAt==request.time;
+    }
     function paymentAdmin() {
       return (telegramUser() && request.auth.uid == 'tg_b8bb23e5933312e135d9748161988d02') || consoleAdmin();
     }
@@ -89,7 +132,7 @@ service cloud.firestore {
         && (id in ['visit','learner']
           ? d.key==metricCohortKey(uid,id) && d.value==0 && d.source==''
           : id==d.key+'_'+d.source && (
-            (d.key.matches('test_(start|finish)_(full|quick|daily|subject|topic|mistakes|focus|personal|duel|assignment)')
+            (d.key.matches('test_(start|finish)_(full|quick|diagnostic|daily|subject|topic|mistakes|focus|personal|duel|assignment)')
               && (d.key.matches('test_finish_.*')||d.value==0))
             || (d.key in ['quiz_start','quiz_finish','live_create','live_join','live_finish','duel_create','duel_join','group_create','group_join','assignment_create','review_open']
               && (d.key=='quiz_finish'||d.value==0))
@@ -130,7 +173,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['day','eventId','items','createdAt'])
         && request.resource.data.keys().hasAll(['day','eventId','items','createdAt'])
         && request.resource.data.day == dayNow() && request.resource.data.createdAt == request.time
-        && request.resource.data.eventId.matches('test_finish_(full|quick|daily|subject|topic|mistakes|focus|personal|duel|assignment)_[a-z0-9_-]{1,96}')
+        && request.resource.data.eventId.matches('test_finish_(full|quick|diagnostic|daily|subject|topic|mistakes|focus|personal|duel|assignment)_[a-z0-9_-]{1,96}')
         && id == request.auth.uid+'_'+string(dayNow())+'_'+request.resource.data.eventId
         && request.resource.data.items is map
         && request.resource.data.items.size() > 0 && request.resource.data.items.size() <= 136
@@ -275,14 +318,40 @@ service cloud.firestore {
     function duelPackSize(id) { return id=='duel1'?1:id=='duel5'?5:id=='duel10'?10:id=='duel20'?20:0; }
     function duelPackPrice(id) { return id=='duel1'?50:id=='duel5'?200:id=='duel10'?350:id=='duel20'?600:0; }
     function duelPurchasePackage(id) { return duelPackSize(id)>0?id:''; }
+    match /promos/{code} {
+      allow list: if consoleAdmin();
+      allow get: if consoleAdmin() || telegramUser();
+      allow create,update: if consoleAdmin() && code.matches('[A-Z0-9][A-Z0-9_-]{2,31}')
+        && request.resource.data.keys().hasOnly(['percent','active','updatedAt','updatedBy'])
+        && request.resource.data.percent is int && request.resource.data.percent >= 1 && request.resource.data.percent <= 99
+        && request.resource.data.active is bool && request.resource.data.updatedAt == request.time
+        && request.resource.data.updatedBy == request.auth.uid;
+    }
+    function discounted(d) {
+      let promo=get(/databases/$(database)/documents/promos/$(d.promoCode)).data;
+      let scaled=d.listKzt*(100-promo.percent);
+      return promo.active==true && d.promoPercent is int && d.promoPercent==promo.percent
+        && d.listKzt is int && d.amountKzt is int && d.amountKzt>0
+        && d.amountKzt*100<=scaled+50 && d.amountKzt*100>scaled-50;
+    }
+    function validPrice(d) {
+      return !d.keys().hasAny(['listKzt','promoCode','promoPercent'])
+        || (d.keys().hasAll(['listKzt','promoCode','promoPercent'])
+          && d.promoCode.matches('[A-Z0-9][A-Z0-9_-]{2,31}') && discounted(d));
+    }
+    function receiptPrice(receipt,order) {
+      return receipt.amountKzt == order.get('listKzt',order.amountKzt)
+        && ('promoCode' in order ? receipt.paidKzt == order.amountKzt : !('paidKzt' in receipt));
+    }
     function offer(d) {
-      return (d.packageId == 'single' && d.quantity == 1 && d.amountKzt == 200)
-        || (d.packageId == 'five' && d.quantity == 5 && d.amountKzt == 800)
-        || (d.packageId == 'ten' && d.quantity == 10 && d.amountKzt == 1400)
-        || (d.packageId == 'twenty' && d.quantity == 20 && d.amountKzt == 2400)
-        || (duelPackSize(d.packageId)>0 && d.quantity==0 && d.amountKzt==duelPackPrice(d.packageId))
-        || (d.packageId == 'review30' && d.quantity == 0 && d.amountKzt == 2990)
-        || (d.packageId == 'pro30' && d.quantity == 0 && d.amountKzt == 4900);
+      let price=d.get('listKzt',d.amountKzt);
+      return (d.packageId == 'single' && d.quantity == 1 && price == 200)
+        || (d.packageId == 'five' && d.quantity == 5 && price == 800)
+        || (d.packageId == 'ten' && d.quantity == 10 && price == 1400)
+        || (d.packageId == 'twenty' && d.quantity == 20 && price == 2400)
+        || (duelPackSize(d.packageId)>0 && d.quantity==0 && price==duelPackPrice(d.packageId))
+        || (d.packageId == 'review30' && d.quantity == 0 && price == 1000)
+        || (d.packageId == 'pro30' && d.quantity == 0 && price == 2000);
     }
     function paidCredit(uid, creditId) {
       return creditId.matches('TP-[A-HJ-NP-Z2-9]{8}_[0-9]{1,2}')
@@ -302,7 +371,7 @@ service cloud.firestore {
         && !exists(/databases/$(database)/documents/members/$(d.uid)/purchases/$(code))
         && transfer.paymentCode == code && transfer.uid == d.uid && transfer.amountKzt == d.amountKzt
         && transfer.quantity == d.quantity && transfer.approvedBy == request.auth.uid && transfer.approvedAt == request.time
-        && purchase.paymentCode == code && purchase.amountKzt == d.amountKzt && purchase.quantity == d.quantity
+        && purchase.paymentCode == code && receiptPrice(purchase,d) && purchase.quantity == d.quantity
         && purchase.get('packageId','') == duelPurchasePackage(d.packageId)
         && purchase.bankReference == d.bankReference && purchase.approvedBy == request.auth.uid && purchase.createdAt == request.time;
     }
@@ -310,6 +379,12 @@ service cloud.firestore {
       // Receiving details are available only to verified Telegram accounts.
       allow get: if telegramUser();
       allow list, write: if false;
+    }
+    function bankTransfersEnabled() {
+      let primary = /databases/$(database)/documents/settings/donation;
+      let legacy = /databases/$(database)/documents/settings/manualPayments;
+      return (exists(primary) && get(primary).data.enabled == true)
+        || (exists(legacy) && get(legacy).data.enabled == true);
     }
     match /settings/donation {
       allow get: if consoleAdmin() || (telegramUser() && (resource == null || resource.data.enabled == true));
@@ -325,10 +400,11 @@ service cloud.firestore {
     match /payments/{code} {
       allow read: if owner(resource.data.uid) || paymentAdmin();
       allow create: if telegramUser() && code.matches('TP-[A-HJ-NP-Z2-9]{8}')
-        && request.resource.data.keys().hasOnly(['uid', 'packageId', 'quantity', 'amountKzt', 'status', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'packageId', 'quantity', 'amountKzt', 'status', 'createdAt', 'channel', 'listKzt', 'promoCode', 'promoPercent'])
         && owner(request.resource.data.uid) && request.resource.data.status == 'pending'
-        && request.resource.data.createdAt == request.time && offer(request.resource.data)
-        && get(/databases/$(database)/documents/settings/manualPayments).data.enabled == true
+        && request.resource.data.createdAt == request.time && offer(request.resource.data) && validPrice(request.resource.data)
+        && (request.resource.data.get('channel','') == 'support'
+          || (!request.resource.data.keys().hasAny(['channel']) && bankTransfersEnabled()))
         && exists(/databases/$(database)/documents/members/$(request.auth.uid))
         && getAfter(/databases/$(database)/documents/members/$(request.auth.uid)/checkout/current).data.code == code;
       allow update: if (paymentAdmin() && request.resource.data.status == 'approved' && approvePayment(code)) || (
@@ -437,14 +513,14 @@ service cloud.firestore {
       match /purchases/{code} {
         allow read: if owner(uid) || paymentAdmin();
         allow create: if paymentAdmin()
-          && request.resource.data.keys().hasOnly(['paymentCode', 'packageId', 'quantity', 'amountKzt', 'bankReference', 'createdAt', 'approvedBy'])
+          && request.resource.data.keys().hasOnly(['paymentCode', 'packageId', 'quantity', 'amountKzt', 'paidKzt', 'bankReference', 'createdAt', 'approvedBy'])
           && request.resource.data.paymentCode == code && request.resource.data.createdAt == request.time
           && request.resource.data.approvedBy == request.auth.uid
           && get(/databases/$(database)/documents/payments/$(code)).data.status in ['pending', 'submitted']
           && getAfter(/databases/$(database)/documents/payments/$(code)).data.status == 'approved'
           && getAfter(/databases/$(database)/documents/payments/$(code)).data.uid == uid
           && getAfter(/databases/$(database)/documents/payments/$(code)).data.quantity == request.resource.data.quantity
-          && getAfter(/databases/$(database)/documents/payments/$(code)).data.amountKzt == request.resource.data.amountKzt
+          && receiptPrice(request.resource.data,getAfter(/databases/$(database)/documents/payments/$(code)).data)
           && request.resource.data.get('packageId','') == duelPurchasePackage(getAfter(/databases/$(database)/documents/payments/$(code)).data.packageId)
           && getAfter(/databases/$(database)/documents/payments/$(code)).data.bankReference == request.resource.data.bankReference;
         allow update, delete: if false;
@@ -477,7 +553,7 @@ service cloud.firestore {
             || !exists(/databases/$(database)/documents/members/$(uid)/testStarts/$(request.resource.data.sessionId))
             || get(/databases/$(database)/documents/members/$(uid)/testStarts/$(request.resource.data.sessionId)).data.creditId == creditId)
           && exists(/databases/$(database)/documents/members/$(uid))
-          && (creditId == 'welcome' || (exists(/databases/$(database)/documents/members/$(uid)/rewards/$(creditId)) && get(/databases/$(database)/documents/members/$(uid)/rewards/$(creditId)).data.get('coinOnly',false)!=true) || paidCredit(uid, creditId) || coinCredit(uid,creditId) || subscriptionCredit(uid,creditId));
+          && (creditId == 'welcome' || universityCredit(uid,creditId) || (exists(/databases/$(database)/documents/members/$(uid)/rewards/$(creditId)) && get(/databases/$(database)/documents/members/$(uid)/rewards/$(creditId)).data.get('coinOnly',false)!=true) || paidCredit(uid, creditId) || coinCredit(uid,creditId) || subscriptionCredit(uid,creditId));
         // A credit is redeemed exactly once, including across devices and tabs.
         allow update, delete: if false;
       }
@@ -520,6 +596,89 @@ service cloud.firestore {
         && getAfter(/databases/$(database)/documents/members/$(uid)/redemptions/$('sub_'+day+'_'+string(request.resource.data.used))).data.sessionId==request.resource.data.lastSessionId;
       allow delete: if false;
     }
+    // Private, monotonic city progress. Cosmetic XP, planner and album saves
+    // are never inputs to benefits, the coin ledger or the weekly standings.
+    function city(uid) {
+      let path=/databases/$(database)/documents/members/$(uid)/city/state;
+      return exists(path)?get(path).data:{'day':-1,'level':0,'energy':0,'tests':0,'week':-1,'bank':0,'paid':0,'alias':''};
+    }
+    function cityWeek() { return int((dayNow()+3) / 7); }
+    function cityScore(uid,kind) {
+      let day=string(dayNow());
+      let path=/databases/$(database)/documents/members/$(uid)/$(kind)/$(day);
+      return exists(path)?get(path).data.score:0;
+    }
+    function cityResources(uid,d,old,same) {
+      return d.days==growthOld(uid).days
+        && d.exam==rewardDayTotal(uid,string(dayNow()))
+        && d.quiz==cityScore(uid,'quizResults')
+        && d.tests==old.tests+((d.exam>0 && (!same || old.exam==0))?1:0)
+        && d.energy==old.energy+((d.quiz>0 && (!same || old.quiz==0))?1:0)
+        && d.level==d.days+d.tests+d.energy;
+    }
+    function cityBank(d,old,same) {
+      return d.bank==old.bank+(old.level>=5?d.exam-(same?old.exam:0):0) && d.paid==int(d.bank / 20);
+    }
+    function cityPaid(uid) {
+      let path=/databases/$(database)/documents/members/$(uid)/city/bank;
+      return exists(path)?get(path).data.paid:0;
+    }
+    function cityEvent(uid,id,e) {
+      let paid=getAfter(/databases/$(database)/documents/members/$(uid)/city/bank).data.paid;
+      return owner(uid) && e.kind=='city' && e.delta>0 && e.delta==paid-cityPaid(uid)
+        && id=='city_'+string(paid) && e.sourceId==string(paid);
+    }
+    match /members/{uid}/city/bank {
+      allow get: if telegramUser() && owner(uid);
+      allow create,update: if owner(uid) && telegramUser() && request.resource.data.keys().hasOnly(['paid'])
+        && request.resource.data.paid==city(uid).paid && request.resource.data.paid>cityPaid(uid)
+        && getAfter(/databases/$(database)/documents/members/$(uid)/coinEvents/$('city_'+string(request.resource.data.paid))).data.createdAt==request.time;
+    }
+    function validCity(uid,d) {
+      let old=city(uid);
+      let same=old.day==dayNow();
+      return d.keys().hasOnly(['level','days','energy','tests','exam','quiz','day','week','today','points','alias','bank','paid'])
+        && d.day==dayNow() && d.week==cityWeek() && d.paid is int && d.level is int
+        && cityResources(uid,d,old,same) && cityBank(d,old,same)
+        && d.today==(growthOld(uid).lastDay==dayNow()?5:0)+d.quiz+(d.exam>8?8:d.exam)
+        && d.points==(old.week==d.week?old.points:0)+d.today-(same?old.today:0)
+        && (d.alias==old.alias || (old.alias=='' && d.alias is string && d.alias.matches('[0-9a-f-]{36}')
+          && getAfter(/databases/$(database)/documents/cityHandles/$(d.alias)).data.uid==uid));
+    }
+    match /members/{uid}/city/state {
+      allow get: if telegramUser() && owner(uid);
+      allow create,update: if telegramUser() && owner(uid) && validCity(uid,request.resource.data);
+    }
+    match /members/{uid}/cityTests/{day} {
+      allow get: if telegramUser() && owner(uid);
+      allow create: if owner(uid) && telegramUser() && day==string(dayNow()) && city(uid).level>=1
+        && request.resource.data.keys().hasOnly(['id','createdAt']) && request.resource.data.createdAt==request.time
+        && request.resource.data.id.matches('[a-f0-9-]{36}');
+    }
+    match /cityHandles/{alias} {
+      allow create: if telegramUser() && owner(request.resource.data.uid)
+        && request.resource.data.keys().hasOnly(['uid'])
+        && alias.matches('[0-9a-f-]{36}')
+        && getAfter(/databases/$(database)/documents/members/$(request.auth.uid)/city/state).data.alias==alias;
+    }
+    function cityStanding(week,alias,d) {
+      let saved=getAfter(/databases/$(database)/documents/members/$(request.auth.uid)/city/state).data;
+      return week==string(cityWeek()) && saved.week==cityWeek() && saved.alias==alias
+        && d.keys().hasOnly(['level','points']) && saved.points==d.points && d.points>0 && saved.level==d.level;
+    }
+    match /cityWeeks/{week}/entries/{alias} {
+      allow get: if telegramUser();
+      allow list: if telegramUser() && request.query.get('limit',0)>0 && request.query.limit<=20;
+      allow create,update: if telegramUser() && cityStanding(week,alias,request.resource.data);
+    }
+    function cityPrice(uid,id,price,cost) {
+      return price==cost || (id in ['redmi-power-bank-10000','xiaomi-smart-band-9']
+        && price>=20 && cost==price-int(price / 20) && city(uid).level>=7);
+    }
+    function universityCredit(uid,id) {
+      return id=='city_'+string(cityWeek()) && city(uid).level>=10;
+    }
+
     function coinOld(uid) {
       return exists(/databases/$(database)/documents/members/$(uid)/coins/wallet)
         ? get(/databases/$(database)/documents/members/$(uid)/coins/wallet).data
@@ -536,7 +695,7 @@ service cloud.firestore {
         && d.updatedAt==request.time
         && !exists(/databases/$(database)/documents/members/$(uid)/coinEvents/$(d.lastEventId))
         && d.balance==old.balance+e.delta
-        && d.earned==old.earned+(e.kind in ['referral','exam','marathon','daily','quiz','competition']?e.delta:0)
+        && d.earned==old.earned+(e.kind in ['referral','exam','marathon','daily','quiz','competition','city']?e.delta:0)
         && d.spent==old.spent+(e.kind=='spend'?-e.delta:e.kind=='refund'?-e.delta:0);
     }
     function coinReferral(uid,id,e) {
@@ -591,7 +750,7 @@ service cloud.firestore {
       return (telegramUser() || (consoleAdmin() && e.kind=='refund')) && e.keys().hasOnly(['kind','delta','sourceId','createdAt'])
         && e.delta is int && e.createdAt==request.time && w.lastEventId==id
         && w.balance==coinOld(uid).balance+e.delta
-        && ((e.kind=='referral' && coinReferral(uid,id,e)) || (e.kind=='spend' && coinSpend(uid,id,e)) || (e.kind=='refund' && coinRefund(uid,id,e)) || (e.kind=='marathon' && coinMarathon(uid,id,e)) || (e.kind=='daily' && coinDaily(uid,id,e)) || (e.kind=='quiz' && coinQuiz(uid,id,e)) || (e.kind=='exam' && examCoinEvent(uid,id,e)));
+        && ((e.kind=='city' && cityEvent(uid,id,e)) || (e.kind=='referral' && coinReferral(uid,id,e)) || (e.kind=='spend' && coinSpend(uid,id,e)) || (e.kind=='refund' && coinRefund(uid,id,e)) || (e.kind=='marathon' && coinMarathon(uid,id,e)) || (e.kind=='daily' && coinDaily(uid,id,e)) || (e.kind=='quiz' && coinQuiz(uid,id,e)) || (e.kind=='exam' && examCoinEvent(uid,id,e)));
     }
     match /members/{uid}/coins/{key} {
       allow read: if ((telegramUser() && owner(uid))||paymentAdmin());
@@ -739,7 +898,7 @@ service cloud.firestore {
           && getAfter(/databases/$(database)/documents/coinExchanges/$(request.resource.data.lastOrderId)).data.uid==request.auth.uid
           && getAfter(/databases/$(database)/documents/coinExchanges/$(request.resource.data.lastOrderId)).data.prizeId==id
           && getAfter(/databases/$(database)/documents/coinExchanges/$(request.resource.data.lastOrderId)).data.kind=='physical'
-          && getAfter(/databases/$(database)/documents/coinExchanges/$(request.resource.data.lastOrderId)).data.cost==resource.data.cost);
+          && cityPrice(request.auth.uid,id,resource.data.cost,getAfter(/databases/$(database)/documents/coinExchanges/$(request.resource.data.lastOrderId)).data.cost));
       allow delete: if false;
     }
     function referredFriend(uid,friend) {
@@ -757,8 +916,8 @@ service cloud.firestore {
     function validPrizeSubscription(uid,code) {
       let receipt=get(/databases/$(database)/documents/members/$(uid)/purchases/$(code)).data;
       return receipt.paymentCode==code && receipt.quantity==0
-        && ((receipt.amountKzt in [2990,3000] && receipt.get('packageId','review30')=='review30')
-          || (receipt.amountKzt==4900 && receipt.get('packageId','pro30')=='pro30'));
+        && ((receipt.amountKzt in [1000,2990,3000] && receipt.get('packageId','review30')=='review30')
+          || (receipt.amountKzt in [2000,4900] && receipt.get('packageId','pro30')=='pro30'));
     }
     function completedPrizeProgress(uid,prizeId) {
       let joined=get(/databases/$(database)/documents/members/$(uid)).data.createdAt;
@@ -782,7 +941,7 @@ service cloud.firestore {
       let next=getAfter(/databases/$(database)/documents/coinPrizes/$(d.prizeId)).data;
       return d.status=='requested' && validDelivery(d.delivery) && d.subscriptionPurchaseId.matches('TP-[A-HJ-NP-Z2-9]{8}')
         && validPrizeSubscription(d.uid,d.subscriptionPurchaseId) && completedPrizeProgress(d.uid,d.prizeId)
-        && prize.active==true && prize.stock>0 && prize.cost==d.cost && prize.title==d.title
+        && prize.active==true && prize.stock>0 && cityPrice(d.uid,d.prizeId,prize.cost,d.cost) && prize.title==d.title
         && d.get('productRevision','')==prize.get('productRevision','')
         && next.get('productRevision','')==prize.get('productRevision','')
         && next.stock==prize.stock-1 && next.lastOrderId==id;
@@ -826,7 +985,7 @@ service cloud.firestore {
     function roomData(id) { return get(/databases/$(database)/documents/challenges/$(id)).data; }
     function validName(name) { return name is string && name.size()>=2 && name.size()<=30; }
     function dayNow() { return int((request.time.toMillis()+18000000) / 86400000); }
-    function duelLimit() { return gameTier()=='pro'?10:gameTier()=='plus'?5:1; }
+    function duelLimit() { return (gameTier()=='pro'?10:gameTier()=='plus'?5:1)+(city(request.auth.uid).level>=4?1:0); }
     function duelUsed(uid,day) {
       return exists(/databases/$(database)/documents/members/$(uid)/duelDays/$(day))
         ? get(/databases/$(database)/documents/members/$(uid)/duelDays/$(day)).data.used : 0;
@@ -1141,19 +1300,21 @@ service cloud.firestore {
     function arenaResultMatches(uid, result) {
       let step=request.auth.token.get('arena_step',0);
       let next=arenaNext(uid);
-      return step is int && step>=1 && step<=450 && step<=next
+      return step is int && step>=1 && step<=450 && (step<=next || request.auth.token.get('arena_from',0)==next)
         && result.journeyStep==step
         && (result.score<6 || step<next
-          || getAfter(/databases/$(database)/documents/members/$(uid)/arenaJourney/progress).data.next==next+1);
+          || getAfter(/databases/$(database)/documents/members/$(uid)/arenaJourney/progress).data.next==step+1);
     }
     function arenaAdvance(uid, attempt) {
       let next=arenaNext(uid);
       let result=getAfter(/databases/$(database)/documents/members/$(uid)/quizResults/$(attempt)).data;
-      return next<=450 && request.auth.token.arena_step==next
+      let step=request.auth.token.arena_step;
+      return step is int && step>=next && step<=450
+        && (step==next || request.auth.token.get('arena_from',0)==next)
         && request.auth.token.quiz_day==dayNow() && quizToday(attempt)
-        && result.journeyStep==next && result.score>=6 && result.createdAt==request.time
+        && result.journeyStep==step && result.score>=6 && result.createdAt==request.time
         && request.resource.data.keys().hasOnly(['next','updatedAt'])
-        && request.resource.data.next is int && request.resource.data.next==next+1
+        && request.resource.data.next is int && request.resource.data.next==step+1
         && request.resource.data.updatedAt==request.time;
     }
     match /members/{uid}/arenaJourney/progress {

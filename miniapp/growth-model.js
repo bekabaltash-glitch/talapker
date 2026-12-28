@@ -1,4 +1,4 @@
-import {isAuthored} from './model.js';
+import {isAuthored,isMulti,shuffle} from './model.js';
 
 // Dates, question selection and rankings shared by the training interface.
 export const trainingDay=(now=Date.now())=>Math.floor((now+18000000)/86400000);
@@ -15,6 +15,28 @@ export function incomingTraining(url,webApp){
  return null;
 }
 function seeded(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};}
+
+// Stable decks let both players see the same five regardless of their practice history.
+export function dailyFive(bank,day){
+ const eligible=bank.filter(q=>q.correctAnswers?.length===1&&!isMulti(q)&&q.options.length===4&&q.explanation);
+ const history=eligible.filter(q=>q.subject==='history');
+ const math=eligible.filter(q=>q.subject==='mathLiteracy');
+ const random=seeded(20261223);
+ function pick(pool){
+  if(!pool.length)throw new Error('Күн сынағының сұрақтары табылмады.');
+  return shuffle(pool,random)[day%pool.length];
+ }
+ const hard=math.filter(q=>q.difficulty==='hard');
+ const families=[...new Set(hard.map(q=>q.family))];
+ const firstGroup=new Set(families.filter((_,i)=>i%2===0));
+ return [
+  pick(history.filter(isAuthored)),
+  pick(math.filter(q=>q.difficulty==='medium')),
+  pick(hard.filter(q=>firstGroup.has(q.family))),
+  pick(history.filter(q=>!isAuthored(q)&&q.difficulty==='hard')),
+  pick(hard.filter(q=>!firstGroup.has(q.family)))
+ ];
+}
 function pickTraining(bank,count,seed,recent){
  const random=seeded(seed),seen=new Set(recent);
  const pool=bank.filter(q=>Array.isArray(q.options)).map(q=>({

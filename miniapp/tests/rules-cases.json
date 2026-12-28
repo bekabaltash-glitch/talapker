@@ -3150,7 +3150,7 @@
     ]
   },
   {
-    "label": "Subscription: 30 days quoted at 2990",
+    "label": "Subscription: 30 days quoted at 1000",
     "expectation": "ALLOW",
     "request": {
       "path": "/databases/(default)/documents/payments/TP-ABCDEFGH",
@@ -3167,7 +3167,7 @@
           "uid": "alice",
           "packageId": "review30",
           "quantity": 0,
-          "amountKzt": 2990,
+          "amountKzt": 1000,
           "status": "pending",
           "createdAt": "2026-10-29T13:00:00Z"
         }
@@ -3371,7 +3371,7 @@
           "uid": "alice",
           "packageId": "review30",
           "quantity": 20,
-          "amountKzt": 2990,
+          "amountKzt": 1000,
           "status": "pending",
           "createdAt": "2026-10-29T13:00:00Z"
         }

@@ -12,9 +12,9 @@ const metric=(report,key,field='counts')=>report.totals[field][key]||0;
 const labels={single:'1 толық тест',five:'5 толық тест',ten:'10 толық тест',twenty:'20 толық тест',review30:'Plus · 30 күн',pro30:'Pro · 30 күн'};
 const packageName=id=>labels[id]||(duelTicketOffer(id)?duelTicketOffer(id).tickets+' дуэль билеті':'Басқа пакет');
 const outputDate=day=>new Date(metricDayStart(day)+18000000).toISOString().slice(0,10);
-const dailyHeaders=['Күні','Кірген аккаунт','Жаңа тіркелу','Тест тапсырған адам','Аяқталған тест','Arena аяқталған','Шақырумен тіркелген'];
+const dailyHeaders=['Күні','Кірген аккаунт','Жаңа тіркелу','Жаттығу аяқтаған адам','Аяқталған тест','Arena аяқталған','Шақырумен тіркелген'];
 const dailyRows=report=>report.timeline.slice().reverse().map(row=>[outputDate(row.day),row.visits,row.newUsers,row.learners,row.finishes,row.quiz,row.referrals]);
-const retentionHeaders=['Келген жолы','Тіркелген','Сол күні тест','1-күні қайта тапсырды','7-күні қайта тапсырды'];
+const retentionHeaders=['Келген жолы','Тіркелген','Сол күні жаттықты','1-күні қайта тапсырды','7-күні қайта тапсырды'];
 const retentionRows=report=>report.cohort.map(row=>[row.segment,row.registered,row.activated,...row.days.map(item=>
  item.registered?num(item.returned)+' / '+num(item.registered)+' · '+pct(metricRatio(item.returned,item.registered)):'—')]);
 const testHeaders=['Формат','Басталды','Аяқталды','Орташа балл'];
@@ -23,7 +23,7 @@ const gamesHeaders=['Көрсеткіш','Саны'];
 const gamesRows=report=>Object.entries(METRIC_GAMES).map(([key,label])=>[label,metric(report,key)]);
 const referralRows=report=>[
  ['Сілтемемен жаңа тіркелу',report.cohort[1].registered],
- ['Сол күні тест тапсырған',report.cohort[1].activated],
+ ['Сол күні жаттыққан',report.cohort[1].activated],
  ['Қосылған 30 күндік Plus',metric(report,'plus_referral')],
  ['Шақыру үшін берілген токен',metric(report,'coins_referral','values')]
 ];
@@ -74,7 +74,7 @@ const stockRows=report=>{
 export function metricsTables(report,tab){
  const stats=report.stats,kpi=[['Көрсеткіш','Мәні'],[
   ['Жаңа тіркелу',report.covered?stats.newUsers:'—'],['Күніне орташа кірген аккаунт',stats.dailyActive??'—'],
-  ['Күніне орташа тест тапсырған адам',stats.dailyLearners??'—'],['Аяқталған тест',report.covered?stats.finishes:'—'],
+  ['Күніне орташа жаттығу аяқтаған адам',stats.dailyLearners??'—'],['Аяқталған тест',report.covered?stats.finishes:'—'],
   ['Расталған түсім, теңге',stats.revenue],['Расталған төлем',report.approved.length]
  ]];
  const daily=[dailyHeaders,dailyRows(report)],retention=[retentionHeaders,retentionRows(report)];
@@ -107,11 +107,11 @@ export function adminMetricsContent({state,range,tab,busy,error,esc,button}){
  const tiles=items=>`<section class="metric-grid">${items.map(([label,value])=>`<article class="card metric-tile"><small>${esc(label)}</small><strong>${esc(value)}</strong></article>`).join('')}</section>`;
  const charts=()=>{
   const rows=state.timeline.slice(-14),max=Math.max(1,...rows.flatMap(row=>[row.visits,row.learners]));
-  return `<section class="card metric-trend"><h2>Соңғы ${rows.length} күн</h2>${rows.length?`<small>Кірген аккаунт / тест тапсырған адам</small>
+  return `<section class="card metric-trend"><h2>Соңғы ${rows.length} күн</h2>${rows.length?`<small>Кірген аккаунт / жаттығу аяқтаған адам</small>
     <div class="metric-bars">${rows.map(r=>`<div class="metric-bar-row"><time>${date(r.day)}</time><div aria-hidden="true"><i style="width:${r.visits/max*100}%"></i><b style="width:${r.learners/max*100}%"></b></div><strong>${num(r.visits)} / ${num(r.learners)}</strong></div>`).join('')}</div>`:'<p class="profile-note">Дерек жиналып жатыр.</p>'}</section>`;
  };
  const sectionNote={
-  audience:'Тіркелген топтар үшін 1 және 7 күннен кейін кемінде бір тест тапсырғандар өлшенеді. Бүгінгі толық аяқталмаған күн бұл пайызға кірмейді.',
+  audience:'Тіркелген топтар үшін 1 және 7 күннен кейін кемінде бір тест немесе жаттығу аяқтағандар өлшенеді. Бүгінгі толық аяқталмаған күн бұл пайызға кірмейді.',
   tests:'Бастау және аяқтау сол әрекет болған күнге жазылады. Орташа балл әр аяқталған тестің пайызы бойынша есептеледі.',
   games:'Arena қорытындысы мен тікелей квиз бөлмелерінің әрекеті бөлек көрсетіледі.',
   referrals:'Шақырумен тіркелгендер алғаш кірген күні есепке түседі. Plus бонусы нақты қосылған күнге жазылады.',
@@ -125,7 +125,7 @@ export function adminMetricsContent({state,range,tab,busy,error,esc,button}){
   money:['Пакеттер бойынша сату','Төлем кезеңдері','Күн бойынша расталған түсім'],prizes:['Токен қозғалысы және айырбас','Сыйлықтар бойынша']
  };
  const stats=state.stats;
- const cards=tab==='overview'?tiles([['Жаңа тіркелу',state.covered?num(stats.newUsers):'—'],['Күніне орташа тест тапсырған',num(stats.dailyLearners)],['Аяқталған тест',state.covered?num(stats.finishes):'—'],['Расталған түсім',cash(stats.revenue)]]):
+ const cards=tab==='overview'?tiles([['Жаңа тіркелу',state.covered?num(stats.newUsers):'—'],['Күніне орташа жаттыққан',num(stats.dailyLearners)],['Аяқталған тест',state.covered?num(stats.finishes):'—'],['Расталған түсім',cash(stats.revenue)]]):
   tab==='money'?tiles([['Расталған түсім',cash(stats.revenue)],['Расталған төлем',num(state.approved.length)],['Төлеген аккаунт',num(stats.payers)]]):
   tab==='games'?tiles([['Arena аяқталды',num(metric(state,'quiz_finish'))],['Arena орташа балл',pct(metricRatio(metric(state,'quiz_finish','values'),metric(state,'quiz_finish')*100))],['Құрылған тікелей квиз',num(metric(state,'live_create'))]]):'';
  const tables=metricsTables(state,tab).map(([headers,rows],index)=>table(sectionTitle[tab][index],headers,

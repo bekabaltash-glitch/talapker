@@ -1,3 +1,4 @@
+import {editBulletins} from './shared/news.js';
 import {summarizeMetrics} from './shared/admin-metrics-model.js';
 
 const authModule=()=>import('https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js');
@@ -35,12 +36,33 @@ export async function connectLive(){
 }
 
 async function liveConnection(cloud,signOut){
- const {collection,getDocsFromServer,query,where}=await import('https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js');
+ const {collection,getDocsFromServer,query,where,doc,runTransaction,serverTimestamp}=await import('https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js');
  const {fetchAdminMetrics,fetchTopicMetrics,fetchArenaQuality}=await import('./shared/admin-metrics-cloud.js');
  const coins=await import('./shared/coins.js');
  const support=await import('./shared/support-cloud.js');
  const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
  return {
+  async promos(){return rows(await getDocsFromServer(collection(cloud.db,'promos')));},
+  savePromo({id,percent,active},previous){
+   const ref=doc(cloud.db,'promos',id);
+   return runTransaction(cloud.db,async tx=>{
+    const old=await tx.get(ref);
+    if(!previous&&old.exists())throw Error('Бұл промокод бұрын қосылған.');
+    if(previous&&(!old.exists()||!old.data().updatedAt.isEqual(previous.updatedAt)))throw Error('Код өзгерді. Тізімді жаңартыңыз.');
+    tx.set(ref,{percent,active,updatedAt:serverTimestamp(),updatedBy:cloud.currentUser().uid});
+   });
+  },
+  news(post,previous){
+   const feed=doc(cloud.db,'untNews','feed'),hidden=doc(cloud.db,'untNews','hidden');
+   return runTransaction(cloud.db,async tx=>{
+    const [live,drafts]=await Promise.all([tx.get(feed),tx.get(hidden)]);
+    const rows=[...(live.data()?.items||[]),...(drafts.data()?.items||[])];
+    if(!post)return rows;
+    const next=editBulletins(rows,post,previous);
+    tx.set(feed,{items:next.filter(p=>!p.hidden),updatedAt:serverTimestamp()});
+    tx.set(hidden,{items:next.filter(p=>p.hidden),updatedAt:serverTimestamp()});
+   });
+  },
   topics:fetchTopicMetrics,
   quality:fetchArenaQuality,
   donation:support.donationSettings,

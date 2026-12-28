@@ -176,8 +176,8 @@ export function safePrizeUrl(value){
 
 export function paidPrizeSubscription(purchase){
  return /^TP-[A-HJ-NP-Z2-9]{8}$/.test(purchase.id)&&purchase.paymentCode===purchase.id&&purchase.quantity===0
-  &&(([2990,3000].includes(purchase.amountKzt)&&[undefined,'review30'].includes(purchase.packageId))
-  ||(purchase.amountKzt===4900&&[undefined,'pro30'].includes(purchase.packageId)));
+  &&(([1000,2990,3000].includes(purchase.amountKzt)&&[undefined,'review30'].includes(purchase.packageId))
+  ||([2000,4900].includes(purchase.amountKzt)&&[undefined,'pro30'].includes(purchase.packageId)));
 }
 
 export function deliveryAddress(value){

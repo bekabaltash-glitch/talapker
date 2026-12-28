@@ -15,5 +15,12 @@ export function demoReport(days){
    return {day,visits,finishes:Math.round(visits*.62),learners:Math.round(visits*.55),newUsers:Math.round(visits*.14),referrals:2,quiz:Math.round(visits*.7)};
  });
  const sum=key=>timeline.reduce((n,row)=>n+row[key],0);
- return {timeline,modeRows:[{label:'Толық ҰБТ',started:35,finished:28,average:68},{label:'Жылдам тест',started:54,finished:51,average:74}],covered:days,approved:Array(days).fill(null),cohort:[],stats:{dailyActive:Math.round(sum('visits')/days),finishes:sum('finishes'),revenue:days*26700,newUsers:sum('newUsers')},limited:false};
+ const cohort=[['Барлығы','newUsers'],['Шақырумен','referrals']].map(([segment,key])=>({
+  segment,registered:sum(key),activated:Math.round(sum(key)*.6),
+  days:[1,7].map(lag=>{
+   const registered=timeline.filter(row=>row.day+lag<range.to).reduce((n,row)=>n+row[key],0);
+   return {lag,registered,returned:Math.round(registered*(lag===1?.35:.18))};
+  })
+ }));
+ return {timeline,modeRows:[{label:'Толық ҰБТ',started:35,finished:28,average:68},{label:'Жылдам тест',started:54,finished:51,average:74}],covered:days,approved:Array(days).fill(null),cohort,stats:{dailyActive:Math.round(sum('visits')/days),finishes:sum('finishes'),revenue:days*26700,newUsers:sum('newUsers')},limited:false};
 }

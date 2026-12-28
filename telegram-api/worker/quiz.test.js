@@ -160,6 +160,28 @@ test('Arena covers 16 subjects over 90 Pro quota days with ten distinct question
  assert.equal(ARENA_QUIZZES/gameLimits('pro').quizzes,90);
 });
 
+test('the selected Arena route skips other subjects and signs the original cursor',async()=>{
+ const f=fixture('pro');
+ f.records.set('preferences/combination',{id:'biology_chemistry'});
+ f.records.set('arenaJourney/progress',{next:4});
+ const start=await f.request('quiz-start',{journey:true,selectedJourney:true});
+ assert.equal(start.status,200);
+ assert.equal(start.data.questions[0].id,'a7-q0');
+ const sealed=await openQuiz(secret,uid,start.data.payload);
+ assert.equal(sealed.f,4);
+ assert.equal(sealed.j,7);
+ f.records.set('quizStarts/'+start.data.day,{questions:start.data.questions,payload:start.data.payload,issuedAt:start.data.issuedAt});
+ f.records.set('quizAnswers/'+start.data.day,{answers:sealed.a});
+ f.advance(20000);
+ const finish=await f.request('quiz-finish');
+ assert.equal(finish.status,200);
+ assert.equal(finish.data.journeyFrom,4);
+ assert.equal(finish.data.journeyStep,7);
+ const claims=JSON.parse(Buffer.from(finish.data.token.split('.')[1],'base64url')).claims;
+ assert.equal(claims.arena_from,4);
+ assert.equal(claims.arena_step,7);
+});
+
 test('server chooses the next stored stage and binds the result proof to that exact stage',async()=>{
  const f=fixture('pro');
  const path='arenaJourney/progress';

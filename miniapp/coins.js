@@ -10,7 +10,7 @@ const prizeProgressRefs=uid=>[doc(db,'members',uid),doc(db,'members',uid,'growth
 async function user(){await ensureReady();const u=currentUser();if(!u)throw new Error('Токен жинау үшін Telegram арқылы кіріңіз.');return u;}
 const prizeStamp=prize=>prize?.updatedAt?.toMillis?.()??prize?.updatedAt?.seconds*1000;
 async function prizePurchase(uid){
- const result=await getDocs(query(collection(db,'members',uid,'purchases'),where('amountKzt','in',[2990,3000,4900])));
+ const result=await getDocs(query(collection(db,'members',uid,'purchases'),where('amountKzt','in',[1000,2000,2990,3000,4900])));
  return rows(result).find(paidPrizeSubscription)?.id||'';
 }
 export async function importPrize(productUrl){
@@ -46,13 +46,18 @@ export async function claimReferralCoins(){
   if(granted)import('./admin-metrics-cloud.js').then(m=>m.recordMetric('coins_referral',reward.id,20,u.uid)).catch(()=>{});
  }
 }
+function cityPrize(prize,level){
+ if(!(level>=7)||!['redmi-power-bank-10000','xiaomi-smart-band-9'].includes(prize.id)||!(prize.cost>=20))return prize;
+ return {...prize,listCost:prize.cost,cost:prize.cost-Math.floor(prize.cost/20)};
+}
 export async function coinState({summary=false}={}){
  const u=await user();await claimReferralCoins();await claimDailyPoints();const admin=isPaymentAdmin();
  const [wallet,events,prizes,orders,purchase,progress]=await Promise.all([getDoc(walletRef(u.uid)),summary?Promise.resolve({docs:[]}):getDocs(collection(db,'members',u.uid,'coinEvents')),getDocs(admin?collection(db,'coinPrizes'):query(collection(db,'coinPrizes'),where('active','==',true))),summary?Promise.resolve({docs:[]}):getDocs(query(collection(db,'coinExchanges'),where('uid','==',u.uid))),summary?'':prizePurchase(u.uid),
   summary?null:Promise.all(prizeProgressRefs(u.uid).map(ref=>getDoc(ref)))]);
+ const city=(await getDoc(doc(db,'members',u.uid,'city','state'))).data();
  const stamp=o=>o.createdAt?.toMillis?.()||o.createdAt?.seconds*1000||0;
  return {uid:u.uid,admin,canRedeemPrizes:!!purchase,prizeProgress:progress?prizeProgress(progress[0].data()?.createdAt,progress[1].data()?.days):null,
-  wallet:wallet.data()||{balance:0,earned:0,spent:0},events:rows(events).sort((a,b)=>stamp(b)-stamp(a)),prizes:rows(prizes),orders:rows(orders).sort((a,b)=>stamp(b)-stamp(a)),queue:admin&&!summary?rows(await getDocs(query(collection(db,'coinExchanges'),where('status','==','requested')))).sort((a,b)=>stamp(a)-stamp(b)):[]};
+  wallet:wallet.data()||{balance:0,earned:0,spent:0},events:rows(events).sort((a,b)=>stamp(b)-stamp(a)),prizes:rows(prizes).map(p=>admin?p:cityPrize(p,city?.level)),orders:rows(orders).sort((a,b)=>stamp(b)-stamp(a)),queue:admin&&!summary?rows(await getDocs(query(collection(db,'coinExchanges'),where('status','==','requested')))).sort((a,b)=>stamp(a)-stamp(b)):[]};
 }
 export async function registerCoinExam(session){
  const u=await user();if(session.mode!=='full'||session.questions.length!==120||session.activationOwner!==u.uid)return;
@@ -72,7 +77,8 @@ export async function exchangePrize(prizeId,orderId,expectedCost=null,expectedRe
  if(!/^[a-f0-9-]{36}$/.test(orderId))throw new Error('Өтінім коды жарамсыз.');const order=doc(db,'coinExchanges',orderId),builtin=BUILTINS.find(p=>p.id===prizeId),prizeRef=builtin?null:doc(db,'coinPrizes',prizeId);
  const purchase=builtin?'':await prizePurchase(u.uid);
  return runTransaction(db,async tx=>{const [existing,wallet,prize]=await Promise.all([tx.get(order),tx.get(walletRef(u.uid)),prizeRef?tx.get(prizeRef):Promise.resolve(null)]);if(existing.exists()){if(existing.data().uid!==u.uid||existing.data().prizeId!==prizeId)throw new Error('Өтінім басқа аккаунтқа тиесілі.');return orderId;}
- const item=builtin||prize?.data();if(!item||!builtin&&(!item.active||item.stock<1))throw new Error('Сыйлық таусылған немесе әзірге қолжетімсіз.');if(expectedCost!==null&&item.cost!==expectedCost)throw new Error('Сыйлық бағасы өзгерді. Сөрені жаңартып, жаңа бағамен қайта таңда.');
+ const city=prizeRef&&!isPaymentAdmin()?(await tx.get(doc(db,'members',u.uid,'city','state'))).data():null;
+ const item=builtin||(prize?.exists()?cityPrize({...prize.data(),id:prizeId},city?.level):null);if(!item||!builtin&&(!item.active||item.stock<1))throw new Error('Сыйлық таусылған немесе әзірге қолжетімсіз.');if(expectedCost!==null&&item.cost!==expectedCost)throw new Error('Сыйлық бағасы өзгерді. Сөрені жаңартып, жаңа бағамен қайта таңда.');
  if(!builtin&&!purchase)throw new Error('Сыйлық алу үшін кемінде бір рет ақылы Plus немесе Pro сатып алу қажет.');
  if(!builtin&&expectedRevision!==null&&(item.productRevision||'')!==expectedRevision)throw new Error('Сыйлық ауысты. Сөрені жаңартып, қайта таңда.');
  if(prizeRef){

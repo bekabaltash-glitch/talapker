@@ -72,3 +72,24 @@ test('a live participant hears one graded cue per published answer and none for 
   ui.stop();
  }
 });
+
+test('live XP is awarded once from completed ranking after delayed answers arrive',async()=>{
+ let update;
+ const credits=[];
+ const api={
+  joinLiveRoom:async()=>({code:'ABCD2345',uid:'p'}),
+  watchLiveRoom(_code,receive){update=receive;return ()=>{};},
+  watchLiveRound(){return ()=>{};},
+  readRevealedRound:async()=>({correct:'A',openedAt:{toMillis:()=>1000},answers:[{id:'p',choice:'A',answeredAt:{toMillis:()=>3000}}]})
+ };
+ const ui=liveQuizUI({paint(){},remember(){},load:async()=>api,onFinish:(...result)=>credits.push(result)});
+ await ui.enter('Айша','ABCD2345');
+ const room={hostUid:'host',index:0,phase:'finished',createdAt:{toMillis:()=>1000}};
+ update('room',room);
+ await flush();
+ assert.equal(credits.length,0);
+ update('players',[{id:'p',name:'Айша'}]);
+ update('room',room);
+ assert.deepEqual(credits,[['p','ABCD2345-1000',1]]);
+ ui.stop();
+});

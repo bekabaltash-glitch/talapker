@@ -1,0 +1,68 @@
+.city-entry,.city-view .city-row,.city-rank,.city-list button,.city-stock{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.city-entry,.city-sky{background:#13213c url(../companion/world-sky.svg) center/cover;color:#fff;border-radius:20px;border:1px solid #54638a;overflow:hidden}
+.city-entry{width:100%;padding:0 16px 0 0;margin:0 0 14px;text-align:left}
+.city-entry>span:first-child{width:30%;height:94px;display:flex;align-items:center;justify-content:center}
+.city-entry>span:nth-child(2){flex:1}
+.city-entry .city-map{width:132px;flex:none;pointer-events:none}
+.city-entry b,.city-entry small,.city-sky small,.city-rank small{display:block}
+.city-entry b{font-size:18px;letter-spacing:-.4px}
+.city-entry small,.city-sky small{font-size:13px;color:#cddbf0;margin-top:4px}
+.city-view{max-width:620px;margin:auto}
+.city-view button{cursor:pointer}
+.city-view .text-link{min-height:40px;font-size:14px}
+.city-view .text-link:disabled{opacity:.7}
+.city-view h2{font-size:19px;letter-spacing:-.4px;margin:0}
+.city-tabs,.city-tasks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 14px}
+.city-tabs button,.city-tasks button{padding:0 4px;min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:14px;border-radius:13px;font-weight:650}
+.city-tabs button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.city-sky{padding:16px;position:relative;isolation:isolate;background-image:linear-gradient(190deg,#123455e0,#1a2248a8),url(../companion/world-sky.svg)}
+.city-sky.stage-2{background-image:linear-gradient(195deg,#125054bd,#1b224693),url(../companion/world-sky.svg)}
+.city-sky.stage-3{background-image:linear-gradient(190deg,#5e43658a,#1821489e),url(../companion/world-sky.svg)}
+.city-sky strong{font-size:21px;letter-spacing:-.7px}
+.city-sky .city-row span,.city-info small{font-size:13px;font-weight:700;color:#d9ff97}
+.city-map{display:block;width:100%;max-width:470px;margin:0 auto;overflow:visible;filter:drop-shadow(0 10px 9px #0c0c2055)}
+.city-lot{cursor:pointer}
+.city-lot:hover{filter:brightness(1.14)}
+.city-stock{background:#10192cd1;border-radius:12px;padding:11px 14px;font-size:14px}
+.city-stock b{color:#cdfd81;margin-left:4px}
+.city-stock span+span b{color:#95deff}
+.city-view p,.city-copy{color:var(--muted);font-size:14px;line-height:1.45;margin:12px 0}
+.city-info,.city-list,.city-rank{border:1px solid var(--line);border-radius:18px;margin:12px 0;padding:16px;background:var(--surface);color:var(--ink)}
+.city-info progress{display:block;accent-color:var(--accent);width:100%;height:9px}
+.city-info small,.city-rank strong,.city-view a{color:var(--accent)}
+.city-info small{text-align:right}
+.city-info p{margin:7px 0 12px}
+.city-info button,.city-rank{width:100%}
+.city-list{padding:0 14px}
+.city-list button,.city-list div{border:none;background:transparent;color:var(--ink);padding:13px 4px;text-align:left;width:100%;font-size:15px}
+.city-list button+button{border-top:1px solid var(--line)}
+.city-list button[aria-pressed=true]{color:var(--accent)}
+.city-list small,.city-rank svg{margin-left:auto}
+.city-list span,.city-rank small{color:var(--muted);font-size:13px}
+.city-rank{justify-content:flex-start;text-align:left;min-height:54px}
+.city-rank strong{margin-left:auto}
+.city-rank strong+.icon{margin-left:0}
+.city-rank small{margin-top:4px}
+.city-view h2:not(.city-row h2){margin:22px 0 12px}
+@media(max-width:380px){
+ .city-tabs button,.city-tasks button,.city-stock,.city-view .text-link{font-size:12px}
+ .city-entry b{font-size:16px}
+ .city-entry small{font-size:12px}
+ .city-entry .city-map{width:105px}
+ .city-sky strong,.city-info h2{font-size:17px}
+ .city-sky{padding:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .city-lot{transition:filter .2s}
+ .city-lot:hover{filter:brightness(1.18) drop-shadow(0 0 6px #cfff7966)}
+ .city-sky .city-map{animation:city-in .35s ease-out}
+}
+@keyframes city-in{from{opacity:.65;transform:translateY(5px)}}
+.city-sky.city-lights{box-shadow:inset 0 0 46px #57f1d424}
+.city-lights .city-map{filter:drop-shadow(0 7px 12px #73e8ff5e)}
+.city-lights .city-lot path[stroke="#fcffc9"]{filter:drop-shadow(0 0 2px #fff49d)}
+@media(prefers-reduced-motion:no-preference){.city-lights .city-lot path[stroke="#fcffc9"]{animation:city-neon 3s ease-in-out infinite alternate}}
+@keyframes city-neon{to{stroke:#90f8ff;filter:drop-shadow(0 0 2px #4ceeff)}}
+
+.city-receipt{display:flex;gap:8px;align-items:center;min-height:42px;margin-bottom:8px}
+.city-mission{margin-top:12px;font-size:14px}

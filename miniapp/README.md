@@ -24,8 +24,8 @@ credential. Service-account keys and bot tokens must never be placed here.
 ## Behavior
 
 - TALAPKER Plus combines error analysis and 5 full exams per Almaty calendar day,
-  for 2,990 KZT per 30 days. Existing active paid/coin subscriptions gain the same
-  benefit without migration. Daily usage is shared across devices and starts count
+  for 1,000 KZT per 30 days. Pro includes 10 daily exams for 2,000 KZT per 30 days.
+  Earlier purchases keep their original tier and remaining time. Daily usage is shared across devices and starts count
   once; unused allowance does not accumulate. Active subscribers use daily slots
   while prepaid credits are retained for after the subscription.
 
@@ -35,18 +35,13 @@ credential. Service-account keys and bot tokens must never be placed here.
   the explanation on the invitation screen. Decorative hero artwork is removed.
 - Full-test packages are 1 for 200 KZT, 5 for 800 KZT (20% off), 10 for
   1,400 KZT (30% off), and 20 for 2,400 KZT (40% off).
-- Manual bank-transfer requests have a unique TP code, an immutable price quote,
-  and one active checkout per account. Claiming payment never adds credit.
-  The bot owner's verified LTLS account reviews requests under Profile →
-  «Төлемдерді растау». Approval requires the actual bank-operation reference and
-  writes the approval, unique bank ledger and purchased package atomically.
-  No bank login, SMS access or Kaspi Pay account is used. Real bank receipt is
-  checked by the human owner, not inferred from a customer message or screenshot.
-- Receiving-card details live in Firestore `settings/manualPayments`, readable
-  only by verified Telegram users. They are not in source or client HTML; the
-  screen masks all but the last four digits and offers an explicit copy action.
-  The recipient's name is not stored or shown by TALAPKER. Kaspi controls the
-  recipient information displayed in its own transfer-confirmation screen.
+- Checkout opens a support request with a unique TP code, a fixed price quote,
+  and one active request per account. The learner opens the support chat with
+  the package, request code, and TALAPKER ID in a draft. The bot owner's
+  verified LTLS account can review requests under Profile → «Төлемдерді растау».
+  Approval after verifying the actual transaction records the reference and
+  grants the purchased package atomically. Previously created transfer
+  requests remain available for review.
 - Purchased tests have individually redeemable slots. Slot range and single-use
   redemption are enforced independently by Firestore rules. Payment records,
   bank references and granted packages cannot be overwritten through the app.
@@ -353,3 +348,32 @@ labels remain server-side, while the older full/practice bank still contains
 client answer keys. Previous-day quiz submissions cannot earn a current-day award;
 a start can be submitted within six minutes including delivery allowance. Scaling
 to 15,000 daily users has not been load-tested and needs a separate quota/cost plan.
+
+## TALAPKER City
+
+Open the city from the world map or profile. The eight buildings open automatically
+at 0, 1, 2, 3, 4, 5, 7 and 10 resources. A complete subject collection also
+lights up the museum. Cosmetic XP and collection data never authorize a credit,
+discount, bank payout or ranking score.
+
+The private city state is derived from growth/progress, the day's first Arena
+quiz and studyRewardDays. Existing marathon days count. A day with exam tokens
+and a day with a positive Arena score each contribute once when synced on that
+Almaty day. Unsent exam and quiz progress cannot be recovered after midnight.
+Study totals are updated after verified results and on opening the city.
+Bank earnings start after unlocking the bank. Each 20 eligible exam tokens
+generate one token. The bank checkpoint and paired event are committed atomically.
+A reconnect can retry the payment. Only the two listed starter products qualify
+for the city discount. Refunds return the amount actually debited.
+
+Competition is opt-in. A fixed random public ID is bound to the owner through a
+private handle. Weekly standings and city visits expose only that ID, the city's
+level and weekly score. The top three cities receive decorative cups the next
+week. Ties follow Firestore document order. A shared link opens the specified
+week's snapshot. A visit never grants the visitor the host's perks.
+
+For a release, verify and deploy the matching Firestore rules before Hosting.
+No Worker migration is required. Run the regular Node tests. To exercise the
+database rules, use scripts/city-emulator.mjs with Firebase 12.5 and
+@firebase/rules-unit-testing 5 on a dedicated local Firestore emulator at
+127.0.0.1 port 18274. The test clears only the emulator's demo-talapker project.

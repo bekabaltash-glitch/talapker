@@ -1,3 +1,10 @@
+import {createCity} from '../city/ui.js';
+import {createAlbumUI} from '../album-ui.js';
+import {createMafia,mafiaBanner} from '../mafia/ui.js';
+import {createRise} from '../rise.js';
+import {createNews} from '../news.js';
+import {createPlanner} from '../planner-ui.js';
+import {diagnostic} from '../planner.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -17,7 +24,7 @@ import * as subscription from '../subscription.js';
 import * as adminMetricsModel from '../admin-metrics-model.js';
 import * as adminMetricsView from '../admin-metrics-view.js';
 import * as prizeModel from '../prize-model.js';
-import {telegramLink,telegramConfig} from '../telegram-config.js';
+import {telegramLink,telegramConfig,parseFiveInvite,fiveLink} from '../telegram-config.js';
 import {liveQuizUI} from '../live-quiz-ui.js';
 import {validLiveCode} from '../live-quiz-model.js';
 
@@ -28,7 +35,7 @@ import {createCompanionUI} from '../companion/ui.js';
 
 const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
  .replace(/^import .*?;\n/,'const {SUBJECTS,COMBINATIONS,TOPICS,UNT_SPECIFICATION,topicName,isMulti,shuffle,buildFullExam,buildPractice,isCorrect,questionScore,scoreSession,motivationDue,subjectCompleted,formatTime}=globalThis.__MODEL;\n')
-  .replace("import {telegramLink as telegramUrl,telegramConfig} from './telegram-config.js';",'const {telegramLink:telegramUrl,telegramConfig}=globalThis.__TELEGRAM;')
+  .replace("import {telegramLink as telegramUrl,telegramConfig,parseFiveInvite,fiveLink} from './telegram-config.js?v=2';",'const {telegramLink:telegramUrl,telegramConfig,parseFiveInvite,fiveLink}=globalThis.__TELEGRAM;')
   .replace("import {liveQuizUI} from './live-quiz-ui.js';",'const liveQuizUI=globalThis.__LIVE_UI;')
   .replace("import {validLiveCode} from './live-quiz-model.js';",'const validLiveCode=globalThis.__LIVE_CODE;')
   .replace("import('./live-quiz.js?v=24')",'Promise.resolve(globalThis.__LIVE_API)')
@@ -39,13 +46,20 @@ const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
  .replace("import {METRIC_SECTIONS,metricRange,summarizeMetrics} from './admin-metrics-model.js';",'const {METRIC_SECTIONS,metricRange,summarizeMetrics}=globalThis.__ADMIN_METRICS_MODEL;')
  .replace("import {adminMetricsContent,adminMetricsCSV} from './admin-metrics-view.js';",'const {adminMetricsContent,adminMetricsCSV}=globalThis.__ADMIN_METRICS_VIEW;')
  .replace("import('./admin-metrics-cloud.js')",'Promise.resolve(globalThis.__ADMIN_METRICS_CLOUD)')
- .replace("import {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,studyRewardDaysFor} from './study-rewards.js';",'const {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,studyRewardDaysFor}=globalThis.__STUDY_REWARDS;')
+ .replace("import {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,assessmentPoints,studyRewardDaysFor} from './study-rewards.js';",'const {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,assessmentPoints,studyRewardDaysFor}=globalThis.__STUDY_REWARDS;')
+ .replace("import {createCity} from './city/ui.js';",'const createCity=globalThis.__CITY;')
+ .replace("import {createAlbumUI} from './album-ui.js';",'const createAlbumUI=globalThis.__ALBUM;')
+ .replace("import {createMafia,mafiaBanner} from './mafia/ui.js';",'const {createMafia,mafiaBanner}=globalThis.__MAFIA;')
+ .replace("import {createRise} from './rise.js';",'const createRise=globalThis.__RISE;')
+ .replace("import {createNews} from './news.js';",'const createNews=globalThis.__NEWS;')
+ .replace("import {createPlanner} from './planner-ui.js';",'const createPlanner=globalThis.__PLANNER;')
+ .replace("import {diagnostic} from './planner.js';",'const diagnostic=globalThis.__DIAGNOSTIC;')
  .replace("import {createCompanionUI} from './companion/ui.js';",'const createCompanionUI=globalThis.__COMPANION_UI;')
  .replace("import {gameLimits} from './game-limits.js';",'const gameLimits=globalThis.__GAME_LIMITS;')
- .replace("import {trainingDay,trainingLink,incomingTraining,selectTraining,personalPlan,weeklyLeaders} from './growth-model.js?v=36';",'const {trainingDay,trainingLink,incomingTraining,selectTraining,personalPlan,weeklyLeaders}=globalThis.__GROWTH_MODEL;')
+ .replace("import {trainingDay,trainingLink,incomingTraining,selectTraining,dailyFive,personalPlan,weeklyLeaders} from './growth-model.js?v=37';",'const {trainingDay,trainingLink,incomingTraining,selectTraining,dailyFive,personalPlan,weeklyLeaders}=globalThis.__GROWTH_MODEL;')
   .replace("import('./growth.js?v=20')",'Promise.resolve(globalThis.__GROWTH)')
   .replace("import {playerLevel,prizeProgress,quizPosition,validQuiz} from './game-model.js?v=12';",'const {playerLevel,prizeProgress,quizPosition,validQuiz}=globalThis.__GAME_MODEL;')
- .replace("import {ARENA_QUIZZES,ARENA_PASS,ARENA_SUBJECTS,arenaSubject,arenaJourneyStep} from './arena-journey.js';",'const {ARENA_QUIZZES,ARENA_PASS,ARENA_SUBJECTS,arenaSubject,arenaJourneyStep}=globalThis.__ARENA_JOURNEY;')
+ .replace("import {ARENA_PASS,ARENA_SUBJECTS,arenaSubject,arenaJourneyStep,learningArenaSteps} from './arena-journey.js';",'const {ARENA_PASS,ARENA_SUBJECTS,arenaSubject,arenaJourneyStep,learningArenaSteps}=globalThis.__ARENA_JOURNEY;')
  .replace("import('./game.js?v=46')",'Promise.resolve(globalThis.__GAME)')
  .replace("import {COMPETITIONS,COMPETITION_REWARDS,competitionAlias} from './competition-model.js';",'const {COMPETITIONS,COMPETITION_REWARDS,competitionAlias}=globalThis.__COMPETITIONS;')
  .replace("import {ARENA_TOPIC_LABELS,ARENA_STAGE_TOPICS,ARENA_STUDY_TOPICS} from './arena-topics.js';",'const {ARENA_TOPIC_LABELS,ARENA_STAGE_TOPICS,ARENA_STUDY_TOPICS}=globalThis.__ARENA_TOPICS;')
@@ -64,9 +78,9 @@ async function harness({seed={},raw={},legacy={},user=null,reserve=async()=>{},d
  const w=new Window({url:'https://talapker.test/',settings:{disableCSSFileLoading:true,disableJavaScriptFileLoading:true,enableJavaScriptEvaluation:true,suppressInsecureJavaScriptEnvironmentWarning:true}});
  w.document.body.innerHTML='<div id="app"></div><div id="toast" hidden></div><dialog id="modal"></dialog>';
  w.__MODEL={...model,buildFullExam:()=>[question()],buildPractice:()=>[question()]};
- w.__GAME_MODEL=gameModel;w.__GAME={gameStatus:async()=>({progress:{days:0,lastDay:-1}})};w.__COINS={coinState:async()=>({wallet:{balance:0,earned:0,spent:0},prizes:[],events:[],orders:[]})};w.__GROWTH_MODEL=growthModel;w.__PAYMENT=paymentModel;w.__ADMIN_METRICS_MODEL=adminMetricsModel;w.__ADMIN_METRICS_VIEW=adminMetricsView;w.__ADMIN_METRICS_CLOUD={recordMetric:async()=>{}};w.__SUBSCRIPTION=subscription;w.__PRIZE_MODEL=prizeModel;w.__PRO_PROGRESS=proProgress;w.__GAME_LIMITS=gameLimits;w.__STUDY_REWARDS=studyRewards;w.__ARENA_JOURNEY=arenaJourney;w.__ARENA_TOPICS=arenaTopics;w.__ARENA_STUDY_NOTES=ARENA_STUDY_NOTES;w.__COMPETITIONS=competitionModel;w.__PROFILE_COMBINATIONS=profileCombinations;w.__TELEGRAM={telegramLink,telegramConfig};w.__LIVE_UI=liveQuizUI;w.__LIVE_CODE=validLiveCode;w.__NOW=now;
+ w.__GAME_MODEL=gameModel;w.__GAME={gameStatus:async()=>({progress:{days:0,lastDay:-1}})};w.__COINS={coinState:async()=>({wallet:{balance:0,earned:0,spent:0},prizes:[],events:[],orders:[]})};w.__GROWTH_MODEL=growthModel;w.__PAYMENT=paymentModel;w.__ADMIN_METRICS_MODEL=adminMetricsModel;w.__ADMIN_METRICS_VIEW=adminMetricsView;w.__ADMIN_METRICS_CLOUD={recordMetric:async()=>{}};w.__SUBSCRIPTION=subscription;w.__PRIZE_MODEL=prizeModel;w.__PRO_PROGRESS=proProgress;w.__GAME_LIMITS=gameLimits;w.__STUDY_REWARDS=studyRewards;w.__ARENA_JOURNEY=arenaJourney;w.__ARENA_TOPICS=arenaTopics;w.__ARENA_STUDY_NOTES=ARENA_STUDY_NOTES;w.__COMPETITIONS=competitionModel;w.__PROFILE_COMBINATIONS=profileCombinations;w.__TELEGRAM={telegramLink,telegramConfig,parseFiveInvite,fiveLink};w.__LIVE_UI=liveQuizUI;w.__LIVE_CODE=validLiveCode;w.__NOW=now;
  w.__CLOUD={ready:Promise.resolve(),currentUser:()=>user,wallet:async()=>user,claimReferral:async()=>{},profileSelection:async id=>({id,changedAt:null}),reserveTest:reserve,paymentState:async()=>({settings:{enabled:false},orders:[],queue:[],admin:false}),errorMessage:error=>error.message};
- w.__COMPANION_UI=createCompanionUI;
+ w.__CITY=createCity;w.__ALBUM=createAlbumUI;w.__MAFIA={createMafia,mafiaBanner};w.__RISE=createRise;w.__NEWS=createNews;w.__COMPANION_UI=createCompanionUI;w.__PLANNER=createPlanner;w.__DIAGNOSTIC=diagnostic;
   w.scrollTo=()=>{};w.setInterval=()=>1;
  const pendingBanks=[];
  w.fetch=async url=>{

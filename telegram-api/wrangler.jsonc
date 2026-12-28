@@ -5,7 +5,9 @@
   "compatibility_date": "2026-12-05",
   "workers_dev": true,
   "preview_urls": false,
-  "triggers": { "crons": ["10 19 * * *"] },
+  "triggers": { "crons": ["10 19 * * *", "* * * * *"] },
+  "durable_objects": { "bindings": [{ "name": "MAFIA", "class_name": "MafiaCity" }] },
+  "migrations": [{ "tag": "mafia-v1", "new_sqlite_classes": ["MafiaCity"] }],
   "vars": {
     "TELEGRAM_BOT_ID": "9166719804"
   }

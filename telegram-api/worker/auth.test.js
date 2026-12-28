@@ -17,6 +17,18 @@ test('signed Telegram user and referral are verified without email or bot token'
   const profile=await verifyTelegram(await payload(),options);
   assert.deepEqual(profile,{uid:expectedUid,id:'123456789',firstName:'Талапкер',username:'test_user',inviter});
 });
+test('five-question invites only attribute valid, current referrals to other accounts',async()=>{
+ const day=Math.floor((now+18000)/86400);
+ for(const [start_param,expected] of [
+  [`five1_${day}_0_${inviter}`,inviter],
+  [`five1_${day-6}_5_${inviter}`,inviter],
+  [`five1_${day-7}_4_${inviter}`,''],
+  [`five1_${day+1}_2_${inviter}`,''],
+  [`five1_${day}_6_${inviter}`,''],
+  [`five1_${day}_1_${expectedUid}`,''],
+  [`five1_${day}_3`,'']
+ ])assert.equal((await verifyTelegram(await payload({start_param}),options)).inviter,expected);
+});
 test('tampered Telegram identity is rejected',async()=>{
   const data=new URLSearchParams(await payload());data.set('user',JSON.stringify({id:999,first_name:'Forged'}));
   await assert.rejects(verifyTelegram(data.toString(),options),/INVALID_SIGNATURE/);

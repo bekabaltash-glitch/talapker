@@ -44,7 +44,8 @@ export async function startChallenge(id,name){
   const newStart={nickname:displayName,startedAt:serverTimestamp()};
   if(r.data().kind==='duel'){
    if(!plan)throw new Error('Дуэльді қайта ашып көр.');
-   const counter=duelCounter(u.uid,plan.day),limit=gameLimits(plan.tier).duels;
+   const city=(await tx.get(doc(db,'members',u.uid,'city','state'))).data();
+   const counter=duelCounter(u.uid,plan.day),limit=gameLimits(plan.tier).duels+Number(city?.level>=4);
    const used=(await tx.get(counter)).data()?.used||0;
    if(used<limit)tx.set(counter,{used:used+1,lastDuelId:id,updatedAt:serverTimestamp()});
    else{

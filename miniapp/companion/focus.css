@@ -1,14 +1,68 @@
 /* The reference's open composition, using TALAPKER's existing theme tokens. */
-.page-home .start-actions { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 18px; }
-.page-home .start-action { position: relative; display: grid; grid-template-columns: 36px 1fr; grid-template-rows: auto auto auto; align-content: center; column-gap: 16px; min-height: 112px; padding: 19px 22px; border-radius: 20px; text-align: left; }
-.page-home .start-action-top { grid-column: 1; grid-row: 1 / 4; display: grid; place-items: center; margin: 0; }
-.page-home .start-action-top > svg:first-child { width: 29px; height: 29px; }
-.page-home .start-action-top > svg:last-child { position: absolute; right: 20px; top: calc(50% - 10px); width: 20px; height: 20px; }
-.page-home .start-action > strong, .page-home .start-action > span:not(.start-action-top), .page-home .start-action > small { grid-column: 2; padding-right: 20px; margin: 0; }
-.page-home .start-action > strong { font-size: 20px; font-weight: 600; line-height: 1.3; }
-.page-home .start-action .start-action-meta { margin-top: 5px !important; font-size: 12px; }
-.page-home .start-action > small { margin-top: 3px; font-size: 11px; }
-.page-home .start-action-quiz { background: transparent; }
+.page-home .start-actions {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+ margin-bottom:18px;
+}
+.page-home .five-card {
+ grid-column:1/-1;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ text-align:left;
+ padding:20px;
+ border:none;
+ border-radius:20px;
+ background:var(--accent);
+ color:var(--on-accent);
+}
+.five-copy {display:grid; gap:6px; font-size:13px; line-height:1.4}
+.page-home .five-card .five-copy small {font-size:12px; font-weight:600; color:inherit}
+.five-copy strong {font-size:clamp(21px,5vw,26px); line-height:1.25}
+.five-arrow {
+ display:grid;
+ place-items:center;
+ flex:none;
+ width:44px;
+ height:44px;
+ border-radius:50%;
+ color:var(--accent);
+ background:var(--on-accent);
+}
+.page-home .start-action {
+ display:grid;
+ align-content:start;
+ grid-template-columns:auto 1fr;
+ align-items:center;
+ gap:5px 8px;
+ min-height:0;
+ padding:16px;
+ border-radius:16px;
+ background:transparent;
+ border:1px solid var(--line);
+ color:var(--ink);
+}
+.page-home .start-action-top {width:auto; margin:0; color:var(--accent)}
+.page-home .start-action-top > svg:first-child {width:20px; height:20px}
+.page-home .start-action-top > svg:last-child {display:none}
+.page-home .start-action > :is(.start-action-meta,small) {grid-column:1/-1; color:var(--muted)}
+@media (hover:hover) {
+ .page-home .five-card:hover {background:var(--accent-hover)}
+ .page-home .start-action:hover {background:var(--raised)}
+}
+@media (max-width:480px) {
+ .page-home .start-actions {gap:9px}
+ .page-home .start-action {padding:12px; gap:4px}
+ .page-home .start-action strong {font-size:14px}
+ .five-copy {font-size:12px}
+}
+@media (max-width:370px) {
+ .page-home .start-action-top {display:none}
+ .page-home .start-action > strong {grid-column:1/-1}
+ .page-home .five-card {padding:16px}
+}
 .page-home .home-practice .practice-list { gap: 0 20px; }
 .page-home .home-practice .practice-list .practice-row { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; min-height: 72px; padding-inline: 0; }
 .page-home .practice-row .row-title { font-size: 14px; }
@@ -32,6 +86,9 @@
 .companion .companion-toolbar .streak-trigger { border-radius: 16px; color: var(--accent); gap: 7px; }
 .companion .companion-toolbar .streak-trigger.lit { background: var(--accent-tint); }
 .companion .companion-toolbar .streak-back { width: 44px; padding: 0; display: grid; place-items: center; }
+.companion .companion-toolbar .palette-back { border-radius: 8px; }
+.companion-coin-balance { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 13px; }
+
 .companion .companion-tabs { gap: 0; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
 .companion .companion-tabs button { position: relative; min-height: 48px; background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 2px; font-size: 12px; }
 .companion .companion-tabs button.active { color: var(--accent); background: transparent; border-bottom-color: var(--accent); }
@@ -92,14 +149,11 @@
 .mobile-nav button.active:after { content: ''; position: absolute; top: 3px; left: calc(50% - 10px); width: 20px; height: 3px; border-radius: 2px; background: var(--accent); }
 
 @media (min-width: 760px) {
- .page-home .start-actions { grid-template-columns: 1fr 1fr; }
  .page-home .classic-companion-entry { min-height: 190px; }
  .page-home .classic-companion-entry .entry-cat { right: 46px; }
  .page-home .classic-companion-entry .entry-cat .pet-cat { width: 200px; height: 190px; }
 }
 @media (max-width: 360px) {
- .page-home .start-action { min-height: 106px; padding-inline: 16px; gap: 12px; }
- .page-home .start-action > strong { font-size: 18px; }
  .classic-companion-entry { padding: 19px 17px; min-height: 170px; }
  .classic-companion-entry .entry-cat { right: 0; }
  .classic-companion-entry .entry-cat .pet-cat { width: 147px; height: 144px; }
@@ -120,3 +174,62 @@
  .companion .streak-number { margin-bottom: 22px; }
  .companion .streak-number strong { font-size: 66px; }
 }
+
+.companion .companion-tabs {grid-template-columns:repeat(4,minmax(0,1fr))}
+.companion .travel-card {margin:12px 0 14px}
+.travel-land,.travel-banner {position:relative; display:block; overflow:hidden; isolation:isolate; border-radius:12px}
+.travel-land {height:44px}
+.miu-land,.miu-land i {display:block; position:absolute; inset:0; pointer-events:none; overflow:hidden}
+.miu-land {background:linear-gradient(180deg,var(--sky),var(--light) 63%); border-radius:inherit}
+.miu-land .land-sun {inset:12% 18% auto auto; height:43%; aspect-ratio:1; background:#fff6c8; border-radius:50%; box-shadow:0 0 34px #fff1b588}
+.miu-land .land-far {background:var(--far); clip-path:polygon(0 36%,16% 47%,34% 24%,47% 44%,55% 36%,67% 59%,82% 43%,92% 50%,100% 34%,100% 100%,0 100%)}
+.miu-land .land-near {background:var(--near); clip-path:polygon(0 39%,10% 54%,19% 49%,42% 72%,62% 64%,70% 72%,87% 47%,100% 62%,100% 100%,0 100%)}
+.miu-land .land-water {inset:76% 0 0; background:linear-gradient(108deg,var(--water) 48%,var(--light) 78%,var(--water) 92%); clip-path:polygon(0 11%,39% 0,100% 10%,100% 100%,0 100%)}
+.land-1 .land-far,.land-3 .land-near {clip-path:polygon(0 15%,19% 15%,20% 40%,32% 40%,36% 57%,58% 57%,66% 35%,79% 35%,83% 20%,100% 20%,100% 100%,0 100%)}
+.land-4 .land-far,.land-7 .land-far {background:linear-gradient(white 33%,var(--far) 34%)}
+.land-5 .land-near,.land-2 .land-near {transform:translateY(8%) scaleX(-1)}
+.land-5 .land-water,.land-2 .land-water {inset:63% 0 0}
+.pet-room>.miu-land {border-radius:20px;z-index:-1}
+.travel-view {max-width:500px;margin:0 auto}
+.travel-banner {height:170px; border-radius:22px}
+.travel-banner>span:nth-child(2) {position:absolute; bottom:-10px; right:4%}
+.travel-banner .pet-cat {width:140px;height:148px}
+.travel-banner>div {position:absolute; inset:auto 0 0; padding:35px 18px 18px; background:linear-gradient(0deg,#091828aa,transparent)}
+.travel-banner h2,.travel-banner small {color:white}
+.travel-banner h2 {font-size:26px; margin:2px 0 0}
+.travel-progress {margin:18px 0}
+.travel-progress .xp-meter {margin-top:10px}
+.travel-view p {font-size:14px; line-height:1.5; color:var(--muted); margin:8px 0 14px}
+.travel-heading {display:flex; justify-content:space-between; align-items:center; gap:10px; margin:18px 0 12px}
+.travel-heading .phone-btn {width:auto; min-height:42px; padding:8px 12px; font-size:13px}
+.travel-heading h2 {font-size:16px}
+.travel-gallery {display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.travel-gallery button {display:grid; gap:6px; text-align:left; background:none; color:var(--ink); border:none; font-size:14px; padding:0}
+.travel-gallery .travel-land {height:92px}
+.travel-gallery .ic {position:absolute; top:6px; right:6px; padding:6px; width:28px; height:28px; background:#121721c9; color:white; border-radius:50%}
+.travel-gallery button:disabled {opacity:1}
+.travel-gallery button:disabled .miu-land {filter:saturate(.45)}
+.travel-gallery button[aria-pressed=true] .travel-land {outline:2px solid var(--accent)}
+.travel-win {height:140px; margin-top:18px}
+.trail-board {display:grid; grid-template-columns:repeat(4,1fr); max-width:340px; margin:14px auto; gap:7px}
+.trail-cell {
+ position:relative; aspect-ratio:1; padding:0; min-width:0; border-radius:16px; display:grid;
+ place-items:center; background:var(--raised); border:1px solid var(--line); color:#ffc660; font-size:23px;
+}
+.trail-cell:disabled {opacity:1}
+.trail-cell.stone {background:transparent; border:1px dashed var(--line)}
+.trail-cell.used {color:var(--accent); background:var(--accent-tint)}
+.trail-cell.current {background:var(--accent); border-color:var(--accent)}
+.trail-cell.finish {color:var(--ink)}
+.trail-cell:not(:disabled) {border-color:var(--accent)}
+.trail-cell.hint {outline:3px solid var(--accent)}
+.trail-cell .pet-cat {position:absolute; width:95%; height:95%}
+.trail-controls {display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.trail-controls .phone-btn {margin:0}
+.travel-view .trail-note {text-align:center; font-size:13px}
+@media(prefers-reduced-motion:no-preference){
+ .companion:not(.no-motion) .trail-cell.current .pet-cat {animation:miu-arrival .24s ease-out}
+ .companion:not(.no-motion) .travel-win {animation:miu-arrival .4s ease-out}
+}
+@keyframes miu-arrival {from{transform:translateY(-6px) scale(.9)}to{transform:translateY(0) scale(1)}}
+@media(max-width:365px){.companion .companion-tabs button {font-size:10px}}

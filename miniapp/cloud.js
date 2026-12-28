@@ -3,7 +3,7 @@ import {initializeAuth,inMemoryPersistence,onAuthStateChanged,signInWithCustomTo
 import {getFirestore,doc,getDoc,setDoc,getDocs,collection,serverTimestamp,runTransaction,query,where,limit} from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
 import {telegramConfig,telegramLink} from './telegram-config.js';
-import {PAYMENT_ADMIN_UID,PACKAGES,DUEL_TICKET_PACKAGES,duelTicketOffer,duelTicketIds,paymentCode,normalizeBankReference,purchasedCreditIds} from './payment-model.js';
+import {PAYMENT_ADMIN_UID,PACKAGES,DUEL_TICKET_PACKAGES,duelTicketOffer,duelTicketIds,paymentCode,normalizeBankReference,purchasedCreditIds,promoPrice,promoDefinition} from './payment-model.js';
 import {REFERRAL_PLUS_FRIENDS,subscriptionEntitlement} from './subscription.js';
 import {profileLocked,profilePair} from './profile-combinations.js';
 const app=initializeApp(firebaseConfig);
@@ -11,6 +11,7 @@ const auth=initializeAuth(app,{persistence:inMemoryPersistence});
 const db=getFirestore(app);
 let telegramClaims=null,telegramUid='',loginAttempt=null;
 const memberRef=uid=>doc(db,'members',uid);
+const paymentSettingsRef=key=>doc(db,'settings',key);
 const initialAuth=new Promise(resolve=>{let stop;stop=onAuthStateChanged(auth,()=>{resolve();queueMicrotask(()=>stop?.());});});
 function consoleAdmin(uid,claims){
  if(!['admin_bekasyl','admin_admin2'].includes(uid)||claims?.console_admin!==true)return false;
@@ -40,6 +41,10 @@ export async function ensureReady(){
  if(telegramClaims&&auth.currentUser?.uid===telegramUid)return;
  if(!loginAttempt)loginAttempt=telegramLogin().finally(()=>{loginAttempt=null;});
  await loginAttempt;
+}
+export async function publishedNews(){
+ const snapshot=await getDoc(doc(db,'untNews','feed'));
+ return snapshot.data()?.items||[];
 }
 export const ready=ensureReady();
 ready.catch(()=>{}); // Callers still receive the rejection; avoid an unobserved startup rejection.
@@ -103,7 +108,7 @@ async function referralPlus(uid,rewards,prior){
 async function walletSnapshot(){
  await ensureReady();const user=currentUser();if(!user)return null;
  const member=await ensureMember();
- const [rewards,spent,purchases,exchanges,bonus,grants]=await Promise.all([getDocs(collection(db,'members',user.uid,'rewards')),getDocs(collection(db,'members',user.uid,'redemptions')),getDocs(collection(db,'members',user.uid,'purchases')),getDocs(query(collection(db,'coinExchanges'),where('uid','==',user.uid))),getDoc(referralPlusRef(user.uid)),getDocs(collection(db,'members',user.uid,'subscriptionGrants'))]);
+ const [rewards,spent,purchases,exchanges,bonus,grants,city]=await Promise.all([getDocs(collection(db,'members',user.uid,'rewards')),getDocs(collection(db,'members',user.uid,'redemptions')),getDocs(collection(db,'members',user.uid,'purchases')),getDocs(query(collection(db,'coinExchanges'),where('uid','==',user.uid))),getDoc(referralPlusRef(user.uid)),getDocs(collection(db,'members',user.uid,'subscriptionGrants')),getDoc(doc(db,'members',user.uid,'city','state'))]);
  const referral=await referralPlus(user.uid,rewards,bonus);
  const purchaseRows=purchases.docs.map(d=>({id:d.id,...d.data()})),now=Date.now(),subscriptionDay=Math.floor((now+18000000)/86400000);
  const plan=planFromRecords(purchases.metadata?.fromCache?[]:purchaseRows,now,
@@ -112,11 +117,13 @@ async function walletSnapshot(){
  const daily=plan.tier?await getDoc(doc(db,'members',user.uid,'subscriptionDays',String(subscriptionDay))):null;
  const subscriptionUsed=daily?.data()?.used||0;
  const subscriptionRemaining=daily&&!daily.metadata?.fromCache?Math.max(0,plan.dailyLimit-subscriptionUsed):0;
- const used=new Set(spent.docs.map(d=>d.id)),credits=['welcome',...rewards.docs.filter(d=>d.data().coinOnly!==true).map(d=>d.id),...exchanges.docs.filter(d=>d.data().kind==='test'&&d.data().status==='fulfilled').map(d=>'coin_'+d.id),...purchasedCreditIds(purchases.docs.map(d=>({id:d.id,...d.data()})))].filter(id=>!used.has(id));
- return {state:{uid:user.uid,isAdmin:isPaymentAdmin(),displayName:telegramClaims.telegram_first_name||'Талапкер',profileName:telegramClaims.telegram===true?member.profileName??null:undefined,username:telegramClaims.telegram_username||'',telegram:true,credits,rewards:rewards.docs.map(d=>({id:d.id,...d.data()})),referralPlus:referral,used:used.size,reviewExpiresAt:plan.expiresAt,subscriptionExpiresAt:plan.expiresAt,subscriptionTier:plan.tier,subscriptionTierExpiresAt:plan.tierExpiresAt,subscriptionDailyLimit:plan.dailyLimit,subscriptionDay,subscriptionUsed,subscriptionRemaining},redemptions:spent.docs.map(d=>({id:d.id,...d.data()}))};
+ const cityState=city.data()||null,weekCredit='city_'+Math.floor((subscriptionDay+3)/7);
+ const university=cityState?.level>=10&&!spent.docs.some(d=>d.id===weekCredit);
+ const used=new Set(spent.docs.map(d=>d.id)),credits=[...university?[weekCredit]:[],'welcome',...rewards.docs.filter(d=>d.data().coinOnly!==true).map(d=>d.id),...exchanges.docs.filter(d=>d.data().kind==='test'&&d.data().status==='fulfilled').map(d=>'coin_'+d.id),...purchasedCreditIds(purchases.docs.map(d=>({id:d.id,...d.data()})))].filter(id=>!used.has(id));
+ return {state:{uid:user.uid,cityState,university,isAdmin:isPaymentAdmin(),displayName:telegramClaims.telegram_first_name||'Талапкер',profileName:telegramClaims.telegram===true?member.profileName??null:undefined,username:telegramClaims.telegram_username||'',telegram:true,credits,rewards:rewards.docs.map(d=>({id:d.id,...d.data()})),referralPlus:referral,used:used.size,reviewExpiresAt:plan.expiresAt,subscriptionExpiresAt:plan.expiresAt,subscriptionTier:plan.tier,subscriptionTierExpiresAt:plan.tierExpiresAt,subscriptionDailyLimit:plan.dailyLimit,subscriptionDay,subscriptionUsed,subscriptionRemaining},redemptions:spent.docs.map(d=>({id:d.id,...d.data()}))};
 }
 export async function wallet(){return (await walletSnapshot())?.state||null;}
-export async function profileSelection(initialId,choice){
+export async function profileSelection(initialId,choice,{confirm=false}={}){
  await ensureReady();
  const user=currentUser();
  if(!user)throw new Error('Telegram аккаунтыңмен қайта кір.');
@@ -124,7 +131,7 @@ export async function profileSelection(initialId,choice){
  const ref=doc(db,'members',user.uid,'preferences','combination');
  const read=snapshot=>{
   const value=snapshot.data();
-  return {id:value.id,changedAt:value.changedAt===null?null:timestampMillis(value.changedAt)};
+  return {id:value.id,changedAt:value.changedAt===null?null:timestampMillis(value.changedAt),confirmed:value.confirmed===true||value.changedAt!==null};
  };
  if(choice===undefined){
   const snapshot=await getDoc(ref);
@@ -132,10 +139,12 @@ export async function profileSelection(initialId,choice){
  }
  const existing=await runTransaction(db,async tx=>{
   const snapshot=await tx.get(ref);
-  const prior=snapshot.exists()?read(snapshot):{id:initialId,changedAt:null};
-  const change=choice!==undefined&&choice!==prior.id&&!profileLocked(prior.changedAt);
-  if(!snapshot.exists()||change)tx.set(ref,{id:change?choice:prior.id,changedAt:change?serverTimestamp():null});
-  return snapshot.exists()&&!change?prior:null;
+  const prior=snapshot.exists()?read(snapshot):{id:initialId,changedAt:null,confirmed:false};
+  const initial=confirm&&choice!==undefined&&!prior.confirmed;
+  const change=!confirm&&choice!==undefined&&choice!==prior.id&&!profileLocked(prior.changedAt);
+  if(snapshot.exists()&&!initial&&!change)return prior;
+  tx.set(ref,{id:initial||change?choice:prior.id,changedAt:change?serverTimestamp():null,...(initial||prior.confirmed?{confirmed:true}:{})});
+  return null;
  });
  return existing??read(await getDoc(ref));
 }
@@ -147,9 +156,10 @@ export async function reserveTest(sessionId){
  const snapshot=await walletSnapshot(),state=snapshot?.state;if(!state)throw new Error('Толық тесттер үшін Telegram-нан кіріңіз.');
  // Recover starts made by the previous client, which did not write a session pointer.
  const legacy=snapshot.redemptions.find(r=>r.sessionId===sessionId);if(legacy)return legacy.id;
- if(state.subscriptionExpiresAt>Date.now())return reserveSubscriptionTest(user,sessionId,start);
+ const subscribed=state.subscriptionExpiresAt>Date.now();
+ if(subscribed&&(!state.university||state.subscriptionRemaining>0))return reserveSubscriptionTest(user,sessionId,start);
  if(!state.credits.length)throw new Error('Тесттер аяқталды. Жаңа пакет ал немесе токендеріңді тестке айырбаста.');
- for(const credit of state.credits){
+ for(const credit of subscribed?state.credits.slice(0,1):state.credits){
   const ref=doc(db,'members',state.uid,'redemptions',credit);
   try{return await runTransaction(db,async tx=>{
    const existing=await tx.get(start);if(existing.exists())return existing.data().creditId;
@@ -194,26 +204,60 @@ export async function availableDuelTickets(uid){
  const spent=new Set(uses.docs.map(item=>item.id));
  return duelTicketIds(rows(purchases)).filter(ticketId=>!spent.has(ticketId));
 }
+function acceptsBankTransfer(settings){
+ return settings?.enabled===true&&typeof settings.cardNumber==='string'&&/^[0-9]{16}$/.test(settings.cardNumber);
+}
+async function receivingSettings(){
+ for(const key of ['donation','manualPayments']){
+  const ref=paymentSettingsRef(key);
+  try{
+   const snapshot=await getDoc(ref),settings=snapshot.data();
+   if(!snapshot.metadata?.fromCache&&acceptsBankTransfer(settings))return {ref,settings};
+  }catch(error){
+   if(key!=='donation'||error.code!=='permission-denied')throw error;
+  }
+ }
+ return null;
+}
 export async function paymentState(){
  await ensureReady();const user=currentUser();if(!user)return {settings:null,orders:[],queue:[],admin:false};
- const [settings,orders,pointer,tickets]=await Promise.all([getDoc(doc(db,'settings','manualPayments')),getDocs(query(collection(db,'payments'),where('uid','==',user.uid))),getDoc(doc(db,'members',user.uid,'checkout','current')),availableDuelTickets(user.uid)]);
+ const [orders,pointer,tickets]=await Promise.all([getDocs(query(collection(db,'payments'),where('uid','==',user.uid))),getDoc(doc(db,'members',user.uid,'checkout','current')),availableDuelTickets(user.uid)]);
  const stamp=x=>x.createdAt?.toMillis?.()||x.createdAt?.seconds*1000||0;
  const owned=rows(orders).sort((a,b)=>stamp(b)-stamp(a)).slice(0,50);if(pointer.exists()&&!owned.some(o=>o.id===pointer.data().code)){const active=await getDoc(doc(db,'payments',pointer.data().code));if(active.exists())owned.push({id:active.id,...active.data()});}
  const admin=isPaymentAdmin(),queue=admin?rows(await getDocs(query(collection(db,'payments'),where('status','in',['submitted','pending'])))):[];
- return {settings:settings.exists()?settings.data():null,orders:owned.sort((a,b)=>stamp(b)-stamp(a)),queue:queue.sort((a,b)=>(a.status==='submitted'?-1:1)-(b.status==='submitted'?-1:1)||stamp(a)-stamp(b)),admin,duelTickets:tickets.length};
+ return {settings:null,orders:owned.sort((a,b)=>stamp(b)-stamp(a)),queue:queue.sort((a,b)=>(a.status==='submitted'?-1:1)-(b.status==='submitted'?-1:1)||stamp(a)-stamp(b)),admin,duelTickets:tickets.length};
 }
-export async function createPayment(packageId){
+async function priceWithCode(tx,offer,input){
+ const {code}=promoDefinition(input,1);
+ const snap=await tx.get(doc(db,'promos',code));
+ if(!snap.exists())throw Error('Промокод табылмады.');
+ return promoPrice(offer,{...snap.data(),code});
+}
+export async function promoQuote(packageId,code){
+ await ensureReady();
+ const offer=PACKAGES.find(p=>p.id===packageId);
+ if(!offer||!currentUser())throw Error('Пакетті таңдап, Telegram арқылы кір.');
+ return runTransaction(db,tx=>priceWithCode(tx,offer,code));
+}
+export async function createPayment(packageId,{throughSupport=false,promo=null}={}){
  await ensureReady();const user=currentUser();if(!user)throw new Error('Төлем коды үшін Telegram арқылы кіріңіз.');
  const offer=PACKAGES.find(p=>p.id===packageId);if(!offer)throw new Error('Пакет табылмады.');
+ const recipient=throughSupport?null:await receivingSettings();
+ if(!throughSupport&&!recipient)throw new Error('Төлем қабылдау әзірге қосылмаған.');
  await ensureMember();const code=paymentCode(),pointer=doc(db,'members',user.uid,'checkout','current');
  return runTransaction(db,async tx=>{
-  const settings=await tx.get(doc(db,'settings','manualPayments'));if(!settings.exists()||!settings.data().enabled)throw new Error('Төлем қабылдау әзірге қосылмаған.');
+  if(recipient){
+   const settings=await tx.get(recipient.ref);
+   if(!acceptsBankTransfer(settings.data()))throw new Error('Төлем қабылдау әзірге қосылмаған.');
+  }
   const active=await tx.get(pointer);
   if(active.exists()){
    const existing=await tx.get(doc(db,'payments',active.data().code));
    if(existing.exists()&&['pending','submitted'].includes(existing.data().status))return {code:existing.id,reused:true};
   }
-  tx.set(doc(db,'payments',code),{uid:user.uid,packageId:offer.id,quantity:offer.quantity,amountKzt:offer.amountKzt,status:'pending',createdAt:serverTimestamp()});
+  const price=promo?await priceWithCode(tx,offer,promo.promoCode):{amountKzt:offer.amountKzt};
+  if(promo&&(promo.promoPercent!==price.promoPercent||promo.amountKzt!==price.amountKzt))throw Error('Жеңілдік өзгерді. Промокодты қайта қолдан.');
+  tx.set(doc(db,'payments',code),{uid:user.uid,packageId:offer.id,quantity:offer.quantity,...price,status:'pending',createdAt:serverTimestamp(),...(throughSupport?{channel:'support'}:{})});
   tx.set(pointer,{code,updatedAt:serverTimestamp()});return {code,reused:false};
  });
 }
@@ -238,7 +282,9 @@ export async function approvePayment(code,bankReference){
   if(bankSnapshot.exists())throw new Error('Бұл Kaspi операциясы бұрын есептелген.');
   if(creditSnapshot.exists())throw new Error('Бұл пакет бұрын қосылған.');
   tx.set(bank,{paymentCode:code,uid:order.uid,quantity:order.quantity,amountKzt:order.amountKzt,reference,approvedAt:serverTimestamp(),approvedBy:currentUser().uid});
-  tx.set(purchase,{paymentCode:code,quantity:order.quantity,amountKzt:order.amountKzt,bankReference:reference,createdAt:serverTimestamp(),approvedBy:currentUser().uid,
+  // Existing entitlements use the catalog amount. Keep the actual settlement on the receipt too.
+  tx.set(purchase,{paymentCode:code,quantity:order.quantity,amountKzt:order.listKzt??order.amountKzt,
+   ...(order.promoCode?{paidKzt:order.amountKzt}:{}),bankReference:reference,createdAt:serverTimestamp(),approvedBy:currentUser().uid,
    ...(duelTicketOffer(order.packageId)?{packageId:order.packageId}:{})});
   tx.update(ref,{status:'approved',approvedAt:serverTimestamp(),approvedBy:currentUser().uid,bankReference:reference});
  });
@@ -258,4 +304,33 @@ function planFromRecords(purchases,now,exchanges,referralAt=0,manualGrants=[]){
 }
 export function reviewExpiry(purchases,now=Date.now(),exchanges=[]){
  return planFromRecords(purchases,now,exchanges).expiresAt;
+}
+
+// Owner-private study notes. Never consumed by billing, token or ranking code.
+export async function exchangeStudyPlan(uid,snapshot,combine,pack=value=>value,schedule){
+ const ref=doc(db,'members',uid,'preferences','studyPlan');
+ return runTransaction(db,async tx=>{
+  if(currentUser()?.uid!==uid)throw new Error('Аккаунт өзгерді.');
+  const old=(await tx.get(ref)).data()?.payload;
+  let prior={};
+  if(old){try{prior=JSON.parse(old);}catch{throw new Error('Жоспарды оқу мүмкін болмады.');}}
+  const merged=combine(snapshot,prior),payload=JSON.stringify(pack(merged));
+  if(currentUser()?.uid!==uid)throw new Error('Аккаунт өзгерді.');
+  if(schedule&&(merged.prefs.telegram||prior?.prefs?.telegram)){
+   if(!telegramClaims?.telegram_id)throw new Error('Telegram аккаунты расталмады.');
+   const reminderRef=doc(db,'studyReminders',uid);
+   const previous=(await tx.get(reminderRef)).data();
+   const next=schedule(merged,previous,telegramClaims.telegram_id);
+   if(next&&Object.keys(next).some(k=>previous?.[k]!==next[k]))tx.set(reminderRef,next);
+  }
+  if(payload!==old&&(old||payload!==JSON.stringify(combine())))tx.set(ref,{payload,updatedAt:serverTimestamp()});
+  return merged;
+ });
+}
+
+export async function reminderServiceReady(){
+ try{
+  const res=await fetch(telegramConfig.apiOrigin+'/health',{cache:'no-store',signal:AbortSignal.timeout(5000)});
+  return res.ok&&(await res.json()).studyReminders===true;
+ }catch{return false;}
 }
