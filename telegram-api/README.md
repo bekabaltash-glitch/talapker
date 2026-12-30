@@ -98,3 +98,24 @@ Completing a plan while offline takes effect when the client synchronizes.
 The former room endpoint returns HTTP 410. Keep the original Durable Object
 binding and migration in place so deployment preserves historical storage.
 The stub does not read or write that storage. Prior XP remains in learner profiles.
+
+## Parent dashboard
+
+Deploy the Firestore rules before the Worker and Mini App. The Worker verifies
+Telegram init data. A 20-minute invitation is consumed on request. The learner
+must approve the same pending version within 24 hours. Each learner can have
+one parent account. Either account can disconnect. The dashboard and scheduler
+only read synced test summaries for active links. The last 50 tests may cover
+less than two weeks. These are learner-synced practice results.
+
+For parent messages only, store the main @talapker_unt_bot token in the Worker
+secret PARENT_BOT_TOKEN. If absent, the existing TELEGRAM_BOT_TOKEN is used.
+Never use the support bot token. GET /health reports familyReports configuration,
+not delivery. The parent must opt in and allow private messages. The Monday
+queue opens at 09:00 Asia/Almaty and drains seven reports per minute. The worker
+checks hourly on other days and removes expired requests. Conditional claims
+avoid duplicate sends, ambiguous network failures skip the week, rate limits
+are retried and blocked chats are paused. No message bodies are logged.
+
+Run scripts/family-emulator.mjs against the dedicated local demo project with
+the city emulator dependencies and @firebase/util. Telegram delivery is mocked.

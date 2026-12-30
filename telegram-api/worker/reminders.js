@@ -10,10 +10,11 @@ const readReminder=f=>({
  nextAt:Number(f.nextAt?.integerValue),until:Number(f.until?.integerValue)
 });
 
-async function schedulerLogin(env,{project,webKey,sign},now){
+export async function schedulerLogin(env,{project,webKey,sign},now,role="study"){
+ const family=role==="family";
  const account=JSON.parse(env.FIREBASE_SIGNER_JSON);
- const token=await sign({uid:reminderActor,id:'',firstName:'',username:'',inviter:''},account,Math.floor(now/1000),
-  {telegram:false,study_scheduler:true,study_scheduler_until:now+180000});
+ const token=await sign({uid:family?'talapker_family_scheduler':reminderActor,id:'',firstName:'',username:'',inviter:''},account,Math.floor(now/1000),
+  family?{telegram:false,family_scheduler:true,family_scheduler_until:now+180000}:{telegram:false,study_scheduler:true,study_scheduler_until:now+180000});
  const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key='+webKey,{
   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,returnSecureToken:true}),signal:AbortSignal.timeout(10000)
  });

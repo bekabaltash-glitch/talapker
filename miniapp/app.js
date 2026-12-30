@@ -1,5 +1,6 @@
 import {SUBJECTS,COMBINATIONS,TOPICS,UNT_SPECIFICATION,topicName,isMulti,shuffle,buildFullExam,buildPractice,isCorrect,questionScore,scoreSession,motivationDue,subjectCompleted,formatTime} from './model.js?v=37';
 import {telegramLink as telegramUrl,telegramConfig,parseFiveInvite,fiveLink} from './telegram-config.js?v=2';
+import {createFamily} from './family-ui.js';
 import {createGuidance} from './guidance.js';
 import {createCity} from './city/ui.js';
 import {createAlbumUI} from './album-ui.js';
@@ -178,9 +179,11 @@ const news=createNews({
  },
  paint:()=>{if(!modal.open&&['home','news'].includes(page))render();}
 });
-const requestedTab=incoming.searchParams.get('tab');if(['unt','grants','news','invite','profile','stats','payments','admin','admin-metrics','coins','training','quiz','live','competitions','companion','topic-road'].includes(requestedTab))page=requestedTab;
+const requestedTab=incoming.searchParams.get('tab');if(['family','unt','grants','news','invite','profile','stats','payments','admin','admin-metrics','coins','training','quiz','live','competitions','companion','topic-road'].includes(requestedTab))page=requestedTab;
 const trainingIncoming=incomingTraining(location.href,window.Telegram?.WebApp);if(trainingIncoming){page='training';if(trainingIncoming.kind==='duel')trainingRoomId=trainingIncoming.id;else trainingGroupId=trainingIncoming.id;}
 const liveInvite=String(window.Telegram?.WebApp?.initDataUnsafe?.start_param||incoming.searchParams.get('tgWebAppStartParam')||'');
+const family=createFamily({window,start:liveInvite,esc,icon,paint:()=>{if(page==='family')render();},toast:showToast});
+if(/^family(_[a-f0-9]{32})?$/.test(liveInvite))page='family';
 if(city.invite(liveInvite))page='city';
 let fiveInvite=parseFiveInvite(liveInvite,trainingDay());
 if(liveInvite.startsWith('live_')&&validLiveCode(liveInvite.slice(5))){live.prepare(liveInvite.slice(5));page='live';}
@@ -272,7 +275,7 @@ function closeModal(){cancelLoadingStart();modal.close();}
 function syncProfileNamePrompt(){
  const account=walletState;
  const existing=$('#profile-name-prompt');
- const needsName=account?.telegram===true&&account.profileName===null;
+ const needsName=page!=='family'&&account?.telegram===true&&account.profileName===null;
  if(existing){
   if(needsName&&existing.dataset.uid===account.uid)return;
   existing.close();
@@ -318,7 +321,7 @@ function syncProfileNamePrompt(){
  document.body.append(dialog);
  dialog.showModal();
 }
-function go(next){if(page==='companion'&&next!=='companion'&&!companion.canLeave(next))return false;cancelLoadingStart();if(page==='live'&&next!=='live')live.stop();page=next;if(next!=='result')result=null;render();window.scrollTo({top:0,behavior:'instant'});$('#main-heading')?.focus({preventScroll:true});return true;}
+function go(next){if(page==='family'&&next!=='family')family.clear();if(page==='companion'&&next!=='companion'&&!companion.canLeave(next))return false;cancelLoadingStart();if(page==='live'&&next!=='live')live.stop();page=next;if(next!=='result')result=null;render();window.scrollTo({top:0,behavior:'instant'});$('#main-heading')?.focus({preventScroll:true});return true;}
 const modeName=mode=>({library:'Кітапхана тесті',lab:'Зертхана · күрделі тест',full:'Толық ҰБТ тесті',quick:'Жылдам тест',diagnostic:'Бастапқы диагностика',daily:'Күнделікті тест',subject:'Пәндік тест',topic:'Тақырыптық тест',personal:'Күнделікті 5 сұрақ',duel:'Достық дуэль',assignment:'Топтық тест',mistakes:'Қателермен жұмыс',focus:'Жеке жаттығу'}[mode]||'Тест');
 const dateLabel=stamp=>{const parts=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'numeric',timeZone:'Asia/Almaty'}).formatToParts(new Date(stamp)),part=type=>Number(parts.find(p=>p.type===type)?.value);return `${part('day')} ${['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'][part('month')-1]}`;};
 function nav(active){
@@ -333,7 +336,7 @@ function nav(active){
 }
 function shell(content,title='Білім жолы',eyebrow='TALAPKER'){
   const section=page==='companion'?companion.section():({
-    news:'home',materials:'training',grants:'unt',coins:'profile',result:'stats','quiz-result':'training','topic-road':'training',live:'training',competitions:'training',
+    family:'profile',news:'home',materials:'training',grants:'unt',coins:'profile',result:'stats','quiz-result':'training','topic-road':'training',live:'training',competitions:'training',
     city:'training',album:'profile',invite:'profile',payments:'profile',admin:'profile','admin-metrics':'profile'
   })[page]||page;
   const menu=nav(section);
@@ -342,7 +345,7 @@ function shell(content,title='Білім жолы',eyebrow='TALAPKER'){
 function render(studyChange){
   const more=root.querySelector('.page-home .home-more');
   if(more)homeMoreOpen=more.open;
-  document.body.classList.toggle('exam-active',page==='exam');document.body.classList.toggle('quiz-active',page==='quiz');root.innerHTML=page==='unt'?untView():page==='grants'?shell(guidance.catalog(),'Грант навигаторы'):page==='city'?shell(city.view(),'Талапкер қаласы'):page==='album'?shell(album.view(),'Жетістіктерім'):page==='news'?shell(news.view(),'ҰБТ жаңалықтары'):page==='topic-road'?topicRoadView():page==='companion'?shell(companion.view(),companion.title()):page==='competitions'?competitionsView():page==='live'?shell(live.view(),'Тікелей квиз'):page==='quiz'?quizView():page==='quiz-result'?quizResultView():page==='exam'?examView():page==='result'?resultView():page==='stats'?statsView():page==='invite'?inviteView():page==='profile'?profileView():page==='training'?trainingView():page==='coins'?coinsView():page==='payments'?paymentsView():page==='admin'?adminView():page==='admin-metrics'?adminMetricsView():page==='materials'?materialsView(studyChange):homeView();if(page==='exam')updateClock();
+  document.body.classList.toggle('exam-active',page==='exam');document.body.classList.toggle('quiz-active',page==='quiz');root.innerHTML=page==='family'?shell(family.view(),'Ата-ана кабинеті'):page==='unt'?untView():page==='grants'?shell(guidance.catalog(),'Грант навигаторы'):page==='city'?shell(city.view(),'Талапкер қаласы'):page==='album'?shell(album.view(),'Жетістіктерім'):page==='news'?shell(news.view(),'ҰБТ жаңалықтары'):page==='topic-road'?topicRoadView():page==='companion'?shell(companion.view(),companion.title()):page==='competitions'?competitionsView():page==='live'?shell(live.view(),'Тікелей квиз'):page==='quiz'?quizView():page==='quiz-result'?quizResultView():page==='exam'?examView():page==='result'?resultView():page==='stats'?statsView():page==='invite'?inviteView():page==='profile'?profileView():page==='training'?trainingView():page==='coins'?coinsView():page==='payments'?paymentsView():page==='admin'?adminView():page==='admin-metrics'?adminMetricsView():page==='materials'?materialsView(studyChange):homeView();if(page==='exam')updateClock();
   const stage=root.querySelector('[data-round-scene]');
   const scene=page+'-'+(stage?.dataset.roundScene||'');
   if(root.dataset.scene!==scene){
@@ -534,7 +537,7 @@ async function profileConnection(){
 }
 function syncInitialProfile(){
  if(walletState?.telegram!==true||profileOwner!==walletState.uid||profileState.confirmed!==false||
-    modal.open||$('#profile-name-prompt')?.open||['exam','quiz','live'].includes(page)||startBusy)return;
+    modal.open||$('#profile-name-prompt')?.open||['family','exam','quiz','live'].includes(page)||startBusy)return;
  profilePicker(false,true);
 }
 function profilePicker(fromTest,firstVisit=false){
@@ -1121,7 +1124,7 @@ function profileIdentity(account){
       <button type="button" class="profile-copy-id" data-action="copy-support-code" aria-label="ID-ді көшіру" title="ID-ді көшіру">${icon('copy')}</button>
     </div>`:''}${account.username?`<p class="profile-note">@${esc(account.username)}</p>`:''}`;
 }
-function profileView(){return shell(`<button class="guide-link" data-action="nav" data-page="coins">${icon('gift')}<span><strong>Сыйлықтар</strong><small>Токендер, тапсырыстар және тарих</small></span>${icon('chevron')}</button>${album.entry()}${city.entry()}${companion.shortcut('pet','Менің мысығым')}<section class="profile-grid"><div class="card"><h2>Telegram аккаунты</h2>${walletState?`${profileIdentity(walletState)}<div class="pill-line"><span class="chip">Telegram арқылы кірген</span><span class="chip purple">${activePlan()?fullTestAccess():walletState.credits.length+' толық тест'}</span></div><div class="account-actions">${button('Жазылым және төлем','nav','','data-page="payments"')}${button('Дос шақыру','nav','secondary','data-page="invite"')}${walletState.isAdmin?button('Әкімші статистикасы','nav','secondary','data-page="admin-metrics"')+button('Төлемдерді растау','nav','secondary','data-page="admin"'):''}</div><p class="profile-note">Нәтижелер осы құрылғыда, сыйлықтар Telegram аккаунтыңда сақталады.</p>`:accountForm()}${cloudError?`<p role="alert" class="error">${esc(cloudError)}</p>${button('Қайта қосылу','refresh-wallet','secondary small')}`:''}</div><div class="stack"><div class="card review-offer"><h2>${activePlan()?'TALAPKER '+planName(currentTier()):'TALAPKER Plus және Pro'}</h2><p class="profile-note">${activePlan()?fullTestAccess():'Күніне 5 немесе 10 толық тест және қателерді талдау.'}</p>${button(icon('layers')+' Жазылымдарды көру','nav','secondary','data-page="payments"')}${hasPro()?button('Pro прогресі','nav','secondary','data-page="stats"'):''}</div><div class="card"><h2>Баптаулар</h2>${profileSetting()}<button type="button" class="settings-item palette-setting" data-action="companion-open" data-view="themes"><span>${icon('palette')} <strong>Түс палитрасы</strong></span>${icon('chevron')}</button><label class="settings-item"><span>Тест кезіндегі мотивация</span><input class="switch" type="checkbox" id="motivation-setting" ${read('motivations',true)?'checked':''}></label><p class="profile-note">Әр сағаттан және аяқталған пәннен кейін шығады. Таймер тоқтамайды.</p></div><div class="resources"><div><h3>Оқу материалдары</h3></div><button class="icon-btn" data-action="nav" data-page="materials" aria-label="Материалдарды ашу">${icon('chevron')}</button></div></div></section><div class="page-actions">${button(icon('book')+' Көмек және қолдау','help','secondary')}<a class="btn secondary" href="privacy.html" target="_blank" rel="noopener">Деректер туралы</a></div>`,'Профиль');}
+function profileView(){return shell(`<button class="guide-link" data-action="nav" data-page="family">${icon('user')}<span><strong>Ата-ана кабинеті</strong><small>Апталық нәтиже және Telegram есебі</small></span>${icon('chevron')}</button><button class="guide-link" data-action="nav" data-page="coins">${icon('gift')}<span><strong>Сыйлықтар</strong><small>Токендер, тапсырыстар және тарих</small></span>${icon('chevron')}</button>${album.entry()}${city.entry()}${companion.shortcut('pet','Менің мысығым')}<section class="profile-grid"><div class="card"><h2>Telegram аккаунты</h2>${walletState?`${profileIdentity(walletState)}<div class="pill-line"><span class="chip">Telegram арқылы кірген</span><span class="chip purple">${activePlan()?fullTestAccess():walletState.credits.length+' толық тест'}</span></div><div class="account-actions">${button('Жазылым және төлем','nav','','data-page="payments"')}${button('Дос шақыру','nav','secondary','data-page="invite"')}${walletState.isAdmin?button('Әкімші статистикасы','nav','secondary','data-page="admin-metrics"')+button('Төлемдерді растау','nav','secondary','data-page="admin"'):''}</div><p class="profile-note">Нәтижелер осы құрылғыда, сыйлықтар Telegram аккаунтыңда сақталады.</p>`:accountForm()}${cloudError?`<p role="alert" class="error">${esc(cloudError)}</p>${button('Қайта қосылу','refresh-wallet','secondary small')}`:''}</div><div class="stack"><div class="card review-offer"><h2>${activePlan()?'TALAPKER '+planName(currentTier()):'TALAPKER Plus және Pro'}</h2><p class="profile-note">${activePlan()?fullTestAccess():'Күніне 5 немесе 10 толық тест және қателерді талдау.'}</p>${button(icon('layers')+' Жазылымдарды көру','nav','secondary','data-page="payments"')}${hasPro()?button('Pro прогресі','nav','secondary','data-page="stats"'):''}</div><div class="card"><h2>Баптаулар</h2>${profileSetting()}<button type="button" class="settings-item palette-setting" data-action="companion-open" data-view="themes"><span>${icon('palette')} <strong>Түс палитрасы</strong></span>${icon('chevron')}</button><label class="settings-item"><span>Тест кезіндегі мотивация</span><input class="switch" type="checkbox" id="motivation-setting" ${read('motivations',true)?'checked':''}></label><p class="profile-note">Әр сағаттан және аяқталған пәннен кейін шығады. Таймер тоқтамайды.</p></div><div class="resources"><div><h3>Оқу материалдары</h3></div><button class="icon-btn" data-action="nav" data-page="materials" aria-label="Материалдарды ашу">${icon('chevron')}</button></div></div></section><div class="page-actions">${button(icon('book')+' Көмек және қолдау','help','secondary')}<a class="btn secondary" href="privacy.html" target="_blank" rel="noopener">Деректер туралы</a></div>`,'Профиль');}
 
 async function loadPayments(){
  paymentError='';try{const c=await cloud();paymentData=await c.paymentState();}catch(error){paymentError=cloudModule?.errorMessage(error)||error.message;}
@@ -1522,6 +1525,7 @@ document.addEventListener('click',async event=>{
   const target=event.target.closest('[data-action]');if(!target||target.disabled)return;event.preventDefault();const action=target.dataset.action;
   try{
     if(startBusy&&startOperation?.phase==='activating')return;
+    if(action.startsWith('family-'))return await family.act(action,target);
     if(action.startsWith('grant-'))return guidance.act(action,target.dataset.id);
     if(action.startsWith('city-'))return await city.act(action,target);
     if(action.startsWith('album-'))return album.act(action,target,page);
@@ -1565,7 +1569,7 @@ document.addEventListener('click',async event=>{
      if(!go(destination))return;
      if(destination==='news')void news.refresh();
      if(destination==='materials')await loadMaterials();
-     else if(['unt','grants','invite','profile','stats','payments','admin','admin-metrics','home','training','coins','competitions'].includes(destination)){
+     else if(['family','unt','grants','invite','profile','stats','payments','admin','admin-metrics','home','training','coins','competitions'].includes(destination)){
       await refreshWallet();
       if(page===destination)await refreshPageData(destination);
      }
@@ -1824,7 +1828,8 @@ if(page==='home'){window.history.scrollRestoration='manual';window.scrollTo(0,0)
 render();setInterval(()=>{tick();quizTick();planner.tick();if(page==='live')live.tick(document);},1000);setTimeout(()=>{tick();quizTick();},0);
 // Cloud authentication loads independently; offline practice never waits for it.
 async function refreshPageData(destination){
- if(destination==='city')await city.arrive(liveInvite);
+ if(destination==='family')await family.refresh();
+ else if(destination==='city')await city.arrive(liveInvite);
  else if(destination==='home'){void news.refresh();await loadGameHub();}
  else if(destination==='competitions')await loadCompetitions();
  else if(destination==='training')await Promise.all([loadTraining(),loadGameHub()]);
@@ -1838,6 +1843,7 @@ const entryPage=page;
 if(['home','news'].includes(page))void news.refresh();
 setInterval(()=>{if(!document.hidden&&page==='news')void news.refresh();},300000);
 document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden&&page==='family')void family.refresh();
  if(!document.hidden&&['home','news'].includes(page))void news.refresh();
 });
 refreshWallet().then(()=>{if(page===entryPage)return refreshPageData(entryPage);});
@@ -1862,7 +1868,7 @@ window.Telegram?.WebApp?.onEvent?.('backButtonClicked',()=>{
  if(page==='album'){album.back();return;}
  if(page==='companion'){companion.back();return;}
  if(page==='quiz'){const leave=$('[data-action="quiz-leave"]');if(leave)leave.click();else go('home');return;}if(page==='exam'){$('[data-action="leave-exam"]')?.click();return;}if(page==='live'){go('training');return;}
- go(['payments','admin','coins'].includes(page)?'profile':'home');
+ go(['family','payments','admin','coins'].includes(page)?'profile':'home');
 });
 
 

@@ -51,7 +51,20 @@ service cloud.firestore {
          && request.resource.data.lastDay>=resource.data.lastDay)
         || (validReminder(request.resource.data) && request.resource.data.lastDay==resource.data.lastDay);
     }
+    function familyWorker() {
+      return signedIn() && request.auth.uid=='talapker_family_scheduler'
+        && request.auth.token.get('family_scheduler',false)==true
+        && request.auth.token.get('family_scheduler_until',0)>request.time.toMillis();
+    }
+    match /familyInvites/{code} {
+      allow get, write: if familyWorker();
+    }
+    match /familyLinks/{child} {
+      allow get, write: if familyWorker();
+      allow list: if familyWorker() && request.query.limit<=24;
+    }
     match /members/{uid}/preferences/studyPlan {
+      allow get: if familyWorker() && get(/databases/$(database)/documents/familyLinks/$(uid)).data.state=='active';
       allow get: if telegramUser() && owner(uid);
       allow create, update: if telegramUser() && owner(uid)
         && request.resource.data.keys().hasOnly(['payload','updatedAt'])
