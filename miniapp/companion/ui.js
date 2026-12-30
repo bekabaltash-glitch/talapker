@@ -211,7 +211,7 @@ export function createCompanionUI(host){
    <small class="game-tile-prize"><b>${kind==='maze'?60:kind==='memory'?'30–80':kind==='sprint'?'10–70':'0–70'} XP</b> ${coinIcon()} ${PUZZLE_KINDS.includes(kind)?`${PUZZLE_COIN_THRESHOLD}/${PUZZLE_ROUNDS} үшін +20`:'+20 койн'}</small>
    ${btn('Ойнау '+icon('arrow'),'start-'+kind,'',`aria-label="${game.title} · ойнау"`)}
   </article>`);
-  return `${worldMap(model,info(),icon)}${host.cityEntry?.()||''}${host.mafiaBanner?.()||''}${host.albumEntry?.()||''}
+  return `${worldMap(model,info(),icon)}${host.cityEntry?.()||''}${host.albumEntry?.()||''}
    ${travelCard()}${phoneRow('grid','Жарықты жеткіз',lightDone(model)?'Бүгін +25 XP алдың':'Күніне бір рет · +25 XP','world-light')}
    <div class="companion-game-grid">${tiles.join('')}</div>
    ${phoneRow('bolt','Квиз Arena','Әр дұрыс жауапқа +5 XP','quiz')}`;

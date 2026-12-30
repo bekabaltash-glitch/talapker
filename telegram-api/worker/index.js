@@ -1,5 +1,3 @@
-import {mafiaEndpoint,MafiaCity} from './mafia.js';
-export {MafiaCity};
 import {untNews} from './unt-news.js';
 import {adminLoginEndpoint} from './admin-login.js';
 import {QUESTION_KEYS} from './question-keys.js';
@@ -72,6 +70,11 @@ async function finishLegacyQuiz(env,origin,path,body,startedAt,maxAge){
   return response(await previous.json(),previous.status,origin);
  }catch{return null;}
 }
+// Keep the deployed namespace intact without opening any rooms or reading storage.
+export class MafiaCity {
+ async fetch(){return Response.json({error:'GAME_RETIRED'},{status:410});}
+}
+
 export default{
   scheduled(_event,env,ctx){
    const services={project:PROJECT,webKey:FIREBASE_WEB_KEY,sign:createCustomToken};
@@ -84,7 +87,7 @@ export default{
     if(path==='/api/admin-login')return adminLoginEndpoint(request,env,{bodyJson,createCustomToken,adminUid:PRIZE_ADMIN_UID,project:PROJECT});
     if(origin&&!ALLOWED_ORIGINS.has(origin))return response({error:'ORIGIN_NOT_ALLOWED'},403,null);
     if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':origin||`https://${PROJECT}.web.app`,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'600','Vary':'Origin'}});
-    if((path==='/'||path==='/health')&&request.method==='GET')return response({service:'TALAPKER Telegram sign-in',ready:!!env.FIREBASE_SIGNER_JSON,studyReminders:!!env.TELEGRAM_BOT_TOKEN,coinRewards:true,examRewards:true,trainingCommit:true,training:true,subscriptionDaily:5,subscriptionProDaily:10,referralPlus:true,quiz:true,quizBonus:true,competitionAwards:true,liveQuiz:true,mafia:!!env.MAFIA,gameTiers:true,botId:env.TELEGRAM_BOT_ID||'9166719804'},200,origin);
+    if((path==='/'||path==='/health')&&request.method==='GET')return response({service:'TALAPKER Telegram sign-in',ready:!!env.FIREBASE_SIGNER_JSON,studyReminders:!!env.TELEGRAM_BOT_TOKEN,coinRewards:true,examRewards:true,trainingCommit:true,training:true,subscriptionDaily:5,subscriptionProDaily:10,referralPlus:true,quiz:true,quizBonus:true,competitionAwards:true,liveQuiz:true,mafia:false,gameTiers:true,botId:env.TELEGRAM_BOT_ID||'9166719804'},200,origin);
     if(path==='/api/unt-news'&&request.method==='GET'){
      const items=await untNews();
      return response({items},items.length?200:503,origin);
@@ -93,7 +96,7 @@ export default{
     if(path==='/api/assessment-start'||path==='/api/assessment-finish')return assessmentEndpoint(request,env,origin,path.endsWith('finish'),{
      bodyJson,response,RequestError,login:assessmentLogin,readMember:assessmentMember,createCustomToken
     });
-    if(path==='/api/mafia')return mafiaEndpoint(request,env,origin,{bodyJson,response,login:assessmentLogin,loadSubscription,adminUid:PRIZE_ADMIN_UID});
+    if(path==='/api/mafia')return response({error:'GAME_RETIRED'},410,origin);
     if(path==='/api/live-quiz')return liveQuizEndpoint(request,env,origin);
     if(path==='/api/prize-product')return prizeProductEndpoint(request,origin);
     if(path==='/api/subscription-access')return subscriptionAccess(request,env,origin);

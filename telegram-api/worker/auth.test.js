@@ -70,3 +70,16 @@ test('the signing credential is never exposed by health checks',async()=>{
   const response=await worker.fetch(new Request('https://api.test/health'),{FIREBASE_SIGNER_JSON:'private-value'});
   const body=await response.text();assert.doesNotMatch(body,/private-value/);assert.equal(JSON.parse(body).ready,true);
 });
+
+test('retired game endpoint is closed even with the legacy binding present',async()=>{
+ const env={MAFIA:{get(){assert.fail('No access to old game storage');}}};
+ const health=await worker.fetch(new Request('https://api.test/health'),env);
+ const status=await health.json();
+ assert.equal(status.mafia,false);
+ assert.equal(status.liveQuiz,true);
+ for(const action of ['create','join','sync']){
+  const res=await worker.fetch(new Request('https://api.test/api/mafia',{method:'POST',body:JSON.stringify({action})}),env);
+  assert.equal(res.status,410);
+  assert.equal((await res.json()).error,'GAME_RETIRED');
+ }
+});

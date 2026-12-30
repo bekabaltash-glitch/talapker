@@ -50,19 +50,21 @@ export const PUZZLE_KINDS=Object.freeze(['pattern','word','sum']);
 export const PUZZLE_ROUNDS=5;
 export const PUZZLE_COIN_THRESHOLD=3;
 
-export function awardRun(state,run){
+export function awardRun(state,run,{replay=false}={}){
  const puzzle=PUZZLE_KINDS.includes(run?.kind);
- const external=Object.hasOwn(activities,run?.kind),region=Object.hasOwn(regions,run?.kind)?regions[run.kind]:null;
+ // Pending offline wins from v91 still count once when the learner reconnects.
+ const legacyWin=replay&&run?.kind==='mafia'&&/^mafia:[A-HJ-NP-Z2-9]{8}$/.test(run.id)&&run.score===1&&run.xp===40;
+ const external=legacyWin||Object.hasOwn(activities,run?.kind),region=Object.hasOwn(regions,run?.kind)?regions[run.kind]:null;
  if(run?.id&&(state.completed.includes(run.id)||run.kind==='light'&&lightDone(state,run.at)))return {state,gained:0,coinsGained:0,levelledUp:false};
  if(!run||typeof run.id!=='string'||!run.id||run.id.length>180||
   (!external&&!region&&!puzzle&&!['sprint','memory','maze'].includes(run.kind))||
   !Number.isInteger(run.xp)||run.xp<0||run.xp>500||
-  (external&&run.xp!==worldPoints(run.kind,run.score))||
+  (external&&!legacyWin&&run.xp!==worldPoints(run.kind,run.score))||
   (region&&(state.xp<region.need||run.xp!==region.xp))||
   (puzzle&&(!Number.isInteger(run.score)||run.score<0||run.score>PUZZLE_ROUNDS)))throw new Error('Invalid run reward');
  const at=run.at||Date.now(),before=levelInfo(state.xp);
  const {worldDays,bonus}=addProgress(state,{...run,at});
- const game=!external||['light','mafia'].includes(run.kind);
+ const game=!external||legacyWin||run.kind==='light';
  const extra=game&&run.centre===true?Math.floor(run.xp/10):0;
  const cityXP=Math.min(1000000,(state.cityXP||0)+(game?run.xp+extra:0));
  const xp=Math.min(1000000,state.xp+run.xp+bonus+extra),gained=xp-state.xp;

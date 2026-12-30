@@ -186,7 +186,7 @@ dialog:not(.story-dialog){border:1px solid var(--line);box-shadow:0 16px 70px #0
 .page-training>.arena-map-launch button strong{font-size:18px}
 .page-training>.arena-map-launch :is(small,.icon){color:inherit}
 .page-training>.arena-map-launch .quiz-entry-icon{background:#1114201a;color:inherit}
-.page-training>.mf-banner{margin:16px 0}
+.page-training>.quiz-entry + .training-menu{margin-top:16px}
 .page-stats .day-plan,.competition-hero,.training-hero.card,.plan-grid .bundle-offer{
  background:linear-gradient(115deg,var(--surface) 38%,var(--raised));border-color:var(--line)
 }

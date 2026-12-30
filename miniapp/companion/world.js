@@ -6,7 +6,7 @@ export const regions={
  slide:{title:'Орбита',need:140,xp:70,symbol:'grid',description:'Бос орынға көрші тасты жылжыт. 1-ден 8-ге дейін ретімен тізіп шық.'}
 };
 export const activities={
- mafia:'Мафия',lesson:'Сабақ',exam:'Тест',quiz:'Квиз',duel:'Дуэль',group:'Топтық тапсырма',live:'Тікелей квиз',travel:'Саяхат',light:'Жарықты жеткіз'
+ lesson:'Сабақ',exam:'Тест',quiz:'Квиз',duel:'Дуэль',group:'Топтық тапсырма',live:'Тікелей квиз',travel:'Саяхат',light:'Жарықты жеткіз'
 };
 export const nextRegion=xp=>Object.values(regions).find(r=>r.need>xp);
 export const todayMask=(state,at=Date.now())=>(state.worldDays?.[dayKey(at)]||0)&7;
@@ -16,7 +16,7 @@ export function restoreDays(days){
 }
 export const lightDone=(state,at=Date.now())=>!!(state.worldDays?.[dayKey(at)]&8);
 export function worldPoints(kind,correct){
- if(kind==='mafia')return correct===1?40:0;
+ if(!Object.hasOwn(activities,kind))return 0;
  if(kind==='lesson')return 10;
  if(kind==='travel'||kind==='light')return 25;
  if(!Number.isSafeInteger(correct)||correct<1)return 0;

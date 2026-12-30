@@ -93,38 +93,8 @@ sending. A conflicting edit cancels that batch. This favors avoiding duplicates
 when Telegram does not confirm delivery. A failed delivery is skipped for the day.
 Completing a plan while offline takes effect when the client synchronizes.
 
-## Mafia
+## Retired game
 
-The Mini App opens Mafia from the world map or the quiz section. Invitations use
-`startapp=mafia_XXXXXXXX`. The invitation pre-fills a code. Joining is explicit.
-
-The Worker route `POST /api/mafia` requires the Telegram-backed Firebase
-identity already used for assessments. It exchanges the verified identity for
-a short-lived, in-memory game session. The SQLite Durable Object binding
-`MAFIA` and its first migration are in `wrangler.jsonc`. Use the Worker build
-for this feature. The older Sites bundle has no Durable Object storage.
-Deploy the Worker before publishing the Mini App when rolling out this change.
-
-The city serializes room membership, daily allowances, votes, and standings
-in a single transactional object. The server clock controls the phases. A
-request advances any elapsed phases, so no external scheduler is needed.
-This first version uses polling and one shared city. Measure concurrency,
-storage and request volume before a large public rollout.
-
-Only active Plus and Pro subscribers can create rooms. Each creation requires
-fresh identity and subscription checks. Public and private rooms share a limit
-of five per account per Almaty day, even after cancellation or a tier change.
-Anyone signed in can join without spending a creation. The lobby closes if
-its owner leaves or disconnects for a minute. Ownership never transfers.
-Participation in a winning team earns 40 XP. The global leaderboard uses
-server results. World XP uses the existing companion sync and never grants
-spendable prize tokens.
-
-Chat uses predefined phrases and seat numbers. The configured Telegram
-payment admin can review reports from the game's Шағымдар tab. Suspending
-a player prevents game requests for 24 hours. Expired rooms and resolved
-reports do not appear in the lobby or moderation queue. Old room and report
-rows are cleaned on login.
-
-Run `node --test worker/mafia.test.js ../miniapp/tests/mafia.test.js` on Node 24.
-The storage tests use a disposable in-memory SQLite database.
+The former room endpoint returns HTTP 410. Keep the original Durable Object
+binding and migration in place so deployment preserves historical storage.
+The stub does not read or write that storage. Prior XP remains in learner profiles.

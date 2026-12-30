@@ -62,3 +62,16 @@ test('new games respect XP gates and each round pays once',()=>{
  assert.equal(next.history.length,2);
  assert.throws(()=>awardRun(next,{...water.run,id:'c',xp:300}));
 });
+
+test('retired room awards can only replay once from the offline queue without losing later study events',()=>{
+ const at=Date.now(),base=freshState(at);
+ const win={kind:'run',at,run:{kind:'mafia',id:'mafia:ABCD2345',at,score:1,xp:40,centre:true}};
+ assert.equal(worldPoints('mafia',1),0);
+ assert.throws(()=>awardRun(base,win.run));
+ const batch=[win,event('lesson','lesson:1',1,at)];
+ const next=replayCompanionActions(base,batch);
+ assert.equal(next.xp,54);
+ assert.equal(next.cityXP,44);
+ assert.equal(next.coins,base.coins);
+ assert.deepEqual(replayCompanionActions(restoreState(next),batch),next);
+});
