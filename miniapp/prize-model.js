@@ -8,6 +8,18 @@ export const STARTER_PRIZE_PRICES=Object.freeze({
 });
 export const STARTER_PRIZE_DAYS=14;
 
+const NEW_PRIZES=[
+ {id:'apple-watch-s12',title:'Apple Watch Series 12 · 42 мм',emoji:'⌚',
+  productUrl:'https://www.apple.com/shop/buy-watch/apple-watch/42mm-gps-black-aluminum-sage-modern-buckle',
+  description:'GPS нұсқасы, қара алюминий корпус және Sage Modern Buckle бауы. Хабарламаларды көруге, жаттығуды бақылауға және күнделікті қозғалысты тіркеуге болады. iPhone қажет.'},
+ {id:'airpods-pro-3',title:'AirPods Pro 3',emoji:'🎧',
+  productUrl:'https://www.apple.com/shop/buy-airpods/airpods-pro-3',
+  description:'Белсенді шуды басу режимі бар сымсыз құлаққап. Осы режимде бір қуатта 8 сағатқа дейін тыңдауға болады. Қорабы USB-C арқылы қуатталады.'},
+ {id:'airpods-max-2',title:'AirPods Max 2',emoji:'🎧',
+  productUrl:'https://www.apple.com/shop/buy-airpods/airpods-max-2',
+  description:'Құлақты толық жабатын сымсыз құлаққап. Белсенді шуды басу режимінде 20 сағатқа дейін жұмыс істейді. USB-C арқылы да музыка тыңдауға болады.'}
+];
+
 const PRIZE_PRESETS=[
  {id:'logitech-m185',title:'Logitech M185 · сымсыз тінтуір',emoji:'🖱️',
   productUrl:'https://www.logitech.com/en-us/shop/p/m185-wireless-mouse.910-003922',
@@ -122,7 +134,8 @@ const PRIZE_PRESETS=[
  {id:'lego-technic-mclaren-42169',title:'LEGO Technic 42169 · McLaren Formula E',emoji:'🏎️',
   productUrl:'https://www.lego.com/en-se/product/neom-mclaren-formula-e-race-car-42169',
   kaspiUrl:'https://kaspi.kz/shop/p/lego-gonochnyi-avtomobil-neom-mclaren-formuly-e-technic-42169-detalei-452-sht-117503548/',
-  description:'452 бөлшектен тұратын 9+ құрастырғыш. Формула E жарыс көлігінің моделі, бұрылатын дөңгелек пен кері тарту механизмі бар.'}
+  description:'452 бөлшектен тұратын 9+ құрастырғыш. Формула E жарыс көлігінің моделі, бұрылатын дөңгелек пен кері тарту механизмі бар.'},
+ ...NEW_PRIZES.map(prize=>({...prize,recent:true}))
 ];
 export const PRIZE_SLOTS=Object.freeze(PRIZE_PRESETS.map(p=>p.id));
 export const PRIZE_MIN_DAYS=60;
@@ -147,14 +160,15 @@ export function prizeShelf(prizes,{admin=false}={}){
  const slots=PRIZE_PRESETS.map(preset=>{
   const prize=byId.get(preset.id);
   const catalogPhoto='prize-photos/'+preset.id+'.webp';
+  const apple=preset.productUrl.startsWith('https://www.apple.com/')||preset.productUrl.startsWith('https://support.apple.com/');
   if(prize&&(admin||prize.active)){
    const product=productPath(prize.productUrl);
    const sameProduct=product
     ?[preset.kaspiUrl,preset.productUrl].some(url=>productPath(url)===product)
     :prize.title?.trim().toLowerCase()===preset.title.toLowerCase();
-   return sameProduct?{...prize,catalogPhoto}:prize;
+   return sameProduct?{...prize,catalogPhoto,apple,recent:preset.recent===true}:prize;
   }
-  return {...preset,catalogPhoto,stock:0,placeholder:true};
+  return {...preset,catalogPhoto,apple,stock:0,placeholder:true};
  });
  return [...slots,...prizes.filter(prize=>!PRIZE_SLOTS.includes(prize.id)&&(admin||prize.active))];
 }

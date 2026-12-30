@@ -41,7 +41,7 @@ const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
   .replace("import('./live-quiz.js?v=24')",'Promise.resolve(globalThis.__LIVE_API)')
   .replace("import {PACKAGES,SUBSCRIPTION_PLANS,DUEL_TICKET_PACKAGES,duelTicketOffer,paymentStatus,formatKzt} from './payment-model.js';",'const {PACKAGES,SUBSCRIPTION_PLANS,DUEL_TICKET_PACKAGES,duelTicketOffer,paymentStatus,formatKzt}=globalThis.__PAYMENT;')
  .replace("import {proProgress} from './pro-progress.js';",'const proProgress=globalThis.__PRO_PROGRESS;')
- .replace("import {BUILTIN_PRIZES,PRIZE_SLOTS,STARTER_PRIZE_PRICES,STARTER_PRIZE_DAYS,PRIZE_MIN_DAYS,PRIZE_BASE_TOKENS,prizeMinimumDays,prizeReady,prizeShelf,safePrizeUrl,deliveryAddress} from './prize-model.js?v=36';",'const {BUILTIN_PRIZES,PRIZE_SLOTS,STARTER_PRIZE_PRICES,STARTER_PRIZE_DAYS,PRIZE_MIN_DAYS,PRIZE_BASE_TOKENS,prizeMinimumDays,prizeReady,prizeShelf,safePrizeUrl,deliveryAddress}=globalThis.__PRIZE_MODEL;')
+ .replace("import {BUILTIN_PRIZES,PRIZE_SLOTS,STARTER_PRIZE_PRICES,STARTER_PRIZE_DAYS,PRIZE_MIN_DAYS,PRIZE_BASE_TOKENS,prizeMinimumDays,prizeReady,prizeShelf,safePrizeUrl,deliveryAddress} from './prize-model.js?v=37';",'const {BUILTIN_PRIZES,PRIZE_SLOTS,STARTER_PRIZE_PRICES,STARTER_PRIZE_DAYS,PRIZE_MIN_DAYS,PRIZE_BASE_TOKENS,prizeMinimumDays,prizeReady,prizeShelf,safePrizeUrl,deliveryAddress}=globalThis.__PRIZE_MODEL;')
  .replace("import {REFERRAL_PLUS_FRIENDS,REFERRAL_PLUS_DAYS} from './subscription.js';",'const {REFERRAL_PLUS_FRIENDS,REFERRAL_PLUS_DAYS}=globalThis.__SUBSCRIPTION;')
  .replace("import {METRIC_SECTIONS,metricRange,summarizeMetrics} from './admin-metrics-model.js';",'const {METRIC_SECTIONS,metricRange,summarizeMetrics}=globalThis.__ADMIN_METRICS_MODEL;')
  .replace("import {adminMetricsContent,adminMetricsCSV} from './admin-metrics-view.js';",'const {adminMetricsContent,adminMetricsCSV}=globalThis.__ADMIN_METRICS_VIEW;')
@@ -95,7 +95,7 @@ test('stories lead the dashboard with test and quiz immediately below',async()=>
     assert.equal(w.document.querySelector('.home-more').open,false);
     assert.ok(w.document.querySelector('.test-hero [data-action="setup-full"]'));
     assert.equal(w.document.querySelectorAll('.format-card').length,3);
-    assert.equal(w.document.querySelectorAll('.sidebar nav button').length,5);
+    assert.equal(w.document.querySelectorAll('.sidebar nav button').length,6);
     assert.ok(w.document.querySelector('.resources[data-page="materials"]'));
   }finally{await close();}
 });
@@ -1050,7 +1050,7 @@ test('classic navigation opens cat care and persists feeding, sleep and names wi
  const state=()=>JSON.parse(w.localStorage.getItem('talapker_companion_guest'));
  try{
   assert.equal(w.document.documentElement.style.getPropertyValue('--bg'),'#111420');
-  assert.equal(w.document.querySelectorAll('.mobile-nav .nav-button').length,5);
+  assert.equal(w.document.querySelectorAll('.mobile-nav .nav-button').length,6);
   await click('.classic-companion-entry');
   assert.equal(w.document.querySelector('.companion').dataset.companionPage,'pet');
   await click('[data-companion-action="food"]');
@@ -1306,5 +1306,37 @@ test('the grant target survives a return visit, isolated by profile, and never c
   await click('.pinned button');
   assert.equal(w.document.querySelector('.pinned'),null);
   assert.equal(JSON.parse(w.localStorage.getItem(key)),'');
+ }finally{await close();}
+});
+
+test('Gifts is a main destination and the Apple collection keeps real inventory and unopened items separate',async()=>{
+ const {w,click,close}=await harness();
+ try{
+  const all=prizeModel.prizeShelf([]),apple=all.filter(p=>p.apple);
+  assert.equal(all.length,23);
+  assert.equal(new Set(all.map(p=>p.id)).size,23);
+  assert.equal(apple.length,8);
+  assert.deepEqual(all.filter(p=>p.recent).map(p=>p.id),['apple-watch-s12','airpods-pro-3','airpods-max-2']);
+  for(const p of all){
+   assert.ok(p.description&&p.title&&p.productUrl.startsWith('https://'));
+   assert.ok(readFileSync(new URL('../'+p.catalogPhoto,import.meta.url)).length>1000);
+   assert.equal(p.stock,0);
+  }
+  const preset=apple.find(p=>p.id==='apple-watch-s12');
+  const real={id:preset.id,title:preset.title,productUrl:preset.productUrl,active:true,stock:3,cost:5000};
+  const saved=prizeModel.prizeShelf([real],{admin:true}).find(p=>p.id===real.id);
+  assert.deepEqual([saved.stock,saved.cost,saved.apple],[3,5000,true]);
+  assert.ok(!prizeModel.prizeShelf([{...real,title:'Replacement',productUrl:'https://example.org/other'}]).find(p=>p.id===real.id).apple);
+  await click('.mobile-nav [data-page="coins"]');
+  const q=s=>w.document.querySelector(s);
+  for(const nav of ['.mobile-nav','.sidebar'])assert.equal(q(nav+' [aria-current="page"]').dataset.page,'coins');
+  await click('[data-action="apple-collection"]');
+  const cards=()=>[...w.document.querySelectorAll('.physical-shelf .prize-order')];
+  assert.equal(cards().length,apple.length);
+  assert.equal(cards()[0].dataset.prize,'apple-watch-s12');
+  assert.ok(cards().every(b=>b.disabled&&apple.some(p=>p.id===b.dataset.prize)));
+  await click('[data-action="apple-collection"]');
+  assert.equal(cards().length,all.length);
+  assert.equal(cards()[0].dataset.prize,'iphone-18-pro');
  }finally{await close();}
 });

@@ -18,7 +18,7 @@ import {profileId,profilePair,profileLocked,nextProfileChange} from './profile-c
 import {METRIC_SECTIONS,metricRange,summarizeMetrics} from './admin-metrics-model.js';
 import {adminMetricsContent,adminMetricsCSV} from './admin-metrics-view.js';
 import {REFERRAL_PLUS_FRIENDS,REFERRAL_PLUS_DAYS} from './subscription.js';
-import {BUILTIN_PRIZES,PRIZE_SLOTS,STARTER_PRIZE_PRICES,STARTER_PRIZE_DAYS,PRIZE_MIN_DAYS,PRIZE_BASE_TOKENS,prizeMinimumDays,prizeReady,prizeShelf,safePrizeUrl,deliveryAddress} from './prize-model.js?v=36';
+import {BUILTIN_PRIZES,PRIZE_SLOTS,STARTER_PRIZE_PRICES,STARTER_PRIZE_DAYS,PRIZE_MIN_DAYS,PRIZE_BASE_TOKENS,prizeMinimumDays,prizeReady,prizeShelf,safePrizeUrl,deliveryAddress} from './prize-model.js?v=37';
 import {trainingDay,trainingLink,incomingTraining,selectTraining,dailyFive,personalPlan,weeklyLeaders} from './growth-model.js?v=37';
 import {playerLevel,prizeProgress,quizPosition,validQuiz} from './game-model.js?v=12';
 import {createRise} from './rise.js';
@@ -46,6 +46,7 @@ const stageLevel=step=>Math.ceil(step/3);
 let gameHub=null,gameError='',quizSession=read('quizActive',null),quizResult=null,quizBusy=false,quizSubmitError='';
 if(!validQuiz(quizSession))quizSession=null;
 let trainingData=null,trainingError='',trainingRoomId='',trainingRoom=null,trainingGroupId='',trainingGroup=null,trainingDraft=null,trainingCard=null;
+let appleCollection=false;
 let coinData=null,coinError='',coinTab='shop',coinRequest=null,coinSubmitting=false,coinLoadVersion=0,prizeEdit=null;
 function guestProfile(){
  const saved=read('profileChoice',null),legacyId=profileId(read('profiles',defaultProfiles));
@@ -327,7 +328,7 @@ const dateLabel=stamp=>{const parts=new Intl.DateTimeFormat('en-GB',{day:'numeri
 function nav(active){
   const sections=[
     ['home','home','Басты'],['training','book','Дайындық'],['unt','test','ҰБТ'],
-    ['stats','chart','Аналитика'],['profile','user','Профиль']
+    ['stats','chart','Аналитика'],['coins','gift','Сыйлықтар'],['profile','user','Профиль']
   ];
   return sections.map(([key,name,label])=>{
     const selected=key===active;
@@ -336,7 +337,7 @@ function nav(active){
 }
 function shell(content,title='Білім жолы',eyebrow='TALAPKER'){
   const section=page==='companion'?companion.section():({
-    family:'profile',news:'home',materials:'training',grants:'unt',coins:'profile',result:'stats','quiz-result':'training','topic-road':'training',live:'training',competitions:'training',
+    family:'profile',news:'home',materials:'training',grants:'unt',result:'stats','quiz-result':'training','topic-road':'training',live:'training',competitions:'training',
     city:'training',album:'profile',invite:'profile',payments:'profile',admin:'profile','admin-metrics':'profile'
   })[page]||page;
   const menu=nav(section);
@@ -1562,6 +1563,7 @@ document.addEventListener('click',async event=>{
     if(action==='nav'){
      const destination=target.dataset.page;
      if(['payments','grants'].includes(destination)&&modal.contains(target))closeModal();
+     if(destination==='coins')appleCollection=false;
      if(destination==='coins')coinTab=['admin','earn'].includes(target.dataset.coinTab)?target.dataset.coinTab:'shop';
      if(destination==='competitions'&&['week','month'].includes(target.dataset.period)){
       competitionWindow=target.dataset.period;competitionPrevious=false;
@@ -1640,6 +1642,11 @@ document.addEventListener('click',async event=>{
     else if(action==='training-save-card')await saveTrainingCard(target.dataset.id);
     else if(action==='training-share')await shareTraining(target.dataset.link,target.dataset.text);
     else if(action==='coin-refresh'){target.disabled=true;await refreshWallet();await loadCoins();render();}
+    else if(action==='apple-collection'){
+     appleCollection=!appleCollection;
+     render();
+     root.querySelector('[data-action="apple-collection"]')?.focus({preventScroll:true});
+    }
     else if(action==='coin-tab'){if(['shop','earn','orders','history','admin'].includes(target.dataset.tab)){coinTab=target.dataset.tab;render();}}
     else if(action==='coin-edit-prize')prizeModal(target.dataset.id);
     else if(action==='coin-import-prize')await importPrizeDetails(target);
@@ -1863,12 +1870,13 @@ function syncTelegramNavigation(){
 window.Telegram?.WebApp?.onEvent?.('backButtonClicked',()=>{
  if(startOperation?.phase==='activating'||$('#profile-name-prompt')?.open||modal.querySelector('[data-initial-profile]'))return;
  if(modal.open){closeModal();return;}
+ if(page==='coins'&&coinTab==='shop'&&appleCollection){appleCollection=false;render();return;}
  if(page==='grants'){go('unt');return;}
  if(page==='city'){companion.open('games');return;}
  if(page==='album'){album.back();return;}
  if(page==='companion'){companion.back();return;}
  if(page==='quiz'){const leave=$('[data-action="quiz-leave"]');if(leave)leave.click();else go('home');return;}if(page==='exam'){$('[data-action="leave-exam"]')?.click();return;}if(page==='live'){go('training');return;}
- go(['family','payments','admin','coins'].includes(page)?'profile':'home');
+ go(['family','payments','admin'].includes(page)?'profile':'home');
 });
 
 
@@ -2028,13 +2036,20 @@ function coinsView(){
   'Кемінде бір рет ақылы Plus немесе Pro ал. Айырбастау үшін күндік тапсырма, токен және қор шарттары да орындалуы керек.',{symbol:'gift'});
  const walletPanel=`<section class="coin-hero"><div class="coin-wallet"><small>Сенің балансың</small><strong>${data?coinNumber(data.wallet.balance):'—'} <span>токен</span></strong>${walletState?button(icon('refresh')+' Жаңарту','coin-refresh','secondary small'):`<a class="btn secondary small" href="${telegramUrl(read('pendingInvite',''))}" data-action="open-telegram">Telegram арқылы кіру</a>`}</div><div class="wallet-art" aria-hidden="true">${tokenMark}${tokenMark}${tokenMark}</div></section>`;
  const catalogBalance=data?`<span class="catalog-balance" role="group" aria-label="Баланс">${tokenMark}<strong>${coinNumber(data.wallet.balance)}</strong><span>токен</span></span>`:'';
- const physicalShelf=`<div class="section-title prize-catalog-heading"><h2 id="prize-catalog-title">Заттай сыйлықтар</h2>${catalogBalance}</div>
- <section class="coin-prize-grid physical-shelf" aria-labelledby="prize-catalog-title">${shelf.map(card).join('')}</section>
- ${shelf.some(p=>p.placeholder&&p.kaspiPrice)?'<p class="profile-note catalog-note">Kaspi бағасы анықтама үшін берілген. Ол қала мен сатушыға қарай өзгеруі мүмкін.</p>':''}`;
+ const apple=shelf.filter(p=>p.apple).sort((a,b)=>Number(!!b.recent)-Number(!!a.recent));
+ const selected=appleCollection&&apple.length>0;
+ const visiblePrizes=selected?apple:shelf;
+ const feature=apple.length?`<button class="apple-collection" type="button" data-action="apple-collection" aria-pressed="${selected}" aria-controls="physical-prizes">
+  <span class="apple-copy"><strong>Apple топтамасы</strong><span>${selected?'Барлығын көрсету':apple.length+' сыйлықты көру'} ${icon(selected?'back':'arrow')}</span></span>
+  <span class="apple-products" aria-hidden="true"><img src="prize-photos/apple-watch-s12.webp" alt=""><img src="prize-photos/airpods-pro-3.webp" alt=""></span>
+ </button>`:'';
+ const physicalShelf=`${feature}<div class="section-title prize-catalog-heading"><h2 id="prize-catalog-title">${selected?'Apple сыйлықтары':'Заттай сыйлықтар'}</h2>${catalogBalance}</div>
+ <section id="physical-prizes" class="coin-prize-grid physical-shelf" aria-labelledby="prize-catalog-title">${visiblePrizes.map(card).join('')}</section>
+ ${visiblePrizes.some(p=>p.placeholder&&p.kaspiPrice)?'<p class="profile-note catalog-note">Kaspi бағасы анықтама үшін берілген. Ол қала мен сатушыға қарай өзгеруі мүмкін.</p>':''}`;
  const content=activeTab==='shop'?`${physicalShelf}
  <div class="prize-catalog-info">${prizeUnlockView(data?.prizeProgress)}${prizeOffer}${selectedGoal(data?.prizes||[])?goalView(data.prizes):''}${walletPanel}</div>
  ${bonuses}`:activeTab==='earn'?tokenSourcesView():activeTab==='orders'?`<section class="stack">${orders(data?.orders||[])}</section>`:activeTab==='history'?`<section class="card">${data?.events.length?data.events.map(e=>`<div class="coin-event"><div><h3>${labels[e.kind]||'Операция'}</h3><small>${moneyDate(e.createdAt)}</small></div><strong class="${e.delta>0?'coin-positive':''}">${e.delta>0?'+':''}${coinNumber(e.delta)}</strong></div>`).join(''):'<div class="empty"><h3>Алғашқы токеніңді жина</h3><p>Дос шақыр, күндік тапсырманы орында немесе Квиз Arena ойна.</p></div>'}</section>`:`<div class="row between"><h2>Сыйлықтар</h2>${button('Сыйлық қосу','coin-edit-prize','','data-id=""')}</div><p class="profile-note">Орынды ашып, тауар сілтемесін енгізіңіз. Деректерді жүктеген соң токен бағасы мен қолдағы санын қойып, сақтаңыз.</p><section class="stack">${prizeShelf(data?.prizes||[],{admin:true}).map(p=>`<div class="card row between"><div><h3>${esc(p.title)}</h3><p class="profile-note">${PRIZE_SLOTS.includes(p.id)?PRIZE_SLOTS.indexOf(p.id)+1+'-орын · ':''}${p.placeholder?'Баға мен қорды енгіз':`${coinNumber(p.cost)} токен · ${coinNumber(p.stock)} дана · ${p.active?'Сөреде':'Жасырылған'}`}</p></div>${button(p.placeholder?'Баптау':'Өзгерту','coin-edit-prize','secondary small','data-id="'+esc(p.id)+'"')}</div>`).join('')}</section><div class="section-title"><h2>Беруді күтетін сыйлықтар</h2><small>${data?.queue.length||0} өтінім</small></div><section class="stack">${orders(data?.queue||[],true)}</section>`;
- return shell(`${['shop','earn'].includes(activeTab)?'':walletPanel}${walletState&&!data&&!coinError?'<p role="status" class="profile-note">Балансың мен сыйлықтар жүктелуде…</p>':''}${coinError?`<div class="card"><p role="alert" class="error">${esc(coinError)}</p>${button('Қайта жүктеу','coin-refresh','secondary small')}</div>`:''}<div class="coin-tabs section-actions" role="group" aria-label="Токендер мен сыйлықтар бөлімдері">${tabs.map(([id,label,symbol])=>button(icon(symbol)+'<span>'+label+'</span>','coin-tab',activeTab===id?'':'secondary','data-tab="'+id+'" aria-pressed="'+(activeTab===id)+'"')).join('')}</div>${content}<p class="notice">Токен — TALAPKER ішінде сыйлықтарға айырбастауға болатын бонус.</p>`,'Токендер мен сыйлықтар');
+ return shell(`${['shop','earn'].includes(activeTab)?'':walletPanel}${walletState&&!data&&!coinError?'<p role="status" class="profile-note">Балансың мен сыйлықтар жүктелуде…</p>':''}${coinError?`<div class="card"><p role="alert" class="error">${esc(coinError)}</p>${button('Қайта жүктеу','coin-refresh','secondary small')}</div>`:''}<div class="coin-tabs section-actions" role="group" aria-label="Токендер мен сыйлықтар бөлімдері">${tabs.map(([id,label,symbol])=>button(icon(symbol)+'<span>'+label+'</span>','coin-tab',activeTab===id?'':'secondary','data-tab="'+id+'" aria-pressed="'+(activeTab===id)+'"')).join('')}</div>${content}<p class="notice">Токен — TALAPKER ішінде сыйлықтарға айырбастауға болатын бонус.</p>`,'Сыйлықтар');
 }
 function coinResult(attempt){
  if(!attempt.reward)return '';

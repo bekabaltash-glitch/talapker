@@ -2,7 +2,7 @@ import {doc,getDoc,getDocs,collection,query,where,serverTimestamp,runTransaction
 import {getIdToken,signInWithCustomToken} from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js';
 import {auth,db,ensureReady,currentUser,isPaymentAdmin} from './cloud.js';
 import {telegramConfig} from './telegram-config.js';
-import {BUILTIN_PRIZES,paidPrizeSubscription,prizeProgress,prizeMinimumDays,prizeReady,safePrizeUrl,deliveryAddress} from './prize-model.js?v=36';
+import {BUILTIN_PRIZES,paidPrizeSubscription,prizeProgress,prizeMinimumDays,prizeReady,safePrizeUrl,deliveryAddress} from './prize-model.js?v=37';
 export const BUILTINS=BUILTIN_PRIZES;
 const walletRef=uid=>doc(db,'members',uid,'coins','wallet'),eventRef=(uid,id)=>doc(db,'members',uid,'coinEvents',id);
 const rows=s=>s.docs.map(d=>({id:d.id,...d.data()}));
