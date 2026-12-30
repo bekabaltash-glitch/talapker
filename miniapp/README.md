@@ -377,3 +377,27 @@ No Worker migration is required. Run the regular Node tests. To exercise the
 database rules, use scripts/city-emulator.mjs with Firebase 12.5 and
 @firebase/rules-unit-testing 5 on a dedicated local Firestore emulator at
 127.0.0.1 port 18274. The test clears only the emulator's demo-talapker project.
+
+### Grant navigator and topic guidance (v93)
+
+The grant catalog covers the app's 12 profile pairs. `grant-data.js` uses the
+[ҰТО full-time information sheets](https://testcenter.kz/?page_id=23112)
+(Инфолист-2026-каз.zip, full-time folder, 2025 general competition column).
+The national group value and university-specific values are different fields.
+Do not substitute a group value for a university score, a rural quota score
+for a general one, or a missing value for zero. Supplementary 2024 group
+values retain the original archive paths. Some older PDFs now redirect.
+
+The [2026–2027 placement table](https://testcenter.kz/?page_id=49763) supplies
+program-to-institution associations, not new scores. Entries present only in
+historical results are marked separately. University IDs are stable internal
+keys, not official codes. Preserve those IDs on catalog refresh. The chosen
+pair and university are saved locally per planner owner and profile without
+overwriting a student's score target. The comparison is historical and does
+not predict admission.
+
+Topic guidance uses actual points lost, including partial credit. It compares
+like-for-like attempts, puts topics without subsequent practice first and
+routes to the existing topic practice or staged learning path. Run
+`node --test miniapp/tests/guidance.test.js miniapp/tests/app.test.js`
+from the repository root after updating the snapshot.

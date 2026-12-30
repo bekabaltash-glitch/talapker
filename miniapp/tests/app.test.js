@@ -1,3 +1,4 @@
+import {createGuidance} from '../guidance.js';
 import {createCity} from '../city/ui.js';
 import {createAlbumUI} from '../album-ui.js';
 import {createRise} from '../rise.js';
@@ -45,6 +46,7 @@ const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
  .replace("import {adminMetricsContent,adminMetricsCSV} from './admin-metrics-view.js';",'const {adminMetricsContent,adminMetricsCSV}=globalThis.__ADMIN_METRICS_VIEW;')
  .replace("import('./admin-metrics-cloud.js')",'Promise.resolve(globalThis.__ADMIN_METRICS_CLOUD)')
  .replace("import {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,assessmentPoints,studyRewardDaysFor} from './study-rewards.js';",'const {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,assessmentPoints,studyRewardDaysFor}=globalThis.__STUDY_REWARDS;')
+ .replace("import {createGuidance} from './guidance.js';",'const createGuidance=globalThis.__GUIDANCE;')
  .replace("import {createCity} from './city/ui.js';",'const createCity=globalThis.__CITY;')
  .replace("import {createAlbumUI} from './album-ui.js';",'const createAlbumUI=globalThis.__ALBUM;')
  .replace("import {createRise} from './rise.js';",'const createRise=globalThis.__RISE;')
@@ -69,7 +71,7 @@ async function harness(seed={},cloudUser=null,legacySeed={},start=''){
   const w=new Window({url:'https://talapker.test/'+(start?'?tgWebAppStartParam='+encodeURIComponent(start):''),settings:{disableCSSFileLoading:true,disableJavaScriptFileLoading:true,enableJavaScriptEvaluation:true,suppressInsecureJavaScriptEnvironmentWarning:true}});
   w.document.body.innerHTML='<div id="app"></div><div id="toast" hidden></div><dialog id="modal"></dialog>';
   w.__MODEL=model;w.__GAME_MODEL=gameModel;w.__GAME={gameStatus:async()=>({progress:{days:0,lastDay:-1}})};w.__COINS={coinState:async()=>({wallet:{balance:0,earned:0,spent:0},prizes:[],events:[],orders:[]})};w.__GROWTH_MODEL=growthModel;w.__PAYMENT=paymentModel;w.__ADMIN_METRICS_MODEL=adminMetricsModel;w.__ADMIN_METRICS_VIEW=adminMetricsView;w.__ADMIN_METRICS_CLOUD={recordMetric:async()=>{}};w.__SUBSCRIPTION=subscription;w.__PRIZE_MODEL=prizeModel;w.__PRO_PROGRESS=proProgress;w.__GAME_LIMITS=gameLimits;w.__STUDY_REWARDS=studyRewards;w.__ARENA_JOURNEY=arenaJourney;w.__ARENA_TOPICS=arenaTopics;w.__ARENA_STUDY_NOTES=ARENA_STUDY_NOTES;w.__COMPETITIONS=competitionModel;w.__PROFILE_COMBINATIONS=profileCombinations;w.__TELEGRAM={telegramLink,telegramConfig,parseFiveInvite,fiveLink};w.__LIVE_UI=liveQuizUI;w.__LIVE_CODE=validLiveCode;w.__CLOUD={ready:Promise.resolve(),currentUser:()=>cloudUser,wallet:async()=>cloudUser,claimReferral:async()=>{},profileSelection:async(...args)=>cloudUser?.profileSelection?cloudUser.profileSelection(...args):({id:args[0],changedAt:null}),paymentState:async()=>({settings:{enabled:true,cardNumber:'4242424242424242'},orders:[],queue:[],admin:!!cloudUser?.isAdmin}),errorMessage:e=>e.message};
-  w.__CITY=createCity;w.__ALBUM=createAlbumUI;w.__RISE=createRise;w.__NEWS=createNews;w.__COMPANION_UI=createCompanionUI;w.__PLANNER=createPlanner;w.__DIAGNOSTIC=diagnostic;
+  w.__GUIDANCE=createGuidance;w.__CITY=createCity;w.__ALBUM=createAlbumUI;w.__RISE=createRise;w.__NEWS=createNews;w.__COMPANION_UI=createCompanionUI;w.__PLANNER=createPlanner;w.__DIAGNOSTIC=diagnostic;
   w.scrollTo=()=>{};w.setInterval=()=>1;
   w.fetch=async url=>new w.Response(readFileSync(new URL('../'+String(url).split('?')[0],import.meta.url),'utf8'),{status:200});
   for(const [key,value] of Object.entries(seed))w.localStorage.setItem(`talapker_${key}`,JSON.stringify(value));
@@ -115,7 +117,7 @@ test('the Rise palette, logo and active navigation stay consistent across the ma
  const {w,click,close}=await harness();
  try{
   const doc=w.document,brand=doc.querySelector('.rise-hero h1 svg').outerHTML;
-  for(const page of ['training','stats','coins','profile','home']){
+  for(const page of ['training','unt','stats','profile','home']){
    await click('.mobile-nav [data-page="'+page+'"]');
    const header=doc.querySelector('.page-'+page+' .topbar');
    assert.equal(header.querySelector('svg').outerHTML,brand);
@@ -1090,7 +1092,7 @@ test('classic theme is the base while the four free and nine priced companion th
   assert.equal(w.document.querySelector('.page-home [data-view="themes"]'),null);
   await click('.classic-companion-entry');
   assert.equal(w.document.querySelector('.companion [data-companion-action="themes"]'),null);
-  await click('.mobile-nav [data-page="coins"]');
+  await click('.mobile-nav [data-page="profile"]');await click('.page-profile [data-page="coins"]');
   assert.equal(w.document.querySelector('.page-coins [data-view="themes"]'),null);
   await click('.mobile-nav [data-page="profile"]');
   const settings=w.document.querySelector('.palette-setting').closest('.card');
@@ -1160,7 +1162,7 @@ test('a lesson earns world XP and updates the calendar without changing either c
   const pet=JSON.parse(w.localStorage.getItem('talapker_companion_'+uid));
   assert.equal(pet.coins,0);
   assert.equal(pet.xp,10);
-  await click('.mobile-nav [data-page="coins"]');
+  await click('.mobile-nav [data-page="profile"]');await click('.page-profile [data-page="coins"]');
   assert.match(w.document.querySelector('.coin-wallet').textContent,/700/);
  }finally{await close();}
 });
@@ -1281,4 +1283,26 @@ test('A completed subject test opens its card on the results screen and keeps it
   await reload.click('.world-entry');await reload.click('.album-entry');
   assert.equal(reload.w.document.querySelectorAll('.album-card.won').length,1);
  }finally{await reload.close();}
+});
+
+test('the grant target survives a return visit, isolated by profile, and never compares short or incomplete tests',async()=>{
+ const subjects=['history','reading','mathLiteracy','mathematics','informatics'].map((subject,i)=>({subject,score:5,maximum:[20,10,10,50,50][i]}));
+ const attempt={id:'partial',completedAt:Date.now(),mode:'full',score:25,maximum:140,unanswered:4,subjects,correct:25,incorrect:91,topics:[]};
+ const {w,click,close}=await harness({history:[attempt,{...attempt,id:'short',mode:'quick',unanswered:0}]});
+ try{
+  await click('.mobile-nav [data-page="unt"]');
+  await click('.guide-link');
+  assert.ok(w.document.querySelector('.grant-head [data-action="setup-full"]'));
+  assert.equal(w.document.querySelector('#grant-match'),null);
+  await click('[data-action="grant-pick"]');
+  const key='talapker_grantChoice_guest_mathematics_informatics';
+  const id=JSON.parse(w.localStorage.getItem(key));
+  assert.ok(id);
+  await click('.mobile-nav [data-page="home"]');
+  await click('.guide-link');
+  assert.equal(w.document.querySelector('.pinned button').dataset.id,id);
+  await click('.pinned button');
+  assert.equal(w.document.querySelector('.pinned'),null);
+  assert.equal(JSON.parse(w.localStorage.getItem(key)),'');
+ }finally{await close();}
 });

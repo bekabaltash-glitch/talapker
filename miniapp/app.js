@@ -1,5 +1,6 @@
 import {SUBJECTS,COMBINATIONS,TOPICS,UNT_SPECIFICATION,topicName,isMulti,shuffle,buildFullExam,buildPractice,isCorrect,questionScore,scoreSession,motivationDue,subjectCompleted,formatTime} from './model.js?v=37';
 import {telegramLink as telegramUrl,telegramConfig,parseFiveInvite,fiveLink} from './telegram-config.js?v=2';
+import {createGuidance} from './guidance.js';
 import {createCity} from './city/ui.js';
 import {createAlbumUI} from './album-ui.js';
 import {liveQuizUI} from './live-quiz-ui.js';
@@ -88,12 +89,13 @@ function resumableExam(value){
 const planner=createPlanner({window,
  read,write,button,icon,esc,subjects:learningSubjects,attempts:()=>history,
  restore:rows=>{history=rows;},
- paint:()=>{if(!modal.open&&(['home','stats','result','profile','album'].includes(page)||page==='companion'&&companion.page==='games'))render();},
+ paint:()=>{if(!modal.open&&(['home','stats','result','profile','album','grants','unt'].includes(page)||page==='companion'&&companion.page==='games'))render();},
  toast:showToast,open:openModal,close:closeModal,setup,quiz:()=>openQuiz(),link:telegramUrl(),
  canRemind:()=>!document.hidden&&!modal.open&&$('#toast').hidden&&['home','stats','profile'].includes(page)
 });
 history=history.filter(a=>!a.localOwner||a.localOwner==='guest');
 planner.connect('guest',null);
+const guidance=createGuidance({esc,icon,read,write,toast:showToast,planner,pair:()=>profileState.id,history:()=>history,dateLabel:a=>dateLabel(a),document});
 const cityApi=()=>import('./city/cloud.js');
 const cityAwards=new WeakMap();
 const city=createCity({
@@ -176,7 +178,7 @@ const news=createNews({
  },
  paint:()=>{if(!modal.open&&['home','news'].includes(page))render();}
 });
-const requestedTab=incoming.searchParams.get('tab');if(['news','invite','profile','stats','payments','admin','admin-metrics','coins','training','quiz','live','competitions','companion','topic-road'].includes(requestedTab))page=requestedTab;
+const requestedTab=incoming.searchParams.get('tab');if(['unt','grants','news','invite','profile','stats','payments','admin','admin-metrics','coins','training','quiz','live','competitions','companion','topic-road'].includes(requestedTab))page=requestedTab;
 const trainingIncoming=incomingTraining(location.href,window.Telegram?.WebApp);if(trainingIncoming){page='training';if(trainingIncoming.kind==='duel')trainingRoomId=trainingIncoming.id;else trainingGroupId=trainingIncoming.id;}
 const liveInvite=String(window.Telegram?.WebApp?.initDataUnsafe?.start_param||incoming.searchParams.get('tgWebAppStartParam')||'');
 if(city.invite(liveInvite))page='city';
@@ -321,8 +323,8 @@ const modeName=mode=>({library:'Кітапхана тесті',lab:'Зертха
 const dateLabel=stamp=>{const parts=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'numeric',timeZone:'Asia/Almaty'}).formatToParts(new Date(stamp)),part=type=>Number(parts.find(p=>p.type===type)?.value);return `${part('day')} ${['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'][part('month')-1]}`;};
 function nav(active){
   const sections=[
-    ['home','home','Басты'],['training','bolt','Квиз'],['stats','chart','Нәтижелер'],
-    ['coins','gift','Сыйлықтар'],['profile','user','Профиль']
+    ['home','home','Басты'],['training','book','Дайындық'],['unt','test','ҰБТ'],
+    ['stats','chart','Аналитика'],['profile','user','Профиль']
   ];
   return sections.map(([key,name,label])=>{
     const selected=key===active;
@@ -331,7 +333,7 @@ function nav(active){
 }
 function shell(content,title='Білім жолы',eyebrow='TALAPKER'){
   const section=page==='companion'?companion.section():({
-    news:'home',materials:'home',result:'stats','quiz-result':'training','topic-road':'training',live:'training',competitions:'training',
+    news:'home',materials:'training',grants:'unt',coins:'profile',result:'stats','quiz-result':'training','topic-road':'training',live:'training',competitions:'training',
     city:'training',album:'profile',invite:'profile',payments:'profile',admin:'profile','admin-metrics':'profile'
   })[page]||page;
   const menu=nav(section);
@@ -340,7 +342,7 @@ function shell(content,title='Білім жолы',eyebrow='TALAPKER'){
 function render(studyChange){
   const more=root.querySelector('.page-home .home-more');
   if(more)homeMoreOpen=more.open;
-  document.body.classList.toggle('exam-active',page==='exam');document.body.classList.toggle('quiz-active',page==='quiz');root.innerHTML=page==='city'?shell(city.view(),'Талапкер қаласы'):page==='album'?shell(album.view(),'Жетістіктерім'):page==='news'?shell(news.view(),'ҰБТ жаңалықтары'):page==='topic-road'?topicRoadView():page==='companion'?shell(companion.view(),companion.title()):page==='competitions'?competitionsView():page==='live'?shell(live.view(),'Тікелей квиз'):page==='quiz'?quizView():page==='quiz-result'?quizResultView():page==='exam'?examView():page==='result'?resultView():page==='stats'?statsView():page==='invite'?inviteView():page==='profile'?profileView():page==='training'?trainingView():page==='coins'?coinsView():page==='payments'?paymentsView():page==='admin'?adminView():page==='admin-metrics'?adminMetricsView():page==='materials'?materialsView(studyChange):homeView();if(page==='exam')updateClock();
+  document.body.classList.toggle('exam-active',page==='exam');document.body.classList.toggle('quiz-active',page==='quiz');root.innerHTML=page==='unt'?untView():page==='grants'?shell(guidance.catalog(),'Грант навигаторы'):page==='city'?shell(city.view(),'Талапкер қаласы'):page==='album'?shell(album.view(),'Жетістіктерім'):page==='news'?shell(news.view(),'ҰБТ жаңалықтары'):page==='topic-road'?topicRoadView():page==='companion'?shell(companion.view(),companion.title()):page==='competitions'?competitionsView():page==='live'?shell(live.view(),'Тікелей квиз'):page==='quiz'?quizView():page==='quiz-result'?quizResultView():page==='exam'?examView():page==='result'?resultView():page==='stats'?statsView():page==='invite'?inviteView():page==='profile'?profileView():page==='training'?trainingView():page==='coins'?coinsView():page==='payments'?paymentsView():page==='admin'?adminView():page==='admin-metrics'?adminMetricsView():page==='materials'?materialsView(studyChange):homeView();if(page==='exam')updateClock();
   const stage=root.querySelector('[data-round-scene]');
   const scene=page+'-'+(stage?.dataset.roundScene||'');
   if(root.dataset.scene!==scene){
@@ -409,8 +411,6 @@ function pointMap(latest){
  const prior=previousMatching(latest);
  const lost=latest.subjects.map(s=>({...s,gap:s.maximum-s.score})).sort((a,b)=>b.gap-a.gap);
  const delta=value=>value>0?'+'+value:String(value);
- const weak=(latest.topics||[]).filter(t=>isLearningSubject(t.subject)&&t.score<t.maximum)
-  .sort((a,b)=>(b.maximum-b.score)-(a.maximum-a.score))[0];
  return `<section class="point-map card">
   <div class="row between"><h2>Ұпай картасы</h2><b>${latest.score}/${latest.maximum}</b></div>
   <p>${modeName(latest.mode)} · ${esc(dateLabel(latest.completedAt))}${prior?' · Алдыңғы сынақтан '+delta(latest.score-prior.score)+' балл':''}</p>
@@ -420,11 +420,15 @@ function pointMap(latest){
    return `<div class="point-row"><span>${esc(SUBJECTS[s.subject])}</span><b>${s.gap} балл</b><strong>${prev?delta(s.score-prev.score):'—'}</strong></div>`;
   }).join('')}
   ${prior?'':'<p>Өзгерісті көру үшін осы форматтағы тағы бір сынақты аяқта.</p>'}
-  ${weak?`<button class="point-focus" data-action="topic-practice" data-subject="${weak.subject}" data-topic="${esc(weak.topic)}">
-    <span><small>Осы тақырыпта ${weak.maximum-weak.score} балл жоғалттың</small><b>${esc(weak.label||TOPICS[weak.topic]||SUBJECTS[weak.subject])}</b></span>${icon('arrow')}</button>`:''}
  </section>`;
 }
 
+function untView(){
+ const active=session&&!history.some(a=>a.id===session.id);
+ const resume=active?modeName(session.mode)+' · '+session.questions.filter(q=>session.answers[q.id]?.length).length+'/'+session.questions.length+' сұрақ':'';
+ const access=walletState?fullTestAccess():read('guestUsed',false)?'Telegram арқылы кір':'Алғашқы тест тегін';
+ return shell(guidance.examHub(resume,access),'ҰБТ');
+}
 function homeView(){
   const full=history.filter(a=>a.mode==='full'),average=full.length?Math.round(full.reduce((n,a)=>n+a.score,0)/full.length):null;
   const last=history[0],resume=session&&!history.some(a=>a.id===session.id),answered=resume?session.questions.filter(q=>session.answers[q.id]?.length).length:0;
@@ -453,11 +457,12 @@ function homeView(){
         <small>${walletState?'Квиз жолы · 5 пән':'Жеке жаттығу'}</small>
       </button>
     </section>
+    ${guidance.shortcut()}
+    ${planner.card()}
     ${companion.world()}
     ${rise.rewards(prize&&balance!=null?{prize,photo:prizePhoto(prize),progress:prizeProgress(balance,prize)}:{})}
     <div class="daily-links">${diagnose?fiveCard():''}${companion.travelCard()}
      <button class="travel-card rise-open" data-action="rise-logic">${icon('grid')}<span><b>Логика</b><small>Жарықты жеткіз</small></span>${icon('chevron')}</button></div>
-    ${planner.card()}
     ${mySubjects()}
     <section class="home-practice" aria-labelledby="practice-heading">
       <div class="section-title"><h2 id="practice-heading">Тегін жаттығулар</h2><span class="practice-free">Шектеусіз</span></div>
@@ -1080,15 +1085,16 @@ function worldReceipt(xp){
 function resultView(){
   const a=result||history[0];if(!a){page='stats';return statsView();}
   const percent=Math.round(a.score/a.maximum*100),weak=(a.topics||[]).filter(t=>t.percent<70).slice(0,5),mistakes=(a.questions||[]).filter(q=>!isCorrect(q,a.answers[q.id]));
-  return shell(`${worldReceipt(a.worldXP)}${cityReceipt(a)}${awardReceipt(a.awards)}${a.studyTopic?button('Тақырып жолына оралу','topic-practice','secondary','data-subject="'+esc(a.studyTopic.subject)+'" data-topic="'+esc(a.studyTopic.id)+'"'):''}<section class="result-grid"><div><div class="card result-score-card"><div class="score-ring" style="--percent:${percent}"><div class="score-inner"><strong>${a.score}</strong><small>${a.maximum} балдың ішінен</small></div></div><div><span class="chip purple">${percent}% нәтиже</span><h2 style="margin-top:12px">${percent>=80?'Еңбегің нәтиже берді!':percent>=50?'Жақсы бастама!':'Алғашқы қадамың жасалды!'}</h2><p>${weak.length?'Енді қай тақырыпты бекіту керек екенін білесің.':'Біліміңді келесі тестпен нығайт.'}<br>${modeName(a.mode)} · ${Math.floor(a.seconds/60)} минут</p></div></div><div class="result-counts"><div class="count-card"><strong style="color:var(--mint-ink)">${a.correct}</strong><small>дұрыс жауап</small></div><div class="count-card"><strong style="color:var(--danger)">${a.incorrect}</strong><small>қате жауап</small></div><div class="count-card"><strong style="color:var(--peach-ink)">${a.unanswered}</strong><small>жауапсыз сұрақ</small></div></div>${a.partial?`<p class="scoring-note">${a.partial} тапсырмаға ішінара дұрыс жауап үшін 1 балдан берілді. Олар толық дұрыс жауаптар санына кірмейді.</p>`:''}${a.difficultyProfile==='intensive'?'<p class="scoring-note">Күшейтілген дайындық · 10% жеңіл / 40% орташа / 50% күрделі</p>':''}</div><div class="card"><div class="section-title" style="margin-top:0"><h2>Пәндер бойынша</h2></div>${bars(a.subjects)}</div></section>${pointMap(a)}<div class="section-title"><h2>Қай тақырыпты бекітеміз?</h2><small>70%-дан төмен нәтиже</small></div><section class="card">${weak.length?weakList(weak):`<div class="row"><span class="tiny-icon">${icon('check')}</span><div><h3>${a.topics?.length?'Әлсіз тақырып анықталмады':'Тақырыптық талдау жоқ'}</h3><p class="muted" style="font-size:12px">${a.topics?.length?'Осы тесттегі барлық тақырыпта кемінде 70% жинадың.':'Бұрынғы нұсқада тек пән нәтижесі сақталған. Жаңа тестте тақырыптар да талданады.'}</p></div></div>`}${weak.length?'<p class="profile-note">Талдау осы тесттің сұрақтарына негізделген. Сұрақ аз болған тақырыпта қорытынды алдын ала беріледі.</p>':''}</section>${a.mode==='diagnostic'||a.mode==='full'?planner.card():''}${coinResult(a)}${trainingResultPanel(a)}${reviewSection(a,mistakes)}<div class="page-actions">${button(`${icon('test')} Жаңа тест`,'nav','','data-page="home"')}${button('Барлық нәтижелер','nav','secondary','data-page="stats"')}</div>`,'Тест нәтижесі',dateLabel(a.completedAt));
+  return shell(`${worldReceipt(a.worldXP)}${cityReceipt(a)}${awardReceipt(a.awards)}${a.studyTopic?button('Тақырып жолына оралу','topic-practice','secondary','data-subject="'+esc(a.studyTopic.subject)+'" data-topic="'+esc(a.studyTopic.id)+'"'):''}<section class="result-grid"><div><div class="card result-score-card"><div class="score-ring" style="--percent:${percent}"><div class="score-inner"><strong>${a.score}</strong><small>${a.maximum} балдың ішінен</small></div></div><div><span class="chip purple">${percent}% нәтиже</span><h2 style="margin-top:12px">${percent>=80?'Еңбегің нәтиже берді!':percent>=50?'Жақсы бастама!':'Алғашқы қадамың жасалды!'}</h2><p>${weak.length?'Енді қай тақырыпты бекіту керек екенін білесің.':'Біліміңді келесі тестпен нығайт.'}<br>${modeName(a.mode)} · ${Math.floor(a.seconds/60)} минут</p></div></div><div class="result-counts"><div class="count-card"><strong style="color:var(--mint-ink)">${a.correct}</strong><small>дұрыс жауап</small></div><div class="count-card"><strong style="color:var(--danger)">${a.incorrect}</strong><small>қате жауап</small></div><div class="count-card"><strong style="color:var(--peach-ink)">${a.unanswered}</strong><small>жауапсыз сұрақ</small></div></div>${a.partial?`<p class="scoring-note">${a.partial} тапсырмаға ішінара дұрыс жауап үшін 1 балдан берілді. Олар толық дұрыс жауаптар санына кірмейді.</p>`:''}${a.difficultyProfile==='intensive'?'<p class="scoring-note">Күшейтілген дайындық · 10% жеңіл / 40% орташа / 50% күрделі</p>':''}</div><div class="card"><div class="section-title" style="margin-top:0"><h2>Пәндер бойынша</h2></div>${bars(a.subjects)}</div></section>${guidance.insight(a,learningSubjects(),modeName(a.mode))}${pointMap(a)}<div class="section-title"><h2>Қай тақырыпты бекітеміз?</h2><small>70%-дан төмен нәтиже</small></div><section class="card">${weak.length?weakList(weak):`<div class="row"><span class="tiny-icon">${icon('check')}</span><div><h3>${a.topics?.length?'Әлсіз тақырып анықталмады':'Тақырыптық талдау жоқ'}</h3><p class="muted" style="font-size:12px">${a.topics?.length?'Осы тесттегі барлық тақырыпта кемінде 70% жинадың.':'Бұрынғы нұсқада тек пән нәтижесі сақталған. Жаңа тестте тақырыптар да талданады.'}</p></div></div>`}${weak.length?'<p class="profile-note">Талдау осы тесттің сұрақтарына негізделген. Сұрақ аз болған тақырыпта қорытынды алдын ала беріледі.</p>':''}</section>${a.mode==='diagnostic'||a.mode==='full'?planner.card():''}${coinResult(a)}${trainingResultPanel(a)}${reviewSection(a,mistakes)}<div class="page-actions">${button(`${icon('test')} Жаңа тест`,'nav','','data-page="home"')}${button('Барлық нәтижелер','nav','secondary','data-page="stats"')}</div>`,'Тест нәтижесі',dateLabel(a.completedAt));
 }
 function answerTexts(q,ids=[]){return ids.length?ids.map(id=>esc(`${id}. ${q.options.find(o=>o.id===id)?.text||id}`)).join('; '):'Жауап берілмеді';}
 function statsView(){
-  if(!history.length)return shell(planner.card()+proPanel()+`<div class="card empty"><span class="tiny-icon">${icon('chart')}</span><h2>Алғашқы нәтижең осында болады</h2><p>Бір тест аяқта. Пәндерің, әлсіз тақырыптарың және алға жылжуың осы жерде көрінеді.</p>${button(icon('test')+' Тест тапсыру','nav','','data-page="home"')}</div>`,'Нәтижелер');
+  if(!history.length)return shell(guidance.shortcut()+planner.card()+proPanel()+`<div class="card empty"><span class="tiny-icon">${icon('chart')}</span><h2>Алғашқы нәтижең осында болады</h2><p>Бір тест аяқта. Пәндерің, әлсіз тақырыптарың және алға жылжуың осы жерде көрінеді.</p>${button(icon('test')+' Тест тапсыру','nav','','data-page="home"')}</div>`,'Аналитика');
   const aggregate={},topics={};for(const a of history){for(const s of a.subjects.filter(s=>isLearningSubject(s.subject))){aggregate[s.subject]||={subject:s.subject,score:0,maximum:0};aggregate[s.subject].score+=s.score;aggregate[s.subject].maximum+=s.maximum;}for(const t of (a.topics||[]).filter(t=>isLearningSubject(t.subject))){const key=t.subject+':'+t.topic;topics[key]||={...t,score:0,maximum:0,total:0,correct:0};for(const f of ['score','maximum','total','correct'])topics[key][f]+=t[f];}}
   const subjects=Object.values(aggregate).map(s=>({...s,percent:Math.round(s.score/s.maximum*100)})),weak=Object.values(topics).map(t=>({...t,percent:Math.round(t.score/t.maximum*100)})).filter(t=>t.percent<70).sort((a,b)=>a.percent-b.percent||b.total-a.total).slice(0,5),recent=history.slice(0,7).reverse();
-  const baseline=history.find(a=>['diagnostic','full'].includes(a.mode)&&!a.unanswered&&learningSubjects().every(id=>a.subjects.some(s=>s.subject===id)));
-  return shell(`${planner.card()}${pointMap(baseline)}${proPanel()}<section class="result-grid"><div class="card"><div class="row between"><h2>Соңғы тесттер</h2><span class="chip purple">${history.length} тест</span></div><div class="chart" role="img" aria-label="Соңғы ${recent.length} тесттің пайыздық нәтижелері">${recent.map(a=>`<div class="chart-col"><b>${Math.round(a.score/a.maximum*100)}%</b><i style="height:${Math.max(5,a.score/a.maximum*75)}%"></i><span>${esc(dateLabel(a.completedAt))}</span></div>`).join('')}</div><p class="profile-note">Әртүрлі форматтарды салыстыру үшін нәтиже пайызбен берілген.</p></div><div class="card"><div class="section-title" style="margin-top:0"><h2>Пәндеріңнің деңгейі</h2></div>${bars(subjects)}</div></section><div class="section-title"><h2>Көбірек көңіл бөлетін тақырыптар</h2></div><div class="card">${weak.length?weakList(weak):'<p class="muted" style="font-size:13px">Әзірге әлсіз тақырып анықталмады. Жаңа тестпен деректі толықтыр.</p>'}</div><div class="section-title"><h2>Тест тарихы</h2><small>Осы құрылғыда сақталады</small></div><div class="card">${history.map(a=>`<div class="history-row"><span class="tiny-icon">${icon('test')}</span><div class="grow"><h3>${modeName(a.mode)}</h3><small>${esc(dateLabel(a.completedAt))} · ${Math.floor(a.seconds/60)} мин</small></div><span class="history-score">${a.score}<small>/${a.maximum}</small></span><button class="btn soft small" data-action="view-result" data-id="${esc(a.id)}">Талдау ${icon('chevron')}</button></div>`).join('')}</div>`,'Нәтижелер');
+  const baseline=planner.home().full||history.find(a=>['diagnostic','full'].includes(a.mode)&&!a.unanswered&&learningSubjects().every(id=>a.subjects.some(s=>s.subject===id)));
+  const focus=baseline?.topics?.length?baseline:history.find(a=>!a.unanswered&&a.topics?.length&&a.subjects.every(s=>isLearningSubject(s.subject)));
+  return shell(`${focus?guidance.insight(focus,learningSubjects(),modeName(focus.mode)):''}${pointMap(baseline)}${guidance.shortcut()}${planner.card()}${proPanel()}<section class="result-grid"><div class="card"><div class="row between"><h2>Соңғы тесттер</h2><span class="chip purple">${history.length} тест</span></div><div class="chart" role="img" aria-label="Соңғы ${recent.length} тесттің пайыздық нәтижелері">${recent.map(a=>`<div class="chart-col"><b>${Math.round(a.score/a.maximum*100)}%</b><i style="height:${Math.max(5,a.score/a.maximum*75)}%"></i><span>${esc(dateLabel(a.completedAt))}</span></div>`).join('')}</div><p class="profile-note">Әртүрлі форматтарды салыстыру үшін нәтиже пайызбен берілген.</p></div><div class="card"><div class="section-title" style="margin-top:0"><h2>Пәндеріңнің деңгейі</h2></div>${bars(subjects)}</div></section><div class="section-title"><h2>Көбірек көңіл бөлетін тақырыптар</h2></div><div class="card">${weak.length?weakList(weak):'<p class="muted" style="font-size:13px">Әзірге әлсіз тақырып анықталмады. Жаңа тестпен деректі толықтыр.</p>'}</div><div class="section-title"><h2>Тест тарихы</h2><small>Осы құрылғыда сақталады</small></div><div class="card">${history.map(a=>`<div class="history-row"><span class="tiny-icon">${icon('test')}</span><div class="grow"><h3>${modeName(a.mode)}</h3><small>${esc(dateLabel(a.completedAt))} · ${Math.floor(a.seconds/60)} мин</small></div><span class="history-score">${a.score}<small>/${a.maximum}</small></span><button class="btn soft small" data-action="view-result" data-id="${esc(a.id)}">Талдау ${icon('chevron')}</button></div>`).join('')}</div>`,'Аналитика');
 }
 function accountForm(){return `<div class="empty account-entry"><h2>Telegram арқылы кіру</h2><p>Аккаунтың автоматты танылады. Бөлек тіркелу қажет емес.</p><a class="btn wide" href="${trainingRoomId?trainingLink('duel',trainingRoomId):trainingGroupId?trainingLink('group',trainingGroupId):telegramUrl(read('pendingInvite',''))}" data-action="open-telegram">Telegram-да ашу ${icon('arrow')}</a></div>`;}
 function referralPlusOffer(){
@@ -1115,7 +1121,7 @@ function profileIdentity(account){
       <button type="button" class="profile-copy-id" data-action="copy-support-code" aria-label="ID-ді көшіру" title="ID-ді көшіру">${icon('copy')}</button>
     </div>`:''}${account.username?`<p class="profile-note">@${esc(account.username)}</p>`:''}`;
 }
-function profileView(){return shell(`${album.entry()}${city.entry()}${companion.shortcut('pet','Менің мысығым')}<section class="profile-grid"><div class="card"><h2>Telegram аккаунты</h2>${walletState?`${profileIdentity(walletState)}<div class="pill-line"><span class="chip">Telegram арқылы кірген</span><span class="chip purple">${activePlan()?fullTestAccess():walletState.credits.length+' толық тест'}</span></div><div class="account-actions">${button('Жазылым және төлем','nav','','data-page="payments"')}${button('Дос шақыру','nav','secondary','data-page="invite"')}${walletState.isAdmin?button('Әкімші статистикасы','nav','secondary','data-page="admin-metrics"')+button('Төлемдерді растау','nav','secondary','data-page="admin"'):''}</div><p class="profile-note">Нәтижелер осы құрылғыда, сыйлықтар Telegram аккаунтыңда сақталады.</p>`:accountForm()}${cloudError?`<p role="alert" class="error">${esc(cloudError)}</p>${button('Қайта қосылу','refresh-wallet','secondary small')}`:''}</div><div class="stack"><div class="card review-offer"><h2>${activePlan()?'TALAPKER '+planName(currentTier()):'TALAPKER Plus және Pro'}</h2><p class="profile-note">${activePlan()?fullTestAccess():'Күніне 5 немесе 10 толық тест және қателерді талдау.'}</p>${button(icon('layers')+' Жазылымдарды көру','nav','secondary','data-page="payments"')}${hasPro()?button('Pro прогресі','nav','secondary','data-page="stats"'):''}</div><div class="card"><h2>Баптаулар</h2>${profileSetting()}<button type="button" class="settings-item palette-setting" data-action="companion-open" data-view="themes"><span>${icon('palette')} <strong>Түс палитрасы</strong></span>${icon('chevron')}</button><label class="settings-item"><span>Тест кезіндегі мотивация</span><input class="switch" type="checkbox" id="motivation-setting" ${read('motivations',true)?'checked':''}></label><p class="profile-note">Әр сағаттан және аяқталған пәннен кейін шығады. Таймер тоқтамайды.</p></div><div class="resources"><div><h3>Оқу материалдары</h3></div><button class="icon-btn" data-action="nav" data-page="materials" aria-label="Материалдарды ашу">${icon('chevron')}</button></div></div></section><div class="page-actions">${button(icon('book')+' Көмек және қолдау','help','secondary')}<a class="btn secondary" href="privacy.html" target="_blank" rel="noopener">Деректер туралы</a></div>`,'Профиль');}
+function profileView(){return shell(`<button class="guide-link" data-action="nav" data-page="coins">${icon('gift')}<span><strong>Сыйлықтар</strong><small>Токендер, тапсырыстар және тарих</small></span>${icon('chevron')}</button>${album.entry()}${city.entry()}${companion.shortcut('pet','Менің мысығым')}<section class="profile-grid"><div class="card"><h2>Telegram аккаунты</h2>${walletState?`${profileIdentity(walletState)}<div class="pill-line"><span class="chip">Telegram арқылы кірген</span><span class="chip purple">${activePlan()?fullTestAccess():walletState.credits.length+' толық тест'}</span></div><div class="account-actions">${button('Жазылым және төлем','nav','','data-page="payments"')}${button('Дос шақыру','nav','secondary','data-page="invite"')}${walletState.isAdmin?button('Әкімші статистикасы','nav','secondary','data-page="admin-metrics"')+button('Төлемдерді растау','nav','secondary','data-page="admin"'):''}</div><p class="profile-note">Нәтижелер осы құрылғыда, сыйлықтар Telegram аккаунтыңда сақталады.</p>`:accountForm()}${cloudError?`<p role="alert" class="error">${esc(cloudError)}</p>${button('Қайта қосылу','refresh-wallet','secondary small')}`:''}</div><div class="stack"><div class="card review-offer"><h2>${activePlan()?'TALAPKER '+planName(currentTier()):'TALAPKER Plus және Pro'}</h2><p class="profile-note">${activePlan()?fullTestAccess():'Күніне 5 немесе 10 толық тест және қателерді талдау.'}</p>${button(icon('layers')+' Жазылымдарды көру','nav','secondary','data-page="payments"')}${hasPro()?button('Pro прогресі','nav','secondary','data-page="stats"'):''}</div><div class="card"><h2>Баптаулар</h2>${profileSetting()}<button type="button" class="settings-item palette-setting" data-action="companion-open" data-view="themes"><span>${icon('palette')} <strong>Түс палитрасы</strong></span>${icon('chevron')}</button><label class="settings-item"><span>Тест кезіндегі мотивация</span><input class="switch" type="checkbox" id="motivation-setting" ${read('motivations',true)?'checked':''}></label><p class="profile-note">Әр сағаттан және аяқталған пәннен кейін шығады. Таймер тоқтамайды.</p></div><div class="resources"><div><h3>Оқу материалдары</h3></div><button class="icon-btn" data-action="nav" data-page="materials" aria-label="Материалдарды ашу">${icon('chevron')}</button></div></div></section><div class="page-actions">${button(icon('book')+' Көмек және қолдау','help','secondary')}<a class="btn secondary" href="privacy.html" target="_blank" rel="noopener">Деректер туралы</a></div>`,'Профиль');}
 
 async function loadPayments(){
  paymentError='';try{const c=await cloud();paymentData=await c.paymentState();}catch(error){paymentError=cloudModule?.errorMessage(error)||error.message;}
@@ -1516,6 +1522,7 @@ document.addEventListener('click',async event=>{
   const target=event.target.closest('[data-action]');if(!target||target.disabled)return;event.preventDefault();const action=target.dataset.action;
   try{
     if(startBusy&&startOperation?.phase==='activating')return;
+    if(action.startsWith('grant-'))return guidance.act(action,target.dataset.id);
     if(action.startsWith('city-'))return await city.act(action,target);
     if(action.startsWith('album-'))return album.act(action,target,page);
     if(action==='world-return'){if(modal.open)closeModal();companion.open('games');return;}
@@ -1550,7 +1557,7 @@ document.addEventListener('click',async event=>{
     if(action==='companion-open'){companion.open(target.dataset.view||'pet');return;}
     if(action==='nav'){
      const destination=target.dataset.page;
-     if(destination==='payments'&&modal.contains(target))closeModal();
+     if(['payments','grants'].includes(destination)&&modal.contains(target))closeModal();
      if(destination==='coins')coinTab=['admin','earn'].includes(target.dataset.coinTab)?target.dataset.coinTab:'shop';
      if(destination==='competitions'&&['week','month'].includes(target.dataset.period)){
       competitionWindow=target.dataset.period;competitionPrevious=false;
@@ -1558,7 +1565,7 @@ document.addEventListener('click',async event=>{
      if(!go(destination))return;
      if(destination==='news')void news.refresh();
      if(destination==='materials')await loadMaterials();
-     else if(['invite','profile','stats','payments','admin','admin-metrics','home','training','coins','competitions'].includes(destination)){
+     else if(['unt','grants','invite','profile','stats','payments','admin','admin-metrics','home','training','coins','competitions'].includes(destination)){
       await refreshWallet();
       if(page===destination)await refreshPageData(destination);
      }
@@ -1801,7 +1808,8 @@ document.addEventListener('change',event=>{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();quizTick();}});
 window.addEventListener('beforeunload',event=>{if(session&&page==='exam'||quizSession&&page==='quiz'){event.preventDefault();event.returnValue='';}});
 document.addEventListener('input',event=>{
- if(event.target.id==='topic-picker-search')filterTopicPicker();
+ if(page==='grants')guidance.filter(event.target);
+ else if(event.target.id==='topic-picker-search')filterTopicPicker();
  else if(page==='live')live.edit(event.target.id,event.target.value);
 });
 document.addEventListener('submit',event=>{
@@ -1849,11 +1857,12 @@ function syncTelegramNavigation(){
 window.Telegram?.WebApp?.onEvent?.('backButtonClicked',()=>{
  if(startOperation?.phase==='activating'||$('#profile-name-prompt')?.open||modal.querySelector('[data-initial-profile]'))return;
  if(modal.open){closeModal();return;}
+ if(page==='grants'){go('unt');return;}
  if(page==='city'){companion.open('games');return;}
  if(page==='album'){album.back();return;}
  if(page==='companion'){companion.back();return;}
  if(page==='quiz'){const leave=$('[data-action="quiz-leave"]');if(leave)leave.click();else go('home');return;}if(page==='exam'){$('[data-action="leave-exam"]')?.click();return;}if(page==='live'){go('training');return;}
- go(['payments','admin'].includes(page)?'profile':'home');
+ go(['payments','admin','coins'].includes(page)?'profile':'home');
 });
 
 
@@ -2081,7 +2090,9 @@ function trainingView(){
  else content=`<section class="training-hero card"><span class="chip purple">КҮН САЙЫН 5 СҰРАҚ</span><h2>Өзіңнің кешегі нәтижеңнен оз</h2><p>Әлсіз тақырыбыңа 5 сұрақ. Үш күннен кейін қайта тексеріп, өзгерісті көр.</p>${button(done?'Бүгінгі қадам аяқталды ✓':'Бүгінгі 5 сұрақты бастау','training-personal','',done?'disabled':'')}<small>Тегін · 10 минут · +5 токен, күніне бір рет</small></section><section class="card marathon-card"><div class="row between"><div><p class="eyebrow">7 КҮНДІК МАРАФОН</p><h2>${step||completedCycle?completedCycle?'Тағы бір белес аяқталды!':`${step} / 7 күн`:'Бүгіннен баста'}</h2></div><span class="chip purple">+30 токен</span></div><div class="marathon-days" aria-label="${step} күн орындалған">${Array.from({length:7},(_,i)=>`<span class="${i<step||completedCycle?'done':''}">${i<step||completedCycle?'✓':i+1}</span>`).join('')}</div><p class="profile-note">Күнделікті бес сұраққа түгел жауап беріп, нәтижені раста. Әр 7 аяқталған күнге 30 токен қосылады. Үзіліс прогресті өшірмейді.${progress.days?` Барлығы: ${progress.days} күн.`:''}</p></section><div class="section-title"><h2>Бірге дайындал</h2>${button('Билет алу','duel-ticket-shop','secondary small')}</div><section class="training-grid"><button class="card training-tile" data-action="training-new-duel"><span class="tiny-icon">${icon('bolt')}</span><h3>Досыңды дуэльге шақыр</h3><p>Бірдей 10 сұрақ. Әрқайсыңа 10 минут. ${duelQuotaNote()}</p><span class="text-link">Дуэль ашу ${icon('arrow')}</span></button><button class="card training-tile" data-action="training-new-group"><span class="tiny-icon">${icon('user')}</span><h3>Сыныбыңмен бірге</h3><p>Бір тапсырма, ортақ рейтинг және аптадағы ең үлкен өсім.</p><span class="text-link">Топ құру ${icon('arrow')}</span></button></section>${trainingData?.rooms.length?`<div class="section-title"><h2>Дуэльдерің</h2></div><section class="card">${trainingData.rooms.sort((a,b)=>stampTraining(b.createdAt)-stampTraining(a.createdAt)).slice(0,20).map(r=>`<button class="training-list-row" data-action="training-open-room" data-id="${esc(r.id)}"><span><strong>${esc(SUBJECTS[r.subject]||r.title)}</strong><small>${r.doneUids.length===2?'Аяқталды':stampTraining(r.expiresAt)<Date.now()?'Мерзімі өтті':r.guestUid?'Досың қосылды':'Досыңды күтуде'}</small></span>${icon('chevron')}</button>`).join('')}</section>`:''}${trainingData?.groups.length?`<div class="section-title"><h2>Топтарың</h2></div><section class="card">${trainingData.groups.map(g=>`<button class="training-list-row" data-action="training-open-group" data-id="${esc(g.id)}"><span><strong>${esc(g.title)}</strong><small>${g.ownerUid===trainingData.uid?'Сен топ иесісің':'Оқу тобы'}</small></span>${icon('chevron')}</button>`).join('')}</section>`:''}`;
  const inMatch=Boolean(trainingRoomId||trainingGroupId);
  const matchNav=`<div class="match-nav">${button(icon('back')+' Жарыстар','training-home','secondary small')}${matchSoundButton()}</div>`;
- return shell(`${inMatch?matchNav:quizLaunchCard()+quizEntry('layers','Тақырыптық оқу жолы','Квиз және тақырыптық тест','open-topic-road')+companion.shortcut('games','Талапкер әлемі','Миумен бірге')+competitionCard()+liveQuizCard()+actions+limitPlanPrompt('duel')}${!walletState?`<section class="card">${accountForm()}</section>`:''}${trainingError?`<div class="card"><p role="alert" class="error">${esc(trainingError)}</p>${button('Қайта жүктеу','training-refresh','secondary')}</div>`:walletState&&!trainingData?'<p class="profile-note" role="status">Прогресс жүктелуде…</p>':''}${content}`,'Бірге дайындал');
+ return shell(`${inMatch?matchNav:quizLaunchCard()+quizEntry('layers','Тақырыптық оқу жолы','Квиз және тақырыптық тест','open-topic-road')+quizEntry('book','Оқу материалдары','Сабақтар мен тақырыптар','nav','data-page="materials"')+
+   `<div class="training-practice">${button('Пәндік тест','setup-subject','secondary')}${button('Қателерім','setup-mistakes','secondary')}</div>`+
+   companion.shortcut('games','Талапкер әлемі','Миумен бірге')+competitionCard()+liveQuizCard()+actions+limitPlanPrompt('duel')}${!walletState?`<section class="card">${accountForm()}</section>`:''}${trainingError?`<div class="card"><p role="alert" class="error">${esc(trainingError)}</p>${button('Қайта жүктеу','training-refresh','secondary')}</div>`:walletState&&!trainingData?'<p class="profile-note" role="status">Прогресс жүктелуде…</p>':''}${content}`,'Дайындық');
 }
 function stampTraining(t){return t?.toMillis?.()||t?.seconds*1000||0;}
 function duelLineup(room,uid){

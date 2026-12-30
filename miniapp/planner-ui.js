@@ -113,7 +113,7 @@ export function createPlanner({window,read,write,button,icon,esc,subjects,attemp
    ${next?'':'<p class="plan-sub">Бүгінгі жоспар орындалды. Ертең жаңа тапсырмалар ашылады.</p>'}
    ${calendarView()}
    <div class="plan-foot"><button data-action="plan-medals">${icon('spark')}Медальдар · ${book.earned.length}/${medals.length}</button>
-    <button data-action="plan-grant">${icon('chart')}Грант</button>
+    <button data-action="nav" data-page="grants">${icon('chart')}Грант</button>
     <button data-action="plan-settings" aria-label="Еске салу уақытын баптау">${icon('clock')}${book.prefs.time||'Еске салу'}</button></div>
   </section>`;
  }
@@ -147,6 +147,7 @@ export function createPlanner({window,read,write,button,icon,esc,subjects,attemp
    </section>`:full?'':'<p>Салыстыру үшін осы бес пәннен толық ҰБТ сынағын тапсыр. Қысқа тест балы қолданылмайды.</p>';
   show(`<div class="plan-dialog">${header('Грантқа дайындық')}
    ${result}
+   <button class="text-link" data-action="nav" data-page="grants">Грант навигаторын ашу →</button>
    <label class="field">Бағыт немесе оқу орны · 2026<select id="plan-track"><option value="">Таңда</option>${Object.entries(tracks).map(([id,[name,min]])=>`<option value="${id}" ${id===p.track?'selected':''}>${name} · ${min}</option>`).join('')}</select></label>
    <label class="field">ЖОО мен бағдарлама (міндетті емес)<input id="plan-program" maxlength="72" placeholder="Мысалы, B057" value="${esc(p.program)}"></label>
    <label class="field">Өткен жылғы гранттың өту балы<input type="number" id="plan-cutoff" inputmode="numeric" min="1" max="140" placeholder="Өзің білсең, енгіз" value="${p.cutoff||''}"></label>
