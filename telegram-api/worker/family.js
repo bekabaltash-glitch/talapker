@@ -166,9 +166,10 @@ export async function familyEndpoint(request,env,services,origin){
  }
 }
 
-async function familySend(secret,chat,text){
+export async function familySend(secret,chat,text,post=fetch){
  try{
-  const r=await fetch('https://api.telegram.org/bot'+secret+'/sendMessage',{method:'POST',redirect:'error',
+  // Workers with this compatibility date reject redirect: 'error'. Never follow a redirect with a private report.
+  const r=await post('https://api.telegram.org/bot'+secret+'/sendMessage',{method:'POST',redirect:'manual',
    signal:AbortSignal.timeout(8000),headers:{'Content-Type':'application/json'},body:JSON.stringify({
     chat_id:chat,text,protect_content:true,reply_markup:{inline_keyboard:[[{text:'Ата-ана кабинеті',url:telegramLink()+'=family'}]]}
    })});

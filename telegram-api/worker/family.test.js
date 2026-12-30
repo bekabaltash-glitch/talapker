@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {familyAction,familyReport,familyText,deliverFamily} from './family.js';
+import {familyAction,familyReport,familyText,familySend,deliverFamily} from './family.js';
 import {telegramAccountId} from './support-reply.js';
 import worker from './index.js';
 
@@ -43,4 +43,21 @@ test('Only the signed parent chat receives a weekly message, even with competing
  row.chat='99';await run();assert.equal(sent.length,1);
  row.chat='25';await deliverFamily(db,bot,due,async()=>'blocked');
  assert.equal(row.weekly,false);assert.equal(row.nextAt,null);
+});
+
+test('Parent report uses Workers-compatible non-following requests and requires Telegram confirmation',async()=>{
+ const calls=[];
+ const post=async(url,options)=>{
+  calls.push({url,options});
+  return calls.length===1?Response.redirect('https://example.org/',307):Response.json({ok:true});
+ };
+ assert.equal(await familySend('demo','25','Үлгі есеп',post),'failed');
+ assert.equal(calls.length,1);
+ assert.equal(calls[0].url,'https://api.telegram.org/botdemo/sendMessage');
+ assert.equal(calls[0].options.redirect,'manual');
+ const data=JSON.parse(calls[0].options.body);
+ assert.equal(data.chat_id,'25');
+ assert.equal(data.protect_content,true);
+ assert.equal(data.reply_markup.inline_keyboard[0][0].url,'https://t.me/talapker_unt_bot/test?startapp=family');
+ assert.equal(await familySend('demo','25','Үлгі есеп',post),'sent');
 });
