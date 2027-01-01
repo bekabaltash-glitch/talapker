@@ -18,6 +18,20 @@
   --graphite: var(--ink);
   --progress-tone: var(--accent);
 }
+/* Dark side of the classic design. The app sets the same colours inline (companion/model.js, CLASSIC_DARK);
+   these cover the first paint and pages without the app. */
+:root[data-mode=dark]:not([data-palette]) {
+  color-scheme: dark;
+  --bg: #0e1b26; --surface: #172a38; --raised: #223a4b; --track: #2f4859; --line: #2f4859; --depth: #08121a;
+  --ink: #eaf3f8; --muted: #a6bccb; --accent: #7cc4e4; --accent-hover: #9bd3ec; --on-accent: #0b2533; --accent-tint: #1d4257;
+  --success: #8fe0b8; --success-tint: #1b4436; --danger: #ffaea6; --danger-tint: #4b2a2b; --warm: #f2c66a; --warm-tint: #453714;
+}
+:root[data-mode=dark] { --graphite: var(--ink); --progress-tone: var(--accent); }
+/* On the yellow choice the pencil mark stays dark. */
+:root[data-mode=dark] .choice-first { --graphite: var(--on-cta); }
+:root[data-mode=dark] :is(.hero-photo, .welcome-photo) { background: var(--raised); }
+:root[data-mode=dark] :is(.hero-photo, .welcome-photo) img { filter: brightness(.74); }
+:root[data-mode=dark] #promo { background: var(--surface); color: var(--ink); }
 h1, h2, h3, .btn, .nav-button, .brand, .choice strong, .rise-score strong { font-family: var(--head); }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
@@ -53,7 +67,7 @@ small, .detail { font-size: 13px; }
   background: var(--cta); color: var(--on-cta); border-color: transparent; box-shadow: none;
 }
 .btn.secondary, .page-coins .btn.secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
-.btn small { color: inherit; opacity: .85; }
+.btn small, .five-card small { color: inherit; opacity: .85; }
 .card .btn.secondary, dialog .btn.secondary { background: var(--bg); }
 .page-coins .coin-tabs .btn.secondary { border: 0; background: none; }
 
@@ -237,6 +251,18 @@ body.quiz-active::before { display: none; }
 .drill-option b { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 1.5px solid var(--line); border-radius: 50%; font: 600 14px/1 var(--head); }
 .drill-option:is(.is-correct, .is-incorrect) b { border-color: currentColor; color: inherit; }
 .subject-tabs { scrollbar-width: none; }
+
+/* ---------- Light, dark, same as the phone ---------- */
+.appearance { min-width: 0; margin: 0; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); }
+.appearance legend { float: left; width: 100%; margin-bottom: 10px; padding: 0; font-weight: 600; }
+.appearance > div { clear: both; display: grid; grid-template-columns: auto auto auto; gap: 4px; padding: 4px; border-radius: 14px; background: var(--raised); }
+.appearance label { position: relative; display: grid; cursor: pointer; }
+.appearance input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.appearance span { display: grid; place-items: center; min-height: 44px; padding: 0 6px; border-radius: 10px; font-size: clamp(13px, 3.7vw, 15px); font-weight: 550; letter-spacing: -.01em; color: var(--muted); }
+.appearance input:checked + span { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px #0000002e; }
+:root[data-mode=dark] .appearance input:checked + span { background: var(--accent-tint); color: var(--ink); }
+.appearance input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.appearance .profile-note { margin: 10px 0 0; }
 
 /* ---------- Welcome ---------- */
 .welcome { display: grid; min-height: 100dvh; grid-template-rows: minmax(200px, 1fr) auto; }

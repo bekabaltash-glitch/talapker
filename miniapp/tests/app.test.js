@@ -1122,6 +1122,25 @@ test('mini games retain their rewards and return through the real home and quiz 
  }finally{await close();}
 });
 
+test('the free dark mode is chosen in settings, kept on the device and replaces a custom palette only on request',async()=>{
+ const {w,click,close}=await harness({companion_guest:{...freshCompanionState(),ownedThemes:['emerald'],theme:'emerald',themeChoice:'custom'}});
+ const root=w.document.documentElement,bg=()=>root.style.getPropertyValue('--bg'),stored=key=>JSON.parse(w.localStorage.getItem('talapker_'+key));
+ const choose=async value=>{const input=w.document.querySelector('.appearance input[value="'+value+'"]');input.checked=true;input.dispatchEvent(new w.Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,0));};
+ try{
+  await click('.mobile-nav [data-page="profile"]');
+  assert.equal(w.document.querySelectorAll('.appearance input').length,3);
+  assert.equal(w.document.querySelector('.appearance input[checked]'),null);assert.match(w.document.querySelector('.appearance').textContent,/Emerald Luxury/);
+  assert.equal(bg(),'#0a231e');assert.equal(stored('paint'),'dark');
+  await choose('dark');
+  assert.equal(bg(),'#0e1b26');assert.equal(root.dataset.mode,'dark');assert.equal(root.dataset.palette,'classic');
+  assert.equal(stored('appearance'),'dark');assert.equal(stored('paint'),null);
+  assert.equal(stored('companion_guest').theme,'classic');assert.deepEqual(stored('companion_guest').ownedThemes,['emerald']);
+  assert.equal(w.document.querySelector('.appearance .profile-note'),null);
+  await click('.mobile-nav [data-page="home"]');await click('.mobile-nav [data-page="profile"]');
+  assert.equal(w.document.querySelector('.appearance input[checked]').value,'dark');
+  await choose('light');assert.equal(bg(),'#eff4f6');assert.equal(root.dataset.mode,'light');
+ }finally{await close();}
+});
 test('classic theme is the base while the four free and nine priced companion themes stay available',async()=>{
  const {w,click,close}=await harness({companion_guest:{...freshCompanionState(),coins:320}});
  try{

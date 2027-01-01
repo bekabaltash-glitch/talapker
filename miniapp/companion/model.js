@@ -19,6 +19,9 @@ export const THEMES=[
  {id:'mint',name:'Балғын жалбыз',mode:'light',bg:'#f1faf5',surface:'#ffffff',raised:'#e5f1e9',ink:'#213d32',muted:'#587265',line:'#cfe3d7',accent:'#246e58',on:'#ffffff',tint:'#daeee2',soft:'#fff0c9',softInk:'#805f21',gold:'#8b651e',danger:'#b83c50'},
  {id:'emerald',name:'Emerald Luxury',mode:'dark',bg:'#0a231e',surface:'#12362d',raised:'#1c463a',ink:'#f7f2e4',muted:'#baccc1',line:'#3d6556',accent:'#d9bd7c',on:'#172a23',tint:'#3b4a34',soft:'#215647',softInk:'#ddf2e4',gold:'#e7cc8d',danger:'#ffb8b4'}
 ];
+// The dark side of the free classic design. It is a display mode, so it is not listed or sold as a palette.
+export const CLASSIC_DARK={id:'classic',name:'Бастапқы дизайн',mode:'dark',bg:'#0e1b26',surface:'#172a38',raised:'#223a4b',ink:'#eaf3f8',muted:'#a6bccb',line:'#2f4859',accent:'#7cc4e4',on:'#0b2533',tint:'#1d4257',soft:'#1b4436',softInk:'#8fe0b8',gold:'#f2c66a',danger:'#ffaea6'};
+export const APPEARANCES=['auto','light','dark'];
 export function themeStyle(t){return ['bg','surface','raised','ink','muted','line','accent','on','tint','soft','softInk','gold','danger'].map(k=>`--${k}:${t[k]}`).join(';');}
 export function levelInfo(value=0){const xp=Number.isSafeInteger(value)&&value>0?value:0;const level=Math.floor(Math.sqrt(xp/50))+1,from=50*(level-1)**2,to=50*level**2;return {xp,level,from,to,remaining:to-xp,progress:Math.min(100,Math.round((xp-from)/(to-from)*100))};}
 export const levelTarget=n=>50*(n-1)**2;

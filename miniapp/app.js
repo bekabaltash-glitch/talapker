@@ -543,6 +543,10 @@ function formatCard(name,title,description,action,variant=''){return `<button cl
 
 const profileLabel=pair=>pair.map(s=>esc(SUBJECTS[s])).join(' + ');
 const profileActionLabel=()=>profileLocked(profileState.changedAt)?'Көру':'Өзгерту';
+function appearanceSetting(){
+ const now=companion.appearance;
+ return `<fieldset class="appearance"><legend>Көрініс</legend><div>${[['light','Ашық'],['dark','Қараңғы'],['auto','Телефондағыдай']].map(([id,label])=>`<label><input type="radio" name="appearance" value="${id}" ${now===id?'checked':''}><span>${label}</span></label>`).join('')}</div>${now?'':`<p class="profile-note">Қазір «${esc(companion.paletteName)}» палитрасы тұр. Біреуін таңдасаң, бастапқы дизайн қосылады.</p>`}</fieldset>`;
+}
 function profileSetting(fromTest=false){
  return `<div class="row between"><div><small>Бейіндік пәндер</small><p><strong>${profileLabel(profiles)}</strong></p></div>
  ${button(profileActionLabel(),'profiles','secondary small',fromTest?'data-from-test="true"':'')}</div><p class="profile-note">${profileLockMessage()}</p>`;
@@ -1203,6 +1207,7 @@ function profileView(){
     </div>
     <div class="stack">
       <div class="card"><h2>Баптаулар</h2>${profileSetting()}
+        ${appearanceSetting()}
         <button type="button" class="settings-item palette-setting" data-action="companion-open" data-view="themes"><span>${icon('palette')} <strong>Түс палитрасы</strong></span>${icon('chevron')}</button>
         <label class="settings-item"><span>Тест кезіндегі мотивация</span><input class="switch" type="checkbox" id="motivation-setting" ${read('motivations',true)?'checked':''}></label><p class="profile-note">Әр сағаттан және аяқталған пәннен кейін шығады. Таймер тоқтамайды.</p></div>
       <div class="profile-collection">${album.entry()}${city.entry()}${companion.shortcut('pet','Менің мысығым')}</div>
@@ -1893,6 +1898,7 @@ document.addEventListener('click',async event=>{
 });
 async function copyInvite(){const input=$('#share-link');try{await navigator.clipboard.writeText(input.value);showToast('Сілтеме көшірілді','Енді оны досыңа жібере аласың.');}catch{input.focus();input.select();showToast('Сілтемені белгіледім','Көшіріп, досыңа жіберіңіз.');}}
 document.addEventListener('change',event=>{
+  if(event.target.name==='appearance'){companion.setAppearance(event.target.value);event.target.closest('.appearance').querySelector('.profile-note')?.remove();return;}
  const {id,value,checked}=event.target;
  if(id==='setup-subject'){
   const lessons=modal.querySelector('[data-prep-subjects]');
