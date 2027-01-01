@@ -276,7 +276,23 @@ async function recoverPendingStart(){
 function showToast(title,text='',motivation=false){const el=$('#toast');el.className=`toast ${motivation?'motivational':''}`;el.innerHTML=`${title?`<strong>${esc(title)}</strong>`:''}${esc(text)}<button data-action="dismiss-toast" aria-label="Жабу">${icon('close')}</button>`;el.hidden=false;clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.hidden=true,motivation?12000:6500);}
 function openModal(html){modal.classList.remove('companion-dialog');modal.innerHTML=html;if(!modal.open)modal.showModal();}
 function closeModal(){cancelLoadingStart();modal.close();}
+// Opens over the first page at launch. Unfinished work, shared links and deep links are never covered.
+function showPromo(){
+ if(!['home','welcome'].includes(page)||session||quizSession||liveInvite||requestedTab||trainingIncoming||modal.open)return;
+ const dialog=document.createElement('dialog');
+ dialog.id='promo';
+ dialog.setAttribute('aria-labelledby','promo-heading');
+ dialog.innerHTML=`<button type="button" class="promo-close" data-promo-close aria-label="Жабу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <img src="promo.webp?v=1" width="1080" height="780" alt="">
+  <div class="promo-copy"><h2 id="promo-heading" tabindex="-1" autofocus>Дәстүрлі дайындықтың дәуірі аяқталды</h2>
+   <button type="button" class="btn wide" data-promo-close>Бізбен дайындал</button></div>`;
+ dialog.addEventListener('click',event=>{if(event.target===dialog||event.target.closest('[data-promo-close]'))dialog.close();});
+ dialog.addEventListener('close',()=>{dialog.remove();syncProfileNamePrompt();syncInitialProfile();});
+ document.body.append(dialog);
+ dialog.showModal();
+}
 function syncProfileNamePrompt(){
+ if($('#promo'))return;
  const account=walletState;
  const existing=$('#profile-name-prompt');
  const needsName=page!=='family'&&account?.telegram===true&&account.profileName===null;
@@ -557,7 +573,7 @@ async function profileConnection(){
 }
 function syncInitialProfile(){
  if(walletState?.telegram!==true||profileOwner!==walletState.uid||profileState.confirmed!==false||
-    modal.open||$('#profile-name-prompt')?.open||['family','exam','quiz','live','welcome'].includes(page)||startBusy)return;
+    modal.open||$('#promo')||$('#profile-name-prompt')?.open||['family','exam','quiz','live','welcome'].includes(page)||startBusy)return;
  profilePicker(false,true);
 }
 function profilePicker(fromTest,firstVisit=false){
@@ -1901,7 +1917,7 @@ document.addEventListener('submit',event=>{
 });
 // The home screen shares its URL with in-app views, so a reload starts at its own top.
 if(page==='home'){window.history.scrollRestoration='manual';window.scrollTo(0,0);}
-render();setInterval(()=>{tick();quizTick();planner.tick();if(page==='live')live.tick(document);},1000);setTimeout(()=>{tick();quizTick();},0);
+render();showPromo();setInterval(()=>{tick();quizTick();planner.tick();if(page==='live')live.tick(document);},1000);setTimeout(()=>{tick();quizTick();},0);
 // Cloud authentication loads independently; offline practice never waits for it.
 async function refreshPageData(destination){
  if(destination==='family')await family.refresh();
@@ -1938,6 +1954,7 @@ function syncTelegramNavigation(){
 }
 window.Telegram?.WebApp?.onEvent?.('backButtonClicked',()=>{
  if(startOperation?.phase==='activating'||$('#profile-name-prompt')?.open||modal.querySelector('[data-initial-profile]'))return;
+ if($('#promo')){$('#promo').close();return;}
  if(modal.open){closeModal();return;}
  if(page==='coins'&&coinTab==='shop'&&appleCollection){appleCollection=false;render();return;}
  if(page==='city'){companion.open('games');return;}

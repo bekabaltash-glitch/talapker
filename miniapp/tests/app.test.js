@@ -69,7 +69,7 @@ const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
  .replace("import('./cloud.js')",'Promise.resolve(globalThis.__CLOUD)')
   .replace("import('./coins.js?v=34')",'Promise.resolve(globalThis.__COINS)');
 const settle=async()=>{for(let i=0;i<15;i++)await new Promise(r=>setImmediate(r));};
-async function harness(seed={},cloudUser=null,legacySeed={},start=''){
+async function harness(seed={},cloudUser=null,legacySeed={},start='',{promo=false}={}){
   const w=new Window({url:'https://talapker.test/'+(start?'?tgWebAppStartParam='+encodeURIComponent(start):''),settings:{disableCSSFileLoading:true,disableJavaScriptFileLoading:true,enableJavaScriptEvaluation:true,suppressInsecureJavaScriptEnvironmentWarning:true}});
   w.document.body.innerHTML='<div id="app"></div><div id="toast" hidden></div><dialog id="modal"></dialog>';
   w.__MODEL=model;w.__GAME_MODEL=gameModel;w.__GAME={gameStatus:async()=>({progress:{days:0,lastDay:-1}})};w.__COINS={coinState:async()=>({wallet:{balance:0,earned:0,spent:0},prizes:[],events:[],orders:[]})};w.__GROWTH_MODEL=growthModel;w.__PAYMENT=paymentModel;w.__ADMIN_METRICS_MODEL=adminMetricsModel;w.__ADMIN_METRICS_VIEW=adminMetricsView;w.__ADMIN_METRICS_CLOUD={recordMetric:async()=>{}};w.__SUBSCRIPTION=subscription;w.__PRIZE_MODEL=prizeModel;w.__PRO_PROGRESS=proProgress;w.__GAME_LIMITS=gameLimits;w.__STUDY_REWARDS=studyRewards;w.__ARENA_JOURNEY=arenaJourney;w.__ARENA_TOPICS=arenaTopics;w.__ARENA_STUDY_NOTES=ARENA_STUDY_NOTES;w.__COMPETITIONS=competitionModel;w.__PROFILE_COMBINATIONS=profileCombinations;w.__TELEGRAM={telegramLink,telegramConfig,parseFiveInvite,fiveLink};w.__LIVE_UI=liveQuizUI;w.__LIVE_CODE=validLiveCode;w.__CLOUD={ready:Promise.resolve(),currentUser:()=>cloudUser,wallet:async()=>cloudUser,claimReferral:async()=>{},profileSelection:async(...args)=>cloudUser?.profileSelection?cloudUser.profileSelection(...args):({id:args[0],changedAt:null}),paymentState:async()=>({settings:{enabled:true,cardNumber:'4242424242424242'},orders:[],queue:[],admin:!!cloudUser?.isAdmin}),errorMessage:e=>e.message};
@@ -79,6 +79,7 @@ async function harness(seed={},cloudUser=null,legacySeed={},start=''){
   for(const [key,value] of Object.entries({welcomed:true,...seed}))w.localStorage.setItem(`talapker_${key}`,JSON.stringify(value));
   for(const [key,value] of Object.entries(legacySeed))w.localStorage.setItem(`flutter.${key}`,JSON.stringify(value));
   w.eval(source);await settle();
+  if(!promo){w.document.querySelector('.promo-close')?.click();await settle();}
   const click=async selector=>{const el=w.document.querySelector(selector);assert.ok(el,`Missing control ${selector}`);el.click();await settle();};
   return {w,click,close:()=>w.happyDOM.abort()};
 }
@@ -1412,4 +1413,30 @@ test('a new account is asked for a name only after the welcome page',async()=>{
   await click('[data-action="welcome-start"]');
   assert.ok(w.document.querySelector('#profile-name-prompt').open);
  }finally{await close();}
+});
+
+test('the launch poster covers only the first page and closes with the red cross or the button',async()=>{
+ const poster=w=>w.document.querySelector('#promo');
+ for(const close of ['.promo-close','.promo-copy [data-promo-close]']){
+  const view=await harness({},null,{},'',{promo:true});
+  try{
+   assert.equal(poster(view.w).open,true);
+   assert.match(poster(view.w).textContent,/Дәстүрлі дайындықтың дәуірі аяқталды/);
+   assert.ok(poster(view.w).querySelector('img[src^="promo.webp"]'));
+   await view.click(close);
+   assert.equal(poster(view.w),null);
+   await view.click('.mobile-nav [data-page="profile"]');
+   await view.click('.mobile-nav [data-page="home"]');
+   assert.equal(poster(view.w),null);
+  }finally{await view.close();}
+ }
+ const shared=await harness({},null,{},'live_ABCD23',{promo:true});
+ try{assert.equal(poster(shared.w),null);}finally{await shared.close();}
+ const account={uid:'tg_'+'a'.repeat(32),telegram:true,displayName:'T',profileName:null,credits:[],rewards:[]};
+ const fresh=await harness({},account,{},'',{promo:true});
+ try{
+  assert.equal(fresh.w.document.querySelector('#profile-name-prompt'),null);
+  await fresh.click('.promo-close');
+  assert.equal(fresh.w.document.querySelector('#profile-name-prompt').open,true);
+ }finally{await fresh.close();}
 });

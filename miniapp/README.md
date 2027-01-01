@@ -38,6 +38,8 @@ credential. Service-account keys and bot tokens must never be placed here.
   shared links and deep links skip it; Profile → «Кіріспе бет» opens it again.
   To change the photo on the entry page and home, replace `hero.webp` and raise its
   `?v=` in `rise.js`.
+- `showPromo()` in `app.js` opens the launch poster (`promo.webp`) over the home or entry
+  page on each launch. It is skipped when there is unfinished work or a shared link.
 - Home order: unfinished test, four next actions (A–D), today's plan, profile
   subjects, lessons, news, gift goal. Extra practice, games, and tokens and
   subscriptions stay in collapsed sections below. Referral links and credits appear

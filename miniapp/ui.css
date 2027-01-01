@@ -253,6 +253,15 @@ body.quiz-active::before { display: none; }
 .welcome .btn { min-height: 56px; font-size: 17px; }
 .welcome-note { margin-top: 10px; text-align: center; font-size: 13px; color: var(--muted); }
 
+/* ---------- Launch poster ---------- */
+#promo { width: min(400px, calc(100vw - 36px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 26px; overflow: hidden auto; background: #fff; color: #10283a; }
+#promo img { display: block; width: 100%; height: auto; background: #ffb0d6; }
+.promo-copy { padding: 18px 20px 20px; }
+.promo-copy h2 { margin: 0 0 16px; font-size: clamp(21px, 6.2vw, 26px); font-weight: 680; line-height: 1.15; letter-spacing: -.025em; outline: 0; }
+.promo-copy .btn { background: #ffc02e; color: #10283a; }
+.promo-close { position: absolute; z-index: 1; top: 10px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; }
+.promo-close svg { width: 22px; height: 22px; fill: none; stroke: #e01b24; stroke-width: 3.6; stroke-linecap: round; }
+
 /* ---------- Phone ---------- */
 @media (max-width: 800px) {
   .main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
@@ -310,6 +319,9 @@ dialog::backdrop { background: #0c1f2d8c; }
   /* Earned circles fill in order when a page opens. Background refreshes do not replay it. */
   .scene-enter .bubbles i.on { animation: fill 260ms var(--ease-out) both; animation-delay: calc(var(--i) * 28ms + 120ms); }
   details[open] > :is(.home-more-body, .study-lesson-body, .prep-body) { animation: reveal 200ms var(--ease-out); }
+  #promo[open] { animation: dialog-in 260ms var(--ease-out); }
+  .promo-close { transition: transform 140ms var(--ease-out); }
+  .promo-close:active { transform: scale(.94); }
   #modal[open] { animation: dialog-in 200ms var(--ease-out); }
   dialog[open]::backdrop { animation: reveal-fade 200ms ease; }
 }
