@@ -56,8 +56,8 @@ const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
  .replace("import {createRise} from './rise.js?v=102';",'const createRise=globalThis.__RISE;')
  .replace("import {STEP_SIZE,STEP_PASS,pathUnits,pathState,createPathView} from './path.js';",'const {STEP_SIZE,STEP_PASS,pathUnits,pathState,createPathView}=globalThis.__PATH;')
  .replace("import {createNews} from './news.js';",'const createNews=globalThis.__NEWS;')
- .replace("import {createPlanner} from './planner-ui.js?v=99';",'const createPlanner=globalThis.__PLANNER;')
- .replace("import {diagnostic} from './planner.js?v=99';",'const diagnostic=globalThis.__DIAGNOSTIC;')
+ .replace("import {createPlanner} from './planner-ui.js?v=100';",'const createPlanner=globalThis.__PLANNER;')
+ .replace("import {diagnostic} from './planner.js?v=100';",'const diagnostic=globalThis.__DIAGNOSTIC;')
  .replace("import {createCompanionUI} from './companion/ui.js';",'const createCompanionUI=globalThis.__COMPANION_UI;')
  .replace("import {gameLimits} from './game-limits.js';",'const gameLimits=globalThis.__GAME_LIMITS;')
   .replace("import {trainingDay,trainingLink,incomingTraining,selectTraining,dailyFive,personalPlan,weeklyLeaders} from './growth-model.js?v=37';",'const {trainingDay,trainingLink,incomingTraining,selectTraining,dailyFive,personalPlan,weeklyLeaders}=globalThis.__GROWTH_MODEL;')
@@ -74,10 +74,11 @@ const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
 const settle=async()=>{for(let i=0;i<15;i++)await new Promise(r=>setImmediate(r));};
 // Opens a page the way a phone user does: through the «Барлығы» menu.
 async function visit(click,page){await click('[data-action="all-open"]');await click('#modal .all-menu [data-page="'+page+'"]');}
-async function harness(seed={},cloudUser=null,legacySeed={},start='',{promo=false}={}){
+async function harness(seed={},cloudUser=null,legacySeed={},start='',{promo=false,cloud={}}={}){
   const w=new Window({url:'https://talapker.test/'+(start?'?tgWebAppStartParam='+encodeURIComponent(start):''),settings:{disableCSSFileLoading:true,disableJavaScriptFileLoading:true,enableJavaScriptEvaluation:true,suppressInsecureJavaScriptEnvironmentWarning:true}});
   w.document.body.innerHTML='<div id="app"></div><div id="toast" hidden></div><dialog id="modal"></dialog>';
   w.__MODEL=model;w.__GAME_MODEL=gameModel;w.__GAME={gameStatus:async()=>({progress:{days:0,lastDay:-1}})};w.__COINS={coinState:async()=>({wallet:{balance:0,earned:0,spent:0},prizes:[],events:[],orders:[]})};w.__GROWTH_MODEL=growthModel;w.__PAYMENT=paymentModel;w.__ADMIN_METRICS_MODEL=adminMetricsModel;w.__ADMIN_METRICS_VIEW=adminMetricsView;w.__ADMIN_METRICS_CLOUD={recordMetric:async()=>{}};w.__SUBSCRIPTION=subscription;w.__PRIZE_MODEL=prizeModel;w.__PRO_PROGRESS=proProgress;w.__GAME_LIMITS=gameLimits;w.__STUDY_REWARDS=studyRewards;w.__ARENA_JOURNEY=arenaJourney;w.__ARENA_TOPICS=arenaTopics;w.__ARENA_STUDY_NOTES=ARENA_STUDY_NOTES;w.__COMPETITIONS=competitionModel;w.__PROFILE_COMBINATIONS=profileCombinations;w.__TELEGRAM={telegramLink,telegramConfig,parseFiveInvite,fiveLink};w.__LIVE_UI=liveQuizUI;w.__LIVE_CODE=validLiveCode;w.__CLOUD={ready:Promise.resolve(),currentUser:()=>cloudUser,wallet:async()=>cloudUser,claimReferral:async()=>{},profileSelection:async(...args)=>cloudUser?.profileSelection?cloudUser.profileSelection(...args):({id:args[0],changedAt:null}),paymentState:async()=>({settings:{enabled:true,cardNumber:'4242424242424242'},orders:[],queue:[],admin:!!cloudUser?.isAdmin}),errorMessage:e=>e.message};
+  Object.assign(w.__CLOUD,cloud);
   w.__FAMILY=createFamily;w.__GUIDANCE=createGuidance;w.__CITY=createCity;w.__ALBUM=createAlbumUI;w.__RISE=createRise;w.__PATH=learningPath;w.__NEWS=createNews;w.__COMPANION_UI=createCompanionUI;w.__PLANNER=createPlanner;w.__DIAGNOSTIC=diagnostic;
   w.scrollTo=()=>{};w.setInterval=()=>1;
   w.fetch=async url=>new w.Response(readFileSync(new URL('../'+String(url).split('?')[0],import.meta.url),'utf8'),{status:200});
@@ -135,6 +136,45 @@ test('path steps cover every topic with enough questions for each subject',()=>{
  const first=units[0][0].id,state=learningPath.pathState(units,step=>step.id===first);
  assert.deepEqual([state.next.id,state.unit,state.passed],[units[0][1].id,0,1]);
  assert.equal(learningPath.pathState(units,()=>true).next,null);
+});
+test('path progress follows the account to a new phone and never mixes with guest progress',async()=>{
+ const uid='tg_'+'a'.repeat(32),user={uid,telegram:true,credits:[],rewards:[]};
+ const [first,second]=learningPath.pathUnits(['history','reading'],UNT_SPECIFICATION)[0];
+ const key=step=>step.subject+':'+step.topic;
+ let saved='',online=true,local;
+ const cloud={exchangeStudyPlan:async(id,book,combine,pack)=>{
+  assert.equal(id,uid);
+  if(!online)throw new Error('offline');
+  const merged=combine(book,saved?JSON.parse(saved):{});
+  saved=JSON.stringify(pack(merged));
+  return merged;
+ }};
+ const row=(w,i)=>w.document.querySelector('.path-row:nth-child('+i+')');
+ const bank=JSON.parse(readFileSync(new URL('../data/history.json',import.meta.url),'utf8'));
+ const old=await harness({topicRoad_guest:{[key(second)]:{step:100}}},user,{},'',{cloud});
+ try{
+  online=false;
+  await old.click('.path-row:nth-child(2) .path-node');
+  for(let i=0;i<5;i++){
+   const q=bank.find(item=>item.id===old.w.document.querySelector('.drill-question').dataset.id);
+   await old.click('.drill-option[data-option="'+q.correctAnswers[0]+'"]');
+   await old.click('[data-action="drill-next"]');
+  }
+  local=JSON.parse(old.w.localStorage.getItem('talapker_topicRoad_'+uid));
+  assert.deepEqual(local,{[key(first)]:{step:100}});
+  assert.deepEqual(JSON.parse(saved||'{}').road??{},{});
+ }finally{await old.close();}
+ // Reopened with a connection: the offline step reaches the account.
+ online=true;
+ const again=await harness({['topicRoad_'+uid]:local},user,{},'',{cloud});
+ await again.close();
+ assert.deepEqual(JSON.parse(saved).road,{[key(first)]:{step:100}});
+ const fresh=await harness({},user,{},'',{cloud});
+ try{
+  assert.ok(row(fresh.w,2).classList.contains('is-done'));
+  assert.ok(!row(fresh.w,3).classList.contains('is-done'));
+  assert.equal(JSON.parse(fresh.w.localStorage.getItem('talapker_topicRoad_'+uid))[key(first)].step,100);
+ }finally{await fresh.close();}
 });
 test('a path step is saved after three right answers and repeated after fewer',async()=>{
  const bank=['history','reading','mathLiteracy'].flatMap(s=>JSON.parse(readFileSync(new URL('../data/'+s+'.json',import.meta.url),'utf8')));

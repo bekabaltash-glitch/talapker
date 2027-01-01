@@ -212,6 +212,8 @@ test('plan sync merges concurrent devices, restores on a fresh device and refuse
  assert.equal(saved.prefs.goal,110);
  assert.equal(saved.reviews.length,1);
  const path='members/'+FRIEND+'/preferences/studyPlan';
+ await Promise.all([sync({road:{'history:unt26_history_01':{step:80}}}),sync({road:{'history:unt26_history_01':{step:60},'reading:unt26_reading_01':{step:60}}})]);
+ assert.deepEqual((await sync({})).road,{'history:unt26_history_01':{step:80},'reading:unt26_reading_01':{step:60}});
  const count=f.writes.filter(item=>item===path).length;
  await sync(saved);
  assert.equal(f.writes.filter(item=>item===path).length,count);

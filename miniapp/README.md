@@ -33,6 +33,8 @@ credential. Service-account keys and bot tokens must never be placed here.
   next topics of one subject; a unit takes one step from each of the learner's five
   subjects and ends with the full exam. Three right answers complete a step. Progress is
   kept with the topic progress (`talapker_topicRoad_<owner>`, stage `step`). Steps are never locked.
+  For a signed-in learner it is also part of the study plan (`members/{uid}/preferences/studyPlan`,
+  field `road`): `mergeRoad()` keeps the best result of every device. Guest progress stays in the browser.
 - There is no bottom bar. «Барлығы» in the header opens every section, and the cards that
   used to follow the home choices are on the «Басқа бөлімдер» page (`moreView()` in `app.js`).
 - `ui.css` loads last and holds the interface style, which follows a printed answer

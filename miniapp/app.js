@@ -24,8 +24,8 @@ import {playerLevel,prizeProgress,quizPosition,validQuiz} from './game-model.js?
 import {createRise} from './rise.js?v=102';
 import {STEP_SIZE,STEP_PASS,pathUnits,pathState,createPathView} from './path.js';
 import {createNews} from './news.js';
-import {createPlanner} from './planner-ui.js?v=99';
-import {diagnostic} from './planner.js?v=99';
+import {createPlanner} from './planner-ui.js?v=100';
+import {diagnostic} from './planner.js?v=100';
 import {createCompanionUI} from './companion/ui.js';
 
 const $=selector=>document.querySelector(selector),root=$('#app'),modal=$('#modal');
@@ -90,10 +90,15 @@ function resumableExam(value){
       && Array.isArray(q.options) && q.options.length>0 && q.options.every(o=>o && typeof o.id==='string' && typeof o.text==='string')
       && (value.reward===true || Array.isArray(q.correctAnswers) && q.correctAnswers.length>0));
 }
+let pathShown=false,pathDrawing=0,roadWaiting=false;
 const planner=createPlanner({window,
  read,write,button,icon,esc,subjects:learningSubjects,attempts:()=>history,
  restore:rows=>{history=rows;},
- paint:()=>{if(!modal.open&&(['home','more','stats','result','profile','album','unt'].includes(page)||page==='companion'&&companion.page==='games'))render();},
+ paint:function paint(road=false){
+  // A finished step is still being drawn on the path: repaint after it.
+  if(page==='home'&&Date.now()<pathDrawing)return void setTimeout(paint,1600,road);
+  if(road&&modal.open)roadWaiting=true;
+  if(!modal.open&&(road&&page==='topic-road'||['home','more','stats','result','profile','album','unt'].includes(page)||page==='companion'&&companion.page==='games'))render();},
  toast:showToast,open:openModal,close:closeModal,setup,quiz:()=>openQuiz(),link:telegramUrl(),
  canRemind:()=>!document.hidden&&!modal.open&&$('#toast').hidden&&['home','more','stats','profile'].includes(page)
 });
@@ -479,7 +484,7 @@ function homeSection(key,symbol,title,content){
 }
 // A step is done after 60% on the path, or when its topics were finished in «Тақырыптар».
 const pathView=createPathView({esc,icon,subjects:SUBJECTS});
-let pathCache=null,pathJust='',pathShown=false;
+let pathCache=null,pathJust='';
 function learningPath(){
  const key=learningSubjects().join();
  if(pathCache?.key!==key)pathCache={key,units:pathUnits(learningSubjects(),UNT_SPECIFICATION)};
@@ -664,6 +669,7 @@ function saveTopicStage(subject,topic,stage,percent){
  if(stage==='read')cache[key]={...previous,read:true};
  else cache[key]={...previous,[stage]:Math.max(0,previous[stage]||0,percent)};
  try{write(topicRoadKey(),cache);}catch{showToast('Кезең сақталмады','Құрылғы жадын тексеріп, қайта көр.');}
+ planner.road(walletState?.uid||'guest',cache);
 }
 function roadUnit(){
  const key=topicRoadKey(),position=roadPosition?.key===key?roadPosition:read(key+'_position',null);
@@ -2026,7 +2032,7 @@ if(['home','welcome','materials'].includes(page))loadMaterials();
 fetch('data/catalog.json?v=40').then(r=>{if(!r.ok)throw new Error('catalog');return r.json();}).then(data=>{bankSummary=data;if(page==='more'&&!modal.open)render();}).catch(()=>{});
 
 modal.addEventListener('cancel',event=>{if(startOperation?.phase==='activating'||modal.querySelector('[data-initial-profile]'))event.preventDefault();else cancelLoadingStart();});
-modal.addEventListener('close',()=>{if(!modal.open){const stepped=drill?.step;drill=null;modal.classList.remove('drill-dialog');if(stepped&&page==='home'){render();$('.just-done, .is-now')?.scrollIntoView?.({block:'center',behavior:'instant'});}else if(modal.querySelector('.rise-logic,.world-receipt')&&['companion','home','more'].includes(page))render();}cancelLoadingStart();syncProfileNamePrompt();syncInitialProfile();});
+modal.addEventListener('close',()=>{if(!modal.open){const stepped=drill?.step,waiting=roadWaiting;roadWaiting=false;drill=null;modal.classList.remove('drill-dialog');if(stepped&&page==='home'){if(pathJust)pathDrawing=Date.now()+1500;render();$('.just-done, .is-now')?.scrollIntoView?.({block:'center',behavior:'instant'});}else if(waiting&&['home','topic-road'].includes(page)||modal.querySelector('.rise-logic,.world-receipt')&&['companion','home','more'].includes(page))render();}cancelLoadingStart();syncProfileNamePrompt();syncInitialProfile();});
 document.addEventListener('toggle',event=>{const el=event.target;if(page==='exam'&&session&&el.isConnected&&el.matches?.('.shared-context[data-context-key]')){session.contextOpen||={};session.contextOpen[el.dataset.contextKey]=el.open;try{saveSession();}catch(error){showToast('Мәтін күйі сақталмады',error.message);}}},true);
 
 function helpModal(){openModal(`<h2 id="modal-title">Көмек және қолдау</h2><p><b>Тегін жаттығулар.</b> «Бірден тексеру» режимінде әр жауаптан кейін түсіндірме шығады. Диагностикада, күндік және тақырыптық тестте, қателерді қайталағанда талдау тегін.</p><p><b>Жазылым.</b> Plus 30 күнге ${formatKzt(SUBSCRIPTION_PLANS[0].amountKzt)}, күніне 5 толық тест. Pro 30 күнге ${formatKzt(SUBSCRIPTION_PLANS[1].amountKzt)}, күніне 10 тест, апталық салыстыру және жеке жаттығу. Екі жазылымда да дұрыс жауаптар мен түсіндірмелер ашылады. Лимит Алматы уақытымен 00:00-де жаңарады, автоматты ақша алынбайды.</p><p><b>Толық тест</b> — 120 сұрақ, 240 минут. Қысқа тесттер тегін, толық тестке 1 қолжетімділік жұмсалады. Тест жалғасып тұрғанда таймер тоқтамайды.</p><p><b>Дос шақыру:</b> досың жеке сілтемеңмен алғаш Telegram арқылы тіркелгенде +20 токен беріледі.</p><p><b>Нәтиже:</b> жауаптар мен статистика осы құрылғыда сақталады. Браузер деректерін тазартсаң, жергілікті тарих өшеді. Сатып алған тесттер мен бонустар Telegram аккаунтыңда қалады.</p><p><b>Төлем.</b> Пакетті таңда да, «Қолдауға жазу» батырмасымен өтінімді жібер. Сатып алым төлем расталғанда қосылады.</p><p>Сұрақтағы қатені хабарлағанда пәнін, сұрақ мәтінін және қажет болса скриншотын жібер. Карта деректерін немесе SMS кодты жіберме.</p><div class="dialog-actions"><a class="btn secondary" href="${supportChat}" data-action="open-telegram">@ltls777 · қолдау</a>${button('Түсінікті','close-modal')}</div>`);}
