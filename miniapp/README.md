@@ -29,14 +29,19 @@ credential. Service-account keys and bot tokens must never be placed here.
   once; unused allowance does not accumulate. Active subscribers use daily slots
   while prepaid credits are retained for after the subscription.
 
-- Dashboard prioritizes full, daily, short, subject and mistake-review tests.
+- Home is one learning path (`path.js`). Each step has five checked questions from the
+  next topics of one subject; a unit takes one step from each of the learner's five
+  subjects and ends with the full exam. Three right answers complete a step. Progress is
+  kept with the topic progress (`talapker_topicRoad_<owner>`, stage `step`). Steps are never locked.
+- There is no bottom bar. «Барлығы» in the header opens every section, and the cards that
+  used to follow the home choices are on the «Басқа бөлімдер» page (`moreView()` in `app.js`).
 - `ui.css` loads last and holds the interface style, which follows a printed answer
   sheet: pale paper, petrol ink, graphite circles for progress, and one yellow
   action per screen. Headings use Geologica and text uses Golos Text (Google Fonts),
   with system fonts as the fallback.
 - A first visit opens the entry page (`welcome()` in `rise.js`). Returning learners,
   shared links and deep links skip it; Profile → «Кіріспе бет» opens it again.
-  To change the photo on the entry page and home, replace `hero.webp` and raise its
+  To change the photo on the entry page, replace `hero.webp` and raise its
   `?v=` in `rise.js`.
 - Light, dark and "same as the phone" are set in Profile and stored on the device (`talapker_appearance`).
   They apply to the free classic design; `CLASSIC_DARK` in `companion/model.js` holds the dark colours and
@@ -253,7 +258,7 @@ owner review; monitor abuse and prize economics before stocking valuable goods.
 
 ## Бірге дайындалу — v10 (2026-11-17)
 
-Басты бетте толық тест негізгі әрекет болып қалады. «Бүгінгі 5 сұрақ» жолы және төменгі мәзірдегі «Бірге» бөлімі бес жаңа мүмкіндікті ашады:
+«Барлығы» мәзіріндегі «Сабақ пен дуэль» бөлімі бес жаңа мүмкіндікті ашады:
 
 - Жеке күнделікті бес сұрақ соңғы әлсіз тақырыпқа негізделеді; сол тақырыптың соңғы жеке жаттығуына үш күн өткенде қайта тексереді. Сұрақ саны аз болғандықтан өсім алдын ала көрсеткіш ретінде көрсетіледі.
 - Жеті аяқталған күнге 30 монета. Үзіліс күндерді өшірмейді, әрбір жеті күндік цикл тағы сыйлық береді. Күн Алматы уақытымен есептеледі. Күнделікті бес сұрақтың бәріне жауап беру керек; сыйлық сервер растаған нәтижемен бір транзакцияда ғана жазылады.

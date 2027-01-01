@@ -49,5 +49,5 @@
 .insight-row .btn{margin-top:12px}
 .insight-row p:empty{display:none}
 .insights summary{padding-bottom:0}
-@media(max-width:520px){.insight-row .btn{width:100%}.mobile-nav .nav-button{font-size:clamp(9px,2.6vw,12px);letter-spacing:-.2px}}
+@media(max-width:520px){.insight-row .btn{width:100%}}
 @media(hover:hover){.guide-link:hover,.guide-links button:hover{background:var(--raised)}}

@@ -1,11 +1,5 @@
 /* The reference's open composition, using TALAPKER's existing theme tokens. */
-.page-home .start-actions {
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
- margin-bottom:18px;
-}
-.page-home .five-card {
+.page-more .five-card {
  grid-column:1/-1;
  display:flex;
  align-items:center;
@@ -18,55 +12,18 @@
  background:var(--accent);
  color:var(--on-accent);
 }
-.five-copy {display:grid; gap:6px; font-size:13px; line-height:1.4}
-.page-home .five-card .five-copy small {font-size:13px; font-weight:600; color:inherit}
-.five-copy strong {font-size:clamp(21px,5vw,26px); line-height:1.25}
-.five-arrow {
- display:grid;
- place-items:center;
- flex:none;
- width:44px;
- height:44px;
- border-radius:50%;
- color:var(--accent);
- background:var(--on-accent);
-}
-.page-home .start-action {
- display:grid;
- align-content:start;
- grid-template-columns:auto 1fr;
- align-items:center;
- gap:5px 8px;
- min-height:0;
- padding:16px;
- border-radius:16px;
- background:transparent;
- border:1px solid var(--line);
- color:var(--ink);
-}
-.page-home .start-action-top {width:auto; margin:0; color:var(--accent)}
-.page-home .start-action-top > svg:first-child {width:20px; height:20px}
-.page-home .start-action-top > svg:last-child {display:none}
-.page-home .start-action > :is(.start-action-meta,small) {grid-column:1/-1; color:var(--muted)}
 @media (hover:hover) {
- .page-home .five-card:hover {background:var(--accent-hover)}
- .page-home .start-action:hover {background:var(--raised)}
+ .page-more .five-card:hover {background:var(--accent-hover)}
 }
 @media (max-width:480px) {
- .page-home .start-actions {gap:9px}
- .page-home .start-action {padding:12px; gap:4px}
- .page-home .start-action strong {font-size:14px}
- .five-copy {font-size:13px}
 }
 @media (max-width:370px) {
- .page-home .start-action-top {display:none}
- .page-home .start-action > strong {grid-column:1/-1}
- .page-home .five-card {padding:16px}
+ .page-more .five-card {padding:16px}
 }
-.page-home .home-practice .practice-list { gap: 0 20px; }
-.page-home .home-practice .practice-list .practice-row { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; min-height: 72px; padding-inline: 0; }
-.page-home .practice-row .row-title { font-size: 14px; }
-.page-home .study-shortcut { box-shadow: none; border-radius: 18px; }
+.page-more .home-practice .practice-list { gap: 0 20px; }
+.page-more .home-practice .practice-list .practice-row { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; min-height: 72px; padding-inline: 0; }
+.page-more .practice-row .row-title { font-size: 14px; }
+.page-more .study-shortcut { box-shadow: none; border-radius: 18px; }
 
 .classic-companion-entry { position: relative; display: block; min-height: 176px; padding: 22px; margin: 0 0 28px; overflow: hidden; border: 0; border-radius: 22px; background: var(--surface); }
 .classic-companion-entry .entry-copy { display: flex; flex-direction: column; align-items: flex-start; width: 55%; position: relative; z-index: 1; }
@@ -143,15 +100,11 @@
 .companion .roadmap-summary .row > span { font-size: 13px; }
 .companion .roadmap-summary .xp-meter { margin-top: 12px; height: 5px; }
 .companion .chapter-label { border: 0; font-size: 13px; padding-block: 15px; color: var(--muted); }
-.mobile-nav { background: var(--bg); }
-.mobile-nav button { position: relative; background: transparent; border-color: transparent; border-radius: 0; }
-.mobile-nav button.active { background: transparent; border-color: transparent; color: var(--accent); }
-.mobile-nav button.active:after { content: ''; position: absolute; top: 3px; left: calc(50% - 10px); width: 20px; height: 3px; border-radius: 2px; background: var(--accent); }
 
 @media (min-width: 760px) {
- .page-home .classic-companion-entry { min-height: 190px; }
- .page-home .classic-companion-entry .entry-cat { right: 46px; }
- .page-home .classic-companion-entry .entry-cat .pet-cat { width: 200px; height: 190px; }
+ .page-more .classic-companion-entry { min-height: 190px; }
+ .page-more .classic-companion-entry .entry-cat { right: 46px; }
+ .page-more .classic-companion-entry .entry-cat .pet-cat { width: 200px; height: 190px; }
 }
 @media (max-width: 360px) {
  .classic-companion-entry { padding: 19px 17px; min-height: 170px; }

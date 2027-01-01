@@ -3,6 +3,8 @@ import {createGuidance} from '../guidance.js';
 import {createCity} from '../city/ui.js';
 import {createAlbumUI} from '../album-ui.js';
 import {createRise} from '../rise.js';
+import * as learningPath from '../path.js';
+import {UNT_SPECIFICATION} from '../specification-2026.js';
 import {createNews} from '../news.js';
 import {createPlanner} from '../planner-ui.js';
 import {diagnostic} from '../planner.js';
@@ -51,7 +53,8 @@ const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
  .replace("import {createGuidance} from './guidance.js?v=101';",'const createGuidance=globalThis.__GUIDANCE;')
  .replace("import {createCity} from './city/ui.js';",'const createCity=globalThis.__CITY;')
  .replace("import {createAlbumUI} from './album-ui.js';",'const createAlbumUI=globalThis.__ALBUM;')
- .replace("import {createRise} from './rise.js?v=101';",'const createRise=globalThis.__RISE;')
+ .replace("import {createRise} from './rise.js?v=102';",'const createRise=globalThis.__RISE;')
+ .replace("import {STEP_SIZE,STEP_PASS,pathUnits,pathState,createPathView} from './path.js';",'const {STEP_SIZE,STEP_PASS,pathUnits,pathState,createPathView}=globalThis.__PATH;')
  .replace("import {createNews} from './news.js';",'const createNews=globalThis.__NEWS;')
  .replace("import {createPlanner} from './planner-ui.js?v=99';",'const createPlanner=globalThis.__PLANNER;')
  .replace("import {diagnostic} from './planner.js?v=99';",'const diagnostic=globalThis.__DIAGNOSTIC;')
@@ -69,53 +72,119 @@ const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
  .replace("import('./cloud.js')",'Promise.resolve(globalThis.__CLOUD)')
   .replace("import('./coins.js?v=34')",'Promise.resolve(globalThis.__COINS)');
 const settle=async()=>{for(let i=0;i<15;i++)await new Promise(r=>setImmediate(r));};
+// Opens a page the way a phone user does: through the «Барлығы» menu.
+async function visit(click,page){await click('[data-action="all-open"]');await click('#modal .all-menu [data-page="'+page+'"]');}
 async function harness(seed={},cloudUser=null,legacySeed={},start='',{promo=false}={}){
   const w=new Window({url:'https://talapker.test/'+(start?'?tgWebAppStartParam='+encodeURIComponent(start):''),settings:{disableCSSFileLoading:true,disableJavaScriptFileLoading:true,enableJavaScriptEvaluation:true,suppressInsecureJavaScriptEnvironmentWarning:true}});
   w.document.body.innerHTML='<div id="app"></div><div id="toast" hidden></div><dialog id="modal"></dialog>';
   w.__MODEL=model;w.__GAME_MODEL=gameModel;w.__GAME={gameStatus:async()=>({progress:{days:0,lastDay:-1}})};w.__COINS={coinState:async()=>({wallet:{balance:0,earned:0,spent:0},prizes:[],events:[],orders:[]})};w.__GROWTH_MODEL=growthModel;w.__PAYMENT=paymentModel;w.__ADMIN_METRICS_MODEL=adminMetricsModel;w.__ADMIN_METRICS_VIEW=adminMetricsView;w.__ADMIN_METRICS_CLOUD={recordMetric:async()=>{}};w.__SUBSCRIPTION=subscription;w.__PRIZE_MODEL=prizeModel;w.__PRO_PROGRESS=proProgress;w.__GAME_LIMITS=gameLimits;w.__STUDY_REWARDS=studyRewards;w.__ARENA_JOURNEY=arenaJourney;w.__ARENA_TOPICS=arenaTopics;w.__ARENA_STUDY_NOTES=ARENA_STUDY_NOTES;w.__COMPETITIONS=competitionModel;w.__PROFILE_COMBINATIONS=profileCombinations;w.__TELEGRAM={telegramLink,telegramConfig,parseFiveInvite,fiveLink};w.__LIVE_UI=liveQuizUI;w.__LIVE_CODE=validLiveCode;w.__CLOUD={ready:Promise.resolve(),currentUser:()=>cloudUser,wallet:async()=>cloudUser,claimReferral:async()=>{},profileSelection:async(...args)=>cloudUser?.profileSelection?cloudUser.profileSelection(...args):({id:args[0],changedAt:null}),paymentState:async()=>({settings:{enabled:true,cardNumber:'4242424242424242'},orders:[],queue:[],admin:!!cloudUser?.isAdmin}),errorMessage:e=>e.message};
-  w.__FAMILY=createFamily;w.__GUIDANCE=createGuidance;w.__CITY=createCity;w.__ALBUM=createAlbumUI;w.__RISE=createRise;w.__NEWS=createNews;w.__COMPANION_UI=createCompanionUI;w.__PLANNER=createPlanner;w.__DIAGNOSTIC=diagnostic;
+  w.__FAMILY=createFamily;w.__GUIDANCE=createGuidance;w.__CITY=createCity;w.__ALBUM=createAlbumUI;w.__RISE=createRise;w.__PATH=learningPath;w.__NEWS=createNews;w.__COMPANION_UI=createCompanionUI;w.__PLANNER=createPlanner;w.__DIAGNOSTIC=diagnostic;
   w.scrollTo=()=>{};w.setInterval=()=>1;
   w.fetch=async url=>new w.Response(readFileSync(new URL('../'+String(url).split('?')[0],import.meta.url),'utf8'),{status:200});
   for(const [key,value] of Object.entries({welcomed:true,...seed}))w.localStorage.setItem(`talapker_${key}`,JSON.stringify(value));
   for(const [key,value] of Object.entries(legacySeed))w.localStorage.setItem(`flutter.${key}`,JSON.stringify(value));
   w.eval(source);await settle();
   if(!promo){w.document.querySelector('.promo-close')?.click();await settle();}
-  const click=async selector=>{const el=w.document.querySelector(selector);assert.ok(el,`Missing control ${selector}`);el.click();await settle();};
+  // Controls that left the home page are looked up where a learner finds them: «Барлығы» → «Басқа бөлімдер».
+  const click=async selector=>{
+   if(!w.document.querySelector(selector)&&w.document.querySelector('.page-home')&&!w.document.querySelector('#modal').open){await visit(click,'more');}
+   const el=w.document.querySelector(selector);assert.ok(el,`Missing control ${selector}`);el.click();await settle();};
   return {w,click,close:()=>w.happyDOM.abort()};
 }
-test('the dashboard opens with the next actions as choices, news and extras follow below',async()=>{
-  const {w,close}=await harness();
+test('home is one path with one main button, and everything else stays within «Барлығы»',async()=>{
+  const {w,click,close}=await harness();
   try{
-    assert.ok(w.document.querySelector('.study-shortcut + .story-rail [data-action="news-open"]'));
-    assert.deepEqual([...w.document.querySelectorAll('.start-actions .choice-letter')].map(e=>e.textContent),['A','B','C','D']);
-    assert.ok(w.document.querySelector('.start-actions .choice:first-of-type.choice-first[data-step="diagnostic"]'));
-    assert.ok(w.document.querySelector('.hero-photo img[src^="hero.webp"]'));
-    assert.equal(w.document.querySelectorAll('.story-rail').length,1);
-    assert.ok(w.document.querySelector('.rise-hero + .start-actions [data-action="setup-full"]'));
-    assert.ok(w.document.querySelector('.start-actions [data-action="quiz-open"]'));
-    assert.ok(w.document.querySelector('.study-hero [data-action="study-continue"]'));
-    assert.ok(w.document.querySelector('.home-events [data-page="competitions"]'));
-    assert.ok(w.document.querySelector('.home-events [data-page="live"]'));
-    assert.equal(w.document.querySelector('.home-more').open,false);
-    assert.ok(w.document.querySelector('.test-hero [data-action="setup-full"]'));
-    assert.equal(w.document.querySelectorAll('.format-card').length,3);
-    assert.equal(w.document.querySelectorAll('.sidebar nav button').length,6);
-    assert.equal(w.document.querySelectorAll('.mobile-nav button').length,5);
-    assert.ok(w.document.querySelector('.resources[data-page="materials"]'));
+    const doc=w.document,all=s=>[...doc.querySelectorAll('.page-home '+s)];
+    assert.equal(all('.path-row').length,7);
+    assert.equal(all('.path-row.is-now').length,1);
+    assert.ok(doc.querySelector('.path-row:first-child.is-now [data-step="diagnostic"]'));
+    assert.ok(doc.querySelector('.path-row:last-child [data-action="setup-full"]'));
+    assert.equal(all('.path-node:disabled').length,0);
+    assert.equal(all('.path-go .btn').length,1);
+    assert.ok(doc.querySelector('.path-cta[data-step="diagnostic"]'));
+    assert.equal(doc.querySelector('.mobile-nav'),null);
+    assert.equal(doc.querySelectorAll('.sidebar nav button').length,6);
+    for(const page of ['unt','stats','training','coins','profile','more']){
+      await visit(click,page);
+      assert.equal(doc.querySelector('#modal').open,false);
+      assert.ok(doc.querySelector('.page-'+page),page);
+    }
+    assert.ok(doc.querySelector('.study-shortcut + .story-rail [data-action="news-open"]'));
+    assert.equal(doc.querySelectorAll('.story-rail').length,1);
+    assert.ok(doc.querySelector('.study-hero [data-action="study-continue"]'));
+    assert.ok(doc.querySelector('.home-events [data-page="competitions"]'));
+    assert.ok(doc.querySelector('.home-events [data-page="live"]'));
+    assert.equal(doc.querySelector('.home-more').open,false);
+    assert.equal(doc.querySelectorAll('.format-card').length,3);
+    assert.ok(doc.querySelector('.resources[data-page="materials"]'));
+    await click('.page-back');
+    assert.ok(doc.querySelector('.page-home .path'));
+    await click('[data-action="all-open"]');
+    for(const action of ['quiz-open','open-topic-road','setup-mistakes'])assert.ok(doc.querySelector('.all-menu [data-action="'+action+'"]'));
   }finally{await close();}
+});
+test('path steps cover every topic with enough questions for each subject',()=>{
+ for(const [subject,{topics}] of Object.entries(UNT_SPECIFICATION)){
+  const steps=learningPath.pathSteps(subject,topics),used=topics.filter(topic=>topic.practiceIds?.length);
+  assert.deepEqual(steps.flatMap(step=>step.topics),used.map(topic=>topic.id),subject);
+  assert.ok(steps.length>1,subject);
+  for(const step of steps)assert.ok(new Set(step.questions).size>=learningPath.STEP_SIZE,step.id);
+ }
+ const units=learningPath.pathUnits(['history','reading'],UNT_SPECIFICATION);
+ assert.deepEqual(units[0].map(step=>step.subject),['history','reading']);
+ const first=units[0][0].id,state=learningPath.pathState(units,step=>step.id===first);
+ assert.deepEqual([state.next.id,state.unit,state.passed],[units[0][1].id,0,1]);
+ assert.equal(learningPath.pathState(units,()=>true).next,null);
+});
+test('a path step is saved after three right answers and repeated after fewer',async()=>{
+ const bank=['history','reading','mathLiteracy'].flatMap(s=>JSON.parse(readFileSync(new URL('../data/'+s+'.json',import.meta.url),'utf8')));
+ const {w,click,close}=await harness({guestUsed:true});
+ const el=s=>w.document.querySelector(s);
+ const play=async right=>{
+  for(let i=0;i<5;i++){
+   const q=bank.find(x=>x.id===el('.drill-question').dataset.id);
+   await click('.drill-option[data-option="'+(i<right?q.correctAnswers[0]:q.options.find(o=>!q.correctAnswers.includes(o.id)).id)+'"]');
+   assert.equal(w.document.querySelectorAll('.drill-dots :is(.right,.wrong)').length,i+1);
+   await click('[data-action="drill-next"]');
+  }
+ };
+ const saved=()=>Object.values(JSON.parse(w.localStorage.getItem('talapker_topicRoad_guest')||'{}')).filter(p=>p.step>=60).length;
+ try{
+  await click('.path-row:nth-child(2) .path-node');
+  const step=UNT_SPECIFICATION.history.topics.find(topic=>topic.practiceIds?.length);
+  assert.ok(step.practiceIds.includes(el('.drill-question').dataset.id)||learningPath.pathSteps('history',UNT_SPECIFICATION.history.topics)[0].questions.includes(el('.drill-question').dataset.id));
+  await play(2);
+  assert.equal(saved(),0);
+  assert.match(el('.step-result').textContent,/2 \/ 5 дұрыс/);
+  await click('.step-result [data-action="path-start"]');
+  await play(3);
+  assert.equal(saved(),1);
+  assert.match(el('.step-result h2').textContent,/Қадам өтілді/);
+  await click('.step-result [data-action="path-start"]');
+  assert.equal(bank.find(q=>q.id===el('.drill-question').dataset.id).subject,'reading');
+  await click('#modal [data-action="close-modal"]');
+  assert.ok(el('.path-row:nth-child(2).is-done'));
+  assert.ok(el('.path-row:nth-child(3).is-now'));
+  assert.equal(el('.path-cta').dataset.step,el('.path-row.is-now .path-node').dataset.step);
+  // Nothing is locked: a later step opens before the earlier ones.
+  await click('.path-row:nth-child(4) .path-node');
+  assert.equal(bank.find(q=>q.id===el('.drill-question').dataset.id).subject,'mathLiteracy');
+  assert.equal(w.localStorage.getItem('talapker_active'),null);
+ }finally{await close();}
 });
 test('home sections remember disclosure state and each training action has one entry',async()=>{
  const {w,click,close}=await harness();
  try{
   const doc=w.document;
+  await visit(click,'more');
   assert.equal(doc.querySelectorAll('.home-sections details[data-section]').length,3);
   const play='.home-sections [data-section="play"]';
   doc.querySelector(play).open=true;
-  await click('.mobile-nav [data-page="training"]');
+  await visit(click,'training');
   for(const action of ['training-new-duel','training-new-group','training-personal']){
    assert.equal(doc.querySelectorAll('.page-training [data-action="'+action+'"]').length,1);
   }
-  await click('.mobile-nav [data-page="home"]');
+  await visit(click,'more');
   assert.equal(doc.querySelector(play).open,true);
   assert.equal(doc.querySelector('[data-section="practice"]').open,false);
   await click('.sidebar [data-page="stats"]');
@@ -129,13 +198,13 @@ test('retired room invitations fall back to home and leave the study and competi
  try{
   const doc=w.document;
   assert.ok(doc.querySelector('.page-home'));
-  for(const selector of ['.world-entry','.mobile-nav [data-page="training"]','.mobile-nav [data-page="profile"]','.page-profile [data-page="payments"]']){
+  for(const selector of ['.world-entry','.sidebar [data-page="training"]','.sidebar [data-page="profile"]','.page-profile [data-page="payments"]']){
    assert.equal(doc.querySelector('.mf-banner,[data-page="mafia"]'),null);
    await click(selector);
   }
   assert.equal(doc.querySelectorAll('.plan-grid .bundle-offer').length,2);
   assert.doesNotMatch(doc.body.textContent,/Мафия/i);
-  await click('.mobile-nav [data-page="training"]');
+  await visit(click,'training');
   assert.ok(doc.querySelector('.page-training .live-launch'));
   assert.ok(doc.querySelector('.page-training .competition-card'));
  }finally{await close();}
@@ -143,15 +212,16 @@ test('retired room invitations fall back to home and leave the study and competi
 test('the Rise palette, logo and active navigation stay consistent across the main tabs',async()=>{
  const {w,click,close}=await harness();
  try{
-  const doc=w.document,brand=doc.querySelector('.rise-hero h1 svg').outerHTML;
+  const doc=w.document;
   for(const page of ['training','unt','stats','profile','home']){
    await click('.sidebar [data-page="'+page+'"]');
    const header=doc.querySelector('.page-'+page+' .topbar');
-   assert.equal(header.querySelector('svg').outerHTML,brand);
+   assert.ok(doc.querySelector('.sidebar .brand svg'));
+   assert.ok(header.querySelector('[data-action="all-open"]'));
+   assert.equal(!!header.querySelector('.page-back'),page!=='home');
    assert.ok(header.querySelector('h1#main-heading'));
    assert.equal(doc.querySelectorAll('#main-heading').length,1);
    assert.equal(doc.querySelector('.sidebar [aria-current="page"]').dataset.page,page);
-   assert.equal(doc.querySelector('.mobile-nav [aria-current="page"]').dataset.page,page==='stats'?'unt':page);
    assert.equal(doc.documentElement.dataset.palette,'classic');
    assert.equal(doc.documentElement.style.getPropertyValue('--accent'),'#0b6386');
    assert.equal(doc.documentElement.style.getPropertyValue('--bg'),'#eff4f6');
@@ -188,6 +258,7 @@ test('completed lessons update the study path and the last open lesson resumes a
   const {w,click,close}=await harness();
   let progress;
   try{
+    await visit(click,'more');
     assert.equal(w.document.querySelector('.study-hero [role="progressbar"]').getAttribute('aria-valuenow'),'0');
     await click('.study-hero [data-action="study-continue"]');
     assert.ok(w.document.querySelector('#study-history_variant_analysis_2026[open] [data-action="material-practice"]'));
@@ -201,6 +272,7 @@ test('completed lessons update the study path and the last open lesson resumes a
   }finally{await close();}
   const reloaded=await harness({studyProgress:progress});
   try{
+    await visit(reloaded.click,'more');
     assert.equal(reloaded.w.document.querySelector('.study-hero [role="progressbar"]').getAttribute('aria-valuenow'),'1');
     assert.match(reloaded.w.document.querySelector('.study-hero-lesson').textContent,/Оқу сауаттылығы/);
     await reloaded.click('.study-hero [data-action="study-continue"]');
@@ -275,6 +347,7 @@ test('the previous Flutter profile selection and attempt history remain availabl
   const oldAttempt={id:'legacy-1',mode:'full',completedAt:'2026-10-27T12:00:00Z',score:80,maxScore:140,correct:70,incorrect:40,unanswered:10,durationSeconds:3600,bySubject:{mathematics:30},subjectMaximums:{mathematics:50}};
   const {w,click,close}=await harness({},null,{profile_combination:'biology_chemistry',attempt_history_v1:JSON.stringify([oldAttempt])});
   try{
+    await visit(click,'more');
     assert.match(w.document.querySelector('.profile-selector').textContent,/Биология \+ Химия/);
     await click('[data-page="stats"]');assert.match(w.document.querySelector('.history-score').textContent,/80/);
   }finally{await close();}
@@ -296,6 +369,7 @@ test('one combination change locks home, settings and full-test setup after relo
  }finally{await close();}
  const reload=await harness({profileChoice:saved});
  try{
+  await visit(reload.click,'more');
   assert.match(reload.w.document.querySelector('.profile-selector').textContent,/Биология \+ Химия/);
   await reload.click('[data-page="profile"]');
   await reload.click('[data-action="profiles"]');
@@ -424,7 +498,7 @@ test('administrator must attest to a bank-confirmed transfer before approving',a
 
  test('resume identifies the actual practice format instead of relabeling it as a full exam',async()=>{
  const {w,click,close}=await harness();
- try{await click('[data-action="setup-quick"]');await click('[data-action="start"]');await click('[data-action="answer"][data-option="A"]');await click('[data-action="next"]');await click('[data-action="leave-exam"]');await click('[data-action="leave-confirmed"]');const resume=w.document.querySelector('.resume-card');assert.match(resume.textContent,/Жылдам тест/);assert.match(resume.textContent,/1\/10/);assert.match(resume.textContent,/2-сұрақтан/);assert.ok(w.document.querySelector('.test-hero [data-action="setup-full"]'));await click('.resume-card [data-action="resume"]');assert.match(w.document.querySelector('.question-position').textContent,/Сұрақ 2/);}finally{await close();}
+ try{await click('[data-action="setup-quick"]');await click('[data-action="start"]');await click('[data-action="answer"][data-option="A"]');await click('[data-action="next"]');await click('[data-action="leave-exam"]');await click('[data-action="leave-confirmed"]');const resume=w.document.querySelector('.resume-card');assert.match(resume.textContent,/Жылдам тест/);assert.match(resume.textContent,/1\/10/);assert.equal(w.document.querySelector('.path-cta'),null);await click('.resume-card [data-action="resume"]');assert.match(w.document.querySelector('.question-position').textContent,/Сұрақ 2/);}finally{await close();}
  });
  test('question map filters unanswered and flagged questions and jumps without losing answers',async()=>{
  const {w,click,close}=await harness();
@@ -432,7 +506,7 @@ test('administrator must attest to a bank-confirmed transfer before approving',a
  });
 test('question inventory shows real published counts for every subject and the intensive preflight',async()=>{
  const {w,click,close}=await harness();
- try{await click('[data-action="question-catalog"]');assert.match(w.document.querySelector('#modal').textContent,/Әр пәнде кемінде 500/);assert.equal(w.document.querySelectorAll('.catalog-list>div').length,16);for(const node of w.document.querySelectorAll('.catalog-list strong'))assert.ok(Number(node.textContent.replace(/\D/g,''))>=500);await click('[data-action="close-modal"]');await click('[data-action="setup-full"]');assert.match(w.document.querySelector('#modal').textContent,/12 жеңіл, 48 орташа, 60 күрделі/);}finally{await close();}
+ try{await click('[data-action="question-catalog"]');assert.match(w.document.querySelector('#modal').textContent,/Әр пәнде кемінде 500/);assert.equal(w.document.querySelectorAll('.catalog-list>div').length,16);for(const node of w.document.querySelectorAll('.catalog-list strong'))assert.ok(Number(node.textContent.replace(/\D/g,''))>=500);await click('[data-action="close-modal"]');await visit(click,'home');await click('[data-action="setup-full"]');assert.match(w.document.querySelector('#modal').textContent,/12 жеңіл, 48 орташа, 60 күрделі/);}finally{await close();}
 });
 
 function reviewAttempt(){return model.scoreSession({id:'review-access-case',mode:'quick',scoringVersion:2,startedAt:Date.now()-60000,endsAt:Date.now()+60000,questions:[{id:'review-q',subject:'mathematics',topic:'equations',text:'Теңдеуді шешіңіз',type:'singleChoice',difficulty:'medium',points:1,options:[{id:'A',text:'SECRET-CORRECT'},{id:'B',text:'Мен таңдаған жауап'}],correctAnswers:['A'],explanation:'SECRET-EXPLANATION'}],answers:{'review-q':['B']}});}
@@ -470,7 +544,7 @@ test('the shared daily five uses the first score, identical questions and one le
   await first.click('.five-card');
   assert.equal(find('.five-summary button').dataset.link,link);
   assert.equal(first.w.localStorage.getItem('talapker_active'),null);
-  assert.deepEqual(events,['learner']);
+  assert.deepEqual(events.filter(key=>key!=='visit'),['learner']);
  }finally{await first.close();}
  const friend=await harness({recentQuestionIds:ids},null,{},new URL(link).searchParams.get('startapp'));
  try{
@@ -716,7 +790,7 @@ test('first Telegram login asks for a combination and filters materials and Aren
   assert.equal(subjects.has('physics'),false);
   assert.equal(subjects.has('mathematics'),false);
   await click('.sidebar [data-page="home"]');
-  await click('.start-action-quiz');
+  await click('[data-action="all-open"]');await click('.all-menu [data-action="quiz-open"]');
   assert.deepEqual([...w.document.querySelector('#arena-review-subject').options].map(option=>option.value),
    ['history','reading','mathLiteracy','biology','chemistry']);
  }finally{await close();}
@@ -776,7 +850,7 @@ test('a topic opens its test only after an actual quiz pass and saves the comple
 
 test('guest quiz grants only personal XP and never mints tokens or consumes a full test',async()=>{const {w,click,close}=await harness();try{await click('[data-action="quiz-open"]');await click('[data-action="quiz-start"]');assert.ok(w.document.querySelector('.quiz-shell'));const first=JSON.parse(w.localStorage.getItem('talapker_quizActive'));assert.equal(first.guest,true);assert.equal(first.questions.length,10);assert.equal(first.questions[0].options.length,4);for(let i=0;i<10;i++){const q=JSON.parse(w.localStorage.getItem('talapker_quizActive'));assert.equal(q.index,i);await click('[data-action="quiz-answer"][data-option="'+q.correct[i]+'"]');await waitForQuizAdvance(w,i);}const saved=JSON.parse(w.localStorage.getItem('talapker_quizLast'));assert.equal(saved.score,10);assert.equal(saved.coins,0);assert.equal(saved.guest,true);assert.equal(saved.worldXP,50);assert.equal(JSON.parse(w.localStorage.getItem('talapker_companion_guest')).xp,50);assert.equal(w.localStorage.getItem('talapker_quizActive'),null);assert.equal(w.localStorage.getItem('talapker_guestUsed'),null);assert.equal(w.localStorage.getItem('talapker_active'),null);assert.match(w.document.querySelector('.quiz-result-card').textContent,/Токен жинау Telegram/);}finally{await close();}});
 test('authenticated quiz keeps answer keys out of local state and can retry delivery without replaying questions',async()=>{const uid='tg_'+'a'.repeat(32),user={uid,telegram:true,credits:[],rewards:[]}, {w,click,close}=await harness({},user);let attempts=0;const questions=Array.from({length:10},(_,i)=>({id:'private-'+i,text:'Private task '+i,options:['A','B','C','D'].map((id,n)=>({id,text:String(n)}))}));w.__GAME={gameStatus:async()=>({uid,day:growthModel.trainingDay(),progress:{days:0}}),startQuiz:async()=>({questions,owner:uid,day:growthModel.trainingDay(),issuedAt:Date.now()-20000}),submitQuiz:async()=>{attempts++;if(attempts===1)throw new Error('Network fixture');return {score:6,maximum:10,coins:5,seconds:35,token:'test-only-grant'};}};try{await click('[data-action="quiz-open"]');await click('[data-action="quiz-start"]');assert.equal(JSON.parse(w.localStorage.getItem('talapker_quizActive')).correct,undefined);for(let i=0;i<10;i++){await click('[data-action="quiz-answer"][data-option="A"]');await waitForQuizAdvance(w,i);}assert.match(w.document.querySelector('.quiz-finalizing').textContent,/Network fixture/);assert.equal(JSON.parse(w.localStorage.getItem('talapker_quizActive')).status,'submitting');await click('[data-action="quiz-submit"]');assert.equal(attempts,2);assert.equal(JSON.parse(w.localStorage.getItem('talapker_companion_'+uid)).xp,30);assert.equal(JSON.parse(w.localStorage.getItem('talapker_quizLast')).token,undefined);assert.match(w.document.querySelector('.quiz-result-card').textContent,/\+5 токен/);assert.equal(w.localStorage.getItem('talapker_quizActive'),null);}finally{await close();}});
-test('real prize goal shows progress without reserving or spending and spending does not lower level',async()=>{const uid='tg_'+'a'.repeat(32),user={uid,telegram:true,credits:[],rewards:[]},{w,click,close}=await harness({},user);let exchanges=0;const prize={id:'test-prize',title:'Ноутбук · test fixture only',cost:500,stock:1,active:true,emoji:'🎁',description:'Fixture'};w.__GAME={gameStatus:async()=>({uid,day:growthModel.trainingDay(),progress:{days:0}})};w.__COINS={coinState:async()=>({uid,admin:false,wallet:{balance:100,earned:200,spent:100},prizes:[prize],orders:[],events:[]}),exchangePrize:async()=>{exchanges++;}};try{await click('[data-page="coins"]');await click('[data-action="goal-set"]');assert.equal(JSON.parse(w.localStorage.getItem('talapker_prizeGoal_'+uid)),prize.id);assert.match(w.document.querySelector('.goal-card').textContent,/20%/);assert.equal(exchanges,0);assert.equal(prize.stock,1);await click('[data-page="home"]');assert.match(w.document.querySelector('.player-banner').textContent,/3-деңгей/);assert.match(w.document.querySelector('.goal-card').textContent,/400 токен/);}finally{await close();}});
+test('real prize goal shows progress without reserving or spending and spending does not lower level',async()=>{const uid='tg_'+'a'.repeat(32),user={uid,telegram:true,credits:[],rewards:[]},{w,click,close}=await harness({},user);let exchanges=0;const prize={id:'test-prize',title:'Ноутбук · test fixture only',cost:500,stock:1,active:true,emoji:'🎁',description:'Fixture'};w.__GAME={gameStatus:async()=>({uid,day:growthModel.trainingDay(),progress:{days:0}})};w.__COINS={coinState:async()=>({uid,admin:false,wallet:{balance:100,earned:200,spent:100},prizes:[prize],orders:[],events:[]}),exchangePrize:async()=>{exchanges++;}};try{await click('[data-page="coins"]');await click('[data-action="goal-set"]');assert.equal(JSON.parse(w.localStorage.getItem('talapker_prizeGoal_'+uid)),prize.id);assert.match(w.document.querySelector('.goal-card').textContent,/20%/);assert.equal(exchanges,0);assert.equal(prize.stock,1);await visit(click,'more');assert.match(w.document.querySelector('.player-banner').textContent,/3-деңгей/);assert.match(w.document.querySelector('.goal-card').textContent,/400 токен/);}finally{await close();}});
 test('the empty shelf displays all catalog models without accepting orders for unstocked prizes',async()=>{const {w,click,close}=await harness();try{await click('[data-page="coins"]');assert.equal(w.document.querySelector('[data-action="goal-set"]'),null);assert.doesNotMatch(w.document.querySelector('main').textContent,/60 күнде сыйлық аласың/);assert.equal(w.document.querySelectorAll('.prize-placeholder').length,prizeModel.PRIZE_SLOTS.length);assert.ok([...w.document.querySelectorAll('.prize-placeholder .prize-order')].every(button=>button.disabled));}finally{await close();}});
 
 test('a previous-day unfinished quiz is archived so the new daily game is reachable',async()=>{const questions=Array.from({length:10},(_,i)=>({id:'q'+i,text:'Archived task '+i,options:['A','B','C','D'].map(id=>({id,text:id}))})),old={owner:'guest',guest:true,day:growthModel.trainingDay()-1,issuedAt:Date.now()-86400000,questionEndsAt:Date.now()-86370000,index:2,status:'playing',questions,correct:Array(10).fill('A'),answers:['A','B',...Array(8).fill(null)]};const {w,click,close}=await harness({quizActive:old});try{await click('[data-action="quiz-open"]');assert.equal(w.localStorage.getItem('talapker_quizActive'),null);assert.deepEqual(JSON.parse(w.localStorage.getItem('talapker_quizArchive')).answers,old.answers);assert.match(w.document.querySelector('#modal').textContent,/Квиз Arena/);await click('[data-action="quiz-start"]');assert.equal(JSON.parse(w.localStorage.getItem('talapker_quizActive')).day,growthModel.trainingDay());}finally{await close();}});
@@ -999,6 +1073,7 @@ test('exclusive thirty-day Plus offer shows referral progress and activation',as
  const account={uid:'tg_'+'a'.repeat(32),telegram:true,credits:['welcome'],rewards:[],referralPlus:{registered:9,grantedAt:0}};
  const {w,click,close}=await harness({},account);
  try{
+  await visit(click,'more');
   assert.match(w.document.querySelector('.invite-banner').textContent,/Эксклюзивті ұсыныс.*30 күндік Plus/s);
   await click('.invite-banner');
   const offer=()=>w.document.querySelector('.referral-plus');
@@ -1084,7 +1159,6 @@ test('classic navigation opens cat care and persists feeding, sleep and names wi
  const state=()=>JSON.parse(w.localStorage.getItem('talapker_companion_guest'));
  try{
   assert.equal(w.document.documentElement.style.getPropertyValue('--bg'),'#eff4f6');
-  assert.equal(w.document.querySelectorAll('.mobile-nav .nav-button').length,5);
   await click('.classic-companion-entry');
   assert.equal(w.document.querySelector('.companion').dataset.companionPage,'pet');
   await click('[data-companion-action="food"]');
@@ -1106,7 +1180,7 @@ test('mini games retain their rewards and return through the real home and quiz 
  const {w,click,close}=await harness();
  try{
   await click('.classic-companion-entry');await click('[data-companion-action="games"]');await click('[data-companion-action="start-sprint"]');
-  await click('.mobile-nav [data-page="home"]');
+  await visit(click,'home');
   assert.ok(w.document.querySelector('#modal [data-companion-action="confirm-exit"]'));
   await click('[data-companion-action="close-dialog"]');
   for(let i=0;i<5;i++){
@@ -1115,7 +1189,7 @@ test('mini games retain their rewards and return through the real home and quiz 
   }
   const state=JSON.parse(w.localStorage.getItem('talapker_companion_guest'));
   assert.equal(state.xp,70);assert.equal(state.coins,20);assert.equal(state.history.length,1);
-  await click('.round-result [data-companion-action="home"]');assert.ok(w.document.querySelector('.start-actions'));
+  await click('.round-result [data-companion-action="home"]');assert.ok(w.document.querySelector('.page-home .path'));
   await click('.classic-companion-entry');await click('[data-companion-action="games"]');await click('[data-companion-action="quiz"]');
   assert.ok(w.document.querySelector('.arena-map-step[aria-current="step"] [data-action="quiz-start"]'));
   assert.equal(w.localStorage.getItem('talapker_guestUsed'),null);
@@ -1127,7 +1201,7 @@ test('the free dark mode is chosen in settings, kept on the device and replaces 
  const root=w.document.documentElement,bg=()=>root.style.getPropertyValue('--bg'),stored=key=>JSON.parse(w.localStorage.getItem('talapker_'+key));
  const choose=async value=>{const input=w.document.querySelector('.appearance input[value="'+value+'"]');input.checked=true;input.dispatchEvent(new w.Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,0));};
  try{
-  await click('.mobile-nav [data-page="profile"]');
+  await visit(click,'profile');
   assert.equal(w.document.querySelectorAll('.appearance input').length,3);
   assert.equal(w.document.querySelector('.appearance input[checked]'),null);assert.match(w.document.querySelector('.appearance').textContent,/Emerald Luxury/);
   assert.equal(bg(),'#0a231e');assert.equal(stored('paint'),'dark');
@@ -1136,7 +1210,7 @@ test('the free dark mode is chosen in settings, kept on the device and replaces 
   assert.equal(stored('appearance'),'dark');assert.equal(stored('paint'),null);
   assert.equal(stored('companion_guest').theme,'classic');assert.deepEqual(stored('companion_guest').ownedThemes,['emerald']);
   assert.equal(w.document.querySelector('.appearance .profile-note'),null);
-  await click('.mobile-nav [data-page="home"]');await click('.mobile-nav [data-page="profile"]');
+  await visit(click,'home');await visit(click,'profile');
   assert.equal(w.document.querySelector('.appearance input[checked]').value,'dark');
   await choose('light');assert.equal(bg(),'#eff4f6');assert.equal(root.dataset.mode,'light');
  }finally{await close();}
@@ -1147,15 +1221,15 @@ test('classic theme is the base while the four free and nine priced companion th
   assert.equal(w.document.querySelector('.page-home [data-view="themes"]'),null);
   await click('.classic-companion-entry');
   assert.equal(w.document.querySelector('.companion [data-companion-action="themes"]'),null);
-  await click('.mobile-nav [data-page="coins"]');
+  await visit(click,'coins');
   assert.equal(w.document.querySelector('.page-coins [data-view="themes"]'),null);
-  await click('.mobile-nav [data-page="profile"]');
+  await visit(click,'profile');
   const settings=w.document.querySelector('.palette-setting').closest('.card');
   assert.equal(settings.querySelector('h2').textContent,'Баптаулар');
   assert.match(settings.querySelector('.palette-setting').textContent,/Түс палитрасы/);
   await click('.palette-setting');
   assert.equal(w.document.querySelector('#main-heading').textContent,'Түс палитрасы');
-  assert.equal(w.document.querySelector('.mobile-nav [aria-current="page"]').dataset.page,'profile');
+  assert.equal(w.document.querySelector('.sidebar [aria-current="page"]').dataset.page,'profile');
   assert.equal(w.document.querySelectorAll('.theme-product').length,13);
   assert.equal(Array.from(w.document.querySelectorAll('.theme-product-meta>span')).filter(e=>e.textContent==='Тегін').length,4);
   await click('[data-companion-theme="emerald"]');assert.equal(w.document.documentElement.style.getPropertyValue('--bg'),'#0a231e');
@@ -1167,7 +1241,7 @@ test('classic theme is the base while the four free and nine priced companion th
   state=JSON.parse(w.localStorage.getItem('talapker_companion_guest'));assert.equal(state.theme,'classic');assert.equal(state.coins,80);
   await click('.palette-back');
   assert.ok(w.document.querySelector('.page-profile .palette-setting'));
-  await click('.mobile-nav [data-page="home"]');assert.equal(w.document.documentElement.style.getPropertyValue('--accent'),'#0b6386');
+  await visit(click,'home');assert.equal(w.document.documentElement.style.getPropertyValue('--accent'),'#0b6386');
  }finally{await close();}
 });
 
@@ -1210,14 +1284,14 @@ test('a lesson earns world XP and updates the calendar without changing either c
  try{
   await click('.study-hero [data-action="study-continue"]');
   await click('[data-action="study-complete"]');
-  await click('.mobile-nav [data-page="home"]');
+  await visit(click,'home');
   await click('.classic-companion-entry');
   await click('.streak-trigger');
   assert.ok(w.document.querySelector('.streak-calendar .today.studied'));
   const pet=JSON.parse(w.localStorage.getItem('talapker_companion_'+uid));
   assert.equal(pet.coins,0);
   assert.equal(pet.xp,10);
-  await click('.mobile-nav [data-page="coins"]');
+  await visit(click,'coins');
   assert.match(w.document.querySelector('.coin-wallet').textContent,/700/);
  }finally{await close();}
 });
@@ -1255,6 +1329,7 @@ test('Rise compares completed full tests for the selected pair and still opens t
  const {w,click,close}=await harness({plan_guest:{prefs:{goal:135,updated:Date.now()-5000}},history:[other,attempt('last',128,1000),attempt('first',120,2000)]});
  try{
   const el=selector=>w.document.querySelector(selector);
+  await visit(click,'more');
   assert.match(el('.rise-score').textContent,/128.*140/);
   assert.match(el('.rise-delta').textContent,/\+8 балл/);
   assert.match(el('.rise-goal').textContent,/7 балл қалды/);
@@ -1345,7 +1420,7 @@ test('home, exam hub, score settings and analytics omit admission estimates even
    assert.equal(w.document.querySelector('[data-page=grants],[data-action=rise-fees],[data-action=plan-grant],#plan-cutoff'),null);
   };
   check();
-  await click('.mobile-nav [data-page="unt"]');
+  await visit(click,'unt');
   check();
   assert.ok(w.document.querySelector('.unt-intro [data-action="setup-full"]'));
   await click('.guide-links [data-action=plan-settings]');
@@ -1376,9 +1451,9 @@ test('Gifts is a main destination and the Apple collection keeps real inventory 
   const saved=prizeModel.prizeShelf([real],{admin:true}).find(p=>p.id===real.id);
   assert.deepEqual([saved.stock,saved.cost,saved.apple],[3,5000,true]);
   assert.ok(!prizeModel.prizeShelf([{...real,title:'Replacement',productUrl:'https://example.org/other'}]).find(p=>p.id===real.id).apple);
-  await click('.mobile-nav [data-page="coins"]');
+  await visit(click,'coins');
   const q=s=>w.document.querySelector(s);
-  for(const nav of ['.mobile-nav','.sidebar'])assert.equal(q(nav+' [aria-current="page"]').dataset.page,'coins');
+  assert.equal(q('.sidebar [aria-current="page"]').dataset.page,'coins');
   await click('[data-action="apple-collection"]');
   const cards=()=>[...w.document.querySelectorAll('.physical-shelf .prize-order')];
   assert.equal(cards().length,apple.length);
@@ -1396,7 +1471,7 @@ test('an already assigned daily exercise still opens in order after practice ban
  const ids=JSON.parse(readFileSync(new URL('../legacy-training/history.json',import.meta.url))).slice(0,5).map(q=>q.id).reverse();
  w.__GROWTH={dashboard:async()=>({uid:user.uid,rooms:[],groups:[]}),startPersonal:async()=>({questionIds:ids,createdAt:{seconds:Date.now()/1000}})};
  try{
-  await click('.mobile-nav [data-page="training"]');
+  await visit(click,'training');
   await click('[data-action="training-personal"]');
   const active=JSON.parse(w.localStorage.getItem('talapker_active'));
   assert.deepEqual(active.questions.map(q=>q.id),ids);
@@ -1409,11 +1484,11 @@ test('a first visit opens the welcome page once, while returning learners and sh
   const doc=first.w.document;
   assert.ok(doc.querySelector('.page-welcome .welcome-photo img'));
   assert.equal(doc.querySelectorAll('.welcome-steps li').length,3);
-  assert.equal(doc.querySelector('.mobile-nav'),null);
+  assert.equal(doc.querySelector('[data-action="all-open"]'),null);
   await first.click('[data-action="welcome-start"]');
-  assert.ok(doc.querySelector('.page-home .start-actions'));
+  assert.ok(doc.querySelector('.page-home .path'));
   assert.equal(first.w.localStorage.getItem('talapker_welcomed'),'true');
-  await first.click('.mobile-nav [data-page="profile"]');
+  await visit(first.click,'profile');
   await first.click('[data-action="welcome-open"]');
   assert.ok(doc.querySelector('.page-welcome'));
  }finally{await first.close();}
@@ -1444,8 +1519,8 @@ test('the launch poster covers only the first page and closes with the red cross
    assert.ok(poster(view.w).querySelector('img[src^="promo.webp"]'));
    await view.click(close);
    assert.equal(poster(view.w),null);
-   await view.click('.mobile-nav [data-page="profile"]');
-   await view.click('.mobile-nav [data-page="home"]');
+   await visit(view.click,'profile');
+   await visit(view.click,'home');
    assert.equal(poster(view.w),null);
   }finally{await view.close();}
  }

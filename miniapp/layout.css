@@ -14,8 +14,6 @@
 .main .guide-link > .icon:first-child { width: 21px; }
 .main .guide-link > .icon:last-child { width: 15px; }
 @media (max-width: 800px) {
-  .mobile-nav { padding-block: 4px calc(4px + env(safe-area-inset-bottom)); }
-  .mobile-nav .nav-button { min-height: 58px; }
   .main :is(button,summary,a,input) { scroll-margin-block: 12px calc(80px + env(safe-area-inset-bottom)); }
 }
 

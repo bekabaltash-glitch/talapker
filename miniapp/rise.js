@@ -1,9 +1,5 @@
 const logo='<svg aria-hidden="true" viewBox="0 0 30 30"><path d="M0 4H30L26 10H4ZM6 13H13V29H11L6 21ZM17 13H24L17 23Z" fill="currentColor"/></svg>';
 const photo='<img src="hero.webp?v=1" width="1200" height="1400" alt="" decoding="async">';
-// One printed answer row. The letter fills with graphite while it is pressed.
-const choice=(letter,action,title,detail,{style='',extra=''}={})=>`<button class="choice ${style}" data-action="${action}" ${extra}>
-  <span class="choice-letter" aria-hidden="true">${letter}</span>
-  <span class="choice-copy"><strong>${title}</strong><small>${detail}</small></span></button>`;
 // Progress on the answer sheet: one circle per unit, filled as units are finished.
 const bubbles=(total,filled)=>`<span class="bubbles" aria-hidden="true">${Array.from({length:total},(_,i)=>`<i class="${i<filled?'on':''}" style="--i:${i}"></i>`).join('')}</span>`;
 export function createRise({onSolve,owner,icon,esc,open,modal}){
@@ -22,19 +18,14 @@ export function createRise({onSolve,owner,icon,esc,open,modal}){
     <p class="welcome-note">Жаттығу сұрақтары. Ресми ҰБТ базасы емес.</p>
    </section></main>`;
  }
- function hero({avatar,streak,balance,goal,full,prior}){
+ // The last full test against the goal.
+ function score({goal,full,prior}){
   const change=full&&prior?full.score-prior.score:null;
   const delta=change===null?'':`<span class="rise-delta ${change<0?'down':change?'':'neutral'}">${change>0?'+'+change:change<0?'−'+-change:'±0'} балл</span>`;
   const lead=full&&goal?(goal>full.score?'Тағы '+(goal-full.score)+' балл қалды':'Мақсатыңа жеттің!'):goal?'Мақсатың · '+goal+' балл':'Қанша балл жинағың келеді?';
-  return `<section class="rise-hero">
-   <header class="topbar"><h1 id="main-heading" tabindex="-1">${logo}TALAPKER</h1>
-    <div class="rise-wallet"><button data-action="companion-open" data-view="streak" aria-label="${streak} күн қатарынан">${icon('flame')}${streak}</button>
-    <button data-action="nav" data-page="coins" aria-label="Сыйлықтар · ${balance} токен"><i class="token-mark" aria-hidden="true"></i>${balance}</button>
-    <button class="avatar" data-action="nav" data-page="profile" aria-label="Профиль">${esc(avatar)}</button></div></header>
-   <div class="hero-photo">${photo}
-    <div class="hero-score${full?' has-score':''}">${full?`<button class="rise-score" data-action="nav" data-page="stats"><span>Соңғы ҰБТ</span>
+  return `<div class="hero-score${full?' has-score':''}">${full?`<button class="rise-score" data-action="nav" data-page="stats"><span>Соңғы ҰБТ</span>
       <strong>${full.score}<small> / ${full.maximum}</small></strong>${delta}</button>`:''}
-     <button class="rise-goal" data-action="plan-settings"><b>${lead}</b><small>${goal?(full?'Мақсатың '+goal:'Өзгерту'):'Мақсат қою'}</small></button></div></div></section>`;
+     <button class="rise-goal" data-action="plan-settings"><b>${lead}</b><small>${goal?(full?'Мақсатың '+goal:'Өзгерту'):'Мақсат қою'}</small></button></div>`;
  }
  function rewards({prize,photo,progress}){
   return `<div class="rise-rewards">
@@ -83,5 +74,5 @@ function draw(){
   turns[i]=rotate(turns[i]);amount++;draw();
   modal.querySelector('[data-rotate="'+i+'"]').focus({preventScroll:true});
  }
- return {logo,choice,bubbles,welcome,hero,rewards,startGrid,turn};
+ return {logo,bubbles,welcome,score,rewards,startGrid,turn};
 }
