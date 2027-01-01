@@ -48,10 +48,10 @@ const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
  .replace("import('./admin-metrics-cloud.js')",'Promise.resolve(globalThis.__ADMIN_METRICS_CLOUD)')
  .replace("import {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,assessmentPoints,studyRewardDaysFor} from './study-rewards.js';",'const {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,assessmentPoints,studyRewardDaysFor}=globalThis.__STUDY_REWARDS;')
  .replace("import {createFamily} from './family-ui.js';",'const createFamily=globalThis.__FAMILY;')
- .replace("import {createGuidance} from './guidance.js?v=99';",'const createGuidance=globalThis.__GUIDANCE;')
+ .replace("import {createGuidance} from './guidance.js?v=101';",'const createGuidance=globalThis.__GUIDANCE;')
  .replace("import {createCity} from './city/ui.js';",'const createCity=globalThis.__CITY;')
  .replace("import {createAlbumUI} from './album-ui.js';",'const createAlbumUI=globalThis.__ALBUM;')
- .replace("import {createRise} from './rise.js?v=99';",'const createRise=globalThis.__RISE;')
+ .replace("import {createRise} from './rise.js?v=101';",'const createRise=globalThis.__RISE;')
  .replace("import {createNews} from './news.js';",'const createNews=globalThis.__NEWS;')
  .replace("import {createPlanner} from './planner-ui.js?v=99';",'const createPlanner=globalThis.__PLANNER;')
  .replace("import {diagnostic} from './planner.js?v=99';",'const diagnostic=globalThis.__DIAGNOSTIC;')
@@ -76,16 +76,19 @@ async function harness(seed={},cloudUser=null,legacySeed={},start=''){
   w.__FAMILY=createFamily;w.__GUIDANCE=createGuidance;w.__CITY=createCity;w.__ALBUM=createAlbumUI;w.__RISE=createRise;w.__NEWS=createNews;w.__COMPANION_UI=createCompanionUI;w.__PLANNER=createPlanner;w.__DIAGNOSTIC=diagnostic;
   w.scrollTo=()=>{};w.setInterval=()=>1;
   w.fetch=async url=>new w.Response(readFileSync(new URL('../'+String(url).split('?')[0],import.meta.url),'utf8'),{status:200});
-  for(const [key,value] of Object.entries(seed))w.localStorage.setItem(`talapker_${key}`,JSON.stringify(value));
+  for(const [key,value] of Object.entries({welcomed:true,...seed}))w.localStorage.setItem(`talapker_${key}`,JSON.stringify(value));
   for(const [key,value] of Object.entries(legacySeed))w.localStorage.setItem(`flutter.${key}`,JSON.stringify(value));
   w.eval(source);await settle();
   const click=async selector=>{const el=w.document.querySelector(selector);assert.ok(el,`Missing control ${selector}`);el.click();await settle();};
   return {w,click,close:()=>w.happyDOM.abort()};
 }
-test('stories lead the dashboard with test and quiz immediately below',async()=>{
+test('the dashboard opens with the next actions as choices, news and extras follow below',async()=>{
   const {w,close}=await harness();
   try{
-    assert.ok(w.document.querySelector('.topbar + .story-rail [data-action="news-open"]'));
+    assert.ok(w.document.querySelector('.study-shortcut + .story-rail [data-action="news-open"]'));
+    assert.deepEqual([...w.document.querySelectorAll('.start-actions .choice-letter')].map(e=>e.textContent),['A','B','C','D']);
+    assert.ok(w.document.querySelector('.start-actions .choice:first-of-type.choice-first[data-step="diagnostic"]'));
+    assert.ok(w.document.querySelector('.hero-photo img[src^="hero.webp"]'));
     assert.equal(w.document.querySelectorAll('.story-rail').length,1);
     assert.ok(w.document.querySelector('.rise-hero + .start-actions [data-action="setup-full"]'));
     assert.ok(w.document.querySelector('.start-actions [data-action="quiz-open"]'));
@@ -96,6 +99,7 @@ test('stories lead the dashboard with test and quiz immediately below',async()=>
     assert.ok(w.document.querySelector('.test-hero [data-action="setup-full"]'));
     assert.equal(w.document.querySelectorAll('.format-card').length,3);
     assert.equal(w.document.querySelectorAll('.sidebar nav button').length,6);
+    assert.equal(w.document.querySelectorAll('.mobile-nav button').length,5);
     assert.ok(w.document.querySelector('.resources[data-page="materials"]'));
   }finally{await close();}
 });
@@ -113,7 +117,7 @@ test('home sections remember disclosure state and each training action has one e
   await click('.mobile-nav [data-page="home"]');
   assert.equal(doc.querySelector(play).open,true);
   assert.equal(doc.querySelector('[data-section="practice"]').open,false);
-  await click('.mobile-nav [data-page="stats"]');
+  await click('.sidebar [data-page="stats"]');
   assert.ok(doc.querySelector('.page-stats .topbar + .stats-start [data-action="setup-full"]'));
   await click('.stats-start [data-action="setup-full"]');
   assert.ok(doc.querySelector('#modal [data-action="start"]'));
@@ -140,15 +144,16 @@ test('the Rise palette, logo and active navigation stay consistent across the ma
  try{
   const doc=w.document,brand=doc.querySelector('.rise-hero h1 svg').outerHTML;
   for(const page of ['training','unt','stats','profile','home']){
-   await click('.mobile-nav [data-page="'+page+'"]');
+   await click('.sidebar [data-page="'+page+'"]');
    const header=doc.querySelector('.page-'+page+' .topbar');
    assert.equal(header.querySelector('svg').outerHTML,brand);
    assert.ok(header.querySelector('h1#main-heading'));
    assert.equal(doc.querySelectorAll('#main-heading').length,1);
-   assert.equal(doc.querySelector('.mobile-nav [aria-current="page"]').dataset.page,page);
+   assert.equal(doc.querySelector('.sidebar [aria-current="page"]').dataset.page,page);
+   assert.equal(doc.querySelector('.mobile-nav [aria-current="page"]').dataset.page,page==='stats'?'unt':page);
    assert.equal(doc.documentElement.dataset.palette,'classic');
-   assert.equal(doc.documentElement.style.getPropertyValue('--accent'),'#ffcf90');
-   assert.equal(doc.documentElement.style.getPropertyValue('--bg'),'#111420');
+   assert.equal(doc.documentElement.style.getPropertyValue('--accent'),'#0b6386');
+   assert.equal(doc.documentElement.style.getPropertyValue('--bg'),'#eff4f6');
   }
  }finally{await close();}
 });
@@ -1077,8 +1082,8 @@ test('classic navigation opens cat care and persists feeding, sleep and names wi
  const {w,click,close}=await harness();
  const state=()=>JSON.parse(w.localStorage.getItem('talapker_companion_guest'));
  try{
-  assert.equal(w.document.documentElement.style.getPropertyValue('--bg'),'#111420');
-  assert.equal(w.document.querySelectorAll('.mobile-nav .nav-button').length,6);
+  assert.equal(w.document.documentElement.style.getPropertyValue('--bg'),'#eff4f6');
+  assert.equal(w.document.querySelectorAll('.mobile-nav .nav-button').length,5);
   await click('.classic-companion-entry');
   assert.equal(w.document.querySelector('.companion').dataset.companionPage,'pet');
   await click('[data-companion-action="food"]');
@@ -1122,7 +1127,7 @@ test('classic theme is the base while the four free and nine priced companion th
   assert.equal(w.document.querySelector('.page-home [data-view="themes"]'),null);
   await click('.classic-companion-entry');
   assert.equal(w.document.querySelector('.companion [data-companion-action="themes"]'),null);
-  await click('.mobile-nav [data-page="profile"]');await click('.page-profile [data-page="coins"]');
+  await click('.mobile-nav [data-page="coins"]');
   assert.equal(w.document.querySelector('.page-coins [data-view="themes"]'),null);
   await click('.mobile-nav [data-page="profile"]');
   const settings=w.document.querySelector('.palette-setting').closest('.card');
@@ -1134,7 +1139,7 @@ test('classic theme is the base while the four free and nine priced companion th
   assert.equal(w.document.querySelectorAll('.theme-product').length,13);
   assert.equal(Array.from(w.document.querySelectorAll('.theme-product-meta>span')).filter(e=>e.textContent==='Тегін').length,4);
   await click('[data-companion-theme="emerald"]');assert.equal(w.document.documentElement.style.getPropertyValue('--bg'),'#0a231e');
-  await click('[data-companion-action="preview-close"]');assert.equal(w.document.documentElement.style.getPropertyValue('--bg'),'#111420');
+  await click('[data-companion-action="preview-close"]');assert.equal(w.document.documentElement.style.getPropertyValue('--bg'),'#eff4f6');
   await click('[data-companion-theme="emerald"]');await click('[data-companion-action="theme-offer"]');await click('[data-companion-action="theme-buy"]');
   let state=JSON.parse(w.localStorage.getItem('talapker_companion_guest'));assert.equal(state.coins,80);assert.deepEqual(state.ownedThemes,['emerald']);
   assert.equal(w.document.querySelector('.companion').dataset.companionPage,'themes');
@@ -1142,7 +1147,7 @@ test('classic theme is the base while the four free and nine priced companion th
   state=JSON.parse(w.localStorage.getItem('talapker_companion_guest'));assert.equal(state.theme,'classic');assert.equal(state.coins,80);
   await click('.palette-back');
   assert.ok(w.document.querySelector('.page-profile .palette-setting'));
-  await click('.mobile-nav [data-page="home"]');assert.equal(w.document.documentElement.style.getPropertyValue('--accent'),'#ffcf90');
+  await click('.mobile-nav [data-page="home"]');assert.equal(w.document.documentElement.style.getPropertyValue('--accent'),'#0b6386');
  }finally{await close();}
 });
 
@@ -1192,7 +1197,7 @@ test('a lesson earns world XP and updates the calendar without changing either c
   const pet=JSON.parse(w.localStorage.getItem('talapker_companion_'+uid));
   assert.equal(pet.coins,0);
   assert.equal(pet.xp,10);
-  await click('.mobile-nav [data-page="profile"]');await click('.page-profile [data-page="coins"]');
+  await click('.mobile-nav [data-page="coins"]');
   assert.match(w.document.querySelector('.coin-wallet').textContent,/700/);
  }finally{await close();}
 });
@@ -1375,5 +1380,36 @@ test('an already assigned daily exercise still opens in order after practice ban
   await click('[data-action="training-personal"]');
   const active=JSON.parse(w.localStorage.getItem('talapker_active'));
   assert.deepEqual(active.questions.map(q=>q.id),ids);
+ }finally{await close();}
+});
+
+test('a first visit opens the welcome page once, while returning learners and shared links skip it',async()=>{
+ const first=await harness({welcomed:false});
+ try{
+  const doc=first.w.document;
+  assert.ok(doc.querySelector('.page-welcome .welcome-photo img'));
+  assert.equal(doc.querySelectorAll('.welcome-steps li').length,3);
+  assert.equal(doc.querySelector('.mobile-nav'),null);
+  await first.click('[data-action="welcome-start"]');
+  assert.ok(doc.querySelector('.page-home .start-actions'));
+  assert.equal(first.w.localStorage.getItem('talapker_welcomed'),'true');
+  await first.click('.mobile-nav [data-page="profile"]');
+  await first.click('[data-action="welcome-open"]');
+  assert.ok(doc.querySelector('.page-welcome'));
+ }finally{await first.close();}
+ const attempt={id:'a',mode:'quick',completedAt:Date.now(),score:5,maximum:10,correct:5,incorrect:5,unanswered:0,seconds:60,subjects:[]};
+ const returning=await harness({welcomed:false,history:[attempt]});
+ try{assert.ok(returning.w.document.querySelector('.page-home'));}finally{await returning.close();}
+ const shared=await harness({welcomed:false},null,{},'live_ABCD23');
+ try{assert.equal(shared.w.document.querySelector('.page-welcome'),null);}finally{await shared.close();}
+});
+test('a new account is asked for a name only after the welcome page',async()=>{
+ const account={uid:'tg_'+'a'.repeat(32),telegram:true,displayName:'T',profileName:null,credits:[],rewards:[]};
+ const {w,click,close}=await harness({welcomed:false},account);
+ try{
+  assert.ok(w.document.querySelector('.page-welcome'));
+  assert.equal(w.document.querySelector('#profile-name-prompt'),null);
+  await click('[data-action="welcome-start"]');
+  assert.ok(w.document.querySelector('#profile-name-prompt').open);
  }finally{await close();}
 });

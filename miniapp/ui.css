@@ -1,0 +1,326 @@
+/* TALAPKER interface.
+   The answer sheet sets the look: pale printed paper, petrol ink, graphite marks, one yellow pencil.
+   Yellow (--cta) marks the one action to take next. Other palettes map it to their own accent. */
+:root {
+  --text: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --head: 'Geologica', 'Golos Text', -apple-system, 'Segoe UI', Arial, sans-serif;
+  --graphite: #33383f;
+  --rise-action: var(--cta);
+  --rise-icon: var(--accent);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  --pad: clamp(16px, 4.6vw, 28px);
+  font-family: var(--text);
+}
+:root[data-palette]:not([data-palette=classic]) {
+  --cta: var(--accent);
+  --on-cta: var(--on-accent);
+  --graphite: var(--ink);
+  --progress-tone: var(--accent);
+}
+h1, h2, h3, .btn, .nav-button, .brand, .choice strong, .rise-score strong { font-family: var(--head); }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+small, .detail { font-size: 13px; }
+
+/* ---------- Shell ---------- */
+.main { padding: 0 var(--pad) 56px; }
+.main > .topbar.rise-heading {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2px 12px;
+  min-height: 72px; margin: 0 0 12px; padding: 12px 0;
+}
+.rise-heading .eyebrow { display: contents; color: var(--muted); font-size: 13px; letter-spacing: 0; font-weight: 500; }
+.rise-heading .eyebrow svg { width: 28px; height: 28px; color: var(--accent); grid-row: 1; }
+.rise-heading .eyebrow span { grid-column: 2; grid-row: 2; margin-top: -4px; }
+.rise-heading h1 { grid-column: 2; grid-row: 1; font-size: clamp(22px, 6.2vw, 30px); font-weight: 650; letter-spacing: -.02em; line-height: 1.15; }
+.rise-heading .top-actions { grid-column: 3; grid-row: 1; }
+.avatar { width: 40px; height: 40px; background: var(--surface); color: var(--accent); border-color: var(--line); font-weight: 650; }
+.rise-heading > a { grid-column: 1 / -1; min-height: 32px; }
+.page-privacy > .rise-heading { display: block; }
+
+.sidebar { background: var(--surface); }
+.brand { letter-spacing: .06em; font-weight: 700; }
+.brand svg { width: 28px; height: 28px; color: var(--accent); }
+.sidebar .nav-button { min-height: 50px; border: 0; background: none; color: var(--muted); font-weight: 550; }
+.sidebar .nav-button:hover { background: var(--bg); }
+.sidebar .nav-button.active { background: var(--accent-tint); color: var(--accent); }
+
+/* ---------- Actions ---------- */
+.btn, .btn.small, .btn.secondary, .btn:not(.small) { border-radius: 14px; font-weight: 600; box-shadow: none; letter-spacing: -.01em; }
+.btn:not(.small) { min-height: 52px; font-size: 15px; }
+.btn:not(.secondary, .soft, .danger, .light), .companion .phone-btn:not(.secondary, .soft):enabled,
+.city-tabs button[aria-pressed=true], .day-plan .plan-step.now i {
+  background: var(--cta); color: var(--on-cta); border-color: transparent; box-shadow: none;
+}
+.btn.secondary, .page-coins .btn.secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.btn small { color: inherit; opacity: .85; }
+.card .btn.secondary, dialog .btn.secondary { background: var(--bg); }
+.page-coins .coin-tabs .btn.secondary { border: 0; background: none; }
+
+/* ---------- Answer choices (home) ---------- */
+.choice-letter {
+  display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%;
+  border: 2px solid var(--accent); color: var(--accent); font: 650 16px/1 var(--head);
+  background: radial-gradient(circle, var(--graphite) 0 70%, transparent 71%) center / 0 0 no-repeat;
+}
+.page-home .start-actions {
+  display: block; margin: 0 0 24px; padding: 0; border: 0; background: none; max-width: none;
+}
+.start-actions h2 { margin: 24px 0 12px; font-size: clamp(23px, 6.6vw, 31px); font-weight: 650; letter-spacing: -.025em; line-height: 1.15; }
+.page-home .start-actions .choice {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 12px 16px;
+  border: 0; border-top: 1px solid var(--line); border-radius: 0; background: var(--surface); color: var(--ink); text-align: left; box-shadow: none;
+}
+.choice-copy { flex: 1; min-width: 0; }
+.choice strong { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
+.page-home .choice small, .choice .hero-access { font-size: 14px; line-height: 1.4; color: var(--muted); opacity: 1; font-weight: 400; background: none; padding: 0; }
+.page-home .start-actions .choice:first-of-type { border-top: 0; border-radius: 20px 20px 0 0; }
+.page-home .start-actions .choice:last-of-type { border-radius: 0 0 20px 20px; }
+.page-home .start-actions .choice.choice-first { min-height: 84px; background: var(--cta); color: var(--on-cta); border-radius: 20px; margin-bottom: 10px; }
+.page-home .choice.choice-first :is(small, .choice-letter) { color: inherit; }
+.choice.choice-first .choice-letter { border-color: currentColor; }
+.choice.choice-first strong { font-size: 19px; }
+.page-home .start-actions .choice.choice-first + .choice { border-top: 0; border-radius: 20px 20px 0 0; }
+.choice.choice-done .choice-letter { background-size: 100% 100%; color: var(--surface); border-color: var(--graphite); }
+/* Pressing a choice marks its circle, as a pencil would. */
+.choice:active .choice-letter { background-size: 100% 100%; color: var(--surface); border-color: var(--graphite); }
+.page-home .start-actions .choice.choice-first:active .choice-letter { color: var(--cta); }
+
+/* ---------- Progress circles ---------- */
+.bubbles { display: flex; flex-wrap: wrap; gap: 5px; }
+.bubbles i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent); }
+.bubbles i.on { background: var(--graphite); border-color: var(--graphite); }
+
+/* ---------- Home header ---------- */
+.rise-hero .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 64px; margin: 0; }
+.rise-hero h1 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: clamp(14px, 4.3vw, 18px); font-weight: 700; letter-spacing: .05em; }
+.rise-hero h1 svg { width: 28px; height: 28px; color: var(--accent); }
+.rise-hero button { border: 0; background: none; color: inherit; text-align: left; padding: 0; }
+.rise-wallet { display: flex; align-items: center; gap: clamp(8px, 3vw, 16px); }
+.rise-wallet button { display: flex; align-items: center; gap: 5px; min-height: 44px; font-weight: 650; font-size: 15px; font-variant-numeric: tabular-nums; }
+.rise-wallet .icon { width: 20px; height: 20px; color: #e0562b; fill: #e0562b; }
+.rise-wallet .token-mark { --diameter: 20px; font-size: 20px; }
+.rise-hero .rise-wallet .avatar { justify-content: center; min-height: 0; background: var(--surface); border: 1px solid var(--line); color: var(--accent); font-size: 14px; }
+.hero-photo { position: relative; display: grid; align-items: end; min-height: clamp(190px, 52vw, 300px); padding: 10px; border-radius: 24px; overflow: hidden; isolation: isolate; background: #dfeaf0; }
+.hero-photo img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
+.hero-score { display: flex; align-items: stretch; width: fit-content; max-width: 100%; border-radius: 16px; background: var(--surface); color: var(--ink); }
+.hero-score button { padding: 11px 15px; min-height: 56px; }
+.hero-score button + button { border-left: 1px solid var(--line); }
+.rise-score span, .rise-goal small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; line-height: 1.35; }
+.rise-score strong { font-size: 25px; font-weight: 650; letter-spacing: -.03em; line-height: 1.15; }
+.rise-score strong small { font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.hero-score.has-score { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 420px; }
+.hero-photo:has(.has-score) { min-height: clamp(220px, 62vw, 300px); }
+.hero-photo:has(.has-score) img { object-position: 50% 62%; }
+.rise-hero .rise-delta { display: block; font-weight: 600; color: var(--success); }
+.rise-hero .rise-delta.down { color: var(--danger); }
+.rise-hero .rise-delta.neutral { color: var(--muted); }
+.rise-goal b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.rise-goal small { color: var(--accent); font-weight: 550; }
+
+/* ---------- Home, below the choices ---------- */
+.page-home .resume-card, .page-home .quiz-resume-banner { margin: 14px 0 0; border: 0; border-radius: 20px; background: var(--cta); color: var(--on-cta); padding: 16px; }
+.page-home .resume-card p { color: inherit; }
+.page-home :is(.resume-card, .quiz-resume-banner) .btn { background: var(--on-cta); color: var(--cta); border: 0; }
+.day-plan { border: 0; background: var(--surface); border-radius: 20px; }
+.day-plan .plan-step { background: var(--bg); }
+.day-plan .plan-step.now { background: var(--accent-tint); border-color: transparent; }
+.plan-caption h2, .page-home .directions h2, .section-title h2 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.plan-step b { font-size: 15px; }
+.plan-caption button, .plan-foot button { font-size: 13px; }
+.page-home .directions { margin: 28px 0 16px; }
+.page-home .directions > div { gap: 10px; }
+.page-home .directions button { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 12px; padding: 14px 16px; border: 0; border-radius: 18px; }
+.directions .bubbles { grid-column: 1 / -1; flex-wrap: nowrap; gap: 4px; }
+.directions .bubbles i { flex: 0 1 13px; min-width: 0; height: auto; aspect-ratio: 1; }
+.subject-symbol { color: color-mix(in srgb, var(--subject-tone) 30%, var(--ink)); background: color-mix(in srgb, var(--subject-tone) 34%, var(--surface)); font-family: var(--head); font-weight: 650; }
+.subject-direction b { font-size: 16px; font-weight: 600; }
+.subject-direction span, .subject-count, .study-shortcut .study-hero-lesson, .study-shortcut-count { font-size: 13px; }
+.study-shortcut .study-hero-lesson { white-space: normal; }
+.page-home .study-shortcut { margin: 0 0 10px; border: 0; border-radius: 18px; overflow: hidden; }
+.study-shortcut-button strong { font-size: 15px; font-weight: 600; }
+.story-rail { display: flex; margin: 0; padding: 0 14px; background: var(--surface); border-radius: 18px; }
+.story-rail button { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 15px; font-weight: 600; text-align: left; }
+.story-rail button:first-child { flex: 1; }
+.story-rail button:last-child { width: 44px; justify-content: end; color: var(--muted); }
+.story-rail button:last-child .icon { width: 16px; }
+.story-rail i { display: grid; place-items: center; width: 24px; height: 24px; margin: 0 5px; border: 2px solid var(--accent); border-radius: 50%; color: var(--accent); font: 9px/1 Arial; }
+.story-rail small { margin-left: auto; color: var(--accent); font-weight: 550; }
+.rise-rewards { margin: 10px 0 0; }
+.rise-rewards button { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 0; border-radius: 18px; background: var(--surface); color: var(--ink); text-align: left; }
+.rise-meter { background: var(--track); }
+.rise-meter i { background: var(--cta); }
+.home-sections { margin-top: 24px; }
+.home-more, .home-sections .home-more + .home-more { border: 0; border-top: 1px solid var(--line); }
+.home-more:last-child { border-bottom: 1px solid var(--line); }
+.home-sections .home-more > summary { min-height: 60px; font-size: 16px; font-weight: 600; color: var(--ink); }
+.home-sections summary > .icon:first-child { color: var(--accent); }
+.home-sections summary > .icon:last-child { color: var(--muted); }
+.home-practice .practice-row .row-detail, .travel-card small { font-size: 13px; }
+.points-pill { background: var(--warm-tint); color: var(--ink); border-color: transparent; }
+.quest-card > b, .coin-earn-grid b { color: var(--warm); }
+.notice { font-size: 13px; }
+
+/* ---------- Exam page ---------- */
+.unt-intro { border: 0; border-radius: 24px; background: var(--surface); padding: clamp(18px, 5vw, 30px); }
+.unt-intro::before { display: none; }
+.unt-intro h2 { margin: 0 0 6px; font-size: clamp(23px, 6.4vw, 31px); font-weight: 650; letter-spacing: -.025em; }
+.unt-intro p { margin: 0; font-size: 15px; }
+.unt-last b { color: var(--ink); font-family: var(--head); font-weight: 650; }
+.exam-sheet { list-style: none; margin: 18px 0 20px; padding: 0; }
+.exam-sheet li { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; font-weight: 550; }
+.exam-sheet small { margin: 0; text-align: right; font-weight: 400; }
+.exam-sheet .bubbles { grid-column: 1 / -1; gap: 7px; }
+.exam-sheet .bubbles i { width: 18px; height: 18px; }
+.unt-intro .btn { margin: 0 0 8px; }
+.guide-links { padding: 0 16px; background: var(--surface); border-radius: 20px; }
+
+/* ---------- Learning page ---------- */
+.page-training > .quiz-entry, .page-training > .classic-companion-link { border-bottom-color: var(--line); }
+.page-training .quiz-entry-button strong { font-size: 16px; font-weight: 600; }
+.page-training .quiz-entry .grow small { font-size: 14px; }
+.page-training .quiz-entry-icon, .page-training > .classic-companion-link > .ic:first-child { background: var(--accent-tint); color: var(--accent); }
+.page-training > .arena-map-launch { background: var(--cta); border-radius: 20px; }
+.page-training > .arena-map-launch button { color: var(--on-cta); }
+.page-training > .arena-map-launch .quiz-entry-icon { background: color-mix(in srgb, var(--on-cta) 12%, transparent); }
+.page-training > .training-hero { margin-top: 20px; }
+.page-training .training-hero > .btn { background: var(--accent); color: var(--on-accent); }
+.marathon-name { color: var(--muted); font-size: 14px; }
+.marathon-days span { border-radius: 50%; aspect-ratio: 1; height: auto; min-height: 0; background: none; border: 2px solid var(--accent); color: var(--accent); }
+.marathon-days span.done { background: var(--graphite); border-color: var(--graphite); color: var(--surface); }
+.training-hero.card, .competition-hero, .page-stats .day-plan, .plan-grid .bundle-offer, .page-profile .profile-identity { background: var(--surface); }
+.card { border: 0; border-radius: 20px; }
+.card h2 { font-size: 18px; }
+.chip { font-size: 12px; border-radius: 8px; letter-spacing: 0; }
+.profile-note { font-size: 14px; }
+
+/* Topic road: subjects are a compact set of chips so the current topic stays on the first screen. */
+.topic-subjects { gap: 12px; padding: 0; background: none; }
+.topic-subject-group h2 { margin-bottom: 6px; font-weight: 500; }
+.topic-subject-group ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.topic-subject { display: inline-flex; width: auto; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); font-size: 14px; }
+.topic-subject .icon { display: none; }
+.topic-subject[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* Results */
+.score-inner small { max-width: 78px; font-size: 12px; line-height: 1.25; margin-top: 3px; }
+.count-card { background: var(--surface); border: 0; border-radius: 16px; }
+.bar, .study-shortcut-meter { background: var(--raised); }
+.bar { height: 8px; border-radius: 8px; }
+.bar span { border-radius: 8px; }
+
+/* Screens that used the night skyline follow the palette now. */
+body.quiz-active::before { display: none; }
+.arena-circuit::before { display: none; }
+.arena-circuit .quiz-stage { box-shadow: none; }
+.arena-circuit .quiz-steps { margin-top: 16px; }
+.arena-map { background: var(--surface); }
+.arena-map-header { border: 0; color: var(--ink); background: var(--accent-tint); }
+.arena-map-header p { color: var(--muted); font-size: 13px; }
+.arena-map-header > strong { color: var(--accent); }
+.coin-wallet { background: var(--warm-tint); border: 0; }
+.coin-wallet > small, .coin-wallet > strong, .coin-wallet > strong span { color: var(--ink); }
+.coin-prize > .exchange-price, .exchange-price strong, .coin-prize .exchange-shortfall { color: var(--warm); }
+.coin-prize > .exchange-price { flex-wrap: wrap; }
+.rise-lines .tile { background: var(--raised); }
+.rise-lines .tile.live { background: var(--accent-tint); }
+.rise-lines .live svg { filter: none; }
+.family-tabs [aria-pressed=true] { color: var(--on-accent); }
+.exam-shell .exam-progress span { background: var(--graphite); }
+.exam-shell .exam-progress { height: 6px; border-radius: 6px; background: var(--track); }
+.option .letter { border-radius: 50%; font-family: var(--head); }
+.option.selected .letter { background: var(--graphite); color: var(--surface); border-color: var(--graphite); }
+
+.arena-choice:is(.quiz-option, .live-option):not([data-outcome], .selected, .correct, .incorrect, .live-picked, .live-correct) { background: var(--surface); }
+.quiz-option.arena-choice > span:first-child, .live-option.arena-choice > b { border-radius: 50%; background: none; border: 1.5px solid var(--accent); color: var(--accent); }
+.drill-option { background: var(--surface); }
+.drill-option b { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 1.5px solid var(--line); border-radius: 50%; font: 600 14px/1 var(--head); }
+.drill-option:is(.is-correct, .is-incorrect) b { border-color: currentColor; color: inherit; }
+.subject-tabs { scrollbar-width: none; }
+
+/* ---------- Welcome ---------- */
+.welcome { display: grid; min-height: 100dvh; grid-template-rows: minmax(200px, 1fr) auto; }
+.welcome-photo { position: relative; overflow: hidden; background: #dfeaf0; }
+.welcome-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.welcome-sheet { position: relative; margin-top: -24px; padding: 24px var(--pad) calc(16px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; background: var(--surface); }
+.welcome-brand { display: flex; align-items: center; gap: 8px; font: 700 15px/1 var(--head); letter-spacing: .05em; color: var(--ink); }
+.welcome-brand svg { width: 26px; height: 26px; color: var(--accent); }
+.welcome h1 { margin: 14px 0 18px; font-size: clamp(27px, 8vw, 42px); font-weight: 680; letter-spacing: -.03em; line-height: 1.1; }
+.welcome-steps { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 14px; }
+.welcome-steps li { display: flex; align-items: center; gap: 14px; }
+.welcome-steps strong { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.welcome-steps small { display: block; font-size: 14px; line-height: 1.4; }
+.welcome .btn { min-height: 56px; font-size: 17px; }
+.welcome-note { margin-top: 10px; text-align: center; font-size: 13px; color: var(--muted); }
+
+/* ---------- Phone ---------- */
+@media (max-width: 800px) {
+  .main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .mobile-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px max(6px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); background: var(--surface); }
+  .mobile-nav .nav-button { min-height: 54px; gap: 3px; font-size: clamp(11px, 3.1vw, 12.5px); font-weight: 550; letter-spacing: -.02em; }
+  .mobile-nav .nav-button .icon { box-sizing: content-box; padding: 3px 14px; border-radius: 16px; }
+  .mobile-nav .nav-button.active .icon { background: var(--accent-tint); }
+  .mobile-nav button.active::after { display: none; }
+  #modal:not(.story-dialog):not(.companion-dialog), #profile-name-prompt { width: 100%; max-width: none; margin: auto 0 0; border: 0; border-radius: 26px 26px 0 0; padding: 24px var(--pad) calc(20px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 340px) {
+  .rise-wallet { gap: 6px; }
+  .choice-letter { width: 34px; height: 34px; }
+  .page-home .start-actions .choice { padding-inline: 12px; gap: 11px; }
+}
+@media (max-height: 640px) { .welcome { grid-template-rows: minmax(130px, 1fr) auto; } .welcome-steps { gap: 10px; margin-bottom: 16px; } .welcome h1 { margin-block: 10px 12px; } }
+
+/* ---------- Wide ---------- */
+@media (min-width: 801px) {
+  .main { padding-top: 12px; }
+  /* The sidebar already carries the brand. */
+  .rise-heading .eyebrow svg { display: none; }
+  .main > .topbar.rise-heading { column-gap: 0; }
+  .rise-hero h1 { opacity: 0; }
+  .hero-photo { min-height: 260px; }
+  .page-home .directions > div { grid-template-columns: 1fr 1fr; }
+  .welcome { grid-template: none / 1.15fr 1fr; }
+  .welcome-sheet { display: grid; align-content: center; margin: 0; padding: 48px clamp(32px, 5vw, 88px); border-radius: 0; }
+  .welcome-steps { gap: 20px; }
+  .guide-page { margin-inline: 0; }
+}
+
+/* ---------- Motion ---------- */
+dialog::backdrop { background: #0c1f2d8c; }
+@media (hover: hover) and (pointer: fine) {
+  .page-home .start-actions .choice:not(.choice-first):hover, .rise-rewards button:hover { background: color-mix(in srgb, var(--accent-tint) 45%, var(--surface)); }
+  .btn:enabled:hover { filter: brightness(1.04); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .choice-letter { transition: background-size 180ms var(--ease-out), color 120ms ease, border-color 120ms ease; }
+  .btn, .choice, .nav-button, .guide-links button, .rise-rewards button, .directions button, .quiz-entry-button { transition: transform 140ms var(--ease-out), background-color 150ms ease; }
+  :is(.btn, .rise-rewards button, .directions button):active:not(:disabled) { transform: scale(.975); }
+  .mobile-nav .icon { transition: background-color 180ms ease; }
+
+  /* Entry page: the photo settles, the sheet slides over it, the three steps are marked one by one. */
+  .welcome.scene-enter { animation: none; }
+  .welcome.scene-enter .welcome-photo img { animation: photo-settle 1100ms var(--ease-out) both; }
+  .welcome.scene-enter .welcome-sheet { animation: sheet-in 520ms var(--ease-drawer) both; }
+  .welcome.scene-enter .welcome-steps li { animation: step-in 360ms var(--ease-out) both; }
+  .welcome.scene-enter .welcome-steps .choice-letter { animation: mark 420ms var(--ease-out) both; }
+  .welcome.scene-enter .welcome-steps li:nth-child(1), .welcome.scene-enter li:nth-child(1) .choice-letter { animation-delay: 260ms; }
+  .welcome.scene-enter .welcome-steps li:nth-child(2), .welcome.scene-enter li:nth-child(2) .choice-letter { animation-delay: 340ms; }
+  .welcome.scene-enter .welcome-steps li:nth-child(3), .welcome.scene-enter li:nth-child(3) .choice-letter { animation-delay: 420ms; }
+
+  /* Earned circles fill in order when a page opens. Background refreshes do not replay it. */
+  .scene-enter .bubbles i.on { animation: fill 260ms var(--ease-out) both; animation-delay: calc(var(--i) * 28ms + 120ms); }
+  details[open] > :is(.home-more-body, .study-lesson-body, .prep-body) { animation: reveal 200ms var(--ease-out); }
+  #modal[open] { animation: dialog-in 200ms var(--ease-out); }
+  dialog[open]::backdrop { animation: reveal-fade 200ms ease; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 800px) {
+  #modal[open]:not(.story-dialog):not(.companion-dialog), #profile-name-prompt[open] { animation: sheet-in 320ms var(--ease-drawer); }
+}
+@keyframes photo-settle { from { transform: scale(1.09); } }
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@keyframes step-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes mark { from { opacity: 0; transform: scale(.9); } 45% { background-size: 100% 100%; color: var(--surface); } }
+@keyframes fill { from { background: transparent; transform: scale(.9); } }
+@keyframes reveal { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes reveal-fade { from { opacity: 0; } }
+@keyframes dialog-in { from { opacity: 0; transform: scale(.97); } }

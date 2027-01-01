@@ -30,9 +30,18 @@ credential. Service-account keys and bot tokens must never be placed here.
   while prepaid credits are retained for after the subscription.
 
 - Dashboard prioritizes full, daily, short, subject and mistake-review tests.
-- The interface uses white surfaces, compact rows, system typography and a single
-  blue accent. Test entry stays first; referral links and credits appear before
-  the explanation on the invitation screen. Decorative hero artwork is removed.
+- `ui.css` loads last and holds the interface style, which follows a printed answer
+  sheet: pale paper, petrol ink, graphite circles for progress, and one yellow
+  action per screen. Headings use Geologica and text uses Golos Text (Google Fonts),
+  with system fonts as the fallback.
+- A first visit opens the entry page (`welcome()` in `rise.js`). Returning learners,
+  shared links and deep links skip it; Profile → «Кіріспе бет» opens it again.
+  To change the photo on the entry page and home, replace `hero.webp` and raise its
+  `?v=` in `rise.js`.
+- Home order: unfinished test, four next actions (A–D), today's plan, profile
+  subjects, lessons, news, gift goal. Extra practice, games, and tokens and
+  subscriptions stay in collapsed sections below. Referral links and credits appear
+  before the explanation on the invitation screen.
 - Full-test packages are 1 for 200 KZT, 5 for 800 KZT (20% off), 10 for
   1,400 KZT (30% off), and 20 for 2,400 KZT (40% off).
 - Checkout opens a support request with a unique TP code, a fixed price quote,

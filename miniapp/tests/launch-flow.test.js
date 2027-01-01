@@ -49,10 +49,10 @@ const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
  .replace("import('./admin-metrics-cloud.js')",'Promise.resolve(globalThis.__ADMIN_METRICS_CLOUD)')
  .replace("import {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,assessmentPoints,studyRewardDaysFor} from './study-rewards.js';",'const {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,assessmentPoints,studyRewardDaysFor}=globalThis.__STUDY_REWARDS;')
  .replace("import {createFamily} from './family-ui.js';",'const createFamily=globalThis.__FAMILY;')
- .replace("import {createGuidance} from './guidance.js?v=99';",'const createGuidance=globalThis.__GUIDANCE;')
+ .replace("import {createGuidance} from './guidance.js?v=101';",'const createGuidance=globalThis.__GUIDANCE;')
  .replace("import {createCity} from './city/ui.js';",'const createCity=globalThis.__CITY;')
  .replace("import {createAlbumUI} from './album-ui.js';",'const createAlbumUI=globalThis.__ALBUM;')
- .replace("import {createRise} from './rise.js?v=99';",'const createRise=globalThis.__RISE;')
+ .replace("import {createRise} from './rise.js?v=101';",'const createRise=globalThis.__RISE;')
  .replace("import {createNews} from './news.js';",'const createNews=globalThis.__NEWS;')
  .replace("import {createPlanner} from './planner-ui.js?v=99';",'const createPlanner=globalThis.__PLANNER;')
  .replace("import {diagnostic} from './planner.js?v=99';",'const diagnostic=globalThis.__DIAGNOSTIC;')
@@ -92,7 +92,7 @@ async function harness({seed={},raw={},legacy={},user=null,reserve=async()=>{},d
   return new w.Response(path==='data/catalog.json'?'{"total":1,"subjects":{"mathematics":1}}':'[]',{status:200});
  };
  const storage=w.localStorage;
- for(const [key,value] of Object.entries(seed))storage.setItem(`talapker_${key}`,JSON.stringify(value));
+ for(const [key,value] of Object.entries({welcomed:true,...seed}))storage.setItem(`talapker_${key}`,JSON.stringify(value));
  for(const [key,value] of Object.entries(raw))storage.setItem(`talapker_${key}`,value);
  for(const [key,value] of Object.entries(legacy))storage.setItem(`flutter.${key}`,JSON.stringify(value));
  let storageFault=()=>false;

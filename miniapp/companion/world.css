@@ -30,7 +30,7 @@
 .world-stop.locked small{color:#d7d5ed}
 .world-stop.locked small:before{content:"";display:inline-block;width:9px;height:7px;border-radius:2px;background:currentColor;box-shadow:0 -4px 0 -1px #8485a4;margin-right:5px}
 .world-target{font-size:13px;color:#e7e2fc;padding-top:0}
-.world-target button{min-height:40px;color:#ffdc98;font-size:12px;flex-shrink:0}
+.world-target button{min-height:40px;color:#ffdc98;font-size:13px;flex-shrink:0}
 .world-day{padding:15px 0 20px}
 .world-day>div+div{margin-top:10px;gap:7px}
 .world-day strong{font-size:14px;color:var(--accent)}
@@ -55,7 +55,7 @@
 .world-taps button:disabled{opacity:.42}
 .world-receipt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:12px 14px;width:100%;background:#201f3d;color:#ffda93;font-weight:600;font-size:14px;border:1px solid #58577a;border-radius:14px}
 .world-receipt span{color:white}
-@media(max-width:365px){.world-summary,.world-target{padding-inline:10px;gap:7px}.world-summary strong{font-size:20px}.world-entry{padding:12px;gap:10px}.world-entry b{font-size:15px}.world-target,.world-target button{font-size:11px}.world-tools button{font-size:12px}.world-stop b{font-size:11px}}
+@media(max-width:365px){.world-summary,.world-target{padding-inline:10px;gap:7px}.world-summary strong{font-size:20px}.world-entry{padding:12px;gap:10px}.world-entry b{font-size:15px}.world-target,.world-target button{font-size:12px}.world-tools button{font-size:13px}.world-stop b{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){
  .companion:not(.no-motion) .world-stop:not(.locked) .planet{animation:world-orbit 5s ease-in-out infinite}
  .companion:not(.no-motion) .shining{animation:world-lit .28s ease-out}
@@ -67,7 +67,7 @@
 .companion-modal .history-item{display:flex;align-items:center;gap:10px;font-size:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .companion-modal .history-item b{margin-left:auto;color:var(--accent);text-align:right}
 .companion-modal .history-item svg{width:18px;flex-shrink:0}
-.companion .game-tile-prize{flex-wrap:wrap;font-size:12px}
+.companion .game-tile-prize{flex-wrap:wrap;font-size:13px}
 .companion .game-tile-prize b{color:var(--ink);width:100%}
 .companion:has(.world-round)>.companion-toolbar,.companion:has(.world-round)>.companion-tabs{display:none}
 .world-round{background-image:linear-gradient(#16182db3,#17173555),url(world-sky.svg)}

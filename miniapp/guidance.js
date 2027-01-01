@@ -19,21 +19,27 @@ export function focusTopics(attempt,history,subjects){
  }).filter(t=>t.subjectResult).sort((a,b)=>Number(!!a.retry)-Number(!!b.retry)||b.gap-a.gap||b.maximum-a.maximum);
 }
 
-export function createGuidance({esc,icon,planner,pair,history,dateLabel}){
+// Questions per subject in the 2026 full exam, 120 in total.
+const EXAM=[['history',20],['reading',10],['mathLiteracy',10]];
+export function createGuidance({esc,icon,planner,pair,history,dateLabel,bubbles}){
  const full=()=>planner.home().full;
- const pairName=()=>pair().split('_').map(k=>SUBJECTS[k]).join(' · ');
+ // One circle stands for five questions. After an exam the circles fill up to the subject score.
+ const sheet=last=>`<ul class="exam-sheet">${[...EXAM,...pair().split('_').map(k=>[k,40])].map(([subject,count])=>{
+  const row=last?.subjects.find(s=>s.subject===subject),size=count/5;
+  return `<li><span>${esc(SUBJECTS[subject])}</span><small>${row?row.score+' / '+row.maximum+' балл':count+' сұрақ'}</small>${bubbles(size,row?Math.floor(row.score/row.maximum*size):0)}</li>`;
+ }).join('')}</ul>`;
  function examHub(resume,access){
   const a=full(),plan=planner.home();
   return `<div class="guide-page"><section class="unt-intro">
-   <div class="guide-caption">${esc(pairName())}</div><h2>Толық ҰБТ сынағы</h2>
-   <p>5 пән · 120 сұрақ · 140 балл</p>
+   <h2>Толық ҰБТ сынағы</h2>
+   <p>120 сұрақ, 240 минут, ең көбі 140 балл</p>
    ${a?`<div class="unt-last">Соңғы сынақ <b>${a.score} / 140</b></div>`:''}
-   ${plan.goal?`<p>Мақсатым · ${plan.goal} балл</p>`:''}
-   <button class="btn wide" data-action="${resume?'resume':'setup-full'}">${resume?'Тестті жалғастыру':'Сынаққа өту'} ${icon('arrow')}</button>
+   ${sheet(a)}
+   <button class="btn wide" data-action="${resume?'resume':'setup-full'}">${resume?'Тестті жалғастыру':'Сынақты бастау'}</button>
    <small>${esc(resume||access)}</small>
   </section>
   <section class="guide-links">
-   ${[['plan-settings','target','Мақсат пен ҰБТ күні'],['setup-diagnostic','chart','Деңгейімді анықтау'],['nav','layers','Сынақ нәтижелері']].map(([action,symbol,label])=>`<button data-action="${action}" ${action==='nav'?'data-page="stats"':''}>${icon(symbol)}<span>${label}</span>${icon('chevron')}</button>`).join('')}
+   ${[['nav','chart','Нәтижелерім'],['setup-diagnostic','check','Деңгейімді анықтау'],['plan-settings','target',plan.goal?'Мақсатым '+plan.goal+' балл':'Мақсат пен ҰБТ күні']].map(([action,symbol,label])=>`<button data-action="${action}" ${action==='nav'?'data-page="stats"':''}>${icon(symbol)}<span>${label}</span>${icon('chevron')}</button>`).join('')}
   </section></div>`;
  }
  function insight(attempt,subjects,caption){

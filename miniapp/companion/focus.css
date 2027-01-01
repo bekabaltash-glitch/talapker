@@ -19,7 +19,7 @@
  color:var(--on-accent);
 }
 .five-copy {display:grid; gap:6px; font-size:13px; line-height:1.4}
-.page-home .five-card .five-copy small {font-size:12px; font-weight:600; color:inherit}
+.page-home .five-card .five-copy small {font-size:13px; font-weight:600; color:inherit}
 .five-copy strong {font-size:clamp(21px,5vw,26px); line-height:1.25}
 .five-arrow {
  display:grid;
@@ -56,7 +56,7 @@
  .page-home .start-actions {gap:9px}
  .page-home .start-action {padding:12px; gap:4px}
  .page-home .start-action strong {font-size:14px}
- .five-copy {font-size:12px}
+ .five-copy {font-size:13px}
 }
 @media (max-width:370px) {
  .page-home .start-action-top {display:none}
@@ -70,14 +70,14 @@
 
 .classic-companion-entry { position: relative; display: block; min-height: 176px; padding: 22px; margin: 0 0 28px; overflow: hidden; border: 0; border-radius: 22px; background: var(--surface); }
 .classic-companion-entry .entry-copy { display: flex; flex-direction: column; align-items: flex-start; width: 55%; position: relative; z-index: 1; }
-.classic-companion-entry .entry-copy small { font-size: 11px; margin: 0 0 7px; }
+.classic-companion-entry .entry-copy small { font-size: 12px; margin: 0 0 7px; }
 .classic-companion-entry .entry-copy strong { font-size: 28px; font-weight: 600; letter-spacing: -.6px; line-height: 1.2; }
-.classic-companion-entry .entry-copy > span { color: var(--muted); font-size: 12px; margin-top: 5px; }
-.classic-companion-entry .entry-copy b { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--accent); font-weight: 500; margin-top: 18px; }
+.classic-companion-entry .entry-copy > span { color: var(--muted); font-size: 13px; margin-top: 5px; }
+.classic-companion-entry .entry-copy b { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--accent); font-weight: 500; margin-top: 18px; }
 .classic-companion-entry .entry-copy .ic { width: 15px; height: 15px; }
 .classic-companion-entry .entry-cat { position: absolute; right: 12px; bottom: -6px; }
 .classic-companion-entry .entry-cat .pet-cat { width: 169px; height: 163px; }
-.classic-companion-entry .entry-streak { position: absolute; top: 16px; right: 20px; display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--accent); }
+.classic-companion-entry .entry-streak { position: absolute; top: 16px; right: 20px; display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--accent); }
 .classic-companion-entry .entry-streak .flame-icon { width: 15px; height: 19px; }
 
 .companion { max-width: 560px; }
@@ -90,28 +90,28 @@
 .companion-coin-balance { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 13px; }
 
 .companion .companion-tabs { gap: 0; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
-.companion .companion-tabs button { position: relative; min-height: 48px; background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 2px; font-size: 12px; }
+.companion .companion-tabs button { position: relative; min-height: 48px; background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 2px; font-size: 13px; }
 .companion .companion-tabs button.active { color: var(--accent); background: transparent; border-bottom-color: var(--accent); }
-.companion .pet-heading-meta { justify-content: center; font-size: 12px; }
+.companion .pet-heading-meta { justify-content: center; font-size: 13px; }
 .companion .pet-room { height: 284px; margin: 8px 0 24px; }
 .companion .pet-touch-target, .companion .pet-room .pet-cat { width: 300px; height: 278px; }
 .companion .room-window { display: none; }
 .companion .cat-rug { width: 258px; height: 24px; bottom: 1px; border: 0; opacity: .65; }
 .companion .care-tray { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 19px 18px 10px; }
 .companion .care-tray .care-meters { gap: 24px; margin: 0 0 18px; }
-.companion .care-meter-label { font-size: 11px; }
+.companion .care-meter-label { font-size: 12px; }
 .companion .care-tray .xp-meter { height: 4px; }
 .companion .care-tray .care-actions { gap: 12px; margin: 0; border-top: 1px solid var(--line); padding-top: 12px; }
-.companion .care-actions button { background: none; border: 0; border-radius: 12px; gap: 8px; font-size: 11px; min-height: 83px; padding: 0 0 4px; }
+.companion .care-actions button { background: none; border: 0; border-radius: 12px; gap: 8px; font-size: 12px; min-height: 83px; padding: 0 0 4px; }
 .companion .care-actions button > .ic { box-sizing: content-box; width: 22px; height: 22px; padding: 11px; border-radius: 50%; background: var(--raised); color: var(--accent); }
-.companion .pet-schedule-note { min-height: 0; margin: 8px 0 0; text-align: center; font-size: 11px; }
+.companion .pet-schedule-note { min-height: 0; margin: 8px 0 0; text-align: center; font-size: 12px; }
 .companion .journey-link { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; margin: 14px 0 20px; padding: 16px 2px; }
 .companion .journey-number { border-radius: 50%; background: var(--accent-tint); color: var(--accent); width: 42px; height: 42px; }
-.companion .journey-link small { font-size: 11px; }
+.companion .journey-link small { font-size: 12px; }
 .companion .pet-play-link { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 14px; min-height: 52px; margin-top: 0; font-size: 14px; font-weight: 600; }
 .companion .pet-play-link span { color: inherit; opacity: .8; }
 .companion .pet-play-link:disabled { opacity: .5; }
-.companion .companion-note { border: 0; margin-top: 18px; padding: 0; text-align: center; font-size: 10px !important; }
+.companion .companion-note { border: 0; margin-top: 18px; padding: 0; text-align: center; font-size: 12px !important; }
 
 .companion[data-companion-page="streak"] { max-width: 410px; }
 .companion .streak-screen { display: flex; flex-direction: column; align-items: center; padding: 0 0 20px; }
@@ -122,8 +122,8 @@
 .companion .streak-number > span { margin-top: 10px; font-size: 24px; font-weight: 500; letter-spacing: -.6px; }
 .companion .streak-panel { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
 .companion .streak-calendar { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); list-style: none; padding: 20px 10px 16px; margin: 0 12px; isolation: isolate; }
-.companion .streak-calendar li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; }
-.companion .week-label { line-height: 18px; font-size: 10px; }
+.companion .streak-calendar li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+.companion .week-label { line-height: 18px; font-size: 12px; }
 .companion .week-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--muted); background: var(--raised); line-height: 1; position: relative; z-index: 1; font-variant-numeric: tabular-nums; }
 .companion .week-mark .ic { width: 17px; height: 17px; stroke-width: 2.3; }
 .companion .streak-calendar .studied .week-mark { background: var(--accent-tint); color: var(--accent); }
@@ -133,16 +133,16 @@
 .companion .streak-calendar .future { opacity: .5; }
 .companion .streak-message { text-align: center; margin: 0 16px; padding: 17px 4px 20px; border-top: 1px solid var(--line); }
 .companion .streak-message strong { font-size: 14px; font-weight: 500; }
-.companion .streak-message p { font-size: 12px; line-height: 1.5; color: var(--muted); margin: 7px 0 0; }
+.companion .streak-message p { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 7px 0 0; }
 .companion .streak-continue { width: 100%; margin-top: 22px; min-height: 52px; font-size: 14px; border-radius: 14px; }
 .companion .level-overview { text-align: center; color: var(--accent); margin: 8px 0 24px; }
 .companion .level-overview strong { display: block; font-size: 72px; font-weight: 600; letter-spacing: -3px; line-height: 1; }
 .companion .level-overview span { display: block; margin-top: 8px; font-size: 18px; }
 .companion .roadmap-summary { position: static; background: transparent; border: 0; border-radius: 0; padding: 0 6px 22px; margin-bottom: 0; backdrop-filter: none; }
 .companion .roadmap-summary .row > strong { font-size: 13px; }
-.companion .roadmap-summary .row > span { font-size: 12px; }
+.companion .roadmap-summary .row > span { font-size: 13px; }
 .companion .roadmap-summary .xp-meter { margin-top: 12px; height: 5px; }
-.companion .chapter-label { border: 0; font-size: 12px; padding-block: 15px; color: var(--muted); }
+.companion .chapter-label { border: 0; font-size: 13px; padding-block: 15px; color: var(--muted); }
 .mobile-nav { background: var(--bg); }
 .mobile-nav button { position: relative; background: transparent; border-color: transparent; border-radius: 0; }
 .mobile-nav button.active { background: transparent; border-color: transparent; color: var(--accent); }
@@ -157,7 +157,7 @@
  .classic-companion-entry { padding: 19px 17px; min-height: 170px; }
  .classic-companion-entry .entry-cat { right: 0; }
  .classic-companion-entry .entry-cat .pet-cat { width: 147px; height: 144px; }
- .classic-companion-entry .entry-copy b { font-size: 11px; }
+ .classic-companion-entry .entry-copy b { font-size: 12px; }
  .companion .pet-room { height: 250px; }
  .companion .pet-touch-target, .companion .pet-room .pet-cat { width: 270px; height: 250px; }
  .companion .care-tray { padding-inline: 13px; }
@@ -232,4 +232,4 @@
  .companion:not(.no-motion) .travel-win {animation:miu-arrival .4s ease-out}
 }
 @keyframes miu-arrival {from{transform:translateY(-6px) scale(.9)}to{transform:translateY(0) scale(1)}}
-@media(max-width:365px){.companion .companion-tabs button {font-size:10px}}
+@media(max-width:365px){.companion .companion-tabs button {font-size:12px}}

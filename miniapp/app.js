@@ -1,7 +1,7 @@
 import {SUBJECTS,COMBINATIONS,TOPICS,UNT_SPECIFICATION,topicName,isMulti,shuffle,buildFullExam,buildPractice,isCorrect,questionScore,scoreSession,motivationDue,subjectCompleted,formatTime} from './model.js?v=40';
 import {telegramLink as telegramUrl,telegramConfig,parseFiveInvite,fiveLink} from './telegram-config.js?v=2';
 import {createFamily} from './family-ui.js';
-import {createGuidance} from './guidance.js?v=99';
+import {createGuidance} from './guidance.js?v=101';
 import {createCity} from './city/ui.js';
 import {createAlbumUI} from './album-ui.js';
 import {liveQuizUI} from './live-quiz-ui.js';
@@ -21,7 +21,7 @@ import {REFERRAL_PLUS_FRIENDS,REFERRAL_PLUS_DAYS} from './subscription.js';
 import {BUILTIN_PRIZES,PRIZE_SLOTS,STARTER_PRIZE_PRICES,STARTER_PRIZE_DAYS,PRIZE_MIN_DAYS,PRIZE_BASE_TOKENS,prizeMinimumDays,prizeReady,prizeShelf,safePrizeUrl,deliveryAddress} from './prize-model.js?v=37';
 import {trainingDay,trainingLink,incomingTraining,selectTraining,dailyFive,personalPlan,weeklyLeaders} from './growth-model.js?v=37';
 import {playerLevel,prizeProgress,quizPosition,validQuiz} from './game-model.js?v=12';
-import {createRise} from './rise.js?v=99';
+import {createRise} from './rise.js?v=101';
 import {createNews} from './news.js';
 import {createPlanner} from './planner-ui.js?v=99';
 import {diagnostic} from './planner.js?v=99';
@@ -98,7 +98,7 @@ const planner=createPlanner({window,
 });
 history=history.filter(a=>!a.localOwner||a.localOwner==='guest');
 planner.connect('guest',null);
-const guidance=createGuidance({esc,icon,planner,pair:()=>profileState.id,history:()=>history,dateLabel:a=>dateLabel(a)});
+const guidance=createGuidance({esc,icon,planner,bubbles:(...args)=>rise.bubbles(...args),pair:()=>profileState.id,history:()=>history,dateLabel:a=>dateLabel(a)});
 const cityApi=()=>import('./city/cloud.js');
 const cityAwards=new WeakMap();
 const city=createCity({
@@ -188,6 +188,8 @@ const family=createFamily({window,start:liveInvite,esc,icon,paint:()=>{if(page==
 if(/^family(_[a-f0-9]{32})?$/.test(liveInvite))page='family';
 if(city.invite(liveInvite))page='city';
 let fiveInvite=parseFiveInvite(liveInvite,trainingDay());
+// First visit only. Shared links and returning learners go straight to their page.
+if(page==='home'&&!read('welcomed',false)&&!history.length&&!session&&!quizSession&&!liveInvite&&!requestedTab)page='welcome';
 if(liveInvite.startsWith('live_')&&validLiveCode(liveInvite.slice(5))){live.prepare(liveInvite.slice(5));page='live';}
 const bankCache=new Map();let materialCache=null,materialRequest=null,materialError='',paymentData=null,paymentError='',bankSummary=null;
 async function cloud(){if(!cloudPromise){cloudPromise=import('./cloud.js').then(async m=>{cloudModule=m;if(m.ensureReady)await m.ensureReady();else await m.ready;return m;}).catch(e=>{cloudPromise=null;throw e;});}return cloudPromise;}
@@ -283,7 +285,7 @@ function syncProfileNamePrompt(){
   existing.close();
   existing.remove();
  }
- if(!needsName||modal.open||page==='exam'||(page==='quiz'&&quizSession))return;
+ if(!needsName||modal.open||page==='exam'||page==='welcome'||(page==='quiz'&&quizSession))return;
  const dialog=document.createElement('dialog');
  dialog.id='profile-name-prompt';
  dialog.dataset.uid=account.uid;
@@ -326,13 +328,14 @@ function syncProfileNamePrompt(){
 function go(next){if(page==='family'&&next!=='family')family.clear();if(page==='companion'&&next!=='companion'&&!companion.canLeave(next))return false;cancelLoadingStart();if(page==='live'&&next!=='live')live.stop();page=next;if(next!=='result')result=null;render();window.scrollTo({top:0,behavior:'instant'});$('#main-heading')?.focus({preventScroll:true});return true;}
 const modeName=mode=>({library:'Кітапхана тесті',lab:'Зертхана · күрделі тест',full:'Толық ҰБТ тесті',quick:'Жылдам тест',diagnostic:'Бастапқы диагностика',daily:'Күнделікті тест',subject:'Пәндік тест',topic:'Тақырыптық тест',personal:'Күнделікті 5 сұрақ',duel:'Достық дуэль',assignment:'Топтық тест',mistakes:'Қателермен жұмыс',focus:'Жеке жаттығу'}[mode]||'Тест');
 const dateLabel=stamp=>{const parts=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'numeric',timeZone:'Asia/Almaty'}).formatToParts(new Date(stamp)),part=type=>Number(parts.find(p=>p.type===type)?.value);return `${part('day')} ${['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'][part('month')-1]}`;};
-function nav(active){
+// The phone bar holds five destinations. Results live next to the exam, and the wide sidebar lists them too.
+function nav(active,compact=false){
   const sections=[
     ['home','home','Басты'],['training','book','Дайындық'],['unt','test','ҰБТ'],
-    ['stats','chart','Аналитика'],['coins','gift','Сыйлықтар'],['profile','user','Профиль']
+    ...(compact?[]:[['stats','chart','Нәтижелер']]),['coins','gift','Сыйлықтар'],['profile','user','Профиль']
   ];
   return sections.map(([key,name,label])=>{
-    const selected=key===active;
+    const selected=key===(compact&&active==='stats'?'unt':active);
     return `<button type="button" class="nav-button ${selected?'active':''}" data-action="nav" data-page="${key}" ${selected?'aria-current="page"':''}>${icon(name)}<span>${label}</span></button>`;
   }).join('');
 }
@@ -341,8 +344,7 @@ function shell(content,title='Білім жолы',eyebrow='TALAPKER'){
     family:'profile',news:'home',materials:'training',result:'stats','quiz-result':'training','topic-road':'training',live:'training',competitions:'training',
     city:'training',album:'profile',invite:'profile',payments:'profile',admin:'profile','admin-metrics':'profile'
   })[page]||page;
-  const menu=nav(section);
-  return `<aside class="sidebar"><a href="/" class="brand">${rise.logo}TALAPKER</a><nav aria-label="Негізгі мәзір">${menu}</nav></aside><main class="main page-${page}">${page==='home'?'':`<header class="topbar rise-heading"><p class="eyebrow">${rise.logo}${eyebrow}</p><h1 id="main-heading" tabindex="-1">${title}</h1><div class="top-actions"><button class="avatar" data-action="nav" data-page="profile" aria-label="Профиль">${esc((walletState?.profileName||walletState?.displayName||'Т').slice(0,1).toUpperCase())}</button></div></header>`}${['payments','admin','materials'].includes(page)?`<button class="text-link back-link" data-action="nav" data-page="${page==='materials'?'home':'profile'}">${icon('back')} ${page==='materials'?'Тесттерге қайту':'Профильге қайту'}</button>`:''}${content}</main><nav class="mobile-nav" aria-label="Төменгі мәзір">${menu}</nav>`;
+  return `<aside class="sidebar"><a href="/" class="brand">${rise.logo}TALAPKER</a><nav aria-label="Негізгі мәзір">${nav(section)}</nav></aside><main class="main page-${page}">${page==='home'?'':`<header class="topbar rise-heading"><p class="eyebrow">${rise.logo}${eyebrow==='TALAPKER'?'':`<span>${eyebrow}</span>`}</p><h1 id="main-heading" tabindex="-1">${title}</h1><div class="top-actions"><button class="avatar" data-action="nav" data-page="profile" aria-label="Профиль">${esc((walletState?.profileName||walletState?.displayName||'Т').slice(0,1).toUpperCase())}</button></div></header>`}${['payments','admin','materials'].includes(page)?`<button class="text-link back-link" data-action="nav" data-page="${page==='materials'?'home':'profile'}">${icon('back')} ${page==='materials'?'Тесттерге қайту':'Профильге қайту'}</button>`:''}${content}</main><nav class="mobile-nav" aria-label="Төменгі мәзір">${nav(section,true)}</nav>`;
 }
 function render(studyChange){
   // A wallet or news refresh can re-render the page while a section is open.
@@ -350,7 +352,7 @@ function render(studyChange){
     if(section.open)openHomeSections.add(section.dataset.section);
     else openHomeSections.delete(section.dataset.section);
   }
-  document.body.classList.toggle('exam-active',page==='exam');document.body.classList.toggle('quiz-active',page==='quiz');root.innerHTML=page==='family'?shell(family.view(),'Ата-ана кабинеті'):page==='unt'?untView():page==='city'?shell(city.view(),'Талапкер қаласы'):page==='album'?shell(album.view(),'Жетістіктерім'):page==='news'?shell(news.view(),'ҰБТ жаңалықтары'):page==='topic-road'?topicRoadView():page==='companion'?shell(companion.view(),companion.title()):page==='competitions'?competitionsView():page==='live'?shell(live.view(),'Тікелей квиз'):page==='quiz'?quizView():page==='quiz-result'?quizResultView():page==='exam'?examView():page==='result'?resultView():page==='stats'?statsView():page==='invite'?inviteView():page==='profile'?profileView():page==='training'?trainingView():page==='coins'?coinsView():page==='payments'?paymentsView():page==='admin'?adminView():page==='admin-metrics'?adminMetricsView():page==='materials'?materialsView(studyChange):homeView();if(page==='exam')updateClock();
+  document.body.classList.toggle('exam-active',page==='exam');document.body.classList.toggle('quiz-active',page==='quiz');root.innerHTML=page==='welcome'?rise.welcome():page==='family'?shell(family.view(),'Ата-ана кабинеті'):page==='unt'?untView():page==='city'?shell(city.view(),'Талапкер қаласы'):page==='album'?shell(album.view(),'Жетістіктерім'):page==='news'?shell(news.view(),'ҰБТ жаңалықтары'):page==='topic-road'?topicRoadView():page==='companion'?shell(companion.view(),companion.title()):page==='competitions'?competitionsView():page==='live'?shell(live.view(),'Тікелей квиз'):page==='quiz'?quizView():page==='quiz-result'?quizResultView():page==='exam'?examView():page==='result'?resultView():page==='stats'?statsView():page==='invite'?inviteView():page==='profile'?profileView():page==='training'?trainingView():page==='coins'?coinsView():page==='payments'?paymentsView():page==='admin'?adminView():page==='admin-metrics'?adminMetricsView():page==='materials'?materialsView(studyChange):homeView();if(page==='exam')updateClock();
   const stage=root.querySelector('[data-round-scene]');
   const scene=page+'-'+(stage?.dataset.roundScene||'');
   if(root.dataset.scene!==scene){
@@ -373,12 +375,13 @@ function fiveResults(){
  return Object.fromEntries(Object.entries(stored||{}).filter(([day,ids])=>
   day<=today&&today-day<7&&Array.isArray(ids)&&ids.length<=5&&new Set(ids).size===ids.length));
 }
-function fiveCard(diagnose=false){
+function fiveCard(diagnose=false,letter=''){
  const {day,friend}=fiveRound();
  const missed=fiveResults()[day];
- if(diagnose&&!missed&&friend==null)return `<button class="rise-diagnose" data-action="plan-task" data-step="diagnostic" data-day="${day}"><span>Деңгейімді анықтау <small>· 15 сұрақ</small></span>${icon('arrow')}</button>`;
+ if(diagnose&&!missed&&friend==null)return rise.choice(letter,'plan-task','Деңгейімді анықтау','5 пәннен 15 сұрақ. Осыдан баста',{style:'choice-first rise-diagnose',extra:'data-step="diagnostic" data-day="'+day+'"'});
  const label=friend!=null?'Досыңның нәтижесі · '+friend+'/5':'Күн сынағы';
  const action=missed?'Нәтижең · '+(5-missed.length)+'/5':friend!=null?'Сол 5 сұраққа жауап бер':'Күн сынағын бастау';
+ if(letter)return rise.choice(letter,'five-start',action,friend!=null||missed?label:'5 сұрақ, таймерсіз',{style:'five-card'+(missed?' choice-done':' choice-first'),extra:'data-day="'+day+'"'});
  return `<button class="five-card" data-action="five-start" data-day="${day}">
   <span>${action} <small>· ${friend!=null||missed?label:'5 сұрақ'}</small></span>${icon(missed?'check':'arrow')}
  </button>`;
@@ -405,7 +408,7 @@ function mySubjects(){
   return `<button data-action="topic-practice" data-subject="${subject}" data-topic="${esc(focus.id)}" style="--subject-tone:${tone}">
    <span class="subject-symbol" aria-hidden="true">${esc(symbol)}</span>
    <span class="subject-direction"><b>${esc(SUBJECTS[subject])}</b><span>${esc(focus.label)}</span></span>
-   <span class="subject-count">${done}/${topics.length} ${icon('chevron')}</span></button>`;
+   <span class="subject-count">${done}/${topics.length} ${icon('chevron')}</span>${rise.bubbles(topics.length,done)}</button>`;
  }).join('');
  return `<section class="directions"><h2>Бейіндік пәндерім</h2><div>${cards}</div></section>`;
 }
@@ -450,33 +453,33 @@ function homeView(){
   const plan=planner.home(),diagnose=plan.next?.type==='diagnostic'&&fiveRound().friend==null&&!fiveResults()[fiveRound().day];
   const data=walletState?.uid?(gameHub?.uid===walletState.uid?gameHub:coinData?.uid===walletState.uid?coinData:null):null;
   const balance=data?.wallet?.balance;
+  const name=walletState?.profileName||'';
+  const options=[
+   ...(resume||quizSession?[]:[letter=>fiveCard(diagnose,letter)]),
+   letter=>rise.choice(letter,'setup-full','Толық ҰБТ тапсыру',`120 сұрақ. <span class="hero-access">${access}</span>`,{style:'start-action-test'}),
+   letter=>rise.choice(letter,'quiz-open','Квиз ойнау','10 сұрақ, 5 минут',{style:'start-action-quiz'}),
+   planner.hasMistakes()?letter=>rise.choice(letter,'setup-mistakes','Қателерімді түзету','Бұрын қате кеткен сұрақтар')
+    :letter=>rise.choice(letter,'open-topic-road','Тақырып оқу','Қысқа түсіндірме, квиз, тест')
+  ];
   const target=selectedGoal(data?.prizes||[]);
   const prize=target&&prizeShelf([target]).find(p=>p.id===target.id);
   return shell(`
-    ${rise.hero({news:news.teaser(),avatar:(walletState?.profileName||walletState?.displayName||'Т').slice(0,1).toUpperCase(),
+    ${rise.hero({avatar:(walletState?.profileName||walletState?.displayName||'Т').slice(0,1).toUpperCase(),
       streak:companion.streak(),balance:balance==null?(walletState?'…':'0'):coinNumber(balance),goal:plan.goal,
-      full:plan.full,prior:plan.full&&previousMatching(plan.full),diagnose})}
+      full:plan.full,prior:plan.full&&previousMatching(plan.full)})}
     ${resume?`<section class="resume-card" aria-label="Аяқталмаған тест"><div class="grow"><h2>${modeName(session.mode)}</h2><p>${answered}/${session.questions.length} сұраққа жауап бердің · ${session.index+1}-сұрақтан жалғастыр</p></div>${button(`${session.activation==='pending'?'Бастауды аяқтау':'Жалғастыру'} ${icon('arrow')}`,session.activation==='pending'?'activate-pending':'resume')}</section>`:''}
     ${quizSession?`<section class="quiz-resume-banner"><span>${icon('bolt')} Аяқталмаған квиз · уақыт жүріп жатыр</span>${button('Жалғастыру','quiz-open','secondary small')}</section>`:''}
-    <section class="test-hero start-actions" aria-label="Негізгі әрекеттер">
-      ${resume||quizSession?'':fiveCard(diagnose)}
-      <button class="start-action start-action-test" data-action="setup-full">
-        <span class="start-action-top">${icon('test')}${icon('arrow')}</span>
-        <strong>Тест тапсыру</strong><span class="start-action-meta">Толық ҰБТ · 120 сұрақ</span>
-        <small class="hero-access">${access}</small>
-      </button>
-      <button class="start-action start-action-quiz" data-action="quiz-open">
-        <span class="start-action-top">${icon('bolt')}${icon('arrow')}</span>
-        <strong>Квиз ойнау</strong><span class="start-action-meta">10 сұрақ · 5 минут</span>
-        <small>${walletState?'Квиз жолы · 5 пән':'Жеке жаттығу'}</small>
-      </button>
+    <section class="test-hero start-actions" aria-labelledby="choice-heading">
+      <h2 id="choice-heading">${name?esc(name)+', бүгін':'Бүгін'} не істейміз?</h2>
+      ${options.map((option,i)=>option('ABCD'[i])).join('')}
     </section>
     ${diagnose?'':planner.card()}
     ${mySubjects()}
     ${studyHomeCard()}
+    ${news.teaser()}
     ${rise.rewards(prize&&balance!=null?{prize,photo:prizePhoto(prize),progress:prizeProgress(balance,prize)}:{})}
     <div class="home-sections">
-      ${homeSection('practice','book',diagnose?'Жаттығулар мен жоспар':'Жаттығулар',`
+      ${homeSection('practice','book',diagnose?'Барлық жаттығу мен жоспар':'Барлық жаттығу',`
         ${diagnose?planner.card():''}
         ${diagnose||resume||quizSession?`<div class="daily-links">${fiveCard()}</div>`:''}
         <section class="home-practice" aria-labelledby="practice-heading">
@@ -491,7 +494,7 @@ function homeView(){
           </div>
         </section>
       `)}
-      ${homeSection('play','bolt','Ойындар мен жарыстар',`
+      ${homeSection('play','bolt','Жарыстар мен ойындар',`
         ${companion.world()}
         <section class="home-events" aria-label="Квиз жарыстары">${competitionCard()}${liveQuizCard()}</section>
         <div class="daily-links">${companion.travelCard()}
@@ -499,7 +502,7 @@ function homeView(){
         </div>
         ${companion.entry()}
       `)}
-      ${homeSection('progress','grid','Прогресс және бонустар',`
+      ${homeSection('progress','grid','Токен, бонус, жазылым',`
         <button type="button" class="token-guide-link" data-action="nav" data-page="coins" data-coin-tab="earn">
           ${tokenMark}<span>Токенді қалай жинаймын?</span>${icon('chevron')}
         </button>
@@ -554,7 +557,7 @@ async function profileConnection(){
 }
 function syncInitialProfile(){
  if(walletState?.telegram!==true||profileOwner!==walletState.uid||profileState.confirmed!==false||
-    modal.open||$('#profile-name-prompt')?.open||['family','exam','quiz','live'].includes(page)||startBusy)return;
+    modal.open||$('#profile-name-prompt')?.open||['family','exam','quiz','live','welcome'].includes(page)||startBusy)return;
  profilePicker(false,true);
 }
 function profilePicker(fromTest,firstVisit=false){
@@ -1177,7 +1180,7 @@ function profileView(){
       <div class="card profile-identity" aria-label="Telegram аккаунты">${account}${cloudError?`<p role="alert" class="error">${esc(cloudError)}</p>${button('Қайта қосылу','refresh-wallet','secondary small')}`:''}</div>
       <div class="profile-links">
         <button class="guide-link" data-action="nav" data-page="family">${icon('user')}<span><strong>Ата-ана кабинеті</strong><small>Апталық нәтиже және Telegram есебі</small></span>${icon('chevron')}</button>
-        <button class="guide-link" data-action="nav" data-page="coins">${icon('gift')}<span><strong>Сыйлықтар</strong><small>Токендер, тапсырыстар және тарих</small></span>${icon('chevron')}</button>
+        <button class="guide-link" data-action="nav" data-page="stats">${icon('chart')}<span><strong>Нәтижелерім</strong><small>Пән, тақырып және тест тарихы</small></span>${icon('chevron')}</button>
         <button class="guide-link" data-action="nav" data-page="materials">${icon('book')}<span><strong>Оқу материалдары</strong></span>${icon('chevron')}</button>
       </div>
       ${walletState?'':homePlanPrompt()}
@@ -1188,7 +1191,7 @@ function profileView(){
         <label class="settings-item"><span>Тест кезіндегі мотивация</span><input class="switch" type="checkbox" id="motivation-setting" ${read('motivations',true)?'checked':''}></label><p class="profile-note">Әр сағаттан және аяқталған пәннен кейін шығады. Таймер тоқтамайды.</p></div>
       <div class="profile-collection">${album.entry()}${city.entry()}${companion.shortcut('pet','Менің мысығым')}</div>
     </div>
-  </section><div class="page-actions">${button(icon('book')+' Көмек және қолдау','help','secondary')}<a class="btn secondary" href="privacy.html" target="_blank" rel="noopener">Деректер туралы</a></div>`,'Профиль');
+  </section><div class="page-actions">${button(icon('book')+' Көмек және қолдау','help','secondary')}${button('Кіріспе бет','welcome-open','secondary')}<a class="btn secondary" href="privacy.html" target="_blank" rel="noopener">Деректер туралы</a></div>`,'Профиль');
 }
 
 async function loadPayments(){
@@ -1593,6 +1596,11 @@ document.addEventListener('click',async event=>{
     if(action.startsWith('family-'))return await family.act(action,target);
     if(action.startsWith('city-'))return await city.act(action,target);
     if(action.startsWith('album-'))return album.act(action,target,page);
+    if(action==='welcome-start'){
+     write('welcomed',true);go('home');void news.refresh();
+     await loadGameHub();if(page==='home'&&!modal.open)render();return;
+    }
+    if(action==='welcome-open')return go('welcome');
     if(action==='world-return'){if(modal.open)closeModal();companion.open('games');return;}
     if(action==='rise-logic')return rise.startGrid();
     if(action==='rise-rotate')return rise.turn(Number(target.dataset.rotate));
@@ -1915,7 +1923,7 @@ document.addEventListener('visibilitychange',()=>{
  if(!document.hidden&&['home','news'].includes(page))void news.refresh();
 });
 refreshWallet().then(()=>{if(page===entryPage)return refreshPageData(entryPage);});
-if(page==='home'||page==='materials')loadMaterials();
+if(['home','welcome','materials'].includes(page))loadMaterials();
 
 fetch('data/catalog.json?v=40').then(r=>{if(!r.ok)throw new Error('catalog');return r.json();}).then(data=>{bankSummary=data;if(page==='home'&&!modal.open)render();}).catch(()=>{});
 
@@ -1926,7 +1934,7 @@ document.addEventListener('toggle',event=>{const el=event.target;if(page==='exam
 function helpModal(){openModal(`<h2 id="modal-title">Көмек және қолдау</h2><p><b>Тегін жаттығулар.</b> «Бірден тексеру» режимінде әр жауаптан кейін түсіндірме шығады. Диагностикада, күндік және тақырыптық тестте, қателерді қайталағанда талдау тегін.</p><p><b>Жазылым.</b> Plus 30 күнге ${formatKzt(SUBSCRIPTION_PLANS[0].amountKzt)}, күніне 5 толық тест. Pro 30 күнге ${formatKzt(SUBSCRIPTION_PLANS[1].amountKzt)}, күніне 10 тест, апталық салыстыру және жеке жаттығу. Екі жазылымда да дұрыс жауаптар мен түсіндірмелер ашылады. Лимит Алматы уақытымен 00:00-де жаңарады, автоматты ақша алынбайды.</p><p><b>Толық тест</b> — 120 сұрақ, 240 минут. Қысқа тесттер тегін, толық тестке 1 қолжетімділік жұмсалады. Тест жалғасып тұрғанда таймер тоқтамайды.</p><p><b>Дос шақыру:</b> досың жеке сілтемеңмен алғаш Telegram арқылы тіркелгенде +20 токен беріледі.</p><p><b>Нәтиже:</b> жауаптар мен статистика осы құрылғыда сақталады. Браузер деректерін тазартсаң, жергілікті тарих өшеді. Сатып алған тесттер мен бонустар Telegram аккаунтыңда қалады.</p><p><b>Төлем.</b> Пакетті таңда да, «Қолдауға жазу» батырмасымен өтінімді жібер. Сатып алым төлем расталғанда қосылады.</p><p>Сұрақтағы қатені хабарлағанда пәнін, сұрақ мәтінін және қажет болса скриншотын жібер. Карта деректерін немесе SMS кодты жіберме.</p><div class="dialog-actions"><a class="btn secondary" href="${supportChat}" data-action="open-telegram">@ltls777 · қолдау</a>${button('Түсінікті','close-modal')}</div>`);}
 function syncTelegramNavigation(){
  const app=window.Telegram?.WebApp;if(!app||app.platform==='unknown')return;
- try{if(app.isVersionAtLeast?.('6.1')){if(page==='home')app.BackButton?.hide();else app.BackButton?.show();}if(app.isVersionAtLeast?.('6.2')){if(page==='exam'&&session||page==='quiz'&&quizSession||page==='companion'&&companion.hasActiveGame())app.enableClosingConfirmation?.();else app.disableClosingConfirmation?.();}}catch{}
+ try{if(app.isVersionAtLeast?.('6.1')){if(['home','welcome'].includes(page))app.BackButton?.hide();else app.BackButton?.show();}if(app.isVersionAtLeast?.('6.2')){if(page==='exam'&&session||page==='quiz'&&quizSession||page==='companion'&&companion.hasActiveGame())app.enableClosingConfirmation?.();else app.disableClosingConfirmation?.();}}catch{}
 }
 window.Telegram?.WebApp?.onEvent?.('backButtonClicked',()=>{
  if(startOperation?.phase==='activating'||$('#profile-name-prompt')?.open||modal.querySelector('[data-initial-profile]'))return;
@@ -2167,19 +2175,27 @@ function trainingView(){
  let content='';
  if(trainingRoomId)content=trainingRoomView();
  else if(trainingGroupId)content=trainingGroupView();
- else content=`<section class="training-hero card"><span class="chip purple">КҮН САЙЫН 5 СҰРАҚ</span><h2>Өзіңнің кешегі нәтижеңнен оз</h2><p>Әлсіз тақырыбыңа 5 сұрақ. Үш күннен кейін қайта тексеріп, өзгерісті көр.</p>${button(done?'Бүгінгі қадам аяқталды ✓':'Бүгінгі 5 сұрақты бастау','training-personal','',done?'disabled':'')}<small>Тегін · 10 минут · +5 токен, күніне бір рет</small></section><section class="card marathon-card"><div class="row between"><div><p class="eyebrow">7 КҮНДІК МАРАФОН</p><h2>${step||completedCycle?completedCycle?'Тағы бір белес аяқталды!':`${step} / 7 күн`:'Бүгіннен баста'}</h2></div><span class="chip purple">+30 токен</span></div><div class="marathon-days" aria-label="${step} күн орындалған">${Array.from({length:7},(_,i)=>`<span class="${i<step||completedCycle?'done':''}">${i<step||completedCycle?'✓':i+1}</span>`).join('')}</div><p class="profile-note">Күнделікті бес сұраққа түгел жауап беріп, нәтижені раста. Әр 7 аяқталған күнге 30 токен қосылады. Үзіліс прогресті өшірмейді.${progress.days?` Барлығы: ${progress.days} күн.`:''}</p></section>${trainingData?.rooms.length?`<div class="section-title"><h2>Дуэльдерің</h2></div><section class="card">${trainingData.rooms.sort((a,b)=>stampTraining(b.createdAt)-stampTraining(a.createdAt)).slice(0,20).map(r=>`<button class="training-list-row" data-action="training-open-room" data-id="${esc(r.id)}"><span><strong>${esc(SUBJECTS[r.subject]||r.title)}</strong><small>${r.doneUids.length===2?'Аяқталды':stampTraining(r.expiresAt)<Date.now()?'Мерзімі өтті':r.guestUid?'Досың қосылды':'Досыңды күтуде'}</small></span>${icon('chevron')}</button>`).join('')}</section>`:''}${trainingData?.groups.length?`<div class="section-title"><h2>Топтарың</h2></div><section class="card">${trainingData.groups.map(g=>`<button class="training-list-row" data-action="training-open-group" data-id="${esc(g.id)}"><span><strong>${esc(g.title)}</strong><small>${g.ownerUid===trainingData.uid?'Сен топ иесісің':'Оқу тобы'}</small></span>${icon('chevron')}</button>`).join('')}</section>`:''}`;
+ else content=`<section class="training-hero card"><h2>Күн сайын 5 сұрақ</h2><p>Әлсіз тақырыбыңа 5 сұрақ. Үш күннен кейін қайта тексеріп, өзгерісті көр.</p>${button(done?'Бүгінгі қадам аяқталды ✓':'Бүгінгі 5 сұрақты бастау','training-personal','',done?'disabled':'')}<small>Тегін, 10 минут. Күніне бір рет +5 токен</small></section><section class="card marathon-card"><div class="row between"><div><p class="marathon-name">7 күндік марафон</p><h2>${step||completedCycle?completedCycle?'Тағы бір белес аяқталды!':`${step} / 7 күн`:'Бүгіннен баста'}</h2></div><span class="chip purple">+30 токен</span></div><div class="marathon-days" aria-label="${step} күн орындалған">${Array.from({length:7},(_,i)=>`<span class="${i<step||completedCycle?'done':''}">${i<step||completedCycle?'✓':i+1}</span>`).join('')}</div><p class="profile-note">Күнделікті бес сұраққа түгел жауап беріп, нәтижені раста. Әр 7 аяқталған күнге 30 токен қосылады. Үзіліс прогресті өшірмейді.${progress.days?` Барлығы: ${progress.days} күн.`:''}</p></section>${trainingData?.rooms.length?`<div class="section-title"><h2>Дуэльдерің</h2></div><section class="card">${trainingData.rooms.sort((a,b)=>stampTraining(b.createdAt)-stampTraining(a.createdAt)).slice(0,20).map(r=>`<button class="training-list-row" data-action="training-open-room" data-id="${esc(r.id)}"><span><strong>${esc(SUBJECTS[r.subject]||r.title)}</strong><small>${r.doneUids.length===2?'Аяқталды':stampTraining(r.expiresAt)<Date.now()?'Мерзімі өтті':r.guestUid?'Досың қосылды':'Досыңды күтуде'}</small></span>${icon('chevron')}</button>`).join('')}</section>`:''}${trainingData?.groups.length?`<div class="section-title"><h2>Топтарың</h2></div><section class="card">${trainingData.groups.map(g=>`<button class="training-list-row" data-action="training-open-group" data-id="${esc(g.id)}"><span><strong>${esc(g.title)}</strong><small>${g.ownerUid===trainingData.uid?'Сен топ иесісің':'Оқу тобы'}</small></span>${icon('chevron')}</button>`).join('')}</section>`:''}`;
  const inMatch=Boolean(trainingRoomId||trainingGroupId);
  const matchNav=`<div class="match-nav">${button(icon('back')+' Жарыстар','training-home','secondary small')}${matchSoundButton()}</div>`;
- return shell(`${inMatch?matchNav:quizLaunchCard()+quizEntry('layers','Тақырыптық оқу жолы','Квиз және тақырыптық тест','open-topic-road')+quizEntry('book','Оқу материалдары','Сабақтар мен тақырыптар','nav','data-page="materials"')+
-   `<div class="training-practice">${button('Пәндік тест','setup-subject','secondary')}${button('Қателерім','setup-mistakes','secondary')}</div>`+
-   `<div class="section-title"><h2>Бірге дайындал</h2>${button('Билет алу','duel-ticket-shop','secondary small')}</div>
-    ${competitionCard()}${liveQuizCard()}
-    <div class="training-practice">
-      ${button(icon('bolt')+' Дуэль ашу','training-new-duel','secondary')}
-      ${button(icon('user')+' Топ құру','training-new-group','secondary')}
-    </div>
-    <p class="profile-note">Дуэль · 10 сұрақ · 10 минут. ${duelQuotaNote()}<br>Топта сыныптастарыңмен ортақ рейтингке қатысасың.</p>`}${!walletState?`<section class="card">${accountForm()}</section>`:''}${trainingError?`<div class="card"><p role="alert" class="error">${esc(trainingError)}</p>${button('Қайта жүктеу','training-refresh','secondary')}</div>`:walletState&&!trainingData?'<p class="profile-note" role="status">Прогресс жүктелуде…</p>':''}${content}
-   ${inMatch?'':companion.shortcut('games','Талапкер әлемі','Миумен бірге')+limitPlanPrompt('duel')}`,'Дайындық');
+ const account=`${!walletState?`<section class="card">${accountForm()}</section>`:''}${trainingError?`<div class="card"><p role="alert" class="error">${esc(trainingError)}</p>${button('Қайта жүктеу','training-refresh','secondary')}</div>`:walletState&&!trainingData?'<p class="profile-note" role="status">Прогресс жүктелуде…</p>':''}`;
+ if(inMatch)return shell(matchNav+account+content,'Дайындық');
+ return shell(`${quizLaunchCard()}
+   <div class="section-title"><h2>Өзің дайындал</h2></div>
+   ${quizEntry('layers','Тақырып оқу','Қысқа түсіндірме, квиз, тест','open-topic-road')}
+   ${quizEntry('book','Сабақтар','ҰБТ пәндері бойынша материалдар','nav','data-page="materials"')}
+   ${quizEntry('test','Пәндік тест','Бір пәннен қысқа тест','setup-subject')}
+   ${quizEntry('refresh','Қателерім','Қате кеткен сұрақтарды қайтала','setup-mistakes')}
+   ${content}
+   <div class="section-title"><h2>Достармен дайындал</h2>${button('Билет алу','duel-ticket-shop','secondary small')}</div>
+   <div class="training-practice">
+     ${button(icon('bolt')+' Дуэль ашу','training-new-duel','secondary')}
+     ${button(icon('user')+' Топ құру','training-new-group','secondary')}
+   </div>
+   <p class="profile-note">Дуэльде 10 сұрақ, 10 минут. ${duelQuotaNote()}<br>Топта сыныптастарыңмен ортақ рейтингке қатысасың.</p>
+   ${competitionCard()}${liveQuizCard()}
+   ${account}
+   ${companion.shortcut('games','Талапкер әлемі','Миумен бірге')+limitPlanPrompt('duel')}`,'Дайындық');
 }
 function stampTraining(t){return t?.toMillis?.()||t?.seconds*1000||0;}
 function duelLineup(room,uid){
