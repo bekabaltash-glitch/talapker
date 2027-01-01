@@ -1,8 +1,8 @@
 import {albumViewModel,mergeAlbum,quizAlbum,newAwards} from './album.js';
 import {scheduleReminder} from './reminder-model.js';
-import {SUBJECTS} from './model.js?v=37';
+import {SUBJECTS} from './model.js?v=40';
 import {trainingDay} from './growth-model.js?v=36';
-import {rehearse,revisionCalendar,calendar,dateOf,grant,medals,merge,pack,pending,plan,preferences,recent,record,reminder,reviewQuestions,tracks} from './planner.js';
+import {rehearse,revisionCalendar,calendar,dateOf,medals,merge,pack,pending,plan,preferences,recent,record,reminder,reviewQuestions} from './planner.js?v=99';
 
 export function createPlanner({window,read,write,button,icon,esc,subjects,attempts,restore,paint,toast,open,close,setup,quiz,link,canRemind}){
  const {document}=window;
@@ -113,7 +113,6 @@ export function createPlanner({window,read,write,button,icon,esc,subjects,attemp
    ${next?'':'<p class="plan-sub">Бүгінгі жоспар орындалды. Ертең жаңа тапсырмалар ашылады.</p>'}
    ${calendarView()}
    <div class="plan-foot"><button data-action="plan-medals">${icon('spark')}Медальдар · ${book.earned.length}/${medals.length}</button>
-    <button data-action="nav" data-page="grants">${icon('chart')}Грант</button>
     <button data-action="plan-settings" aria-label="Еске салу уақытын баптау">${icon('clock')}${book.prefs.time||'Еске салу'}</button></div>
   </section>`;
  }
@@ -133,29 +132,9 @@ export function createPlanner({window,read,write,button,icon,esc,subjects,attemp
    ${p.time?button('Күнтізбеге жүктеу (.ics)','plan-calendar','secondary wide')+'<p>Сақталған уақыт бойынша күн сайын ҰБТ күніне дейін, күн көрсетілмесе 30 күнге. Файлды күнтізбеңе қос. Кейін өзгерістерді күнтізбеде бөлек жаса.</p>':''}
    <p id="plan-error" role="alert"></p>
    ${button('Сақтау','plan-save','wide')}
-   <div class="plan-controls">${button('Диагностиканы бастау','plan-diagnose','secondary wide')}
-   ${button('Грант шегін тексеру','plan-grant','secondary wide')}</div>
+   ${button('Диагностиканы бастау','plan-diagnose','secondary wide')}
    ${owner==='guest'?'<p>Қонақ жоспары осы құрылғыда сақталады.</p>':`<button class="text-link" data-action="plan-sync">${icon('refresh')}${status||'Жоспарды жаңарту'}</button>`}
    </div>`);
- }
- function grantDialog(){
-  const p=book.prefs,{full}=current(),check=grant(full,p);
-  const result=check?`<section class="plan-comparison"><h3>${full.score} / 140 · соңғы толық сынақ</h3>
-   <p>${check.gap?'Жалпы шекке '+check.gap+' балл жетпейді.':'Жалпы шекке жеттің.'} Шек — ${check.minimum} балл.</p>
-   <p>${check.missing.length?'Пәндік шекке жетпегені — '+check.missing.map(s=>esc(SUBJECTS[s.subject])+' (тағы '+s.gap+' балл)').join(', ')+'.':'Бес пәннің де шегіне жеттің.'}</p>
-   ${check.difference===null?'':`<p><b>${esc(p.program||'Таңдаған бағдарламаң')}</b> · ${p.cutoff} балл. ${check.difference===0?'Өткен жылғы балмен тең.':Math.abs(check.difference)+' балл '+(check.difference<0?'төмен.':'жоғары.')}</p>`}
-   </section>`:full?'':'<p>Салыстыру үшін осы бес пәннен толық ҰБТ сынағын тапсыр. Қысқа тест балы қолданылмайды.</p>';
-  show(`<div class="plan-dialog">${header('Грантқа дайындық')}
-   ${result}
-   <button class="text-link" data-action="nav" data-page="grants">Грант навигаторын ашу →</button>
-   <label class="field">Бағыт немесе оқу орны · 2026<select id="plan-track"><option value="">Таңда</option>${Object.entries(tracks).map(([id,[name,min]])=>`<option value="${id}" ${id===p.track?'selected':''}>${name} · ${min}</option>`).join('')}</select></label>
-   <label class="field">ЖОО мен бағдарлама (міндетті емес)<input id="plan-program" maxlength="72" placeholder="Мысалы, B057" value="${esc(p.program)}"></label>
-   <label class="field">Өткен жылғы гранттың өту балы<input type="number" id="plan-cutoff" inputmode="numeric" min="1" max="140" placeholder="Өзің білсең, енгіз" value="${p.cutoff||''}"></label>
-   <p id="plan-error" role="alert"></p>
-   ${button(full?'Салыстыру':'Таңдауды сақтау','plan-compare','wide')}
-   ${full?'':button('Толық сынаққа өту','plan-full','secondary wide')}
-   <p>Бұл — бағдар. Конкурсқа қатысу шегі грант алуға кепілдік бермейді. ЖОО жоғары шек белгілей алады. Квота мен конкурс өзгеріп отырады.</p>
-   <p><a href="https://www.gov.kz/org/sci/press/news/details/1256968" target="_blank" rel="noopener">2026 жылғы жалпы шектер</a> · <a href="https://testcenter.kz/?page_id=23360" target="_blank" rel="noopener">Пәндік шектер</a> · <a href="https://testcenter.kz/?page_id=23112" target="_blank" rel="noopener">ҰТО деректері</a></p></div>`);
  }
  function shelf(){
   return `<section class="medal-shelf">${medals.map(([id,title,text,symbol])=>{
@@ -175,7 +154,6 @@ export function createPlanner({window,read,write,button,icon,esc,subjects,attemp
   const field=id=>document.querySelector('#plan-'+id);
   const error=msg=>{field('error').textContent=msg;};
   if(name==='plan-settings')return settings();
-  if(name==='plan-grant')return grantDialog();
   if(name==='plan-medals')return show(header('Медальдар · '+book.earned.length+' / '+medals.length)+shelf());
   if(name==='plan-sync'){target.disabled=true;await sync();if(target.isConnected&&document.querySelector('#modal')?.open)settings();return;}
   if(name==='plan-calendar'){
@@ -185,32 +163,27 @@ export function createPlanner({window,read,write,button,icon,esc,subjects,attemp
    a.download='talapker.ics';a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'}));
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);return;
   }
-  if(name==='plan-save'||name==='plan-compare'){
-   const compare=name==='plan-compare',id=compare?'cutoff':'goal';
-   const changes=compare?{track:field('track').value,program:field('program').value}:{time:field('time').value,date:field('date').value};
-   if(compare&&!changes.track)return error('Бағытыңды таңда.');
-   if(!field(id).checkValidity())return error('1 мен 140 арасындағы бүтін санды енгіз.');
-   if(!compare&&((!field('date').checkValidity()&&field('date').value!==book.prefs.date)||!field('time').checkValidity()))return error('Күн мен уақытты тексер.');
-   if(!compare){
-    changes.telegram=!!field('telegram')?.checked&&!!changes.time;
-    if(!changes.time&&field('telegram')?.checked&&!book.prefs.telegram)return error('Еске салатын уақытты таңда.');
-    if(changes.telegram&&changes.date&&changes.date<dateOf(trainingDay()))return error('ҰБТ күні өтіп кетті. Күнді жаңарт немесе өшір.');
-    if(changes.telegram&&!book.prefs.telegram){
-     const app=window.Telegram?.WebApp,uid=owner;
-     target.disabled=true;
-     const allowed=app?.initDataUnsafe?.user?.allows_write_to_pm===true||await new Promise(resolve=>{
-      if(!app?.requestWriteAccess)return resolve(false);
-      try{app.requestWriteAccess(result=>resolve(result===true));}catch{resolve(false);}
-     });
-     if(!target.isConnected||uid!==owner)return;
-     target.disabled=false;
-     if(!allowed)return error('Telegram-да ботқа хабарлама жіберуге рұқсат бер. Қажет болса, боттан Start басып, қайта кір.');
-    }
+  if(name==='plan-save'){
+   const changes={time:field('time').value,date:field('date').value};
+   if(!field('goal').checkValidity())return error('1 мен 140 арасындағы бүтін санды енгіз.');
+   if((!field('date').checkValidity()&&field('date').value!==book.prefs.date)||!field('time').checkValidity())return error('Күн мен уақытты тексер.');
+   changes.telegram=!!field('telegram')?.checked&&!!changes.time;
+   if(!changes.time&&field('telegram')?.checked&&!book.prefs.telegram)return error('Еске салатын уақытты таңда.');
+   if(changes.telegram&&changes.date&&changes.date<dateOf(trainingDay()))return error('ҰБТ күні өтіп кетті. Күнді жаңарт немесе өшір.');
+   if(changes.telegram&&!book.prefs.telegram){
+    const app=window.Telegram?.WebApp,uid=owner;
+    target.disabled=true;
+    const allowed=app?.initDataUnsafe?.user?.allows_write_to_pm===true||await new Promise(resolve=>{
+     if(!app?.requestWriteAccess)return resolve(false);
+     try{app.requestWriteAccess(result=>resolve(result===true));}catch{resolve(false);}
+    });
+    if(!target.isConnected||uid!==owner)return;
+    target.disabled=false;
+    if(!allowed)return error('Telegram-да ботқа хабарлама жіберуге рұқсат бер. Қажет болса, боттан Start басып, қайта кір.');
    }
    const wasTelegram=book.prefs.telegram;
-   const prefs=preferences({...book.prefs,...changes,[id]:Number(field(id).value),updated:Date.now()});
+   const prefs=preferences({...book.prefs,...changes,goal:Number(field('goal').value),updated:Date.now()});
    const saving=save(merge(book,{prefs}));
-   if(compare)return grantDialog();
    if(wasTelegram||prefs.telegram){
     const ready=prefs.telegram?connection?.reminderServiceReady?.():false;
     target.disabled=true;target.textContent='Сақталуда…';

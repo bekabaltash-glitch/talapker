@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {SUBJECTS,COMBINATIONS} from '../model.js';
 import {trainingDay} from '../growth-model.js';
-import {rehearse,revisionCalendar,diagnostic,merge,record,reviewQuestions,plan,grant,preferences,reminder,calendar} from '../planner.js';
+import {rehearse,revisionCalendar,diagnostic,merge,record,reviewQuestions,plan,preferences,reminder,calendar} from '../planner.js';
 
 const now=Date.parse('2026-12-21T12:00:00Z'),day=trainingDay(now);
 const required=['history','reading','mathLiteracy'],subjects=[...required,...COMBINATIONS[0]];
@@ -42,12 +42,14 @@ test('corrected items stay resolved after merging offline data and private keys 
  assert.deepEqual(merge(corrected,corrected),corrected);
  for(const mode of ['duel','assignment'])assert.deepEqual(record(merge(),{...baseline,mode,questions:[q]}).reviews,[]);
 });
-test('grant check uses only matching complete full exams, including subject minima and optional historical comparison',()=>{
+test('the personal goal ignores retired admission settings and keeps complete exams from the selected profile',()=>{
  const exam={...baseline,id:'full',mode:'full',maximum:140,score:93,
  subjects:subjects.map((subject,i)=>({subject,score:[15,2,8,36,32][i],maximum:[20,10,10,50,50][i]}))};
  const book=record(merge({prefs:{updated:now,goal:90,track:'national',cutoff:100}}),exam);
  const {full}=plan(book,book.rows,subjects,day);
- assert.deepEqual(grant(full,book.prefs),{minimum:65,missing:[{subject:'reading',gap:1}],gap:0,difference:-7});
+ assert.equal(full.score,93);
+ assert.equal(book.prefs.goal,90);
+ assert.equal('track' in book.prefs||'program' in book.prefs||'cutoff' in book.prefs,false);
  assert.ok(book.earned.includes('goal'));
  const more=merge(book,{rows:Array.from({length:60},(_,i)=>({...baseline,id:'r'+i,mode:'quick',completedAt:now+i+1}))});
  assert.equal(more.rows.length,50);

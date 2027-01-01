@@ -86,3 +86,40 @@ test('mixed-topic items contribute to subject results without mislabeling a weak
  assert.equal(result.subjects[0].score,mixed.points);
  assert.deepEqual(result.topics,[]);
 });
+
+test('history intensive practice alternates two complete sources without reusing the previous ones',()=>{
+ const recent=[];
+ for(let round=0;round<3;round++){
+  const qs=buildFullExam(bank,COMBINATIONS[0],random,{recentIds:recent}).filter(q=>q.subject==='history');
+  assert.ok(qs.slice(0,10).every(q=>q.type==='singleChoice'));
+  for(const start of [10,15]){
+   const block=qs.slice(start,start+5);
+   assert.ok(block.every(q=>q.contextId===block[0].contextId&&q.type==='contextSingle'&&!recent.includes(q.id)));
+   assert.deepEqual(block.map(q=>q.contextPosition),[0,1,2,3,4]);
+   recent.push(...block.map(q=>q.id));
+  }
+ }
+});
+
+test('all Arena-linked IDs survive curation and archived assignments cannot enter active pools',()=>{
+ const {subjects,cases}=JSON.parse(readFileSync(new URL('../quiz-data/arena-practice.json',import.meta.url)));
+ for(const [subject,questions] of Object.entries(banks)){
+  const active=new Set([...questions,...(cases[subject]||[])].map(q=>q.id));
+  for(const [,ids] of subjects[subject]||[])for(const id of ids)assert.ok(active.has(id),id);
+  const archive=JSON.parse(readFileSync(new URL('../legacy-training/'+subject+'.json',import.meta.url)));
+  for(const q of archive){
+   assert.ok(!active.has(q.id));
+   assert.deepEqual(QUESTION_KEYS[q.id],[subject,q.type,q.points,q.correctAnswers.join(''),q.options.map(o=>o.id).join('')]);
+  }
+ }
+});
+
+test('joint choices do not disclose the key through component frequency',()=>{
+ for(const q of bank.filter(q=>q.difficulty!=='easy'&&(q.family.startsWith('integrated_')||q.family==='shared_text_analysis'))){
+  const rows=q.options.map(o=>o.text.split(/; (?=\d — )/));
+  for(let i=0;i<rows[0].length;i++){
+   assert.equal(rows.filter(r=>r[i]===rows[0][i]).length,2,q.id);
+   assert.equal(new Set(rows.map(r=>r[i])).size,2,q.id);
+  }
+ }
+});

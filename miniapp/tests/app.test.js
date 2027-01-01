@@ -48,13 +48,13 @@ const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
  .replace("import('./admin-metrics-cloud.js')",'Promise.resolve(globalThis.__ADMIN_METRICS_CLOUD)')
  .replace("import {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,assessmentPoints,studyRewardDaysFor} from './study-rewards.js';",'const {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,assessmentPoints,studyRewardDaysFor}=globalThis.__STUDY_REWARDS;')
  .replace("import {createFamily} from './family-ui.js';",'const createFamily=globalThis.__FAMILY;')
- .replace("import {createGuidance} from './guidance.js';",'const createGuidance=globalThis.__GUIDANCE;')
+ .replace("import {createGuidance} from './guidance.js?v=99';",'const createGuidance=globalThis.__GUIDANCE;')
  .replace("import {createCity} from './city/ui.js';",'const createCity=globalThis.__CITY;')
  .replace("import {createAlbumUI} from './album-ui.js';",'const createAlbumUI=globalThis.__ALBUM;')
- .replace("import {createRise} from './rise.js';",'const createRise=globalThis.__RISE;')
+ .replace("import {createRise} from './rise.js?v=99';",'const createRise=globalThis.__RISE;')
  .replace("import {createNews} from './news.js';",'const createNews=globalThis.__NEWS;')
- .replace("import {createPlanner} from './planner-ui.js';",'const createPlanner=globalThis.__PLANNER;')
- .replace("import {diagnostic} from './planner.js';",'const diagnostic=globalThis.__DIAGNOSTIC;')
+ .replace("import {createPlanner} from './planner-ui.js?v=99';",'const createPlanner=globalThis.__PLANNER;')
+ .replace("import {diagnostic} from './planner.js?v=99';",'const diagnostic=globalThis.__DIAGNOSTIC;')
  .replace("import {createCompanionUI} from './companion/ui.js';",'const createCompanionUI=globalThis.__COMPANION_UI;')
  .replace("import {gameLimits} from './game-limits.js';",'const gameLimits=globalThis.__GAME_LIMITS;')
   .replace("import {trainingDay,trainingLink,incomingTraining,selectTraining,dailyFive,personalPlan,weeklyLeaders} from './growth-model.js?v=37';",'const {trainingDay,trainingLink,incomingTraining,selectTraining,dailyFive,personalPlan,weeklyLeaders}=globalThis.__GROWTH_MODEL;')
@@ -98,6 +98,26 @@ test('stories lead the dashboard with test and quiz immediately below',async()=>
     assert.equal(w.document.querySelectorAll('.sidebar nav button').length,6);
     assert.ok(w.document.querySelector('.resources[data-page="materials"]'));
   }finally{await close();}
+});
+test('home sections remember disclosure state and each training action has one entry',async()=>{
+ const {w,click,close}=await harness();
+ try{
+  const doc=w.document;
+  assert.equal(doc.querySelectorAll('.home-sections details[data-section]').length,3);
+  const play='.home-sections [data-section="play"]';
+  doc.querySelector(play).open=true;
+  await click('.mobile-nav [data-page="training"]');
+  for(const action of ['training-new-duel','training-new-group','training-personal']){
+   assert.equal(doc.querySelectorAll('.page-training [data-action="'+action+'"]').length,1);
+  }
+  await click('.mobile-nav [data-page="home"]');
+  assert.equal(doc.querySelector(play).open,true);
+  assert.equal(doc.querySelector('[data-section="practice"]').open,false);
+  await click('.mobile-nav [data-page="stats"]');
+  assert.ok(doc.querySelector('.page-stats .topbar + .stats-start [data-action="setup-full"]'));
+  await click('.stats-start [data-action="setup-full"]');
+  assert.ok(doc.querySelector('#modal [data-action="start"]'));
+ }finally{await close();}
 });
 test('retired room invitations fall back to home and leave the study and competition routes intact',async()=>{
  const {w,click,close}=await harness({},null,{},'mafia_ABCD2345');
@@ -317,6 +337,7 @@ test('the profile shows the account ID below the name and copies it in full',asy
   try{
     await click('[data-page="profile"]');
     const name=w.document.querySelector('.account-name');
+    assert.ok(name.closest('.page-profile .topbar + .profile-grid .profile-identity'));
     const idRow=name.nextElementSibling;
     assert.equal(name.textContent,account.displayName);
     assert.equal(idRow.querySelector('code').textContent,account.uid);
@@ -708,17 +729,24 @@ test('a topic opens its test only after an actual quiz pass and saves the comple
   assert.equal(w.document.querySelector('[data-action="topic-test"]').disabled,true);
   await click('[data-action="topic-quiz"]');
   const active=JSON.parse(w.localStorage.getItem('talapker_quizActive'));
-  assert.equal(active.questions.length,1);
-  assert.equal(active.questions[0].topic,unit.id);
-  await click('[data-action="quiz-answer"][data-option="'+active.correct[0]+'"]');
-  await waitForQuizAdvance(w,0);
+  assert.equal(active.questions.length,unit.practiceIds.length);
+  assert.equal(active.questions.filter(q=>q.context).length,5);
+  for(const [index,q] of active.questions.entries()){
+   assert.equal(q.topic,unit.id);
+   await click('[data-action="quiz-answer"][data-option="'+active.correct[index]+'"]');
+   await waitForQuizAdvance(w,index);
+  }
   await settle();
   await click('.arena-path-result [data-action="topic-practice"]');
   await click('[data-action="topic-test"]');
   await click('#modal [data-action="start"]');
   const exam=JSON.parse(w.localStorage.getItem('talapker_active'));
-  assert.equal(exam.questions[0].topic,unit.id);
-  await click('[data-action="answer"][data-option="'+exam.questions[0].correctAnswers[0]+'"]');
+  assert.equal(exam.questions.length,unit.practiceIds.length);
+  for(const [index,q] of exam.questions.entries()){
+   assert.equal(q.topic,unit.id);
+   await click('[data-action="answer"][data-option="'+q.correctAnswers[0]+'"]');
+   if(index+1<exam.questions.length)await click('[data-action="next"]');
+  }
   await click('.exam-top [data-action="finish"]');
   await click('[data-action="confirm-finish"]');
   await click('.page-result [data-action="topic-practice"]');
@@ -1194,7 +1222,7 @@ test('personal study plan starts a free diagnostic, remembers it, and replays on
  }finally{await close();}
 });
 
-test('Rise compares completed full tests for the selected pair and keeps the estimate separate',async()=>{
+test('Rise compares completed full tests for the selected pair and still opens the puzzle',async()=>{
  const attempt=(id,score,age)=>({id,completedAt:Date.now()-age,mode:'full',score,maximum:140,correct:110,incorrect:10,unanswered:0,seconds:4200,
   subjects:['history','reading','mathLiteracy','mathematics','informatics'].map((subject,i)=>({subject,maximum:[20,10,10,50,50][i],score:i===3?score-82:[18,10,9,0,45][i]})),topics:[]});
  const other=attempt('other',112,800);
@@ -1205,10 +1233,7 @@ test('Rise compares completed full tests for the selected pair and keeps the est
   assert.match(el('.rise-score').textContent,/128.*140/);
   assert.match(el('.rise-delta').textContent,/\+8 балл/);
   assert.match(el('.rise-goal').textContent,/7 балл қалды/);
-  await click('[data-action=rise-fees]');
-  el('#rise-fees input').value='2000000';
-  await click('#rise-fees [type=submit]');
-  assert.match(el('.rise-rewards').textContent,/8 000 000/);
+  assert.equal(el('[data-action=rise-fees]'),null);
   await click('[data-action=rise-logic]');
   for(const i of [1,1,1,4,4,4,7,7,7,9,10,10,10])await click('[data-rotate="'+i+'"]');
   assert.match(el('.rise-status').textContent,/Жол қосылды/);
@@ -1287,25 +1312,24 @@ test('A completed subject test opens its card on the results screen and keeps it
  }finally{await reload.close();}
 });
 
-test('the grant target survives a return visit, isolated by profile, and never compares short or incomplete tests',async()=>{
- const subjects=['history','reading','mathLiteracy','mathematics','informatics'].map((subject,i)=>({subject,score:5,maximum:[20,10,10,50,50][i]}));
- const attempt={id:'partial',completedAt:Date.now(),mode:'full',score:25,maximum:140,unanswered:4,subjects,correct:25,incorrect:91,topics:[]};
- const {w,click,close}=await harness({history:[attempt,{...attempt,id:'short',mode:'quick',unanswered:0}]});
+test('home, exam hub, score settings and analytics omit admission estimates even for returning users',async()=>{
+ const {w,click,close}=await harness({tuition_guest:{years:4,fee:1234567},plan_guest:{prefs:{goal:112,track:'national',cutoff:100,updated:Date.now()-5000}}});
  try{
+  const check=()=>{
+   assert.doesNotMatch(w.document.body.textContent,/грант|ЖОО|өту балы|оқу ақысы/iu);
+   assert.equal(w.document.querySelector('[data-page=grants],[data-action=rise-fees],[data-action=plan-grant],#plan-cutoff'),null);
+  };
+  check();
   await click('.mobile-nav [data-page="unt"]');
-  await click('.guide-link');
-  assert.ok(w.document.querySelector('.grant-head [data-action="setup-full"]'));
-  assert.equal(w.document.querySelector('#grant-match'),null);
-  await click('[data-action="grant-pick"]');
-  const key='talapker_grantChoice_guest_mathematics_informatics';
-  const id=JSON.parse(w.localStorage.getItem(key));
-  assert.ok(id);
-  await click('.mobile-nav [data-page="home"]');
-  await click('.guide-link');
-  assert.equal(w.document.querySelector('.pinned button').dataset.id,id);
-  await click('.pinned button');
-  assert.equal(w.document.querySelector('.pinned'),null);
-  assert.equal(JSON.parse(w.localStorage.getItem(key)),'');
+  check();
+  assert.ok(w.document.querySelector('.unt-intro [data-action="setup-full"]'));
+  await click('.guide-links [data-action=plan-settings]');
+  check();
+  assert.equal(w.document.querySelector('#plan-goal').value,'112');
+  await click('#modal [data-action=close-modal]');
+  await click('.guide-links [data-page=stats]');
+  check();
+  assert.ok(w.document.querySelector('.stats-start'));
  }finally{await close();}
 });
 
@@ -1338,5 +1362,18 @@ test('Gifts is a main destination and the Apple collection keeps real inventory 
   await click('[data-action="apple-collection"]');
   assert.equal(cards().length,all.length);
   assert.equal(cards()[0].dataset.prize,'iphone-18-pro');
+ }finally{await close();}
+});
+
+test('an already assigned daily exercise still opens in order after practice bank curation',async()=>{
+ const user={uid:'tg_'+'e'.repeat(32),telegram:true,credits:[],rewards:[],profileName:'Student'};
+ const {w,click,close}=await harness({},user);
+ const ids=JSON.parse(readFileSync(new URL('../legacy-training/history.json',import.meta.url))).slice(0,5).map(q=>q.id).reverse();
+ w.__GROWTH={dashboard:async()=>({uid:user.uid,rooms:[],groups:[]}),startPersonal:async()=>({questionIds:ids,createdAt:{seconds:Date.now()/1000}})};
+ try{
+  await click('.mobile-nav [data-page="training"]');
+  await click('[data-action="training-personal"]');
+  const active=JSON.parse(w.localStorage.getItem('talapker_active'));
+  assert.deepEqual(active.questions.map(q=>q.id),ids);
  }finally{await close();}
 });

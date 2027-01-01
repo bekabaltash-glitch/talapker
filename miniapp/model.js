@@ -1,4 +1,4 @@
-import {UNT_SPECIFICATION} from './specification-2026.js';
+import {UNT_SPECIFICATION} from './specification-2026.js?v=4';
 import {COMBINATIONS} from './profile-combinations.js';
 export {UNT_SPECIFICATION};
 export {COMBINATIONS};
@@ -90,6 +90,14 @@ export function buildFullExam(bank, profiles, random = Math.random, options={}) 
         result.push(...block);
         if(block.every(isAuthored))preferAuthored=false;
       }
+    }else if(subject==='history' && pool.some(q=>q.type==='contextSingle')){
+      // Public intensive tests use two different five-item sources. Legacy
+      // reward forms without these sources retain their original seeded order.
+      const singles=pool.filter(q=>q.type==='singleChoice');
+      result.push(...selectQuestions(singles,{easy:2,medium:4,hard:4},random,recent));
+      const first=selectContext(pool,5,random,recent);
+      const second=selectContext(pool.filter(q=>q.contextId!==first[0].contextId),5,random,recent);
+      result.push(...first,...second);
     }else if(profiles.includes(subject)){
       const used=new Set();
       for(const [type,quotas] of [['singleChoice',{easy:4,medium:9,hard:12}],['multipleChoice',{medium:2,hard:3}],['matching',{medium:3,hard:2}]]){

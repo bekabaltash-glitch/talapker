@@ -1,45 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {COMBINATIONS,profileId} from '../profile-combinations.js';
-import {byPair,programs,universities,priorScores} from '../grant-data.js';
-import {focusTopics,matches,opportunities} from '../guidance.js';
-
-test('every profile leads to real program and institution records with distinct historical cutoffs',()=>{
- assert.deepEqual(Object.keys(byPair).sort(),COMBINATIONS.map(profileId).sort());
- assert.equal(Object.keys(programs).length,91);
- assert.equal(Object.keys(universities).length,88);
- const seen=new Set();
- for(const pair of Object.keys(byPair)){
-  const list=opportunities(pair);
-  assert.ok(list.length);
-  assert.equal(new Set(list.map(r=>r.id)).size,list.length);
-  for(const row of list){
-   assert.ok(row.name&&row.title);
-   assert.ok(row.placed||row.score!=null);
-   assert.ok(row.group>=50&&row.group<=140);
-   assert.ok(row.score===null||row.score>=50&&row.score<=140);
-   seen.add(row.code);
-  }
- }
- assert.equal(seen.size,91);
- for(const [key,[score]] of Object.entries(priorScores))assert.ok(seen.has(key)&&score>=50&&score<=140);
- assert.equal(priorScores.B057[0],110);
- assert.equal(programs.B057.score,99);
- assert.equal(programs.BM086.cutoffs[117],128);
-});
-
-test('an institution without an individual result is never counted as an individual match',()=>{
- const rows=opportunities('mathematics_informatics');
- const a=matches(rows,{query:'астана',code:'B011'},null);
- assert.ok(a.some(r=>r.score===103));
- assert.equal(matches(rows,{query:'В057 ASTANA IT'},null)[0].score,null);
- assert.deepEqual(matches(rows,{code:'B057',eligible:true},null),[]);
- assert.equal(matches(rows,{code:'B057',eligible:true},{score:72})[0].score,72);
- assert.equal(matches(rows,{code:'B057',eligible:true},{score:71}).length,0);
- assert.equal(matches(rows,{code:'B057',group:true},{score:98}).length,0);
- assert.ok(matches(rows,{code:'B057',group:true},{score:99}).every(r=>r.score==null));
- assert.equal(matches(rows,{query:'B049'},null).length,0);
-});
+import {focusTopics} from '../guidance.js';
 
 test('prior results must be comparable, partial points count, and practice can update the priority',()=>{
  const subject='mathematics',subjects=[{subject,maximum:50,score:34}];

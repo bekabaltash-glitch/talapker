@@ -1,11 +1,7 @@
 import {mergeAlbum} from './album.js';
-import {SUBJECTS,TOPICS,isCorrect,shuffle,isAuthored} from './model.js?v=37';
+import {SUBJECTS,TOPICS,isCorrect,shuffle,isAuthored} from './model.js?v=40';
 import {trainingDay} from './growth-model.js?v=36';
 
-export const tracks={
- general:['Басқа ЖОО',50],national:['Ұлттық ЖОО',65],education:['Педагогика немесе құқық',75],
- health:['Денсаулық сақтау',70],agro:['Ауыл шаруашылығы, биоресурстар немесе ветеринария',50]
-};
 export const medals=[
  ['first','Алғашқы қадам','Бір тестті толық тапсыр','flag'],
  ['diagnostic','Бағытың айқын','Диагностиканы аяқта','target'],
@@ -19,13 +15,11 @@ const validTime=n=>Number.isSafeInteger(n)&&n>0&&n<8640000000000000;
 const integer=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max?n:0;
 export const dateOf=day=>new Date(day*86400000).toISOString().slice(0,10);
 export function preferences(input={}){
- const {date,time,track,program}=input||{};
+ const {date,time}=input||{};
  return {updated:validTime(input?.updated)?input.updated:0,goal:integer(input?.goal,140),
   date:typeof date==='string'&&/^20\d\d-\d\d-\d\d$/.test(date)&&Number.isFinite(Date.parse(date))&&dateOf(Date.parse(date)/86400000)===date?date:'',
   time:typeof time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(time)?time:'',
-  telegram:input?.telegram===true&&typeof time==='string'&&!!time,
-  track:typeof track==='string'&&Object.hasOwn(tracks,track)?track:'',cutoff:integer(input?.cutoff,140),
-  program:typeof program==='string'?program.trim().slice(0,72):''};
+  telegram:input?.telegram===true&&typeof time==='string'&&!!time};
 }
 
 // One question at each difficulty, with distinct topics whenever the bank allows.
@@ -183,12 +177,6 @@ export function plan(book,history,subjects,day=trainingDay()){
  }
  const daysLeft=book.prefs.date?Math.round(Date.parse(book.prefs.date)/86400000)-day:null;
  return {full,tasks,daysLeft,count,next:tasks.find(t=>!t.done)};
-}
-export function grant(full,prefs){
- const minimum=tracks[prefs.track]?.[1];
- if(!full||!minimum)return null;
- const missing=full.subjects.map(s=>({subject:s.subject,gap:(['reading','mathLiteracy'].includes(s.subject)?3:5)-s.score})).filter(s=>s.gap>0);
- return {minimum,missing,gap:Math.max(0,minimum-full.score),difference:prefs.cutoff?full.score-prefs.cutoff:null};
 }
 export function reminder(plan,prefs,now,lastShown){
  const day=trainingDay(now),time=new Date(now+18000000).toISOString().slice(11,16);

@@ -1,0 +1,107 @@
+{
+  "mathematics": {
+    "before_filter": 1544,
+    "retained": 1263,
+    "repeated_template": 276,
+    "easy_quota": 5,
+    "improved_choices": 0
+  },
+  "informatics": {
+    "before_filter": 1624,
+    "retained": 1260,
+    "repeated_template": 364,
+    "improved_choices": 0
+  },
+  "physics": {
+    "before_filter": 1319,
+    "retained": 1148,
+    "repeated_template": 171,
+    "improved_choices": 64
+  },
+  "chemistry": {
+    "before_filter": 966,
+    "retained": 951,
+    "repeated_template": 15,
+    "improved_choices": 0
+  },
+  "biology": {
+    "before_filter": 847,
+    "retained": 842,
+    "repeated_template": 5,
+    "improved_choices": 8
+  },
+  "geography": {
+    "before_filter": 1017,
+    "retained": 859,
+    "repeated_template": 158,
+    "improved_choices": 16
+  },
+  "foreignLanguage": {
+    "before_filter": 1370,
+    "retained": 759,
+    "same_cases_reordered": 81,
+    "repeated_template": 530,
+    "improved_choices": 355
+  },
+  "law": {
+    "before_filter": 1384,
+    "retained": 760,
+    "same_cases_reordered": 85,
+    "repeated_template": 539,
+    "improved_choices": 355
+  },
+  "kazakhLanguage": {
+    "before_filter": 1359,
+    "retained": 757,
+    "same_cases_reordered": 78,
+    "repeated_template": 524,
+    "improved_choices": 355
+  },
+  "russianLanguage": {
+    "before_filter": 1336,
+    "retained": 737,
+    "same_cases_reordered": 97,
+    "repeated_template": 502,
+    "improved_choices": 355
+  },
+  "kazakhLiterature": {
+    "before_filter": 1433,
+    "retained": 803,
+    "same_cases_reordered": 46,
+    "repeated_template": 584,
+    "improved_choices": 355
+  },
+  "russianLiterature": {
+    "before_filter": 1469,
+    "retained": 835,
+    "same_cases_reordered": 51,
+    "repeated_template": 583,
+    "improved_choices": 355
+  },
+  "worldHistory": {
+    "before_filter": 1412,
+    "retained": 759,
+    "repeated_template": 648,
+    "same_cases_reordered": 5,
+    "improved_choices": 100
+  },
+  "history": {
+    "before_filter": 1685,
+    "retained": 551,
+    "repeated_template": 1101,
+    "same_cases_reordered": 33,
+    "improved_choices": 250
+  },
+  "mathLiteracy": {
+    "before_filter": 818,
+    "retained": 685,
+    "repeated_template": 133,
+    "improved_choices": 42
+  },
+  "reading": {
+    "before_filter": 809,
+    "retained": 636,
+    "repeated_template": 173,
+    "improved_choices": 0
+  }
+}

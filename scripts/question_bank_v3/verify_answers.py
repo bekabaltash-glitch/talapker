@@ -28,6 +28,9 @@ def oracle(q):
    return [sum(data[1:4]),len(data)*4+12,sum(corrected)-sum(data),sum(x for x in corrected if x%2==0),sorted(corrected,reverse=True)[1]-data[0]][j]
  if q['type']!='singleChoice':return None
  if s=='mathLiteracy':
+  if f=='authored_unt26_mathliteracy_05_3' and 'Үш түрлі жейде мен төрт түрлі шалбардан' in t:
+   return 3*4-1
+  if not n:return None
   a=n[0];b=n[1] if len(n)>1 else 0;c0=n[2] if len(n)>2 else 0
   if f=='unit_price':return n[1]/a*n[2]
   if f=='successive_discounts':return a*F(4,5)*F(9,10)

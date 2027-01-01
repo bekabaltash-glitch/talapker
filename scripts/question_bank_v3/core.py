@@ -32,13 +32,13 @@ def fmt(x):
  return str(x)
 def nums(correct,step=1):
  return [fmt(correct),fmt(correct+step),fmt(correct-step),fmt(correct+2*step),fmt(correct-2*step)]
-def item(subject,family,level,text,correct,wrong,explanation,topic=None,kind='singleChoice',context=None,context_id=None,context_size=None,position=None,code=None,source=None,rationale=None,proof=None,topics=None):
+def item(subject,family,level,text,correct,wrong,explanation,topic=None,kind='singleChoice',context=None,context_id=None,context_size=None,position=None,code=None,source=None,rationale=None,proof=None,topics=None,release_id=None):
  values=[fmt(v) for v in (correct if isinstance(correct,list) else [correct])];bad=[fmt(v) for v in wrong]
  choices=list(dict.fromkeys(values+bad))
  total=6 if kind in ['multipleChoice','matching'] else 4
  if len(set(values))!=len(values) or len(choices)<total:raise ValueError((subject,family,'not enough unique choices',values,bad))
  choices=values+ [v for v in choices if v not in values][:total-len(values)]
- qid=f'{subject}_v3_{len(BANKS[subject])+1:05d}'; rng=random.Random(qid);rng.shuffle(choices)
+ qid=release_id or f'{subject}_v3_{len(BANKS[subject])+1:05d}'; rng=random.Random(qid);rng.shuffle(choices)
  q={'id':qid,'subject':subject,'topic':topic or family,'subtopic':family,'family':family,'type':kind,'difficulty':level,'difficultyRationale':rationale or RATIONALE[level],'text':text,'options':[{'id':chr(65+i),'text':v} for i,v in enumerate(choices)],'correctAnswers':[chr(65+i) for i,v in enumerate(choices) if v in values],'explanation':explanation,'curriculumObjective':family.replace('_',' '),'points':2 if kind in ['multipleChoice','matching'] else 1,'contentVersion':3,'review':{'method':'editorial-and-rule-validation','empiricalCalibration':False},'source':source or SOURCES.get(subject,SOURCES['math'])}
  if topics and len(set(topics))>1:q['mixedTopics']=True
  if context is not None:q['context']=context
@@ -83,7 +83,9 @@ def server_keys_payload():
  return path,prefix+json.dumps(previous,ensure_ascii=False,separators=(',',':'))+';\n'
 
 def write_all():
- stats={}; seen=set()
+ from curation import REPORT,curate,dependencies
+ linked=dependencies()
+ stats={}; seen=set(); archived={}
  for subject,qs in BANKS.items():
   unique=[];signatures=set();full_signatures=set()
   for q in qs:
@@ -93,11 +95,18 @@ def write_all():
   # Cap the editorial bank's easy share as well as the per-exam quota.
   non_easy=sum(q['difficulty']!='easy' and 'specification' not in q for q in unique);easy_limit=non_easy//9;easy_seen=0;kept=[]
   for q in unique:
-   if q['difficulty']=='easy':
+   if q['difficulty']=='easy' and 'specification' not in q:
     easy_seen+=1
-    if easy_seen>easy_limit:continue
+    if easy_seen>easy_limit and not q.get('contextId'):continue
    kept.append(q)
-  unique=kept;BANKS[subject]=unique
+  unique=curate(subject,kept,linked);BANKS[subject]=unique
+  # Old shared assignments have fixed IDs for seven days. Keep only the
+  # fields needed to render and score them, never feed these IDs to a picker.
+  active={q['id'] for q in unique}
+  archived[subject]=[{k:v for k,v in q.items() if k in (
+   'id','subject','topic','type','difficulty','text','code','context','options',
+   'correctAnswers','points','explanation','mixedTopics'
+  )} for q in kept if q['id'] not in active]
   for q in unique:
    assert q['id'] not in seen;seen.add(q['id'])
    assert len(q['options'])==(6 if q['type'] in ['multipleChoice','matching'] else 4) and len({o['text'] for o in q['options']})==len(q['options'])
@@ -106,11 +115,18 @@ def write_all():
   stats[subject]={'count':len(unique),'difficulty':dict(collections.Counter(q['difficulty'] for q in unique)),'types':dict(collections.Counter(q['type'] for q in unique)),'families':len({q['family'] for q in unique})}
  assert len(stats)==16
  assert all(v['count']>=500 for v in stats.values()),[(k,v['count']) for k,v in stats.items() if v['count']<500]
+ missing={i for i in linked if '_v3_' in i}-seen
+ if missing:raise ValueError(f'Arena question missing: {sorted(missing)[:4]}')
  key_path,key_payload=server_keys_payload()
+ folder=ROOT/'miniapp/legacy-training'
+ folder.mkdir(exist_ok=True)
+ for subject,rows in archived.items():
+  (folder/f'{subject}.json').write_text(json.dumps(rows,ensure_ascii=False,separators=(',',':')))
  for subject,questions in BANKS.items():
   (ROOT/f'miniapp/data/{subject}.json').write_text(json.dumps(questions,ensure_ascii=False,separators=(',',':')))
  (ROOT/'miniapp/data/catalog.json').write_text(json.dumps({'version':3,'subjects':{k:v['count'] for k,v in stats.items()},'total':sum(v['count'] for v in stats.values())},ensure_ascii=False,separators=(',',':')))
  (ROOT/'reports/content-v3-manifest.json').write_text(json.dumps({'version':3,'difficultyBlueprint':{'easy':10,'medium':40,'hard':50},'subjects':stats,'total':sum(v['count'] for v in stats.values()),'review':'Agent editorial and computational checks; no claim of teacher review or empirical calibration.'},ensure_ascii=False,indent=2))
  (ROOT/'reports/content-v3-answer-proofs.json').write_text(json.dumps({k:v for k,v in PROOFS.items() if k in seen},ensure_ascii=False,indent=2))
+ (ROOT/'reports/content-v3-curation.json').write_text(json.dumps(REPORT,indent=2)+'\n')
  key_path.write_text(key_payload)
  print(json.dumps(stats,ensure_ascii=False,indent=2));return stats
