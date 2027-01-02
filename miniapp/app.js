@@ -22,7 +22,7 @@ import {BUILTIN_PRIZES,PRIZE_SLOTS,STARTER_PRIZE_PRICES,STARTER_PRIZE_DAYS,PRIZE
 import {trainingDay,trainingLink,incomingTraining,selectTraining,dailyFive,personalPlan,weeklyLeaders} from './growth-model.js?v=37';
 import {playerLevel,prizeProgress,quizPosition,validQuiz} from './game-model.js?v=12';
 import {createRise} from './rise.js?v=102';
-import {STEP_SIZE,STEP_PASS,pathUnits,pathState,createPathView} from './path.js';
+import {STEP_SIZE,STEP_PASS,pathUnits,pathState,playMark,createPathView} from './path.js';
 import {createNews} from './news.js';
 import {createPlanner} from './planner-ui.js?v=100';
 import {diagnostic} from './planner.js?v=100';
@@ -31,7 +31,7 @@ import {createCompanionUI} from './companion/ui.js';
 const $=selector=>document.querySelector(selector),root=$('#app'),modal=$('#modal');
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tokenMark='<i class="token-mark" aria-hidden="true"></i>';
-const icons={palette:'<path d="M12 3a9 9 0 1 0 0 18h1.5a1.8 1.8 0 0 0 1.3-3.1 1.8 1.8 0 0 1 1.3-3.1H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><path d="M7 11h.01M9 7h.01M14 7h.01m3 3h.01"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',test:'<path d="M9 4H5v17h14V4h-4"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="m8 12 2 2 5-5M8 18h7"/>',chart:'<path d="M4 4v16h17M9 15v-4m5 4V7m5 8v-6"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8H8a3 3 0 1 1 3-3Zm0 0h4a3 3 0 1 0-3-3Z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',back:'<path d="M19 12H5m6-6-6 6 6 6"/>',book:'<path d="M12 5v16m0-15C8 3 5 3 2 4v15c3-1 6-1 10 2 4-3 7-3 10-2V4c-3-1-6-1-10 2Z"/>',bolt:'<path d="m13 2-9 12h7l-1 8 10-13h-7Z"/>',layers:'<path d="m12 3 10 5-10 5L2 8Zm-10 10 10 5 10-5M2 18l10 5 10-5"/>',refresh:'<path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',check:'<path d="m5 12 4 4L19 6"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',chevron:'<path d="m9 6 6 6-6 6"/>',flag:'<path d="M5 22V3c5-4 9 4 14 0v10c-5 4-9-4-14 0"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',flame:'<path d="M13 2c1 7-8 6-8 13a7 7 0 0 0 14 0c0-3-2-6-4-7 0 4-2 5-3 6 1-5 3-7 1-12Z"/>',share:'<path d="M12 16V3m-5 5 5-5 5 5M5 13v8h14v-8"/>',copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',spark:'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4"/>'};
+const icons={route:'<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18h1.5a1.8 1.8 0 0 0 1.3-3.1 1.8 1.8 0 0 1 1.3-3.1H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><path d="M7 11h.01M9 7h.01M14 7h.01m3 3h.01"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',test:'<path d="M9 4H5v17h14V4h-4"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="m8 12 2 2 5-5M8 18h7"/>',chart:'<path d="M4 4v16h17M9 15v-4m5 4V7m5 8v-6"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8H8a3 3 0 1 1 3-3Zm0 0h4a3 3 0 1 0-3-3Z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',back:'<path d="M19 12H5m6-6-6 6 6 6"/>',book:'<path d="M12 5v16m0-15C8 3 5 3 2 4v15c3-1 6-1 10 2 4-3 7-3 10-2V4c-3-1-6-1-10 2Z"/>',bolt:'<path d="m13 2-9 12h7l-1 8 10-13h-7Z"/>',layers:'<path d="m12 3 10 5-10 5L2 8Zm-10 10 10 5 10-5M2 18l10 5 10-5"/>',refresh:'<path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',check:'<path d="m5 12 4 4L19 6"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',chevron:'<path d="m9 6 6 6-6 6"/>',flag:'<path d="M5 22V3c5-4 9 4 14 0v10c-5 4-9-4-14 0"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',flame:'<path d="M13 2c1 7-8 6-8 13a7 7 0 0 0 14 0c0-3-2-6-4-7 0 4-2 5-3 6 1-5 3-7 1-12Z"/>',share:'<path d="M12 16V3m-5 5 5-5 5 5M5 13v8h14v-8"/>',copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',spark:'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4"/>'};
 const icon=name=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[name]||icons.test}</svg>`;
 const button=(label,action,style='',extra='')=>`<button class="btn ${style}" data-action="${action}" ${extra}>${label}</button>`;
 function read(key,fallback){try{const raw=localStorage.getItem(`talapker_${key}`);return raw===null?fallback:JSON.parse(raw);}catch{return fallback;}}
@@ -96,11 +96,11 @@ const planner=createPlanner({window,
  restore:rows=>{history=rows;},
  paint:function paint(road=false){
   // A finished step is still being drawn on the path: repaint after it.
-  if(page==='home'&&Date.now()<pathDrawing)return void setTimeout(paint,1600,road);
+  if(['home','path'].includes(page)&&Date.now()<pathDrawing)return void setTimeout(paint,1600,road);
   if(road&&modal.open)roadWaiting=true;
-  if(!modal.open&&(road&&page==='topic-road'||['home','more','stats','result','profile','album','unt'].includes(page)||page==='companion'&&companion.page==='games'))render();},
+  if(!modal.open&&(road&&page==='topic-road'||['home','path','more','stats','result','profile','album','unt'].includes(page)||page==='companion'&&companion.page==='games'))render();},
  toast:showToast,open:openModal,close:closeModal,setup,quiz:()=>openQuiz(),link:telegramUrl(),
- canRemind:()=>!document.hidden&&!modal.open&&$('#toast').hidden&&['home','more','stats','profile'].includes(page)
+ canRemind:()=>!document.hidden&&!modal.open&&$('#toast').hidden&&['home','path','more','stats','profile'].includes(page)
 });
 history=history.filter(a=>!a.localOwner||a.localOwner==='guest');
 planner.connect('guest',null);
@@ -228,7 +228,7 @@ async function refreshWallet(){
    if(version===walletReadVersion&&c.currentUser()?.uid===state.uid){
     applyProfile(selection,state.uid);
     planner.profileReady();
-    if(!modal.open&&['home','more','profile','materials','training','topic-road','stats','album'].includes(page))render();
+    if(!modal.open&&['home','path','more','profile','materials','training','topic-road','stats','album'].includes(page))render();
     else syncInitialProfile();
    }
   }).catch(()=>{});
@@ -353,19 +353,19 @@ const dateLabel=stamp=>{const parts=new Intl.DateTimeFormat('en-GB',{day:'numeri
 // The wide sidebar. On a phone every page has a way back and «Барлығы» instead.
 function nav(active){
   return [
-    ['home','home','Жолым'],['training','book','Дайындық'],['unt','test','ҰБТ'],
+    ['home','home','Басты бет'],['path','route','Жолым'],['training','book','Дайындық'],['unt','test','ҰБТ'],
     ['stats','chart','Нәтижелер'],['coins','gift','Сыйлықтар'],['profile','user','Профиль']
   ].map(([key,name,label])=>{
     const selected=key===active;
     return `<button type="button" class="nav-button ${selected?'active':''}" data-action="nav" data-page="${key}" ${selected?'aria-current="page"':''}>${icon(name)}<span>${label}</span></button>`;
   }).join('');
 }
-const onHome=()=>['home','more'].includes(page);
+const onHome=()=>['home','path','more'].includes(page);
 const allButton=()=>`<button type="button" class="all-open" data-action="all-open" aria-haspopup="dialog">${icon('grid')}<span>Барлығы</span></button>`;
 const parentPage=()=>['payments','admin','admin-metrics','family','invite','album'].includes(page)?'profile':'home';
 function allMenu(){
   const rows=[
-    ...(page==='home'?[]:[['home','Менің жолым','','nav','home']]),
+    ...[['home','Басты бет','','nav','home'],['route','Менің жолым','','nav','path']].filter(row=>row[4]!==page),
     ['test','Толық ҰБТ','120 сұрақ','nav','unt'],['bolt','Квиз','5 минут','quiz-open'],['layers','Тақырыптар','','open-topic-road'],
     ['refresh','Қателерім','','setup-mistakes'],['chart','Нәтижелерім','','nav','stats'],['book','Сабақ пен дуэль','','nav','training'],
     ['gift','Сыйлықтар','','nav','coins'],['user','Профиль','','nav','profile'],['spark','Басқа бөлімдер','ойын, жаңалық','nav','more']
@@ -378,7 +378,7 @@ function shell(content,title='Білім жолы',eyebrow='TALAPKER'){
     more:'home',family:'profile',news:'home',materials:'training',result:'stats','quiz-result':'training','topic-road':'training',live:'training',competitions:'training',
     city:'training',album:'profile',invite:'profile',payments:'profile',admin:'profile','admin-metrics':'profile'
   })[page]||page;
-  return `<aside class="sidebar"><a href="/" class="brand">${rise.logo}TALAPKER</a><nav aria-label="Негізгі мәзір">${nav(section)}</nav></aside><main class="main page-${page}">${page==='home'?'':`<header class="topbar rise-heading"><button type="button" class="page-back" data-action="nav" data-page="${parentPage()}" aria-label="${parentPage()==='home'?'Жолыма қайту':'Профильге қайту'}">${icon('back')}</button>${eyebrow==='TALAPKER'?'':`<p class="eyebrow">${eyebrow}</p>`}<h1 id="main-heading" tabindex="-1">${title}</h1><div class="top-actions">${allButton()}</div></header>`}${content}</main>`;
+  return `<aside class="sidebar"><a href="/" class="brand">${rise.logo}TALAPKER</a><nav aria-label="Негізгі мәзір">${nav(section)}</nav></aside><main class="main page-${page}">${page==='home'?'':`<header class="topbar rise-heading"><button type="button" class="page-back" data-action="nav" data-page="${parentPage()}" aria-label="${parentPage()==='home'?'Басты бетке қайту':'Профильге қайту'}">${icon('back')}</button>${eyebrow==='TALAPKER'?'':`<p class="eyebrow">${eyebrow}</p>`}<h1 id="main-heading" tabindex="-1">${title}</h1><div class="top-actions">${allButton()}</div></header>`}${content}</main>`;
 }
 function render(studyChange){
   // A wallet or news refresh can re-render the page while a section is open.
@@ -386,7 +386,7 @@ function render(studyChange){
     if(section.open)openHomeSections.add(section.dataset.section);
     else openHomeSections.delete(section.dataset.section);
   }
-  document.body.classList.toggle('exam-active',page==='exam');document.body.classList.toggle('quiz-active',page==='quiz');root.innerHTML=page==='welcome'?rise.welcome():page==='family'?shell(family.view(),'Ата-ана кабинеті'):page==='unt'?untView():page==='city'?shell(city.view(),'Талапкер қаласы'):page==='album'?shell(album.view(),'Жетістіктерім'):page==='news'?shell(news.view(),'ҰБТ жаңалықтары'):page==='topic-road'?topicRoadView():page==='companion'?shell(companion.view(),companion.title()):page==='competitions'?competitionsView():page==='live'?shell(live.view(),'Тікелей квиз'):page==='quiz'?quizView():page==='quiz-result'?quizResultView():page==='exam'?examView():page==='result'?resultView():page==='stats'?statsView():page==='invite'?inviteView():page==='profile'?profileView():page==='training'?trainingView():page==='coins'?coinsView():page==='payments'?paymentsView():page==='admin'?adminView():page==='admin-metrics'?adminMetricsView():page==='materials'?materialsView(studyChange):page==='more'?moreView():homeView();if(page==='exam')updateClock();
+  document.body.classList.toggle('exam-active',page==='exam');document.body.classList.toggle('quiz-active',page==='quiz');root.innerHTML=page==='welcome'?rise.welcome():page==='family'?shell(family.view(),'Ата-ана кабинеті'):page==='unt'?untView():page==='city'?shell(city.view(),'Талапкер қаласы'):page==='album'?shell(album.view(),'Жетістіктерім'):page==='news'?shell(news.view(),'ҰБТ жаңалықтары'):page==='topic-road'?topicRoadView():page==='companion'?shell(companion.view(),companion.title()):page==='competitions'?competitionsView():page==='live'?shell(live.view(),'Тікелей квиз'):page==='quiz'?quizView():page==='quiz-result'?quizResultView():page==='exam'?examView():page==='result'?resultView():page==='stats'?statsView():page==='invite'?inviteView():page==='profile'?profileView():page==='training'?trainingView():page==='coins'?coinsView():page==='payments'?paymentsView():page==='admin'?adminView():page==='admin-metrics'?adminMetricsView():page==='materials'?materialsView(studyChange):page==='more'?moreView():page==='path'?pathPage():homeView();if(page==='exam')updateClock();
   const stage=root.querySelector('[data-round-scene]');
   const scene=page+'-'+(stage?.dataset.roundScene||'');
   if(root.dataset.scene!==scene){
@@ -396,10 +396,10 @@ function render(studyChange){
   syncProfileNamePrompt();
   syncInitialProfile();
   syncTelegramNavigation();
-  if(page==='home'&&!pathShown){pathShown=true;$('.path-row.is-now')?.scrollIntoView?.({block:'center',behavior:'instant'});}
-  if(page!=='home')pathShown=false;
+  if(page==='path'&&!pathShown){pathShown=true;$('.path-row.is-now')?.scrollIntoView?.({block:'center',behavior:'instant'});}
+  if(page!=='path')pathShown=false;
   // The next five questions are fetched early, so the step opens at once.
-  else if(!navigator.connection?.saveData)setTimeout(()=>{const next=page==='home'&&learningPath().next;if(next)loadBank([next.subject]).catch(()=>{});},1200);
+  if(['home','path'].includes(page)&&!navigator.connection?.saveData)setTimeout(()=>{const next=['home','path'].includes(page)&&learningPath().next;if(next)loadBank([next.subject]).catch(()=>{});},1200);
 }
 function fiveRound(){
  const today=trainingDay();
@@ -494,12 +494,11 @@ function learningPath(){
  return {units:pathCache.units,done,...pathState(pathCache.units,done)};
 }
 const diagnosed=()=>planner.home().tasks.find(task=>task.type==='diagnostic')?.done!==false;
-function homeView(){
+// The current unit as rows, and the one action that comes next.
+function currentPath(){
   const {units,unit,next,done}=learningPath(),steps=units[unit],tested=diagnosed();
-  const resume=session&&!history.some(a=>a.id===session.id),answered=resume?session.questions.filter(q=>session.answers[q.id]?.length).length:0;
   const access=walletState?fullTestAccess():read('guestUsed',false)?'Telegram-нан кіру керек':'Алғашқы тест тегін';
-  const day=fiveRound().day,friend=fiveRound().friend!=null;
-  const first=!tested&&unit===0&&!steps.some(done);
+  const day=fiveRound().day,first=!tested&&unit===0&&!steps.some(done);
   const rows=[
    ...(unit===0?[{id:'diagnostic',action:'plan-task',extra:`data-step="diagnostic" data-day="${day}"`,title:'Деңгейіңді анықта',note:'5 пәннен 15 сұрақ',icon:'target',state:tested?'done':first?'now':''}]:[]),
    ...steps.map(step=>({...pathView.stepRow(step,done(step)?'done':!first&&step===next?'now':''),just:pathJust===step.id})),
@@ -508,16 +507,40 @@ function homeView(){
   const go=first?{action:'plan-task',extra:`data-step="diagnostic" data-day="${day}"`,label:'Деңгейіңді анықта',note:'15 сұрақ'}
    :next?{action:'path-start',extra:`data-step="${esc(next.id)}"`,label:next.label,note:STEP_SIZE+' сұрақ'}
    :{action:'setup-full',extra:'',label:'Толық ҰБТ',note:'120 сұрақ'};
-  const passed=steps.filter(done).length,streak=companion.streak();
   pathJust='';
-  return shell(`<header class="topbar path-top"><h1 id="main-heading" tabindex="-1">Менің жолым</h1>
+  return {rows,go:{...go,verb:first?'Бастау':'Жалғастыру'},unit,access,total:steps.length,passed:steps.filter(done).length};
+}
+// Unfinished work and a friend's challenge come before the next step.
+function nextBlock({go},big=false){
+  const resume=session&&!history.some(a=>a.id===session.id),answered=resume?session.questions.filter(q=>session.answers[q.id]?.length).length:0;
+  return resume?`<section class="resume-card" aria-label="Аяқталмаған тест"><div class="grow"><h2>${modeName(session.mode)}</h2><p>${answered}/${session.questions.length} сұраққа жауап бердің</p></div>${button(session.activation==='pending'?'Бастауды аяқтау':'Жалғастыру',session.activation==='pending'?'activate-pending':'resume')}</section>`
+   :quizSession?`<section class="quiz-resume-banner"><span>Аяқталмаған квиз. Уақыт жүріп жатыр</span>${button('Жалғастыру','quiz-open')}</section>`
+   :fiveRound().friend!=null?fiveCard()
+   :`<button type="button" class="btn wide path-cta ${big?'is-big':''}" data-action="${go.action}" ${go.extra}><strong>${go.verb}</strong><small>${esc(go.label)}, ${go.note.replace(' ','\u00a0')}</small>${big?`<i>${playMark}</i>`:''}</button>`;
+}
+function homeView(){
+  const path=currentPath(),{rows,unit,total,passed,access}=path,streak=companion.streak(),again=planner.mistakeCount();
+  const name=walletState?.profileName||walletState?.displayName;
+  const tile=(symbol,title,note,action,noteClass='')=>`<button type="button" class="home-tile" data-action="${action}">${icon(symbol)}<strong>${title}</strong><small class="${noteClass}">${note}</small></button>`;
+  return shell(`<header class="topbar home-top"><p class="home-brand">${rise.logo}TALAPKER</p>
     <div class="top-actions">${streak?`<button type="button" class="path-streak" data-action="companion-open" data-view="streak" aria-label="${streak} күн қатарынан">${icon('flame')}${streak}</button>`:''}${allButton()}</div>
-    <p class="path-unit">${unit+1}-бөлім ${rise.bubbles(steps.length,passed)}<span class="sr-only">${steps.length} қадамның ${passed} өтілді</span></p></header>
-   ${pathView.list(rows)}
-   <div class="path-go">${resume?`<section class="resume-card" aria-label="Аяқталмаған тест"><div class="grow"><h2>${modeName(session.mode)}</h2><p>${answered}/${session.questions.length} сұраққа жауап бердің</p></div>${button(session.activation==='pending'?'Бастауды аяқтау':'Жалғастыру',session.activation==='pending'?'activate-pending':'resume')}</section>`
-    :quizSession?`<section class="quiz-resume-banner"><span>Аяқталмаған квиз. Уақыт жүріп жатыр</span>${button('Жалғастыру','quiz-open')}</section>`
-    :friend?fiveCard()
-    :`<button type="button" class="btn wide path-cta" data-action="${go.action}" ${go.extra}><strong>Бастау</strong><small>${esc(go.label)} · ${go.note}</small></button>`}</div>`,'Менің жолым');
+    <h1 id="main-heading" tabindex="-1">Сәлем, ${esc(name||'талапкер')}!</h1></header>
+   <div class="home-next">${nextBlock(path,true)}</div>
+   <div class="home-tiles">
+    ${tile('test','Толық ҰБТ',access,'setup-full','hero-access')}
+    ${tile('bolt','Квиз','5 минут','quiz-open')}
+    ${tile('layers','Тақырыптар','Пән бойынша','open-topic-road')}
+    ${tile('refresh','Қателерім',again?again+' сұрақты қайтала':'Қате әзірге жоқ','setup-mistakes')}
+   </div>
+   <button type="button" class="home-road" data-action="nav" data-page="path">
+    <strong>Менің жолым</strong><small>${unit+1}-бөлім · ${passed}/${total} қадам</small>${icon('chevron')}
+    ${pathView.strip(rows)}</button>`,'Басты бет');
+}
+function pathPage(){
+  const path=currentPath();
+  return shell(`<p class="path-unit">${path.unit+1}-бөлім ${rise.bubbles(path.total,path.passed)}<span class="sr-only">${path.total} қадамның ${path.passed} өтілді</span></p>
+   ${pathView.list(path.rows)}
+   <div class="path-go">${nextBlock(path)}</div>`,'Менің жолым');
 }
 // Everything that is not the next step: reached from «Барлығы».
 function moreView(){
@@ -845,7 +868,7 @@ function growFrom(origin){
 async function startDrill(target,round=null,stepId=''){
  const step=stepId?learningPath().steps.find(item=>item.id===stepId):null;
  if(stepId&&!step)return;
- const origin=step&&!modal.open?target.getBoundingClientRect():null;
+ const from=page,origin=step&&!modal.open?target.getBoundingClientRect():null;
  const subject=round?null:step?.subject||target.dataset.subject||$('#drill-subject')?.value;
  if(!round&&!isLearningSubject(subject))return;
  const owner=planner.owner();
@@ -862,7 +885,7 @@ async function startDrill(target,round=null,stepId=''){
  if(picker)picker.disabled=true;
  try{
   const bank=await loadBank(round?['history','mathLiteracy']:[subject]);
-  if(origin?modal.open||page!=='home':!modal.open||!target.isConnected)return;
+  if(origin?modal.open||page!==from:!modal.open||!target.isConnected)return;
   if(owner!==planner.owner()||(!round&&!isLearningSubject(subject)))return closeModal();
   let questions;
   if(round)questions=dailyFive(bank,round.day);
@@ -919,7 +942,7 @@ function stepResult(){
   ${worldReceipt(drill.worldXP)}
   <div class="step-actions">${passed?(next?`<button type="button" class="btn wide path-cta" data-action="path-start" data-step="${esc(next.id)}"><strong>Келесі қадам</strong><small>${esc(next.label)}</small></button>`:'')
    :`<button type="button" class="btn wide" data-action="path-start" data-step="${esc(step.id)}">Қайта көру</button>`}
-  ${review}${button('Жолыма оралу','close-modal','secondary')}</div>
+  ${review}${button(page==='path'?'Жолыма оралу':'Басты бетке оралу','close-modal','secondary')}</div>
   <div class="drill-error error" role="alert"></div></section>`;
 }
 function renderDrill(){
@@ -1744,7 +1767,7 @@ document.addEventListener('click',async event=>{
      if(!go(destination))return;
      if(destination==='news')void news.refresh();
      if(destination==='materials')await loadMaterials();
-     else if(['family','unt','invite','profile','stats','payments','admin','admin-metrics','home','more','training','coins','competitions'].includes(destination)){
+     else if(['family','unt','invite','profile','stats','payments','admin','admin-metrics','home','path','more','training','coins','competitions'].includes(destination)){
       await refreshWallet();
       if(page===destination)await refreshPageData(destination);
      }
@@ -2032,7 +2055,7 @@ if(['home','welcome','materials'].includes(page))loadMaterials();
 fetch('data/catalog.json?v=40').then(r=>{if(!r.ok)throw new Error('catalog');return r.json();}).then(data=>{bankSummary=data;if(page==='more'&&!modal.open)render();}).catch(()=>{});
 
 modal.addEventListener('cancel',event=>{if(startOperation?.phase==='activating'||modal.querySelector('[data-initial-profile]'))event.preventDefault();else cancelLoadingStart();});
-modal.addEventListener('close',()=>{if(!modal.open){const stepped=drill?.step,waiting=roadWaiting;roadWaiting=false;drill=null;modal.classList.remove('drill-dialog');if(stepped&&page==='home'){if(pathJust)pathDrawing=Date.now()+1500;render();$('.just-done, .is-now')?.scrollIntoView?.({block:'center',behavior:'instant'});}else if(waiting&&['home','topic-road'].includes(page)||modal.querySelector('.rise-logic,.world-receipt')&&['companion','home','more'].includes(page))render();}cancelLoadingStart();syncProfileNamePrompt();syncInitialProfile();});
+modal.addEventListener('close',()=>{if(!modal.open){const stepped=drill?.step,waiting=roadWaiting;roadWaiting=false;drill=null;modal.classList.remove('drill-dialog');if(stepped&&['home','path'].includes(page)){if(pathJust)pathDrawing=Date.now()+1500;render();$('.path-row:is(.just-done, .is-now)')?.scrollIntoView?.({block:'center',behavior:'instant'});}else if(waiting&&['home','path','topic-road'].includes(page)||modal.querySelector('.rise-logic,.world-receipt')&&['companion','home','more'].includes(page))render();}cancelLoadingStart();syncProfileNamePrompt();syncInitialProfile();});
 document.addEventListener('toggle',event=>{const el=event.target;if(page==='exam'&&session&&el.isConnected&&el.matches?.('.shared-context[data-context-key]')){session.contextOpen||={};session.contextOpen[el.dataset.contextKey]=el.open;try{saveSession();}catch(error){showToast('Мәтін күйі сақталмады',error.message);}}},true);
 
 function helpModal(){openModal(`<h2 id="modal-title">Көмек және қолдау</h2><p><b>Тегін жаттығулар.</b> «Бірден тексеру» режимінде әр жауаптан кейін түсіндірме шығады. Диагностикада, күндік және тақырыптық тестте, қателерді қайталағанда талдау тегін.</p><p><b>Жазылым.</b> Plus 30 күнге ${formatKzt(SUBSCRIPTION_PLANS[0].amountKzt)}, күніне 5 толық тест. Pro 30 күнге ${formatKzt(SUBSCRIPTION_PLANS[1].amountKzt)}, күніне 10 тест, апталық салыстыру және жеке жаттығу. Екі жазылымда да дұрыс жауаптар мен түсіндірмелер ашылады. Лимит Алматы уақытымен 00:00-де жаңарады, автоматты ақша алынбайды.</p><p><b>Толық тест</b> — 120 сұрақ, 240 минут. Қысқа тесттер тегін, толық тестке 1 қолжетімділік жұмсалады. Тест жалғасып тұрғанда таймер тоқтамайды.</p><p><b>Дос шақыру:</b> досың жеке сілтемеңмен алғаш Telegram арқылы тіркелгенде +20 токен беріледі.</p><p><b>Нәтиже:</b> жауаптар мен статистика осы құрылғыда сақталады. Браузер деректерін тазартсаң, жергілікті тарих өшеді. Сатып алған тесттер мен бонустар Telegram аккаунтыңда қалады.</p><p><b>Төлем.</b> Пакетті таңда да, «Қолдауға жазу» батырмасымен өтінімді жібер. Сатып алым төлем расталғанда қосылады.</p><p>Сұрақтағы қатені хабарлағанда пәнін, сұрақ мәтінін және қажет болса скриншотын жібер. Карта деректерін немесе SMS кодты жіберме.</p><div class="dialog-actions"><a class="btn secondary" href="${supportChat}" data-action="open-telegram">@ltls777 · қолдау</a>${button('Түсінікті','close-modal')}</div>`);}

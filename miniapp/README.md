@@ -29,7 +29,10 @@ credential. Service-account keys and bot tokens must never be placed here.
   once; unused allowance does not accumulate. Active subscribers use daily slots
   while prepaid credits are retained for after the subscription.
 
-- Home is one learning path (`path.js`). Each step has five checked questions from the
+- Home (`homeView()` in `app.js`) shows, in order: one yellow next action (an unfinished test or quiz,
+  a friend's challenge, or the next path step), four sections (full exam, quiz, topics, mistakes) and
+  the current unit of the path in one line, which opens the path page.
+- The learning path (`pathPage()`, `path.js`) is its own page. Each step has five checked questions from the
   next topics of one subject; a unit takes one step from each of the learner's five
   subjects and ends with the full exam. Three right answers complete a step. Progress is
   kept with the topic progress (`talapker_topicRoad_<owner>`, stage `step`). Steps are never locked.
@@ -50,7 +53,7 @@ credential. Service-account keys and bot tokens must never be placed here.
   `appearance.js` picks the mode before the first paint. A bought or free palette keeps its own colours.
 - `showPromo()` in `app.js` opens the launch poster (`promo.webp`) over the home or entry
   page on each launch. It is skipped when there is unfinished work or a shared link.
-- Home order: unfinished test, four next actions (A–D), today's plan, profile
+- «Басқа бөлімдер» order: score and goal, today's plan, daily five, profile
   subjects, lessons, news, gift goal. Extra practice, games, and tokens and
   subscriptions stay in collapsed sections below. Referral links and credits appear
   before the explanation on the invitation screen.

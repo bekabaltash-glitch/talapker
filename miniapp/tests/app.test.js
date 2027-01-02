@@ -54,7 +54,7 @@ const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
  .replace("import {createCity} from './city/ui.js';",'const createCity=globalThis.__CITY;')
  .replace("import {createAlbumUI} from './album-ui.js';",'const createAlbumUI=globalThis.__ALBUM;')
  .replace("import {createRise} from './rise.js?v=102';",'const createRise=globalThis.__RISE;')
- .replace("import {STEP_SIZE,STEP_PASS,pathUnits,pathState,createPathView} from './path.js';",'const {STEP_SIZE,STEP_PASS,pathUnits,pathState,createPathView}=globalThis.__PATH;')
+ .replace("import {STEP_SIZE,STEP_PASS,pathUnits,pathState,playMark,createPathView} from './path.js';",'const {STEP_SIZE,STEP_PASS,pathUnits,pathState,playMark,createPathView}=globalThis.__PATH;')
  .replace("import {createNews} from './news.js';",'const createNews=globalThis.__NEWS;')
  .replace("import {createPlanner} from './planner-ui.js?v=100';",'const createPlanner=globalThis.__PLANNER;')
  .replace("import {diagnostic} from './planner.js?v=100';",'const diagnostic=globalThis.__DIAGNOSTIC;')
@@ -92,10 +92,18 @@ async function harness(seed={},cloudUser=null,legacySeed={},start='',{promo=fals
    const el=w.document.querySelector(selector);assert.ok(el,`Missing control ${selector}`);el.click();await settle();};
   return {w,click,close:()=>w.happyDOM.abort()};
 }
-test('home is one path with one main button, and everything else stays within «Барлығы»',async()=>{
+test('home shows one next step, four sections and the path, and everything else stays within «Барлығы»',async()=>{
   const {w,click,close}=await harness();
   try{
-    const doc=w.document,all=s=>[...doc.querySelectorAll('.page-home '+s)];
+    const doc=w.document;let all=s=>[...doc.querySelectorAll('.page-home '+s)];
+    assert.match(doc.querySelector('#main-heading').textContent,/Сәлем, талапкер/);
+    assert.equal(all('.home-next .btn').length,1);
+    assert.ok(doc.querySelector('.home-next .path-cta[data-step="diagnostic"]'));
+    assert.deepEqual(all('.home-tile').map(tile=>tile.dataset.action),['setup-full','quiz-open','open-topic-road','setup-mistakes']);
+    assert.equal(all('.path-strip i').length,7);
+    assert.equal(all('.path-strip .is-now').length,1);
+    await click('.home-road');
+    all=s=>[...doc.querySelectorAll('.page-path '+s)];
     assert.equal(all('.path-row').length,7);
     assert.equal(all('.path-row.is-now').length,1);
     assert.ok(doc.querySelector('.path-row:first-child.is-now [data-step="diagnostic"]'));
@@ -104,7 +112,9 @@ test('home is one path with one main button, and everything else stays within «
     assert.equal(all('.path-go .btn').length,1);
     assert.ok(doc.querySelector('.path-cta[data-step="diagnostic"]'));
     assert.equal(doc.querySelector('.mobile-nav'),null);
-    assert.equal(doc.querySelectorAll('.sidebar nav button').length,6);
+    assert.equal(doc.querySelectorAll('.sidebar nav button').length,7);
+    await click('.page-back');
+    assert.ok(doc.querySelector('.page-home .home-tiles'));
     for(const page of ['unt','stats','training','coins','profile','more']){
       await visit(click,page);
       assert.equal(doc.querySelector('#modal').open,false);
@@ -119,7 +129,7 @@ test('home is one path with one main button, and everything else stays within «
     assert.equal(doc.querySelectorAll('.format-card').length,3);
     assert.ok(doc.querySelector('.resources[data-page="materials"]'));
     await click('.page-back');
-    assert.ok(doc.querySelector('.page-home .path'));
+    assert.ok(doc.querySelector('.page-home .home-road'));
     await click('[data-action="all-open"]');
     for(const action of ['quiz-open','open-topic-road','setup-mistakes'])assert.ok(doc.querySelector('.all-menu [data-action="'+action+'"]'));
   }finally{await close();}
@@ -154,6 +164,7 @@ test('path progress follows the account to a new phone and never mixes with gues
  const old=await harness({topicRoad_guest:{[key(second)]:{step:100}}},user,{},'',{cloud});
  try{
   online=false;
+  await visit(old.click,'path');
   await old.click('.path-row:nth-child(2) .path-node');
   for(let i=0;i<5;i++){
    const q=bank.find(item=>item.id===old.w.document.querySelector('.drill-question').dataset.id);
@@ -171,6 +182,7 @@ test('path progress follows the account to a new phone and never mixes with gues
  assert.deepEqual(JSON.parse(saved).road,{[key(first)]:{step:100}});
  const fresh=await harness({},user,{},'',{cloud});
  try{
+  await visit(fresh.click,'path');
   assert.ok(row(fresh.w,2).classList.contains('is-done'));
   assert.ok(!row(fresh.w,3).classList.contains('is-done'));
   assert.equal(JSON.parse(fresh.w.localStorage.getItem('talapker_topicRoad_'+uid))[key(first)].step,100);
@@ -190,6 +202,7 @@ test('a path step is saved after three right answers and repeated after fewer',a
  };
  const saved=()=>Object.values(JSON.parse(w.localStorage.getItem('talapker_topicRoad_guest')||'{}')).filter(p=>p.step>=60).length;
  try{
+  await visit(click,'path');
   await click('.path-row:nth-child(2) .path-node');
   const step=UNT_SPECIFICATION.history.topics.find(topic=>topic.practiceIds?.length);
   assert.ok(step.practiceIds.includes(el('.drill-question').dataset.id)||learningPath.pathSteps('history',UNT_SPECIFICATION.history.topics)[0].questions.includes(el('.drill-question').dataset.id));
@@ -210,6 +223,16 @@ test('a path step is saved after three right answers and repeated after fewer',a
   await click('.path-row:nth-child(4) .path-node');
   assert.equal(bank.find(q=>q.id===el('.drill-question').dataset.id).subject,'mathLiteracy');
   assert.equal(w.localStorage.getItem('talapker_active'),null);
+  // The next step also opens from the home page and closes back to it.
+  await click('#modal [data-action="close-modal"]');await click('.page-back');
+  assert.match(el('.home-road').textContent,/1\/5 қадам/);
+  assert.match(el('.home-next').textContent,/Жалғастыру/);
+  await click('.home-next .path-cta');
+  await play(5);
+  assert.match(el('.step-actions').textContent,/Басты бетке оралу/);
+  await click('#modal [data-action="close-modal"]');
+  assert.ok(el('.page-home'));
+  assert.equal(w.document.querySelectorAll('.path-strip .is-done').length,2);
  }finally{await close();}
 });
 test('home sections remember disclosure state and each training action has one entry',async()=>{
@@ -1229,7 +1252,7 @@ test('mini games retain their rewards and return through the real home and quiz 
   }
   const state=JSON.parse(w.localStorage.getItem('talapker_companion_guest'));
   assert.equal(state.xp,70);assert.equal(state.coins,20);assert.equal(state.history.length,1);
-  await click('.round-result [data-companion-action="home"]');assert.ok(w.document.querySelector('.page-home .path'));
+  await click('.round-result [data-companion-action="home"]');assert.ok(w.document.querySelector('.page-home .home-tiles'));
   await click('.classic-companion-entry');await click('[data-companion-action="games"]');await click('[data-companion-action="quiz"]');
   assert.ok(w.document.querySelector('.arena-map-step[aria-current="step"] [data-action="quiz-start"]'));
   assert.equal(w.localStorage.getItem('talapker_guestUsed'),null);
@@ -1526,7 +1549,7 @@ test('a first visit opens the welcome page once, while returning learners and sh
   assert.equal(doc.querySelectorAll('.welcome-steps li').length,3);
   assert.equal(doc.querySelector('[data-action="all-open"]'),null);
   await first.click('[data-action="welcome-start"]');
-  assert.ok(doc.querySelector('.page-home .path'));
+  assert.ok(doc.querySelector('.page-home .home-tiles'));
   assert.equal(first.w.localStorage.getItem('talapker_welcomed'),'true');
   await visit(first.click,'profile');
   await first.click('[data-action="welcome-open"]');
@@ -1546,6 +1569,7 @@ test('a new account is asked for a name only after the welcome page',async()=>{
   assert.equal(w.document.querySelector('#profile-name-prompt'),null);
   await click('[data-action="welcome-start"]');
   assert.ok(w.document.querySelector('#profile-name-prompt').open);
+  assert.equal(w.document.querySelector('.page-home h1').textContent,'Сәлем, T!');
  }finally{await close();}
 });
 

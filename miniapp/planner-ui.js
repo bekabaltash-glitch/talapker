@@ -229,6 +229,7 @@ export function createPlanner({window,read,write,button,icon,esc,subjects,attemp
   // A finished topic stage or path step.
   road(uid,entries){if(uid===owner)save(merge(book,{road:entries}));},
   hasMistakes:()=>pending(mistakes(),subjects()).length>0,
+  mistakeCount:()=>pending(mistakes(),subjects()).length,
   questions:bank=>reviewQuestions(mistakes(),subjects(),bank),
   record:a=>{
    if(a.localOwner!==owner)return [];

@@ -27,17 +27,20 @@ export function pathState(units,done){
 const glyphs={history:'Қ',reading:'Аа',mathLiteracy:'%',mathematics:'∑',informatics:'{ }',biology:'ДНҚ',chemistry:'H₂O',physics:'F',geography:'N',
  foreignLanguage:'Ab',worldHistory:'IV',law:'§',kazakhLanguage:'Ә',kazakhLiterature:'А',russianLanguage:'Я',russianLiterature:'Р'};
 const X=[24,72];
+export const playMark='<svg class="icon path-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
 // Rows: {id, action, extra, title, note, symbol, state: 'done' | 'now' | ''}. The row finished last is drawn with motion.
 export function createPathView({esc,icon,subjects}){
  const stepRow=(step,state)=>({id:step.id,action:'path-start',extra:`data-step="${esc(step.id)}"`,title:step.label,note:subjects[step.subject],symbol:glyphs[step.subject]||'•',state});
+ const markOf=item=>item.state==='done'?icon('check'):item.state==='now'?playMark:item.icon?icon(item.icon):`<b aria-hidden="true">${item.symbol}</b>`;
  const row=(item,i,rows)=>{
   const from=X[i%2],to=X[(i+1)%2],side=i%2?'left':'right';
-  const mark=item.state==='done'?icon('check'):item.state==='now'?'<svg class="icon path-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>':item.icon?icon(item.icon):`<b aria-hidden="true">${item.symbol}</b>`;
   const spoken=item.title+', '+item.note+(item.state==='done'?', өтілді':item.state==='now'?', келесі қадам':'');
   return `<li class="path-row ${item.state?'is-'+item.state:''} ${item.just?'just-done':''}">
    ${i<rows.length-1?`<svg class="path-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${from} 0C${from} 56 ${to} 44 ${to} 100"/>${item.state==='done'?`<path class="walked" d="M${from} 0C${from} 56 ${to} 44 ${to} 100"/>`:''}</svg>`:''}
-   <button type="button" class="path-node" style="left:${from}%" data-action="${item.action}" ${item.extra||''} aria-label="${esc(spoken)}">${mark}</button>
+   <button type="button" class="path-node" style="left:${from}%" data-action="${item.action}" ${item.extra||''} aria-label="${esc(spoken)}">${markOf(item)}</button>
    <span class="path-text ${side}" aria-hidden="true"><strong>${esc(item.title)}</strong><small class="${item.noteClass||''}">${esc(item.state==='done'?'Өтілді':item.note)}</small></span></li>`;
  };
- return {stepRow,list:rows=>`<ol class="path" aria-label="Оқу жолы">${rows.map(row).join('')}</ol>`};
+ // The same unit in one line, for the home page.
+ const strip=rows=>`<span class="path-strip" aria-hidden="true">${rows.map(item=>`<i class="${item.state?'is-'+item.state:''} ${item.just?'just-done':''}">${markOf(item)}</i>`).join('')}</span>`;
+ return {stepRow,strip,list:rows=>`<ol class="path" aria-label="Оқу жолы">${rows.map(row).join('')}</ol>`};
 }
