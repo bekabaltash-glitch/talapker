@@ -4,7 +4,7 @@ import {FREE_THEMES,THEME_PRICES,DEFAULT_THEME,recordStudyDay,dayKey} from './ne
 export * from './needs-model.js';
 export {catSVG} from './cat-art.js';
 export const THEMES=[
- {id:'classic',name:'Бастапқы дизайн',mode:'dark',bg:'#111420',surface:'#1c2030',raised:'#272c40',ink:'#f7f7fe',muted:'#babed1',line:'#ffffff1c',accent:'#ffcf90',on:'#281b1b',tint:'#392e28',soft:'#1e3b39',softInk:'#84edbf',gold:'#f1d498',danger:'#ffb0ac'},
+ {id:'classic',name:'Бастапқы дизайн',mode:'light',bg:'#eff4f6',surface:'#ffffff',raised:'#e2ecf1',ink:'#10283a',muted:'#4b6373',line:'#d0dde5',accent:'#0b6386',on:'#ffffff',tint:'#d6eaf3',soft:'#d9f1e4',softInk:'#17654a',gold:'#855600',danger:'#b02f2a'},
  {id:'sky',name:'Көк аспан',mode:'light',bg:'#f5f8fe',surface:'#ffffff',raised:'#edf2fa',ink:'#182b43',muted:'#5a6c82',line:'#d8e2ef',accent:'#2464cc',on:'#ffffff',tint:'#e5efff',soft:'#dff3ea',softInk:'#27664f',gold:'#95621b',danger:'#b13c52'},
  {id:'apricot',name:'Жылы өрік',mode:'light',bg:'#fff8f1',surface:'#fffefd',raised:'#f8eee3',ink:'#3c2c28',muted:'#78645b',line:'#e9dace',accent:'#ad4f31',on:'#ffffff',tint:'#fde8dc',soft:'#e5eee2',softInk:'#466541',gold:'#94631e',danger:'#ad354a'},
  {id:'sea',name:'Теңіз',mode:'light',bg:'#f1f9f9',surface:'#ffffff',raised:'#e7f2f1',ink:'#193a3d',muted:'#526e70',line:'#cfe2e1',accent:'#087479',on:'#ffffff',tint:'#d9f0ee',soft:'#fff0cf',softInk:'#805c1e',gold:'#8c621b',danger:'#b73f51'},
@@ -19,6 +19,9 @@ export const THEMES=[
  {id:'mint',name:'Балғын жалбыз',mode:'light',bg:'#f1faf5',surface:'#ffffff',raised:'#e5f1e9',ink:'#213d32',muted:'#587265',line:'#cfe3d7',accent:'#246e58',on:'#ffffff',tint:'#daeee2',soft:'#fff0c9',softInk:'#805f21',gold:'#8b651e',danger:'#b83c50'},
  {id:'emerald',name:'Emerald Luxury',mode:'dark',bg:'#0a231e',surface:'#12362d',raised:'#1c463a',ink:'#f7f2e4',muted:'#baccc1',line:'#3d6556',accent:'#d9bd7c',on:'#172a23',tint:'#3b4a34',soft:'#215647',softInk:'#ddf2e4',gold:'#e7cc8d',danger:'#ffb8b4'}
 ];
+// The dark side of the free classic design. It is a display mode, so it is not listed or sold as a palette.
+export const CLASSIC_DARK={id:'classic',name:'Бастапқы дизайн',mode:'dark',bg:'#0e1b26',surface:'#172a38',raised:'#223a4b',ink:'#eaf3f8',muted:'#a6bccb',line:'#2f4859',accent:'#7cc4e4',on:'#0b2533',tint:'#1d4257',soft:'#1b4436',softInk:'#8fe0b8',gold:'#f2c66a',danger:'#ffaea6'};
+export const APPEARANCES=['auto','light','dark'];
 export function themeStyle(t){return ['bg','surface','raised','ink','muted','line','accent','on','tint','soft','softInk','gold','danger'].map(k=>`--${k}:${t[k]}`).join(';');}
 export function levelInfo(value=0){const xp=Number.isSafeInteger(value)&&value>0?value:0;const level=Math.floor(Math.sqrt(xp/50))+1,from=50*(level-1)**2,to=50*level**2;return {xp,level,from,to,remaining:to-xp,progress:Math.min(100,Math.round((xp-from)/(to-from)*100))};}
 export const levelTarget=n=>50*(n-1)**2;

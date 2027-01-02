@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {SUBJECTS,COMBINATIONS} from '../model.js';
 import {trainingDay} from '../growth-model.js';
-import {rehearse,revisionCalendar,diagnostic,merge,record,reviewQuestions,plan,preferences,reminder,calendar} from '../planner.js';
+import {rehearse,revisionCalendar,diagnostic,merge,mergeRoad,record,reviewQuestions,plan,preferences,reminder,calendar} from '../planner.js';
 
 const now=Date.parse('2026-12-21T12:00:00Z'),day=trainingDay(now);
 const required=['history','reading','mathLiteracy'],subjects=[...required,...COMBINATIONS[0]];
@@ -89,4 +89,16 @@ test('today, tomorrow, three and seven days later use real answers and preserve 
  assert.deepEqual(reviewQuestions(merge({reviews:[[q.id,q.subject,now,false]]}),subjects,[q],day+30),[]);
  const marked=rehearse(book,[q],[],[q.id],next(12));
  assert.deepEqual(reviewQuestions(marked,subjects,[q],day+13),[q]);
+});
+
+test('topic progress keeps the best result of each device and ignores damaged entries',()=>{
+ const phone={'history:unt26_history_01':{read:true,quiz:80,step:40},'reading:unt26_reading_01':{step:60}};
+ const tablet={'history:unt26_history_01':{quiz:60,test:70,step:100}};
+ const expected={'history:unt26_history_01':{read:true,quiz:80,test:70,step:100},'reading:unt26_reading_01':{step:60}};
+ assert.deepEqual(mergeRoad(phone,tablet),expected);
+ assert.equal(JSON.stringify(mergeRoad(tablet,phone)),JSON.stringify(mergeRoad(phone,tablet)));
+ assert.deepEqual(merge({road:phone},{road:tablet}).road,expected);
+ assert.deepEqual(merge({road:phone},{}).road,phone);
+ assert.deepEqual(mergeRoad(null,'x',[1],{'history:a':null,'nope:a':{step:90},'history':{step:90},'history:a b':{step:90},'history:a:b':{step:90},
+  '__proto__:a':{step:90},'history:b':{step:101,quiz:-1,test:'90',read:'yes'}}),{});
 });

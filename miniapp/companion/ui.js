@@ -3,7 +3,7 @@ import {worldEntry,worldMap,boardView} from './world-view.js';
 import {journey,landscape,neighbour,places,trail} from './travel.js';
 import {streakCalendar} from './streak-calendar.js';
 import {motionAllowed,createFeedback,paintRoadmap,levelMedal,celebrationSparks,affectionParticles} from './motion.js';
-import {THEMES,DEFAULT_THEME,FREE_THEMES,FOODS,themeCost,themeStyle,ownsTheme,restoreState,buyTheme,petStatus,buyFood,feedPet,levelInfo,levelTarget,awardRun,sprintQuestions,memoryDeck,MAZE,GATE,moveMaze,openMazeGate,streakInfo,catSVG,PUZZLE_KINDS,PUZZLE_ROUNDS,PUZZLE_COIN_THRESHOLD} from './model.js';
+import {THEMES,CLASSIC_DARK,APPEARANCES,DEFAULT_THEME,FREE_THEMES,FOODS,themeCost,themeStyle,ownsTheme,restoreState,buyTheme,petStatus,buyFood,feedPet,levelInfo,levelTarget,awardRun,sprintQuestions,memoryDeck,MAZE,GATE,moveMaze,openMazeGate,streakInfo,catSVG,PUZZLE_KINDS,PUZZLE_ROUNDS,PUZZLE_COIN_THRESHOLD} from './model.js';
 import {applyCompanionAction,createCompanionSync} from './sync.js';
 import {PUZZLES,puzzleAnswer,puzzleRounds} from './puzzles.js';
 
@@ -60,7 +60,20 @@ export function createCompanionUI(host){
   model=next;
   save();
  }
- const theme=()=>THEMES.find(t=>t.id===(themeOverride||model.theme))||THEMES.find(t=>t.id===DEFAULT_THEME);
+ // Light, dark or "same as the phone" applies to the classic design. It stays on this device; palettes keep their own colours.
+ let appearance=(()=>{try{const v=JSON.parse(localStorage.getItem('talapker_appearance'));return APPEARANCES.includes(v)?v:'auto';}catch{return 'auto';}})();
+ const telegram=()=>{const app=env.Telegram?.WebApp;return app&&app.platform!=='unknown'?app:null;};
+ const darkQuery=env.matchMedia?.('(prefers-color-scheme: dark)');
+ const isDark=()=>appearance==='auto'?(telegram()?.colorScheme?telegram().colorScheme==='dark':!!darkQuery?.matches):appearance==='dark';
+ const theme=()=>{const t=THEMES.find(t=>t.id===(themeOverride||model.theme))||THEMES.find(t=>t.id===DEFAULT_THEME);return t.id==='classic'&&isDark()?CLASSIC_DARK:t;};
+ function setAppearance(value){
+  if(!APPEARANCES.includes(value))return;
+  appearance=value;try{localStorage.setItem('talapker_appearance',JSON.stringify(value));}catch{}
+  themeOverride=null;if(model.theme!=='classic')commit({kind:'theme',id:'classic',at:Date.now()});
+  applyTheme();
+ }
+ function followPhone(){if(appearance!=='auto'||theme().id!=='classic')return;applyTheme();if(!dialog.open&&!(page==='game'&&activeGame))renderPhone();}
+ darkQuery?.addEventListener?.('change',followPhone);telegram()?.onEvent?.('themeChanged',followPhone);
  const uid=()=>crypto.randomUUID?.()||'miu-'+Date.now()+'-'+Math.random().toString(36).slice(2),info=()=>levelInfo(model.xp);
  const pet=opts=>catSVG({look:model.petLook,happy:petHappy,sleeping:petStatus(model).sleeping,...opts});
  const btn=(label,action,kind='',extra='')=>'<button class="phone-btn '+kind+'" data-companion-action="'+action+'" '+extra+'>'+label+'</button>';
@@ -114,8 +127,12 @@ export function createCompanionUI(host){
  function renderStudio(){applyTheme();renderPhone();}
  function closeDialog(){dialog.close();dialog.classList.remove('companion-dialog');}
  function openDialog(title,body,actions){host.openModal('<div class="companion companion-modal '+(motionAllowed(env,model.motion)?'':'no-motion')+'"><h2 id="modal-title">'+title+'</h2>'+body+'<div class="dialog-actions">'+(actions||btn('Түсінікті','close-dialog'))+'</div></div>');dialog.classList.add('companion-dialog');}
- function applyTheme(){const t=theme(),map={bg:t.bg,surface:t.surface,raised:t.raised,line:t.line,ink:t.ink,muted:t.muted,accent:t.accent,'accent-hover':t.id==='classic'?'#ffe0b4':t.accent,'on-accent':t.on,'accent-tint':t.tint,success:t.softInk,'success-tint':t.soft,warm:t.gold,'warm-tint':t.id==='classic'?'#3b2e2c':t.tint,danger:t.danger,'danger-tint':t.id==='classic'?'#482937':`color-mix(in srgb, ${t.danger} 22%, ${t.surface})`,track:t.id==='classic'?'#393f56':t.raised,depth:t.id==='classic'?'#0d101d':t.bg};for(const[k,v]of Object.entries(map))document.documentElement.style.setProperty('--'+k,v);document.documentElement.style.colorScheme=t.mode;
-  document.documentElement.dataset.palette=t.id;
+ function applyTheme(){const t=theme(),light=t.id==='classic'&&t.mode==='light',dark=t===CLASSIC_DARK,map={bg:t.bg,surface:t.surface,raised:t.raised,line:t.line,ink:t.ink,muted:t.muted,accent:t.accent,'accent-hover':light?'#094f6c':dark?'#9bd3ec':t.accent,'on-accent':t.on,'accent-tint':t.tint,success:t.softInk,'success-tint':t.soft,warm:t.gold,'warm-tint':light?'#ffefc7':dark?'#453714':t.tint,danger:t.danger,'danger-tint':light?'#fbe1de':`color-mix(in srgb, ${t.danger} 22%, ${t.surface})`,track:light?'#c9d8e1':dark?t.line:t.raised,depth:light?'#b7c9d4':dark?'#08121a':t.bg};for(const[k,v]of Object.entries(map))document.documentElement.style.setProperty('--'+k,v);document.documentElement.style.colorScheme=t.mode;
+  document.documentElement.dataset.palette=t.id;document.documentElement.dataset.mode=t.mode;
+  // appearance.js reads this before the next first paint; null lets the light/dark choice decide.
+  if(!themeOverride)try{localStorage.setItem('talapker_paint',JSON.stringify(t.id==='classic'?null:t.mode));}catch{}
+  const app=telegram();
+  if(app?.isVersionAtLeast?.('6.1')){if(app.isVersionAtLeast('6.9'))app.setHeaderColor?.(t.bg);app.setBackgroundColor?.(t.bg);if(app.isVersionAtLeast('7.10'))app.setBottomBarColor?.(t.surface);}
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content',t.bg);}
  let walk=null;
  function travelCard(){
@@ -523,5 +540,5 @@ return true;
   return '<p class="companion-note">'+(syncStatus==='saved'?'Миу прогресі Telegram аккаунтыңда сақталды.':'Миу прогресі синхрондалып жатыр…')+'</p>';
  }
 
- return {travelCard,earn,level:info,world:()=>worldEntry(model,info().level,icon),streak:()=>streakInfo(model.streak).count,view,act,submitName,syncOwner,study,back,hasActiveGame:()=>page==='game'&&!!activeGame,get state(){return model},get game(){return activeGame},get page(){return page},title:()=>({travel:'Миумен саяхат',pet:esc(model.petName),games:'Талапкер әлемі',themes:'Түс палитрасы',streak:'Күн сериясы',roadmap:'Деңгейлер жолы',game:'Ойын',result:'Ойын нәтижесі'}[page]||'Миу'),section:()=>({games:'training',game:'training',result:'training',roadmap:'stats'}[page]||'profile'),open(next='pet'){syncOwner();page=next;host.go('companion');},canLeave:leave,entry(){syncOwner();return '<button class="classic-companion-entry '+(motionAllowed(env,model.motion)?'miu-entry-alive':'')+'" data-action="companion-open" data-view="pet"><span class="entry-copy"><small>Кішкентай серігің</small><strong>'+esc(model.petName)+'</strong><span>'+info().level+'-деңгей</span><b>Мысығымды көру '+icon('arrow')+'</b></span><span class="entry-cat">'+pet({small:true})+'</span><span class="entry-streak">'+flameIcon()+' '+streakInfo(model.streak).count+'</span></button>';},shortcut(next,label,sub=''){return '<button class="classic-companion-link" data-action="companion-open" data-view="'+next+'">'+icon(next==='roadmap'?'flag':'spark')+'<span class="grow"><strong>'+label+'</strong>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+icon('chevron')+'</button>';}};
+ return {setAppearance,get appearance(){return model.theme==='classic'?appearance:null},get paletteName(){return theme().name},travelCard,earn,level:info,world:()=>worldEntry(model,info().level,icon),streak:()=>streakInfo(model.streak).count,view,act,submitName,syncOwner,study,back,hasActiveGame:()=>page==='game'&&!!activeGame,get state(){return model},get game(){return activeGame},get page(){return page},title:()=>({travel:'Миумен саяхат',pet:esc(model.petName),games:'Талапкер әлемі',themes:'Түс палитрасы',streak:'Күн сериясы',roadmap:'Деңгейлер жолы',game:'Ойын',result:'Ойын нәтижесі'}[page]||'Миу'),section:()=>({games:'training',game:'training',result:'training',roadmap:'stats'}[page]||'profile'),open(next='pet'){syncOwner();page=next;host.go('companion');},canLeave:leave,entry(){syncOwner();return '<button class="classic-companion-entry '+(motionAllowed(env,model.motion)?'miu-entry-alive':'')+'" data-action="companion-open" data-view="pet"><span class="entry-copy"><small>Кішкентай серігің</small><strong>'+esc(model.petName)+'</strong><span>'+info().level+'-деңгей</span><b>Мысығымды көру '+icon('arrow')+'</b></span><span class="entry-cat">'+pet({small:true})+'</span><span class="entry-streak">'+flameIcon()+' '+streakInfo(model.streak).count+'</span></button>';},shortcut(next,label,sub=''){return '<button class="classic-companion-link" data-action="companion-open" data-view="'+next+'">'+icon(next==='roadmap'?'flag':'spark')+'<span class="grow"><strong>'+label+'</strong>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+icon('chevron')+'</button>';}};
 }

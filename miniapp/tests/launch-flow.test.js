@@ -3,6 +3,7 @@ import {createGuidance} from '../guidance.js';
 import {createCity} from '../city/ui.js';
 import {createAlbumUI} from '../album-ui.js';
 import {createRise} from '../rise.js';
+import * as learningPath from '../path.js';
 import {createNews} from '../news.js';
 import {createPlanner} from '../planner-ui.js';
 import {diagnostic} from '../planner.js';
@@ -49,13 +50,14 @@ const source=readFileSync(new URL('../app.js',import.meta.url),'utf8')
  .replace("import('./admin-metrics-cloud.js')",'Promise.resolve(globalThis.__ADMIN_METRICS_CLOUD)')
  .replace("import {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,assessmentPoints,studyRewardDaysFor} from './study-rewards.js';",'const {STUDY_REWARD_LIMITS,DAILY_QUIZ_MAXIMUM,REWARD_GOAL_COST,assessmentPoints,studyRewardDaysFor}=globalThis.__STUDY_REWARDS;')
  .replace("import {createFamily} from './family-ui.js';",'const createFamily=globalThis.__FAMILY;')
- .replace("import {createGuidance} from './guidance.js?v=99';",'const createGuidance=globalThis.__GUIDANCE;')
+ .replace("import {createGuidance} from './guidance.js?v=101';",'const createGuidance=globalThis.__GUIDANCE;')
  .replace("import {createCity} from './city/ui.js';",'const createCity=globalThis.__CITY;')
  .replace("import {createAlbumUI} from './album-ui.js';",'const createAlbumUI=globalThis.__ALBUM;')
- .replace("import {createRise} from './rise.js?v=99';",'const createRise=globalThis.__RISE;')
+ .replace("import {createRise} from './rise.js?v=102';",'const createRise=globalThis.__RISE;')
+ .replace("import {STEP_SIZE,STEP_PASS,pathUnits,pathState,playMark,createPathView} from './path.js';",'const {STEP_SIZE,STEP_PASS,pathUnits,pathState,playMark,createPathView}=globalThis.__PATH;')
  .replace("import {createNews} from './news.js';",'const createNews=globalThis.__NEWS;')
- .replace("import {createPlanner} from './planner-ui.js?v=99';",'const createPlanner=globalThis.__PLANNER;')
- .replace("import {diagnostic} from './planner.js?v=99';",'const diagnostic=globalThis.__DIAGNOSTIC;')
+ .replace("import {createPlanner} from './planner-ui.js?v=100';",'const createPlanner=globalThis.__PLANNER;')
+ .replace("import {diagnostic} from './planner.js?v=100';",'const diagnostic=globalThis.__DIAGNOSTIC;')
  .replace("import {createCompanionUI} from './companion/ui.js';",'const createCompanionUI=globalThis.__COMPANION_UI;')
  .replace("import {gameLimits} from './game-limits.js';",'const gameLimits=globalThis.__GAME_LIMITS;')
  .replace("import {trainingDay,trainingLink,incomingTraining,selectTraining,dailyFive,personalPlan,weeklyLeaders} from './growth-model.js?v=37';",'const {trainingDay,trainingLink,incomingTraining,selectTraining,dailyFive,personalPlan,weeklyLeaders}=globalThis.__GROWTH_MODEL;')
@@ -82,7 +84,7 @@ async function harness({seed={},raw={},legacy={},user=null,reserve=async()=>{},d
  w.__MODEL={...model,buildFullExam:()=>[question()],buildPractice:()=>[question()]};
  w.__GAME_MODEL=gameModel;w.__GAME={gameStatus:async()=>({progress:{days:0,lastDay:-1}})};w.__COINS={coinState:async()=>({wallet:{balance:0,earned:0,spent:0},prizes:[],events:[],orders:[]})};w.__GROWTH_MODEL=growthModel;w.__PAYMENT=paymentModel;w.__ADMIN_METRICS_MODEL=adminMetricsModel;w.__ADMIN_METRICS_VIEW=adminMetricsView;w.__ADMIN_METRICS_CLOUD={recordMetric:async()=>{}};w.__SUBSCRIPTION=subscription;w.__PRIZE_MODEL=prizeModel;w.__PRO_PROGRESS=proProgress;w.__GAME_LIMITS=gameLimits;w.__STUDY_REWARDS=studyRewards;w.__ARENA_JOURNEY=arenaJourney;w.__ARENA_TOPICS=arenaTopics;w.__ARENA_STUDY_NOTES=ARENA_STUDY_NOTES;w.__COMPETITIONS=competitionModel;w.__PROFILE_COMBINATIONS=profileCombinations;w.__TELEGRAM={telegramLink,telegramConfig,parseFiveInvite,fiveLink};w.__LIVE_UI=liveQuizUI;w.__LIVE_CODE=validLiveCode;w.__NOW=now;
  w.__CLOUD={ready:Promise.resolve(),currentUser:()=>user,wallet:async()=>user,claimReferral:async()=>{},profileSelection:async id=>({id,changedAt:null}),reserveTest:reserve,paymentState:async()=>({settings:{enabled:false},orders:[],queue:[],admin:false}),errorMessage:error=>error.message};
- w.__FAMILY=createFamily;w.__GUIDANCE=createGuidance;w.__CITY=createCity;w.__ALBUM=createAlbumUI;w.__RISE=createRise;w.__NEWS=createNews;w.__COMPANION_UI=createCompanionUI;w.__PLANNER=createPlanner;w.__DIAGNOSTIC=diagnostic;
+ w.__FAMILY=createFamily;w.__GUIDANCE=createGuidance;w.__CITY=createCity;w.__ALBUM=createAlbumUI;w.__RISE=createRise;w.__PATH=learningPath;w.__NEWS=createNews;w.__COMPANION_UI=createCompanionUI;w.__PLANNER=createPlanner;w.__DIAGNOSTIC=diagnostic;
   w.scrollTo=()=>{};w.setInterval=()=>1;
  const pendingBanks=[];
  w.fetch=async url=>{
@@ -92,7 +94,7 @@ async function harness({seed={},raw={},legacy={},user=null,reserve=async()=>{},d
   return new w.Response(path==='data/catalog.json'?'{"total":1,"subjects":{"mathematics":1}}':'[]',{status:200});
  };
  const storage=w.localStorage;
- for(const [key,value] of Object.entries(seed))storage.setItem(`talapker_${key}`,JSON.stringify(value));
+ for(const [key,value] of Object.entries({welcomed:true,...seed}))storage.setItem(`talapker_${key}`,JSON.stringify(value));
  for(const [key,value] of Object.entries(raw))storage.setItem(`talapker_${key}`,value);
  for(const [key,value] of Object.entries(legacy))storage.setItem(`flutter.${key}`,JSON.stringify(value));
  let storageFault=()=>false;
@@ -231,7 +233,9 @@ test('history quota failure retains active answers and truthful completed count 
   assert.match(h.w.document.querySelector('#toast').textContent,/сақтау мүмкін болмады/);
   await h.click('[data-action="close-modal"]');await h.click('[data-action="leave-exam"]');await h.click('[data-action="leave-confirmed"]');
   assert.ok(h.w.document.querySelector('[data-action="resume"]'));
+  await h.click('[data-action="all-open"]');await h.click('#modal [data-page="more"]');
   assert.equal(h.w.document.querySelector('.mini-stat strong').textContent,'0');
+  await h.click('.page-back');
   h.failStorage(()=>false);await h.click('[data-action="resume"]');
   await h.click('.exam-top [data-action="finish"]');await h.click('[data-action="confirm-finish"]');
   assert.equal(h.read('history').length,1);assert.equal(h.read('history')[0].score,1);
@@ -274,6 +278,7 @@ test('shared text stays collapsed across answers and grouped questions while con
 test('invalid JSON and wrong top-level storage shapes recover to usable free practice',async()=>{
  const h=await harness({seed:{profiles:{invalid:true},history:{invalid:true},active:{id:'old-test',questions:'corrupted'}},raw:{recentQuestionIds:'{broken json'}});
  try{
+  await h.click('[data-action="all-open"]');await h.click('#modal [data-page="more"]');
   assert.equal(h.w.document.querySelector('.mini-stat strong').textContent,'0');
   assert.ok(h.w.document.querySelector('.profile-selector'));
   await h.click('[data-action="setup-quick"]');await h.click('[data-action="start"]');
@@ -283,7 +288,7 @@ test('invalid JSON and wrong top-level storage shapes recover to usable free pra
 
 test('malformed legacy history is ignored instead of preventing application startup',async()=>{
  const h=await harness({legacy:{attempt_history_v1:{invalid:true}}});
- try{assert.ok(h.w.document.querySelector('[data-action="setup-quick"]'));assert.equal(h.w.document.querySelector('.mini-stat strong').textContent,'0');}finally{await h.close();}
+ try{await h.click('[data-action="all-open"]');await h.click('#modal [data-page="more"]');assert.ok(h.w.document.querySelector('[data-action="setup-quick"]'));assert.equal(h.w.document.querySelector('.mini-stat strong').textContent,'0');}finally{await h.close();}
 });
 
 test('malformed saved answer values are discarded when a test resumes',async()=>{
@@ -311,6 +316,7 @@ test('previously downloaded lessons survive a failed refresh and update on retry
   return [lesson,{...lesson,id:'history-next',title:'Келесі тақырып'}];
  }});
  try{
+  await h.click('[data-action="all-open"]');await h.click('#modal [data-page="more"]');
   await h.click('.study-hero [data-action="study-continue"]');
   assert.ok(h.w.document.querySelector('#study-history-first[open]'));
   assert.match(h.w.document.querySelector('.page-materials [role="status"]').textContent,/Сақталған сабақтар/);

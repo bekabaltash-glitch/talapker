@@ -1,58 +1,4 @@
-/* Өрлеу */
-/* The sky stays dark in every palette. Controls outside the artwork follow the learner's choice. */
-:root {
- --rise-action:linear-gradient(106deg,#ffe0ab,#ffbc86);
- --rise-icon:#c1b5fa;
-}
-:root[data-palette]:not([data-palette=classic]){
- --rise-action:var(--accent);
- --rise-icon:var(--accent);
- --progress-tone:var(--accent);
-}
-.main{--pad:clamp(16px,5.65vw,28px);padding-top:0;padding-inline:var(--pad)}
-.rise-heading,.rise-hero{
- --accent:#ffcf90;--muted:#babed1;--ink:#f7f7fe;
- color:var(--ink)
-}
-.page-home .rise-hero{position:relative;margin:0 calc(-1 * var(--pad));padding:0 var(--pad);height:clamp(380px,108vw,462px);background:#16182d url('rise-sky.svg') right center/100% 100% no-repeat;isolation:isolate}
-.rise-hero button,.rise-rewards button{background:none;border:none;padding:0;color:inherit;font-weight:560;text-align:left;display:flex;align-items:center;gap:8px}
-.rise-hero .topbar{height:65px;margin:0;padding:0;align-items:center}
-.rise-hero h1,.rise-wallet,.rise-hero .story-rail{display:flex;align-items:center}
-.rise-hero h1{font-size:clamp(13px,4.1vw,18px);letter-spacing:1.35px;font-weight:730;gap:8px;margin:0}
-.rise-hero h1 svg{width:clamp(22px,7vw,30px)}
-.rise-wallet{gap:clamp(8px,3.45vw,18px)}
-.rise-wallet button{font-size:clamp(12px,3.8vw,16px);gap:4px;min-height:38px;font-weight:650}
-.rise-wallet .icon{width:19px;color:#ff9668;fill:#ff9668}
-.rise-wallet .avatar{border:1px solid #ffffff25;width:34px;height:34px;min-height:0;border-radius:50%;justify-content:center;background:#ffffff12}
-.rise-wallet i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:linear-gradient(150deg,#ffe49c,#eda449);color:#674122;font:bold 12px Arial;border:2px solid #ffe6b1}
-.rise-hero .story-rail{border-block:1px solid #ffffff21;margin:0}
-.rise-hero .story-rail button{height:45px;font-size:clamp(13px,3.6vw,16px);letter-spacing:-.1px;gap:10px}
-.rise-hero .story-rail button:first-child{flex:1}
-.rise-hero .story-rail i{width:20px;height:20px;border:2px solid var(--accent);border-radius:50%;outline:2px solid #ffffff29;outline-offset:2px;display:grid;place-items:center;color:var(--accent);font-size:8px;font-style:normal;margin-left:4px}
-.story-rail [data-new=false] i{filter:grayscale(1)}
-.rise-hero .story-rail small{margin-left:auto;color:var(--accent);font-weight:540;font-size:13px}
-.rise-hero .story-rail button:last-child{width:36px;justify-content:end}
-.rise-hero .story-rail .icon{width:16px}
-.rise-hero .rise-score,.rise-hero .rise-goal{position:absolute;left:var(--pad);max-width:60%;flex-direction:column;align-items:start;gap:0;letter-spacing:-.2px}
-.rise-score{top:34%;font-size:clamp(14px,3.84vw,17px)}
-.rise-score strong{font-weight:645;line-height:1.07;font-size:clamp(54px,20vw,86px);letter-spacing:-.065em;margin:6px 0 9px}
-.rise-score small{font-weight:470;font-size:clamp(18px,5.4vw,24px);letter-spacing:-.03em;color:#f5e9edcb}
-.rise-delta{color:#84edbf;font-size:17px}.rise-delta.neutral{color:#f1d3c9}
-.rise-goal{bottom:6%}
-.rise-goal b{font-size:clamp(16px,5vw,21px);letter-spacing:-.45px;font-weight:640}
-.rise-goal small{font-size:clamp(13px,3.65vw,15px);color:#c7c8d7;margin-top:3px;font-weight:450}
-.rise-goal em{color:var(--accent);font-style:normal}
-.page-home .start-actions{gap:11px;margin:0}
-.page-home .start-actions :is(.rise-diagnose,.five-card),.daily-links .five-card{
- display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;padding:12px 17px;min-height:59px;border:none;border-radius:16px;
- background:var(--rise-action);color:var(--on-accent);font-size:clamp(14px,4.2vw,18px);font-weight:665;letter-spacing:-.23px;box-shadow:inset 0 1px #fff7}
-.page-home :is(.rise-diagnose,.five-card) small{font-size:13px;color:inherit;opacity:.82;font-weight:510}
-.page-home .daily-links .five-card{background:var(--raised);color:var(--ink);font-size:15px;min-height:49px;border:0;box-shadow:none}
-.page-home .daily-links .five-card small{color:var(--muted)}
-.page-home .start-actions .start-action{display:flex;flex-direction:row;align-items:center;justify-content:center;min-height:49px;background:var(--surface);padding:10px 5px;gap:7px;border:0;border-radius:14px}
-.page-home .start-action .start-action-top{color:var(--rise-icon);display:flex}
-.page-home .start-action strong{font-size:clamp(13px,3.65vw,16px)}
-.page-home .start-action :is(.hero-access,.start-action-meta,small){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+/* Gifts, puzzle, promo and shared list rows */
 .rise-rewards{margin:5px 0 12px}
 .rise-rewards button{width:100%;padding:16px 0;gap:13px}
 .rise-rewards button>.icon:last-child{width:17px;color:#a0a7bf;margin-left:auto}
@@ -65,23 +11,6 @@
 .rise-photo .prize-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:white}
 .rise-meter{display:block;background:#ffffff20;height:5px;border-radius:6px;margin:7px 0}
 .rise-meter i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#bc9dfc,#f1c1fe)}
-@media(min-width:560px){
- .rise-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#16182d 0%,transparent 28%);left:auto;width:525px}
- .page-home .rise-hero{background-image:url('rise-sky.svg'),linear-gradient(#16182d,#111420);background-size:525px 100%,100% 100%}
- .rise-hero .rise-score,.rise-hero .rise-goal{max-width:50%}
- .page-home .daily-links{grid-template-columns:repeat(auto-fit,minmax(225px,1fr))}
-}
-@media(min-width:801px){.page-home .rise-hero{border-radius:0 0 22px 22px}.rise-hero .rise-score{top:31%}}
-@media(max-height:760px) and (max-width:540px){
- .rise-hero .topbar{height:54px}
- .page-home .rise-hero{height:96vw;min-height:333px}
- .rise-score strong{font-size:17vw;margin:2px 0 4px}
- .rise-hero .rise-score{top:32%}
- .rise-goal{bottom:5%}
- .page-home .start-actions :is(.five-card,.rise-diagnose){min-height:50px}
- .rise-rewards button{padding:12px 0}
-}
-
 .checkout-benefits{margin:16px 0}
 .checkout-benefits summary{cursor:pointer;color:var(--muted);font-size:14px}
 .rise-open>.icon:first-child{justify-self:center;color:#d2bbff;width:27px;height:27px}
@@ -99,62 +28,10 @@
 .promo-box output{display:block;color:var(--ink);font-size:14px;margin-top:10px}
 .promo-box b{color:var(--accent);font-size:18px}.promo-box s{color:var(--muted)}
 
-/* Compact version of the home skyline, with room for two-line titles. */
-.brand svg{width:26px;height:26px;flex:none}
-.sidebar{background:var(--bg)}
-.sidebar .nav-button{background:transparent;border-color:transparent}
-.sidebar .nav-button:hover{background:var(--surface)}
-.sidebar .nav-button.active{background:var(--accent-tint);color:var(--accent)}
-.rise-heading{
- position:relative;isolation:isolate;display:grid;grid-template-columns:1fr auto;
- grid-template-rows:48px auto;gap:4px 12px;align-items:center;
- min-height:120px;margin:0 calc(-1 * var(--pad)) 12px;padding:6px var(--pad) 23px;
- background:#16182d;overflow:hidden
-}
-.rise-heading::before{
- content:"";position:absolute;z-index:-1;right:0;top:0;bottom:0;width:min(100%,360px);
- background:linear-gradient(90deg,#16182d 2%,transparent 72%),url(rise-sky.svg) right 33%/min(78vw,262px) min(84.2vw,283px) no-repeat;
- pointer-events:none
-}
-.rise-heading::after{
- content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:linear-gradient(180deg,#111420dd,transparent 48%,transparent 73%,var(--bg)),
- linear-gradient(90deg,#15172bb0 40%,transparent 84%)
-}
-.rise-heading .eyebrow,.rise-heading>a{
- display:flex;align-items:center;gap:8px;color:inherit;margin:0;
- letter-spacing:1.35px;font-size:clamp(13px,3.7vw,16px);font-weight:730
-}
-.rise-heading .eyebrow svg{width:24px}
-.rise-heading .top-actions{grid-column:2;grid-row:1}
-.rise-heading .avatar{color:inherit;background:#11142080;border:1px solid #ffffff40}
-.rise-heading h1{
- grid-column:1/-1;margin:0;max-width:69%;font-size:clamp(24px,6.9vw,36px);
- letter-spacing:-.037em;line-height:1.13;font-weight:660;color:inherit;text-wrap:balance;
- overflow-wrap:anywhere;text-shadow:0 1px 8px #131322ac
-}
 .page-privacy{max-width:760px;margin:0 auto}
 .page-privacy .card p{margin:9px 0;color:var(--muted);line-height:1.62}
 .page-privacy .card h2:not(:first-child){margin-top:24px}
-.rise-heading>a{letter-spacing:0;font-weight:550}
-@media(min-width:801px){
- .rise-heading::before{background-size:100% 100%,340px 367px;background-position:center,right 37%}
- .rise-heading{border-radius:0 0 22px 22px;min-height:146px;padding-top:12px;margin-bottom:18px}
-}
-@media(max-width:360px){
- .main{--pad:14px}
- .rise-heading{grid-template-rows:43px auto;min-height:111px;margin-bottom:8px}
- .rise-heading h1{font-size:22px}
-}
-
-/* The warm action and the quieter list below it follow the home screen. */
-.btn,.btn.secondary,.btn.soft{box-shadow:none}
-.btn:not(.secondary,.soft,.danger):not(:disabled),
-.companion .phone-btn:not(.secondary,.soft):enabled,
-.city-tabs button[aria-pressed=true],.day-plan .plan-step.now i{
- background:var(--rise-action);color:var(--on-accent);border-color:transparent;
- box-shadow:inset 0 1px #ffffff40
-}
+/* Shared list rows */
 .btn:not(.small){border-radius:15px}
 .card,.day-plan,dialog{border-radius:var(--radius)}
 dialog:not(.story-dialog){border:1px solid var(--line);box-shadow:0 16px 70px #05061366}
@@ -174,7 +51,7 @@ dialog:not(.story-dialog){border:1px solid var(--line);box-shadow:0 16px 70px #0
  background:var(--rise-action);border-radius:17px;border:0;margin:0 0 4px
 }
 .page-training>.arena-map-launch button{
- padding:14px;min-height:76px;color:var(--on-accent);background:none
+ padding:14px;min-height:76px;color:var(--on-cta);background:none
 }
 .page-training>.arena-map-launch button strong{font-size:18px}
 .page-training>.arena-map-launch :is(small,.icon){color:inherit}

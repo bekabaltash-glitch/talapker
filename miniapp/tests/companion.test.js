@@ -33,6 +33,19 @@ test('switching Telegram owners loads separate companion state',async()=>{
  assert.equal(ui.state.coins,111);owner='second';ui.view();assert.equal(ui.state.coins,77);assert.equal(ui.state.petName,'Екінші');owner='first';ui.view();assert.equal(ui.state.coins,111);assert.equal(ui.state.petName,'Бірінші');await w.happyDOM.abort();
 });
 
+test('"same as the phone" follows Telegram live, colours its bars and leaves a chosen palette alone',async()=>{
+ const w=new Window({url:'http://localhost/'});w.setInterval=()=>1;w.document.body.innerHTML='<dialog id="modal"></dialog>';
+ const bars={},events={};w.Telegram={WebApp:{platform:'android',colorScheme:'dark',isVersionAtLeast:()=>true,onEvent:(name,run)=>{events[name]=run;},setHeaderColor:c=>{bars.header=c;},setBackgroundColor:c=>{bars.page=c;},setBottomBarColor:c=>{bars.bottom=c;}}};
+ w.localStorage.setItem('talapker_companion_second',JSON.stringify({...freshState(),theme:'sky',themeChoice:'custom'}));
+ let owner='first';const ui=createCompanionUI({env:w,icons:{},modal:w.document.querySelector('#modal'),owner:()=>owner,active:()=>false,render:()=>{},go:()=>{},openModal:()=>{},toast:()=>{}}),root=w.document.documentElement;
+ assert.equal(ui.appearance,'auto');assert.equal(root.dataset.mode,'dark');assert.deepEqual(bars,{header:'#0e1b26',page:'#0e1b26',bottom:'#172a38'});
+ w.Telegram.WebApp.colorScheme='light';events.themeChanged();assert.equal(root.dataset.mode,'light');assert.equal(bars.header,'#eff4f6');
+ ui.setAppearance('light');w.Telegram.WebApp.colorScheme='dark';events.themeChanged();assert.equal(root.dataset.mode,'light');
+ ui.setAppearance('auto');assert.equal(root.dataset.mode,'dark');
+ owner='second';ui.view();assert.equal(ui.appearance,null);assert.equal(root.dataset.palette,'sky');events.themeChanged();assert.equal(root.dataset.palette,'sky');
+ await w.happyDOM.abort();
+});
+
 function correctTiles(kind,round){
  if(kind==='pattern')return [round.tiles.indexOf(round.answer)];
  if(kind==='word'){

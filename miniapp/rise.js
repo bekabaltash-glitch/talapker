@@ -1,25 +1,31 @@
-const logo='<svg aria-hidden="true" viewBox="0 0 30 30"><path d="M0 4H30L26 10H4ZM6 13H13V29H11L6 21ZM17 13H24L17 23Z" fill="#ffcf90"/></svg>';
+const logo='<svg aria-hidden="true" viewBox="0 0 30 30"><path d="M0 4H30L26 10H4ZM6 13H13V29H11L6 21ZM17 13H24L17 23Z" fill="currentColor"/></svg>';
+const photo='<img src="hero.webp?v=1" width="1200" height="1400" alt="" decoding="async">';
+// Progress on the answer sheet: one circle per unit, filled as units are finished.
+const bubbles=(total,filled)=>`<span class="bubbles" aria-hidden="true">${Array.from({length:total},(_,i)=>`<i class="${i<filled?'on':''}" style="--i:${i}"></i>`).join('')}</span>`;
 export function createRise({onSolve,owner,icon,esc,open,modal}){
- function hero({news,avatar,streak,balance,goal,full,prior,diagnose}){
+ function welcome(){
+  return `<main class="welcome page-welcome">
+   <div class="welcome-photo">${photo}</div>
+   <section class="welcome-sheet">
+    <p class="welcome-brand">${logo}TALAPKER</p>
+    <h1 id="main-heading" tabindex="-1">ҰБТ-ға қалай дайындаламыз?</h1>
+    <ol class="welcome-steps">
+     <li><span class="choice-letter" aria-hidden="true">1</span><span><strong>Деңгейіңді анықта</strong><small>5 пәннен 15 сұрақ</small></span></li>
+     <li><span class="choice-letter" aria-hidden="true">2</span><span><strong>Күн сайын жаттық</strong><small>Қателеріңе арналған қысқа тапсырмалар</small></span></li>
+     <li><span class="choice-letter" aria-hidden="true">3</span><span><strong>Толық ҰБТ тапсырып көр</strong><small>120 сұрақ, алғашқысы тегін</small></span></li>
+    </ol>
+    <button class="btn wide" data-action="welcome-start">Бастау</button>
+    <p class="welcome-note">Жаттығу сұрақтары. Ресми ҰБТ базасы емес.</p>
+   </section></main>`;
+ }
+ // The last full test against the goal.
+ function score({goal,full,prior}){
   const change=full&&prior?full.score-prior.score:null;
-  const delta=change===null?'':`<span class="rise-delta ${change<=0?'neutral':''}">${change>0?'↗ +'+change:change<0?'↘ '+change:'±0'} балл</span>`;
-  const target=goal?goal+' балл':'Мақсат қою';
-  const lead=full&&goal?(goal>full.score?'Тағы '+(goal-full.score)+' балл қалды':'Мақсатыңа жеттің!'):
-   full?'Қанша балл жинағың келеді?':diagnose?'Деңгейіңді анықта':'Толық сынаққа дайынсың ба?';
-  return `<section class="rise-hero">
-   <header class="topbar"><h1 id="main-heading" tabindex="-1">${logo}TALAPKER</h1>
-    <div class="rise-wallet"><button data-action="companion-open" data-view="streak" aria-label="${streak} күн қатарынан">${icon('flame')}${streak}</button>
-    <button data-action="nav" data-page="coins" aria-label="Сыйлықтар · ${balance} токен"><i>T</i>${balance}</button>
-    <button class="avatar" data-action="nav" data-page="profile" aria-label="Профиль">${esc(avatar)}</button></div></header>
-   ${news}
-   <button class="rise-score" ${full?'data-action="nav" data-page="stats"':'data-action="plan-settings"'}>
-    <span>${full?'Соңғы ҰБТ сынағы':goal?'ҰБТ-дағы мақсатым':'ҰБТ · Ең жоғары балл'}</span>
-    <strong>${full?full.score:goal||140}${full||goal?'<small> / 140</small>':''}</strong>
-    ${full?(delta||'<span>Нәтижені көру →</span>'):'<span>'+(goal?'Мақсатты өзгерту':'Мақсат қою')+' ↗</span>'}
-   </button>
-   <button class="rise-goal" ${full?'data-action="plan-settings"':diagnose?'data-action="plan-task" data-step="diagnostic"':'data-action="setup-full"'}>
-    <b>${lead}</b><small>${full?(goal?'Мақсатым · ':'')+'<em>'+target+' ↗</em>':diagnose?'Алдымен деңгейіңді анықта':'120 сұрақ · 5 пән'}</small>
-   </button></section>`;
+  const delta=change===null?'':`<span class="rise-delta ${change<0?'down':change?'':'neutral'}">${change>0?'+'+change:change<0?'−'+-change:'±0'} балл</span>`;
+  const lead=full&&goal?(goal>full.score?'Тағы '+(goal-full.score)+' балл қалды':'Мақсатыңа жеттің!'):goal?'Мақсатың · '+goal+' балл':'Қанша балл жинағың келеді?';
+  return `<div class="hero-score${full?' has-score':''}">${full?`<button class="rise-score" data-action="nav" data-page="stats"><span>Соңғы ҰБТ</span>
+      <strong>${full.score}<small> / ${full.maximum}</small></strong>${delta}</button>`:''}
+     <button class="rise-goal" data-action="plan-settings"><b>${lead}</b><small>${goal?(full?'Мақсатың '+goal:'Өзгерту'):'Мақсат қою'}</small></button></div>`;
  }
  function rewards({prize,photo,progress}){
   return `<div class="rise-rewards">
@@ -54,7 +60,7 @@ function draw(){
  finished=!!(lit.has(15)&&(turns[15]&2));
  modal.querySelector('.rise-lines').innerHTML=turns.map((v,i)=>{
   const paths=['V0','H60','V60','H0'].map((c,j)=>v&(1<<j)?'M30 30'+c:'').join('');
-  return `<button class="tile ${lit.has(i)?'live':''}" data-action="rise-rotate" data-rotate="${i}" aria-label="${i+1}-бөлікті бұру"><svg viewBox="0 0 60 60"><path d="${paths}" fill="none" stroke="${lit.has(i)?'#ffdb94':'#767797'}" stroke-width="5" stroke-linecap="round"/>${i===0||i===15?'<circle cx="'+(i?59:1)+'" cy="30" r="6.5" fill="#ffc97f"/>':''}</svg></button>`;
+  return `<button class="tile ${lit.has(i)?'live':''}" data-action="rise-rotate" data-rotate="${i}" aria-label="${i+1}-бөлікті бұру"><svg viewBox="0 0 60 60"><path d="${paths}" fill="none" stroke="${lit.has(i)?'var(--accent)':'var(--muted)'}" stroke-width="5" stroke-linecap="round"/>${i===0||i===15?'<circle cx="'+(i?59:1)+'" cy="30" r="6.5" fill="var(--cta)"/>':''}</svg></button>`;
  }).join('');
  const status=modal.querySelector('.rise-status');
  if(finished){
@@ -68,5 +74,5 @@ function draw(){
   turns[i]=rotate(turns[i]);amount++;draw();
   modal.querySelector('[data-rotate="'+i+'"]').focus({preventScroll:true});
  }
- return {logo,hero,rewards,startGrid,turn};
+ return {logo,bubbles,welcome,score,rewards,startGrid,turn};
 }

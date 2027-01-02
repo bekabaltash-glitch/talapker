@@ -69,6 +69,24 @@ export function recent(...sources){
  return [...byId.values()].sort((a,b)=>b.completedAt-a.completedAt).slice(0,50);
 }
 
+// Topic and path progress: {'subject:topic': {read, quiz, test, step}}. Both copies are kept,
+// with the best percentage for each stage, so an older device cannot undo a finished step.
+export function mergeRoad(...sources){
+ const road={};
+ for(const source of sources)for(const [key,value] of Object.entries(source&&typeof source==='object'?source:{})){
+  const [subject,topic,rest]=key.split(':');
+  if(rest!==undefined||!Object.hasOwn(SUBJECTS,subject)||!isId(topic)||!value||typeof value!=='object')continue;
+  const prior=road[key]||{},next={};
+  if(prior.read||value.read===true)next.read=true;
+  for(const stage of ['quiz','test','step']){
+   const best=Math.max(prior[stage]??-1,Number.isInteger(value[stage])&&value[stage]>=0&&value[stage]<=100?value[stage]:-1);
+   if(best>=0)next[stage]=best;
+  }
+  if(Object.keys(next).length)road[key]=next;
+ }
+ return Object.fromEntries(Object.entries(road).sort(([a],[b])=>a<b?-1:1).slice(0,1000));
+}
+
 // Use the latest answer per question. Keep corrections so an offline copy cannot
 // bring an older error back when it reconnects.
 export function merge(a={},b={}){
@@ -94,7 +112,7 @@ export function merge(a={},b={}){
  const days=[...new Set([...list(a?.days),...list(b?.days)].filter(n=>integer(n,50000)))].sort((x,y)=>y-x).slice(0,365);
  const earned=medals.map(m=>m[0]).filter(id=>list(a?.earned).includes(id)||list(b?.earned).includes(id)||id==='week'&&days.length>=7);
  const album=mergeAlbum(a?.album,b?.album,[...rows,...benchmarks]);
- return {prefs,rows,benchmarks,reviews,days,earned,album,quiz:Math.max(integer(a?.quiz,50000),integer(b?.quiz,50000))};
+ return {prefs,rows,benchmarks,reviews,days,earned,album,road:mergeRoad(a?.road,b?.road),quiz:Math.max(integer(a?.quiz,50000),integer(b?.quiz,50000))};
 }
 const gaps=[0,1,3,7];
 const dueDay=row=>trainingDay(row[2])+(gaps[row[4]]??Infinity);

@@ -2,7 +2,7 @@ import {albumViewModel,mergeAlbum,quizAlbum,newAwards} from './album.js';
 import {scheduleReminder} from './reminder-model.js';
 import {SUBJECTS} from './model.js?v=40';
 import {trainingDay} from './growth-model.js?v=36';
-import {rehearse,revisionCalendar,calendar,dateOf,medals,merge,pack,pending,plan,preferences,recent,record,reminder,reviewQuestions} from './planner.js?v=99';
+import {rehearse,revisionCalendar,calendar,dateOf,medals,merge,mergeRoad,pack,pending,plan,preferences,recent,record,reminder,reviewQuestions} from './planner.js?v=100';
 
 export function createPlanner({window,read,write,button,icon,esc,subjects,attempts,restore,paint,toast,open,close,setup,quiz,link,canRemind}){
  const {document}=window;
@@ -26,16 +26,26 @@ export function createPlanner({window,read,write,button,icon,esc,subjects,attemp
  const store=()=>{
   try{write(key(),pack(book));}catch{toast('Жоспар құрылғыға сақталмады','Құрылғы жадын тексер.');}
  };
+ // The pages read topic progress from this key. Returns true when the account had something new.
+ function restoreRoad(){
+  const local=read('topicRoad_'+owner,{})||{};
+  book.road=mergeRoad(book.road,local);
+  if(JSON.stringify(book.road)===JSON.stringify(mergeRoad(local)))return false;
+  try{write('topicRoad_'+owner,{...local,...book.road});}catch{return false;}
+  return true;
+ }
  async function sync(){
   if(owner==='guest'||!connection?.exchangeStudyPlan)return;
   if(flight){dirty=true;return flight.done;}
   const uid=owner,request=flight={};
   request.done=new Promise(resolve=>{request.resolve=resolve;});
   status='Сақталуда…';
+  let road=false;
   try{
    const data=await connection.exchangeStudyPlan(uid,book,merge,pack,schedule);
    if(flight!==request||owner!==uid)return;
    book=merge(book,data);
+   road=restoreRoad();
    store();
    restore(recent(attempts(),archived()));
    status='Аккаунтта сақталды';
@@ -45,7 +55,7 @@ export function createPlanner({window,read,write,button,icon,esc,subjects,attemp
    if(flight===request){
     flight=null;
     if(dirty){dirty=false;await sync();}
-    paint();
+    paint(road);
    }
    request.resolve();
   }
@@ -73,6 +83,7 @@ export function createPlanner({window,read,write,button,icon,esc,subjects,attemp
   const legacy=attempts().filter(a=>!a.localOwner);
   restore(recent(rows,legacy,archived()));
   restoreAlbum();
+  restoreRoad();
   for(const a of rows.slice(0,3).reverse())if(!book.rows.some(r=>r.id===a.id))book=record(book,a);
   void sync();
  }
@@ -215,7 +226,10 @@ export function createPlanner({window,read,write,button,icon,esc,subjects,attemp
    const next=rehearse(book,questions,missed.map(q=>q.id),unsure);
    if(next!==book)save(next);
   },
+  // A finished topic stage or path step.
+  road(uid,entries){if(uid===owner)save(merge(book,{road:entries}));},
   hasMistakes:()=>pending(mistakes(),subjects()).length>0,
+  mistakeCount:()=>pending(mistakes(),subjects()).length,
   questions:bank=>reviewQuestions(mistakes(),subjects(),bank),
   record:a=>{
    if(a.localOwner!==owner)return [];
